@@ -20,8 +20,8 @@ export class AgentLaunchError extends Error {
 export function classifyLaunchError(error: unknown): AgentLaunchError {
   if (error instanceof AgentLaunchError) return error;
   const message = error instanceof Error ? error.message : String(error);
-  if (/профил|profile/i.test(message)) return new AgentLaunchError('PROFILE_ERROR', message);
-  if (/--max-input-mib|whole number|цел(?:ое|ым)/i.test(message)) return new AgentLaunchError('INVALID_ARGUMENT', message);
+  if (/profile/i.test(message)) return new AgentLaunchError('PROFILE_ERROR', message);
+  if (/--max-input-mib|whole number|integer/i.test(message)) return new AgentLaunchError('INVALID_ARGUMENT', message);
   return new AgentLaunchError('LAUNCH_ERROR', message);
 }
 
@@ -45,9 +45,12 @@ function trimFinding(finding: Finding): Finding {
 }
 
 export function compactAgentReport(report: AnalysisReport, maxFindings = DEFAULT_AGENT_MAX_FINDINGS): CompactAnalysisReport {
-  const totalFindings = report.findings.length;
+  // INFO rules describe successful checks. They are useful in the full HTML
+  // report but are pure token overhead for an agent that only needs repairs.
+  const actionable = report.findings.filter((finding) => finding.severity !== 'INFO');
+  const totalFindings = actionable.length;
   const limit = Number.isFinite(maxFindings) ? Math.max(1, Math.floor(maxFindings)) : DEFAULT_AGENT_MAX_FINDINGS;
-  const findings = report.findings.slice(0, limit).map(trimFinding);
+  const findings = actionable.slice(0, limit).map(trimFinding);
   const agentResults = report.agentResults?.map(({ walkableMesh: _walkableMesh, ...agent }) => agent);
   const { walkableMesh: _walkableMesh, agentResults: _agentResults, ...rest } = report;
   return {

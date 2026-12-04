@@ -121,9 +121,9 @@ function assertJsonHeapBudget(jsonBytes: number): void {
   const estimatedHeapBytes = jsonBytes * JSON_HEAP_MULTIPLIER + JSON_HEAP_HEADROOM_BYTES;
   if (estimatedHeapBytes > availableHeapBytes) {
     throw new Error(
-      `Недостаточно лимита JavaScript heap для JSON-метаданных: JSON ${Math.ceil(jsonBytes / MIB)} МиБ, ` +
-      `доступно heap ${Math.floor(availableHeapBytes / MIB)} МиБ, расчётная потребность ${Math.ceil(estimatedHeapBytes / MIB)} МиБ. ` +
-      'Для крупных сцен используйте бинарные буферы .bin или GLB с компактным JSON и повторите проверку.',
+      `Not enough JavaScript heap for glTF JSON metadata: JSON ${Math.ceil(jsonBytes / MIB)} MiB, ` +
+      `available heap ${Math.floor(availableHeapBytes / MIB)} MiB, estimated requirement ${Math.ceil(estimatedHeapBytes / MIB)} MiB. ` +
+      'For large scenes use binary .bin buffers or GLB with compact JSON and retry.',
     );
   }
 }
@@ -255,9 +255,9 @@ function validatorObjectType(pointer: string | undefined): string {
 }
 
 function parseGlb(bytes: Buffer): { json: Record<string, unknown>; binary?: Buffer } {
-  if (bytes.length < 20 || bytes.readUInt32LE(0) !== GLB_MAGIC) throw new Error('Некорректный заголовок GLB.');
-  if (bytes.readUInt32LE(4) !== 2) throw new Error('Поддерживается только glTF 2.0.');
-  if (bytes.readUInt32LE(8) !== bytes.length) throw new Error('Длина GLB не совпадает с заголовком.');
+  if (bytes.length < 20 || bytes.readUInt32LE(0) !== GLB_MAGIC) throw new Error('Invalid GLB header.');
+  if (bytes.readUInt32LE(4) !== 2) throw new Error('Only glTF 2.0 is supported.');
+  if (bytes.readUInt32LE(8) !== bytes.length) throw new Error('GLB length does not match its header.');
 
   let offset = 12;
   let json: Record<string, unknown> | null = null;
@@ -267,26 +267,26 @@ function parseGlb(bytes: Buffer): { json: Record<string, unknown>; binary?: Buff
     const chunkType = bytes.readUInt32LE(offset + 4);
     const chunkStart = offset + 8;
     const chunkEnd = chunkStart + chunkLength;
-    if (chunkEnd > bytes.length) throw new Error('GLB содержит неполный чанк.');
+    if (chunkEnd > bytes.length) throw new Error('GLB contains an incomplete chunk.');
     if (chunkType === GLB_JSON_CHUNK) {
       assertJsonHeapBudget(chunkLength);
       const jsonText = bytes.subarray(chunkStart, chunkEnd).toString('utf8').replace(/[\u0000\u0020]+$/g, '');
       const parsed: unknown = JSON.parse(jsonText);
       const record = asRecord(parsed);
-      if (!record) throw new Error('Корень glTF JSON должен быть объектом.');
+      if (!record) throw new Error('The glTF JSON root must be an object.');
       if (!json) json = record;
     } else if (chunkType === GLB_BIN_CHUNK) {
       binary = bytes.subarray(chunkStart, chunkEnd);
     }
     offset = chunkEnd;
   }
-  if (!json) throw new Error('В GLB не найден JSON-чанк.');
+  if (!json) throw new Error('No JSON chunk found in GLB.');
   return { json, ...(binary ? { binary } : {}) };
 }
 
 function dataUriByteLength(uri: string): number {
   const comma = uri.indexOf(',');
-  if (comma < 0) throw new Error('Некорректный data URI.');
+  if (comma < 0) throw new Error('Invalid data URI.');
   const metadata = uri.slice(0, comma);
   const payload = uri.slice(comma + 1);
   if (/;base64/i.test(metadata)) {
@@ -314,26 +314,26 @@ async function inspectExternalResource(
   sourceDirectory: string | undefined,
   sourceDirectoryReal: string | undefined,
 ): Promise<{ path: string; realPath: string; size: number }> {
-  if (!sourceDirectory || !sourceDirectoryReal) throw new Error(`Внешний ресурс требует файл рядом со сценой: ${uri}`);
+  if (!sourceDirectory || !sourceDirectoryReal) throw new Error(`External resource requires a file next to the scene: ${uri}`);
   if (/^[a-z][a-z\d+.-]*:/i.test(uri) || uri.startsWith('/') || uri.startsWith('\\')) {
-    throw new Error(`Запрещён внешний или абсолютный URI ресурса: ${uri}`);
+    throw new Error(`External or absolute resource URI is not allowed: ${uri}`);
   }
 
   let decoded: string;
   try {
     decoded = decodeURIComponent(uri.split(/[?#]/, 1)[0] ?? uri);
   } catch {
-    throw new Error(`URI ресурса содержит некорректное percent-кодирование: ${uri}`);
+    throw new Error(`Resource URI has invalid percent encoding: ${uri}`);
   }
-  if (!decoded) throw new Error(`URI ресурса не содержит путь к файлу: ${uri}`);
-  if (decoded.includes('\0')) throw new Error(`URI ресурса содержит нулевой символ: ${uri}`);
+  if (!decoded) throw new Error(`Resource URI has no file path: ${uri}`);
+  if (decoded.includes('\0')) throw new Error(`Resource URI contains a NUL character: ${uri}`);
 
   const path = resolve(sourceDirectory, decoded);
-  if (!withinDirectory(sourceDirectory, path)) throw new Error(`Ресурс выходит за папку сцены: ${uri}`);
+  if (!withinDirectory(sourceDirectory, path)) throw new Error(`Resource escapes the scene directory: ${uri}`);
   const realPath = await realpath(path);
-  if (!withinDirectory(sourceDirectoryReal, realPath)) throw new Error(`Ссылка ресурса выходит за папку сцены: ${uri}`);
+  if (!withinDirectory(sourceDirectoryReal, realPath)) throw new Error(`Resource link escapes the scene directory: ${uri}`);
   const info = await stat(realPath);
-  if (!info.isFile()) throw new Error(`Ресурс не является файлом: ${uri}`);
+  if (!info.isFile()) throw new Error(`Resource is not a file: ${uri}`);
   return { path, realPath, size: info.size };
 }
 
@@ -354,13 +354,13 @@ async function preflight(
         assertJsonHeapBudget(bytes.byteLength);
         const parsed: unknown = JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
         const record = asRecord(parsed);
-        if (!record) throw new Error('Корень glTF JSON должен быть объектом.');
+        if (!record) throw new Error('The glTF JSON root must be an object.');
         return record;
       })();
 
   const sourceDirectoryReal = sourceDirectory ? await realpath(sourceDirectory) : undefined;
   const images = asArray(json.images).map(asRecord);
-  if (images.length > 512) throw new Error(`Слишком много текстурных изображений: ${images.length} (лимит 512).`);
+  if (images.length > 512) throw new Error(`Too many texture images: ${images.length} (limit 512).`);
 
   const externalResources = new Map<string, Buffer>();
   const externalRealPaths = new Map<string, number>();
@@ -371,7 +371,7 @@ async function preflight(
   const loadUri = async (uri: string, isImage: boolean): Promise<number> => {
     if (/^data:/i.test(uri)) {
       const size = dataUriByteLength(uri);
-      if (isImage && size > MAX_TEXTURE_BYTES) throw new Error(`Текстура в data URI превышает ${MAX_TEXTURE_BYTES} байт.`);
+      if (isImage && size > MAX_TEXTURE_BYTES) throw new Error(`Texture in data URI exceeds ${MAX_TEXTURE_BYTES} bytes.`);
       decodedInlineResourceBytes += size;
       assertMemoryBudget(totalResourceBytes + decodedInlineResourceBytes, totalResourceBytes);
       return 0;
@@ -380,14 +380,14 @@ async function preflight(
     const alreadyLoaded = externalResources.get(uri);
     if (alreadyLoaded) {
       if (isImage && alreadyLoaded.byteLength > MAX_TEXTURE_BYTES) {
-        throw new Error(`Текстура ${uri} превышает лимит ${MAX_TEXTURE_BYTES} байт.`);
+        throw new Error(`Texture ${uri} exceeds the ${MAX_TEXTURE_BYTES}-byte limit.`);
       }
       return 0;
     }
 
     const inspected = await inspectExternalResource(uri, sourceDirectory, sourceDirectoryReal);
     if (isImage && inspected.size > MAX_TEXTURE_BYTES) {
-      throw new Error(`Текстура ${uri} превышает лимит ${MAX_TEXTURE_BYTES} байт.`);
+      throw new Error(`Texture ${uri} exceeds the ${MAX_TEXTURE_BYTES}-byte limit.`);
     }
     const existing = externalRealPaths.get(inspected.realPath);
     if (existing !== undefined) {
@@ -396,7 +396,7 @@ async function preflight(
       return 0;
     }
     if (totalResourceBytes + inspected.size > maxInputBytes) {
-      throw new Error(`Общий объём сцены и ресурсов превышает установленный лимит ${Math.floor(maxInputBytes / MIB)} МиБ.`);
+      throw new Error(`Combined scene and resources exceed the configured ${Math.floor(maxInputBytes / MIB)} MiB limit.`);
     }
     assertMemoryBudget(totalResourceBytes + decodedInlineResourceBytes + inspected.size, totalResourceBytes);
     const resourceBytes = await readFile(inspected.realPath);
@@ -425,13 +425,13 @@ async function preflight(
       const bufferView = bufferViews[bufferViewIndex];
       const byteLength = bufferView?.byteLength;
       if (typeof byteLength === 'number' && byteLength > MAX_TEXTURE_BYTES) {
-        throw new Error(`Текстура в bufferView превышает лимит ${MAX_TEXTURE_BYTES} байт.`);
+        throw new Error(`Texture in bufferView exceeds the ${MAX_TEXTURE_BYTES}-byte limit.`);
       }
     }
   }
 
   if (totalResourceBytes > maxInputBytes) {
-    throw new Error(`Общий объём сцены и ресурсов превышает установленный лимит ${Math.floor(maxInputBytes / MIB)} МиБ.`);
+    throw new Error(`Combined scene and resources exceed the configured ${Math.floor(maxInputBytes / MIB)} MiB limit.`);
   }
   assertMemoryBudget(totalResourceBytes + decodedInlineResourceBytes, totalResourceBytes);
 
@@ -546,8 +546,8 @@ export async function analyzeSceneFile(
 
   if (extension !== '.glb' && extension !== '.gltf') {
     return l0Stop(sourceName, loaded, null, makeFinding(
-      'L0_UNSUPPORTED_FORMAT', 'L0', 'ERROR', extension || '(нет расширения)', '.glb или .gltf',
-      'Поддерживаются только файлы .glb и .gltf.', 'Экспортируйте сцену в glTF 2.0.',
+      'L0_UNSUPPORTED_FORMAT', 'L0', 'ERROR', extension || '(no extension)', '.glb or .gltf',
+      'Only .glb and .gltf files are supported.', 'Export the scene as glTF 2.0.',
     ), maxInputMiB);
   }
 
@@ -556,35 +556,35 @@ export async function analyzeSceneFile(
     fileInfo = await stat(absolutePath);
   } catch {
     return l0Stop(sourceName, loaded, null, makeFinding(
-      'L0_INPUT_UNREADABLE', 'L0', 'ERROR', scenePath, 'существующий файл .glb или .gltf',
-      'Не удалось открыть файл сцены.', 'Проверьте путь и права доступа к файлу.',
+      'L0_INPUT_UNREADABLE', 'L0', 'ERROR', scenePath, 'existing .glb or .gltf file',
+      'The scene file could not be opened.', 'Check the path and file permissions.',
     ), maxInputMiB);
   }
 
   if (!fileInfo.isFile()) {
     return l0Stop(sourceName, loaded, null, makeFinding(
-      'L0_INPUT_NOT_FILE', 'L0', 'ERROR', scenePath, 'файл сцены',
-      'Указанный путь не является файлом.', 'Передайте путь к .glb или .gltf.',
+      'L0_INPUT_NOT_FILE', 'L0', 'ERROR', scenePath, 'scene file',
+      'The supplied path is not a file.', 'Provide a .glb or .gltf path.',
     ), maxInputMiB);
   }
   if (extension === '.glb' && fileInfo.size > MAX_GLB_BYTES) {
     return l0Stop(sourceName, loaded, null, makeFinding(
       'L0_GLB_FORMAT_SIZE_LIMIT', 'L0', 'ERROR', fileInfo.size, MAX_GLB_BYTES,
-      'GLB не может превышать 4 GiB из-за 32-битного поля длины в формате. Используйте .gltf с внешними .bin/текстурами для более крупных наборов данных.',
-      'Экспортируйте как .gltf и храните геометрию и текстуры отдельными файлами рядом со сценой.',
+      'GLB cannot exceed 4 GiB because of its 32-bit length field. Use .gltf with external .bin files and textures for larger sets.',
+      'Export as .gltf and keep geometry and textures as separate files next to the scene.',
     ), maxInputMiB);
   }
   if (extension === '.gltf' && fileInfo.size > bufferConstants.MAX_STRING_LENGTH) {
     return l0Stop(sourceName, loaded, null, makeFinding(
       'L0_GLTF_JSON_STRING_LIMIT', 'L0', 'ERROR', fileInfo.size, bufferConstants.MAX_STRING_LENGTH,
-      'JSON-файл glTF превышает максимальную длину строки Node.js и не будет загружен. Вынесите геометрию и текстуры в отдельные внешние файлы.',
-      'Экспортируйте .gltf с внешними бинарными ресурсами вместо больших data URI.',
+      'The glTF JSON exceeds the Node.js maximum string length and will not be loaded. Move geometry and textures to external files.',
+      'Export .gltf with external binary resources instead of large data URIs.',
     ), maxInputMiB);
   }
   if (fileInfo.size > maxInputBytes) {
     return l0Stop(sourceName, loaded, null, makeFinding(
       'L0_FILE_TOO_LARGE', 'L0', 'ERROR', fileInfo.size, maxInputBytes,
-      `Файл больше установленного лимита ${Math.floor(maxInputBytes / MIB)} МиБ и не будет прочитан.`, 'Увеличьте лимит сцены в настройках только если на компьютере достаточно свободной памяти.',
+      `The file exceeds the configured ${Math.floor(maxInputBytes / MIB)} MiB limit and will not be read.`, 'Increase the scene limit only when the computer has enough free memory.',
     ), maxInputMiB);
   }
   const availableMemoryBytes = processAvailableMemoryBytes();
@@ -595,7 +595,7 @@ export async function analyzeSceneFile(
       'L0_MEMORY_BUDGET', 'L0', 'ERROR',
       Math.ceil(estimatedAdditionalMemoryBytes(fileInfo.size) / MIB), Math.floor(availableMemoryBytes / MIB),
       error instanceof Error ? error.message : String(error),
-      'Закройте другие приложения или уменьшите реальные данные сцены; изменение входного лимита само по себе не добавляет память.',
+      'Close other applications or reduce the actual scene data; lowering the input limit does not create memory.',
     ), maxInputMiB);
   }
 
@@ -604,8 +604,8 @@ export async function analyzeSceneFile(
     bytes = await readFile(absolutePath);
   } catch {
     return l0Stop(sourceName, loaded, null, makeFinding(
-      'L0_INPUT_UNREADABLE', 'L0', 'ERROR', scenePath, 'читаемый файл .glb или .gltf',
-      'Не удалось прочитать файл сцены.', 'Проверьте путь и права доступа к файлу.',
+      'L0_INPUT_UNREADABLE', 'L0', 'ERROR', scenePath, 'readable .glb or .gltf file',
+      'The scene file could not be read.', 'Check the path and file permissions.',
     ), maxInputMiB);
   }
   return analyzeSceneBytes(bytes, sourceName, loaded, dirname(absolutePath), options);
@@ -624,27 +624,27 @@ export async function analyzeSceneBytes(
   if (!(bytes instanceof Uint8Array)) {
     return stop(null, makeFinding(
       'L0_INPUT_MALFORMED', 'L0', 'ERROR', String(bytes), 'Uint8Array input',
-      'Данные сцены должны быть переданы как Uint8Array.', 'Передайте байты файла .glb или .gltf без преобразования в строку.',
+      'Scene data must be provided as a Uint8Array.', 'Pass the .glb or .gltf file bytes without converting them to a string.',
     ));
   }
   const extension = extname(sourceName).toLowerCase();
   if (extension !== '.glb' && extension !== '.gltf') {
     return stop(sha256(bytes), makeFinding(
-      'L0_UNSUPPORTED_FORMAT', 'L0', 'ERROR', extension || '(нет расширения)', '.glb или .gltf',
-      'Поддерживаются только файлы .glb и .gltf.', 'Экспортируйте сцену в glTF 2.0.',
+      'L0_UNSUPPORTED_FORMAT', 'L0', 'ERROR', extension || '(no extension)', '.glb or .gltf',
+      'Only .glb and .gltf files are supported.', 'Export the scene as glTF 2.0.',
     ));
   }
   if (extension === '.gltf' && bytes.byteLength > bufferConstants.MAX_STRING_LENGTH) {
     return stop(null, makeFinding(
       'L0_GLTF_JSON_STRING_LIMIT', 'L0', 'ERROR', bytes.byteLength, bufferConstants.MAX_STRING_LENGTH,
-      'JSON-файл glTF превышает максимальную длину строки Node.js и не будет разобран. Вынесите геометрию и текстуры в отдельные внешние файлы.',
-      'Экспортируйте .gltf с внешними бинарными ресурсами вместо больших data URI.',
+      'The glTF JSON exceeds the Node.js maximum string length and will not be parsed. Move geometry and textures to external files.',
+      'Export .gltf with external binary resources instead of large data URIs.',
     ));
   }
   if (bytes.byteLength > maxInputBytes) {
     return stop(null, makeFinding(
       'L0_FILE_TOO_LARGE', 'L0', 'ERROR', bytes.byteLength, maxInputBytes,
-      `Файл больше установленного лимита ${Math.floor(maxInputBytes / MIB)} МиБ и не будет разобран.`, 'Увеличьте лимит сцены в настройках только если на компьютере достаточно свободной памяти.',
+      `The file exceeds the configured ${Math.floor(maxInputBytes / MIB)} MiB limit and will not be parsed.`, 'Increase the scene limit only when the computer has enough free memory.',
     ));
   }
   const availableMemoryBytes = processAvailableMemoryBytes();
@@ -655,7 +655,7 @@ export async function analyzeSceneBytes(
       'L0_MEMORY_BUDGET', 'L0', 'ERROR',
       Math.ceil(estimatedAdditionalMemoryBytes(bytes.byteLength, bytes.byteLength) / MIB), Math.floor(availableMemoryBytes / MIB),
       error instanceof Error ? error.message : String(error),
-      'Закройте другие приложения или уменьшите реальные данные сцены; изменение входного лимита само по себе не добавляет память.',
+      'Close other applications or reduce the actual scene data; lowering the input limit does not create memory.',
     ));
   }
   const sourceHash = sha256(bytes);
@@ -665,8 +665,8 @@ export async function analyzeSceneBytes(
   if (format === 'glb' && bytes.byteLength > MAX_GLB_BYTES) {
     return stop(sourceHash, makeFinding(
       'L0_GLB_FORMAT_SIZE_LIMIT', 'L0', 'ERROR', bytes.byteLength, MAX_GLB_BYTES,
-      'GLB не может превышать 4 GiB из-за 32-битного поля длины в формате. Используйте .gltf с внешними .bin/текстурами для более крупных наборов данных.',
-      'Экспортируйте как .gltf и храните геометрию и текстуры отдельными файлами рядом со сценой.',
+      'GLB cannot exceed 4 GiB because of its 32-bit length field. Use .gltf with external .bin files and textures for larger sets.',
+      'Export as .gltf and keep geometry and textures as separate files next to the scene.',
     ));
   }
   let checked: PreflightResult;
@@ -675,9 +675,9 @@ export async function analyzeSceneBytes(
   } catch (error) {
     return stop(sourceHash, makeFinding(
       'L0_RESOURCE_PREFLIGHT', 'L0', 'ERROR', error instanceof Error ? error.message : String(error),
-      `сцена и ресурсы ≤ ${maxInputBytes} байт, текстура ≤ ${MAX_TEXTURE_BYTES} байт, локальные ресурсы внутри папки сцены`,
-      'Проверка безопасности остановила чтение сцены до декодирования ресурсов.',
-      'Убедитесь, что ресурсы находятся рядом со сценой, не превышают лимиты и не ссылаются за пределы папки.',
+      `scene and resources <= ${maxInputBytes} bytes, texture <= ${MAX_TEXTURE_BYTES} bytes, local resources inside the scene directory`,
+      'The safety preflight stopped scene reading before resources were decoded.',
+      'Keep resources beside the scene, within limits, and inside the scene directory.',
     ));
   }
 
@@ -690,7 +690,7 @@ export async function analyzeSceneBytes(
     ...(checked.externalResources.size > 0
       ? { externalResourceFunction: async (uri: string) => {
           const resource = checked.externalResources.get(uri);
-          if (!resource) throw new Error(`Ресурс не прошёл предварительную проверку: ${uri}`);
+          if (!resource) throw new Error(`Resource did not pass the safety preflight: ${uri}`);
           return resource;
         } }
       : {}),
@@ -700,8 +700,8 @@ export async function analyzeSceneBytes(
   } catch (error) {
     return stop(sourceHash, makeFinding(
       'L0_VALIDATOR_FAILED', 'L0', 'ERROR', error instanceof Error ? error.message : String(error),
-      'успешная проверка glTF Validator', 'Структурный валидатор не смог разобрать файл.',
-      'Проверьте, что файл корректно экспортирован как glTF 2.0.',
+      'successful glTF Validator check', 'The structural validator could not parse the file.',
+      'Check that the file was exported as valid glTF 2.0.',
     ));
   }
 
@@ -715,8 +715,8 @@ export async function analyzeSceneBytes(
     if (validation.issues.numErrors > 0 && !findings.some((finding) => finding.severity === 'ERROR')) {
       findings.push(makeFinding(
         'L0_GLTF_VALIDATION_ERRORS', 'L0', 'ERROR', validation.issues.numErrors, 0,
-        'Khronos Validator сообщил об ошибках структуры, не попавших в список сообщений.',
-        'Запустите glTF Validator с полным списком ошибок и исправьте все найденные нарушения.',
+        'Khronos Validator reported structural errors that were not included in the message list.',
+        'Run glTF Validator with the full issue list and fix every reported violation.',
       ));
     }
     return makeReport(sourceName, loaded, sourceHash, findings, null, 'L0', undefined, [], sourceResources, maxInputMiB);
@@ -738,8 +738,8 @@ export async function analyzeSceneBytes(
   } catch (error) {
     findings.push(makeFinding(
       'L0_GLTF_TRANSFORM_READ', 'L0', 'ERROR', error instanceof Error ? error.message : String(error),
-      'файл, читаемый glTF Transform', 'Не удалось загрузить glTF-сцену после проверки спецификации.',
-      'Проверьте ссылки на внешние ресурсы и повторно экспортируйте сцену.',
+      'file readable by glTF Transform', 'The glTF scene could not be loaded after spec validation.',
+      'Check external resource links and re-export the scene.',
     ));
     return makeReport(sourceName, loaded, sourceHash, findings, null, 'L0', undefined, [], sourceResources, maxInputMiB);
   }
@@ -798,10 +798,10 @@ export async function analyzeSceneBytes(
           layer: 'L4',
           severity: 'INFO',
           measured: agent.radius * 2,
-          limit: 'диаметр navmesh-агента',
+          limit: 'navmesh agent diameter',
           agentId: agent.id,
-          message: 'Транспорт проверен как круглая проекция ширины по радиусу; длина кузова, разворот и динамика подвески не моделируются.',
-          hint: 'Используйте эту проверку для предварительного просвета и связности маршрута; габаритный прямоугольник и радиус поворота проверяйте в игровом движке.',
+          message: 'The vehicle is checked as a circular width projection; body length, turning dynamics and suspension are not simulated.',
+          hint: 'Use this for preliminary clearance and route connectivity; validate the full box and turning radius in the game engine.',
         });
       }
       if (index === 0) sharedSurfaceResult = result.surfaceResult;
@@ -923,9 +923,9 @@ function collectMetrics(document: Document, findings: Finding[], reportPerforman
     const size = texture.getSize();
     if (!size) {
       if (reportPerformanceFindings) findings.push(makeFinding(
-        'L1_TEXTURE_SIZE_UNKNOWN', 'L1', 'WARN', texture.getURI() || '(встроенная текстура)',
-        'известный размер изображения', 'Не удалось определить размер текстуры, поэтому оценка её VRAM неполная.',
-        'Проверьте формат изображения и наличие расширения glTF для сжатых текстур.',
+        'L1_TEXTURE_SIZE_UNKNOWN', 'L1', 'WARN', texture.getURI() || '(embedded texture)',
+        'known image dimensions', 'The texture size could not be determined, so its VRAM estimate is incomplete.',
+        'Check the image format and compressed-texture glTF extension.',
       ));
       continue;
     }
@@ -1070,10 +1070,10 @@ function checkBudgets(metrics: SceneMetrics, profile: PolicyProfile, findings: F
     ).join('\n')}`
     : '';
   const rules: Array<{ id: string; measured: number; limit: number; label: string; unit: string; hint: string }> = [
-    { id: 'L1_TRIANGLE_BUDGET', measured: metrics.triangles, limit: profile.budgets.maxTriangles, label: 'Количество треугольников превышает бюджет профиля.', unit: 'треугольников', hint: 'Упростите геометрию или уменьшите число видимых вариантов меша.' },
-    { id: 'L1_DRAW_CALL_BUDGET', measured: metrics.drawCalls, limit: profile.budgets.maxDrawCalls, label: 'Количество draw calls превышает бюджет профиля.', unit: 'draw calls', hint: 'Сократите число примитивов и материалов в графе активной сцены.' },
-    { id: 'L1_VRAM_BUDGET', measured: metrics.estimatedVramMB, limit: profile.budgets.maxVramMB, label: 'Оценка Runtime VRAM превышает бюджет профиля.', unit: 'МБ', hint: `Reduce texture sizes/count or geometry memory.${textureDetails}` },
-    { id: 'L1_TEXTURE_SIZE', measured: metrics.maxTextureSize, limit: profile.budgets.maxTextureSize, label: 'Максимальный размер текстуры превышает лимит профиля.', unit: 'пикселей по стороне', hint: `Resize textures to the profile limit.${textureDetails}` },
+    { id: 'L1_TRIANGLE_BUDGET', measured: metrics.triangles, limit: profile.budgets.maxTriangles, label: 'Triangle count exceeds the profile budget.', unit: 'triangles', hint: 'Simplify geometry or reduce the number of visible mesh variants.' },
+    { id: 'L1_DRAW_CALL_BUDGET', measured: metrics.drawCalls, limit: profile.budgets.maxDrawCalls, label: 'Draw calls exceed the profile budget.', unit: 'draw calls', hint: 'Reduce primitives and materials in the active scene graph.' },
+    { id: 'L1_VRAM_BUDGET', measured: metrics.estimatedVramMB, limit: profile.budgets.maxVramMB, label: 'Estimated runtime VRAM exceeds the profile budget.', unit: 'MB', hint: `Reduce texture sizes/count or geometry memory.${textureDetails}` },
+    { id: 'L1_TEXTURE_SIZE', measured: metrics.maxTextureSize, limit: profile.budgets.maxTextureSize, label: 'Maximum texture size exceeds the profile limit.', unit: 'pixels per side', hint: `Resize textures to the profile limit.${textureDetails}` },
   ];
   const textureTargets = metrics.textureBreakdown?.map((texture) =>
     `${texture.name} [texture ${texture.index}] ${texture.width}x${texture.height} ${texture.rgba8MB} MiB`,
@@ -1103,8 +1103,8 @@ function checkConnectorPositions(document: Document, profile: PolicyProfile, fin
       findings.push(makeFinding(
         matches.length === 0 ? 'L2_CONNECTOR_NODE_MISSING' : 'L2_CONNECTOR_NODE_DUPLICATE',
         'L2', 'ERROR', matches.length, 1,
-        `Для стыка ${point.id} ожидается ровно одна активная нода ${point.nodeName}.`,
-        'Добавьте одну glTF-ноду с указанным именем или удалите дубликаты.',
+        `Connector ${point.id} requires exactly one active node named ${point.nodeName}.`,
+        'Add one glTF node with the exact name or remove duplicates.',
       ));
       continue;
     }
@@ -1117,8 +1117,8 @@ function checkConnectorPositions(document: Document, profile: PolicyProfile, fin
     if (distance > profile.connectors.toleranceMeters) {
       findings.push(makeFinding(
         'L2_CONNECTOR_POSITION', 'L2', 'ERROR', roundEvidence(distance), profile.connectors.toleranceMeters,
-        `Точка стыка ${point.id} расположена не в ожидаемой координате в метрах.`,
-        `Переместите ${point.nodeName} к [${point.position.join(', ')}] или измените координату и допуск профиля.`,
+        `Connector ${point.id} is not at the expected world coordinate in meters.`,
+        `Move ${point.nodeName} to [${point.position.join(', ')}] or update the profile coordinate and tolerance.`,
       ));
     }
     if (point.forward) {
@@ -1130,8 +1130,8 @@ function checkConnectorPositions(document: Document, profile: PolicyProfile, fin
       if (angleErrorDeg > allowedErrorDeg) {
         findings.push(makeFinding(
           'L2_CONNECTOR_DIRECTION', 'L2', 'ERROR', roundEvidence(angleErrorDeg), allowedErrorDeg,
-          `Ось стыка ${point.id} направлена не по ожидаемому вектору.`,
-          `Поверните ${point.nodeName}: его локальная ось +Z должна совпадать с forward [${point.forward.join(', ')}].`,
+          `Connector ${point.id} points outside the expected direction.`,
+          `Rotate ${point.nodeName}: its local +Z axis must match forward [${point.forward.join(', ')}].`,
         ));
       }
     }
@@ -1576,17 +1576,17 @@ function checkSingleSidedWalls(document: Document, findings: Finding[]): void {
 function checkBounds(document: Document, metrics: SceneMetrics, profile: PolicyProfile, findings: Finding[]): void {
   if (metrics.activeNodes === 0 || metrics.triangles === 0) {
     findings.push(makeFinding(
-      'L2_NO_ACTIVE_GEOMETRY', 'L2', 'ERROR', metrics.activeNodes, 'геометрия с треугольниками в активной сцене',
-      'В активной сцене не найдено отображаемой треугольной геометрии.', 'Добавьте геометрию в активную сцену glTF.',
+      'L2_NO_ACTIVE_GEOMETRY', 'L2', 'ERROR', metrics.activeNodes, 'triangle geometry in the active scene',
+      'The active scene contains no visible triangle geometry.', 'Add visible geometry to the active glTF scene.',
     ));
   }
 
   const largestDimension = Math.max(...metrics.boundsMeters.size);
   if (metrics.triangles > 0 && largestDimension <= 0) {
     findings.push(makeFinding(
-      'L2_DEGENERATE_GEOMETRY', 'L2', 'ERROR', metrics.triangles, 'ненулевой габарит геометрии',
-      'В активной сцене есть треугольники, но все вершины совпадают или имеют нулевой масштаб.',
-      'Проверьте массивы POSITION, масштаб узлов и экспорт геометрии; нулевая сцена не может быть игровым ассетом.',
+      'L2_DEGENERATE_GEOMETRY', 'L2', 'ERROR', metrics.triangles, 'geometry with a non-zero extent',
+      'The active scene has triangles but all vertices coincide or have zero scale.',
+      'Check POSITION arrays, node scale and export settings; a zero-size scene cannot be a game asset.',
     ));
   }
 
@@ -1601,8 +1601,8 @@ function checkBounds(document: Document, metrics: SceneMetrics, profile: PolicyP
       if (measured > axis.limit) {
         findings.push(makeFinding(
           `L2_BOUNDS_${axis.name}`, 'L2', 'ERROR', roundEvidence(measured), axis.limit,
-          `Размер сцены по оси ${axis.name} превышает допустимый габарит.`,
-          `Уменьшите сцену по оси ${axis.name} или выберите профиль с большими габаритами.`,
+          `Scene size on axis ${axis.name} exceeds the allowed bound.`,
+          `Reduce the scene on axis ${axis.name} or choose a profile with larger bounds.`,
         ));
       }
     }
@@ -1614,8 +1614,8 @@ function checkBounds(document: Document, metrics: SceneMetrics, profile: PolicyP
     const severity: Finding['severity'] = pivotOffset > groundLimit * 4 ? 'ERROR' : 'WARN';
     findings.push(makeFinding(
       'L2_GROUND_ALIGNMENT', 'L2', severity, roundEvidence(pivotOffset), groundLimit,
-      'Нижняя точка сцены заметно смещена относительно высоты Y = 0.',
-      'Расположите поверхность опоры около Y = 0 или настройте допустимое смещение профиля.',
+      'The scene bottom is significantly offset from Y = 0.',
+      'Place the support surface near Y = 0 or adjust the allowed profile offset.',
     ));
   }
 
@@ -1624,8 +1624,8 @@ function checkBounds(document: Document, metrics: SceneMetrics, profile: PolicyP
     if (pivotNodes.length !== 1) {
       findings.push(makeFinding(
         pivotNodes.length === 0 ? 'L2_PIVOT_NODE_MISSING' : 'L2_PIVOT_NODE_DUPLICATE', 'L2', 'ERROR', pivotNodes.length, 1,
-        `Профиль ожидает ровно одну ноду pivot с именем ${profile.pivotNodeName}.`,
-        'Добавьте в glTF одну ноду с указанным именем в активную сцену или измените pivotNodeName в профиле.',
+        `The profile requires exactly one pivot node named ${profile.pivotNodeName}.`,
+        'Add one node with the exact name to the active scene or update pivotNodeName in the profile.',
       ));
     } else {
       const pivot = pivotNodes[0].getWorldTranslation();
@@ -1640,8 +1640,8 @@ function checkBounds(document: Document, metrics: SceneMetrics, profile: PolicyP
         const severity: Finding['severity'] = offset > pivotLimit * 4 ? 'ERROR' : 'WARN';
         findings.push(makeFinding(
           'L2_PIVOT_OFFSET', 'L2', severity, roundEvidence(offset), pivotLimit,
-          `Точка pivot ${profile.pivotNodeName} смещена от центра основания модели.`,
-          'Переместите pivot в центр нижней опорной плоскости или настройте допустимый порог профиля.',
+          `Pivot ${profile.pivotNodeName} is offset from the center of the model base.`,
+          'Move the pivot to the center of the bottom support plane or adjust the profile tolerance.',
         ));
       }
     }
@@ -1650,8 +1650,8 @@ function checkBounds(document: Document, metrics: SceneMetrics, profile: PolicyP
   const largestAllowed = Math.max(profile.boundsMeters.maxX, profile.boundsMeters.maxY, profile.boundsMeters.maxZ);
   if (profile.checks.scale && (largestDimension > largestAllowed * 100 || (largestDimension > 0 && largestDimension < profile.boundsMeters.minLargestDimensionMeters))) {
     findings.push(makeFinding(
-      'L2_SCALE_ANOMALY', 'L2', 'WARN', roundEvidence(largestDimension), `ожидаемый масштаб порядка ${profile.boundsMeters.minLargestDimensionMeters}–${largestAllowed * 100} м`,
-      'Габариты сцены похожи на экспорт в неверном масштабе.', 'Проверьте единицы измерения glTF (метры), масштаб корневых нод и порог профиля.',
+      'L2_SCALE_ANOMALY', 'L2', 'WARN', roundEvidence(largestDimension), `expected dimensions around ${profile.boundsMeters.minLargestDimensionMeters}-${largestAllowed * 100} m`,
+      'Scene dimensions look like an incorrect export scale.', 'Check glTF units (meters), root node scale and the profile threshold.',
     ));
   }
   if (profile.checks.scale) checkBoundsOutliers(document, metrics, findings);

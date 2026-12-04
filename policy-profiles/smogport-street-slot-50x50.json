@@ -34,7 +34,7 @@
   "agents": [
     {
       "id": "pedestrian",
-      "name": "Пешеход",
+      "name": "Pedestrian",
       "type": "pedestrian",
       "radius": 0.35,
       "height": 1.8,
@@ -54,7 +54,7 @@
     },
     {
       "id": "vehicle",
-      "name": "Машина (круговая проекция)",
+      "name": "Vehicle (circular approximation)",
       "type": "vehicle",
       "radius": 1.2,
       "height": 2.0,

@@ -41,7 +41,7 @@ const DEFAULT_WALKABILITY_CONFIG: WalkabilityConfigProfile = {
 };
 const DISABLED_AGENT: NavigationAgentProfile = {
   id: 'disabled',
-  name: 'Проходимость отключена',
+  name: 'Walkability disabled',
   type: 'custom',
   radius: 0.35,
   height: 1.8,
@@ -60,14 +60,14 @@ function assertOnlyKeys(record: Record<string, unknown>, allowed: readonly strin
   const allowedKeys = new Set(allowed);
   const unknown = Object.keys(record).filter((key) => !allowedKeys.has(key));
   if (unknown.length > 0) {
-    throw new Error(`Профиль: неизвестные поля в ${label}: ${unknown.join(', ')}.`);
+    throw new Error(`Profile: unknown fields in ${label}: ${unknown.join(', ')}.`);
   }
 }
 
 function readPositiveNumber(record: Record<string, unknown>, key: string, label: string): number {
   const value = record[key];
   if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) {
-    throw new Error(`Профиль: ${label}.${key} должен быть положительным числом.`);
+    throw new Error(`Profile: ${label}.${key} must be a positive number.`);
   }
   return value;
 }
@@ -75,36 +75,36 @@ function readPositiveNumber(record: Record<string, unknown>, key: string, label:
 function readNonNegativeNumber(record: Record<string, unknown>, key: string, label: string): number {
   const value = record[key];
   if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
-    throw new Error(`Профиль: ${label}.${key} должен быть конечным неотрицательным числом.`);
+    throw new Error(`Profile: ${label}.${key} must be a finite non-negative number.`);
   }
   return value;
 }
 
 function readRequiredNodes(value: unknown): PolicyProfile['requiredNodes'] {
   if (value === undefined) return [];
-  if (!Array.isArray(value)) throw new Error('Профиль: requiredNodes должен быть массивом.');
+  if (!Array.isArray(value)) throw new Error('Profile: requiredNodes must be an array.');
   const prefixes = new Set<string>();
   return value.map((item, index) => {
-    if (!isRecord(item)) throw new Error(`Профиль: requiredNodes[${index}] должен быть объектом.`);
+    if (!isRecord(item)) throw new Error(`Profile: requiredNodes[${index}] must be an object.`);
     assertOnlyKeys(item, ['prefix', 'min', 'mustBeReachable'], `requiredNodes[${index}]`);
     if (typeof item.prefix !== 'string' || !item.prefix.trim()) {
-      throw new Error(`Профиль: requiredNodes[${index}].prefix должен быть непустой строкой.`);
+      throw new Error(`Profile: requiredNodes[${index}].prefix must be a non-empty string.`);
     }
     const prefix = item.prefix.trim();
-    if (prefixes.has(prefix)) throw new Error(`Профиль: префикс ${prefix} повторяется в requiredNodes.`);
+    if (prefixes.has(prefix)) throw new Error(`Profile: prefix ${prefix} is duplicated in requiredNodes.`);
     prefixes.add(prefix);
     if (typeof item.min !== 'number' || !Number.isSafeInteger(item.min) || item.min < 0) {
-      throw new Error(`Профиль: requiredNodes[${index}].min должен быть целым неотрицательным числом.`);
+      throw new Error(`Profile: requiredNodes[${index}].min must be a non-negative integer.`);
     }
     if (typeof item.mustBeReachable !== 'boolean') {
-      throw new Error(`Профиль: requiredNodes[${index}].mustBeReachable должен быть логическим значением.`);
+      throw new Error(`Profile: requiredNodes[${index}].mustBeReachable must be a boolean.`);
     }
     return { prefix, min: item.min, mustBeReachable: item.mustBeReachable };
   });
 }
 
 function parseVoxel(value: unknown, label: string): VoxelProfile {
-  if (!isRecord(value)) throw new Error(`Профиль: ${label} должен содержать cellSize и cellHeight.`);
+  if (!isRecord(value)) throw new Error(`Profile: ${label} must contain cellSize and cellHeight.`);
   assertOnlyKeys(value, ['cellSize', 'cellHeight'], label);
   return {
     cellSize: readPositiveNumber(value, 'cellSize', label),
@@ -114,7 +114,7 @@ function parseVoxel(value: unknown, label: string): VoxelProfile {
 
 function parseNavMeshBuild(value: unknown, voxel: VoxelProfile, index: number): NavMeshBuildProfile {
   const label = `agents[${index}].navmesh`;
-  if (value !== undefined && !isRecord(value)) throw new Error(`Профиль: ${label} должен быть объектом.`);
+  if (value !== undefined && !isRecord(value)) throw new Error(`Profile: ${label} must be an object.`);
   const config = isRecord(value) ? value : {};
   assertOnlyKeys(config, [
     'minRegionArea', 'mergeRegionArea', 'maxSimplificationError', 'maxEdgeLength',
@@ -123,14 +123,14 @@ function parseNavMeshBuild(value: unknown, voxel: VoxelProfile, index: number): 
   const integer = (key: 'minRegionArea' | 'mergeRegionArea', fallback: number): number => {
     const result = config[key] === undefined ? fallback : config[key];
     if (typeof result !== 'number' || !Number.isSafeInteger(result) || result < 0) {
-      throw new Error(`Профиль: ${label}.${key} должен быть целым неотрицательным числом.`);
+      throw new Error(`Profile: ${label}.${key} must be a non-negative integer.`);
     }
     return result;
   };
   const nonNegative = (key: 'maxSimplificationError' | 'maxEdgeLength' | 'detailSampleDistance' | 'detailSampleMaxError', fallback: number): number => {
     const result = config[key] === undefined ? fallback : config[key];
     if (typeof result !== 'number' || !Number.isFinite(result) || result < 0) {
-      throw new Error(`Профиль: ${label}.${key} должен быть конечным неотрицательным числом.`);
+      throw new Error(`Profile: ${label}.${key} must be a finite non-negative number.`);
     }
     return result;
   };
@@ -139,7 +139,7 @@ function parseNavMeshBuild(value: unknown, voxel: VoxelProfile, index: number): 
     : config.maxVerticesPerPoly;
   if (typeof maxVerticesPerPoly !== 'number' || !Number.isSafeInteger(maxVerticesPerPoly)
     || maxVerticesPerPoly < 3 || maxVerticesPerPoly > 6) {
-    throw new Error(`Профиль: ${label}.maxVerticesPerPoly должен быть целым числом от 3 до 6.`);
+    throw new Error(`Profile: ${label}.maxVerticesPerPoly must be an integer from 3 to 6.`);
   }
   return {
     minRegionArea: integer('minRegionArea', DEFAULT_NAVMESH_BUILD.minRegionArea),
@@ -154,23 +154,23 @@ function parseNavMeshBuild(value: unknown, voxel: VoxelProfile, index: number): 
 
 function parsePrefixList(value: unknown, label: string, fallback: string[]): string[] {
   if (value === undefined) return [...fallback];
-  if (!Array.isArray(value)) throw new Error(`Профиль: ${label} должен быть массивом строк.`);
+  if (!Array.isArray(value)) throw new Error(`Profile: ${label} must be an array of strings.`);
   const prefixes = value.map((prefix, index) => {
     if (typeof prefix !== 'string' || !prefix.trim()) {
-      throw new Error(`Профиль: ${label}[${index}] должен быть непустой строкой.`);
+      throw new Error(`Profile: ${label}[${index}] must be a non-empty string.`);
     }
     return prefix.trim();
   });
-  if (new Set(prefixes).size !== prefixes.length) throw new Error(`Профиль: ${label} содержит повторяющиеся префиксы.`);
+  if (new Set(prefixes).size !== prefixes.length) throw new Error(`Profile: ${label} contains duplicate prefixes.`);
   return prefixes;
 }
 
 function parseWalkabilityConfig(value: unknown): WalkabilityConfigProfile {
-  if (value !== undefined && !isRecord(value)) throw new Error('Профиль: walkabilityConfig должен быть объектом.');
+  if (value !== undefined && !isRecord(value)) throw new Error('Profile: walkabilityConfig must be an object.');
   const config = isRecord(value) ? value : {};
   assertOnlyKeys(config, ['geometry', 'minimumHoleAreaM2', 'surfaceSampleStepMeters'], 'walkabilityConfig');
   if (config.geometry !== undefined && !isRecord(config.geometry)) {
-    throw new Error('Профиль: walkabilityConfig.geometry должен быть объектом.');
+    throw new Error('Profile: walkabilityConfig.geometry must be an object.');
   }
   const geometry = isRecord(config.geometry) ? config.geometry : {};
   assertOnlyKeys(geometry, [
@@ -181,7 +181,7 @@ function parseWalkabilityConfig(value: unknown): WalkabilityConfigProfile {
     ? DEFAULT_WALKABILITY_CONFIG.geometry.minimumTriangles
     : geometry.minimumTriangles;
   if (typeof minimumTriangles !== 'number' || !Number.isSafeInteger(minimumTriangles) || minimumTriangles < 0) {
-    throw new Error('Профиль: walkabilityConfig.geometry.minimumTriangles должен быть целым неотрицательным числом.');
+    throw new Error('Profile: walkabilityConfig.geometry.minimumTriangles must be a non-negative integer.');
   }
   const parsed: WalkabilityConfigProfile = {
     geometry: {
@@ -217,23 +217,23 @@ function hasNonDefaultWalkabilityConfig(config: WalkabilityConfigProfile): boole
 }
 
 function parseAgent(value: unknown, index: number, fallbackVoxel?: VoxelProfile): NavigationAgentProfile {
-  if (!isRecord(value)) throw new Error(`Профиль: agents[${index}] должен быть объектом.`);
+  if (!isRecord(value)) throw new Error(`Profile: agents[${index}] must be an object.`);
   assertOnlyKeys(value, ['id', 'name', 'type', 'radius', 'height', 'maxStepHeight', 'maxSlopeDeg', 'minPassageWidth', 'minDoorWidth', 'voxel', 'navmesh'], `agents[${index}]`);
-  if (typeof value.id !== 'string' || !value.id.trim()) throw new Error(`Профиль: agents[${index}].id должен быть непустой строкой.`);
+  if (typeof value.id !== 'string' || !value.id.trim()) throw new Error(`Profile: agents[${index}].id must be a non-empty string.`);
   const id = value.id.trim();
   const name = typeof value.name === 'string' && value.name.trim() ? value.name.trim() : id;
   const types: AgentType[] = ['pedestrian', 'vehicle', 'custom'];
   const type = value.type;
   if (typeof type !== 'string' || !types.includes(type as AgentType)) {
-    throw new Error(`Профиль: agents[${index}].type должен быть pedestrian, vehicle или custom.`);
+    throw new Error(`Profile: agents[${index}].type must be pedestrian, vehicle, or custom.`);
   }
   const voxel = value.voxel === undefined
     ? fallbackVoxel
     : parseVoxel(value.voxel, `agents[${index}].voxel`);
-  if (!voxel) throw new Error(`Профиль: agents[${index}].voxel обязателен, если не задан общий voxel.`);
+  if (!voxel) throw new Error(`Profile: agents[${index}].voxel is required when no shared voxel is configured.`);
   if (value.minPassageWidth !== undefined && value.minDoorWidth !== undefined
     && value.minPassageWidth !== value.minDoorWidth) {
-    throw new Error(`Профиль: agents[${index}] содержит конфликтующие minPassageWidth и minDoorWidth.`);
+    throw new Error(`Profile: agents[${index}] contains conflicting minPassageWidth and minDoorWidth.`);
   }
   const widthKey = value.minPassageWidth === undefined ? 'minDoorWidth' : 'minPassageWidth';
   const parsed: NavigationAgentProfile = {
@@ -249,7 +249,7 @@ function parseAgent(value: unknown, index: number, fallbackVoxel?: VoxelProfile)
     navmesh: parseNavMeshBuild(value.navmesh, voxel, index),
   };
   if (parsed.minPassageWidth < parsed.radius * 2) {
-    throw new Error(`Профиль: agents[${index}].minPassageWidth не может быть меньше диаметра агента.`);
+    throw new Error(`Profile: agents[${index}].minPassageWidth cannot be smaller than the agent diameter.`);
   }
   return parsed;
 }
@@ -259,7 +259,7 @@ function parseLegacyAgent(agent: Record<string, unknown>, voxel: Record<string, 
   return parseAgent({
     ...agent,
     id: 'pedestrian',
-    name: 'Пешеход',
+    name: 'Pedestrian',
     type: 'pedestrian',
     minPassageWidth: agent.minPassageWidth ?? agent.minDoorWidth,
     voxel: parsedVoxel,
@@ -271,31 +271,31 @@ function parseConnectors(
   agents: NavigationAgentProfile[],
 ): ConnectorProfile | undefined {
   if (value === undefined) return undefined;
-  if (!isRecord(value)) throw new Error('Профиль: connectors должен быть объектом.');
+  if (!isRecord(value)) throw new Error('Profile: connectors must be an object.');
   assertOnlyKeys(value, ['toleranceMeters', 'directionToleranceDeg', 'points', 'routes'], 'connectors');
-  if (!Array.isArray(value.points)) throw new Error('Профиль: connectors.points должен быть массивом.');
+  if (!Array.isArray(value.points)) throw new Error('Profile: connectors.points must be an array.');
   const toleranceMeters = readNonNegativeNumber(value, 'toleranceMeters', 'connectors');
   const pointIds = new Set<string>();
   const nodeNames = new Set<string>();
   const points = value.points.map((item, index) => {
-    if (!isRecord(item)) throw new Error(`Профиль: connectors.points[${index}] должен быть объектом.`);
+    if (!isRecord(item)) throw new Error(`Profile: connectors.points[${index}] must be an object.`);
     assertOnlyKeys(item, ['id', 'nodeName', 'position', 'forward'], `connectors.points[${index}]`);
-    if (typeof item.id !== 'string' || !item.id.trim()) throw new Error(`Профиль: connectors.points[${index}].id обязателен.`);
-    if (typeof item.nodeName !== 'string' || !item.nodeName.trim()) throw new Error(`Профиль: connectors.points[${index}].nodeName обязателен.`);
+    if (typeof item.id !== 'string' || !item.id.trim()) throw new Error(`Profile: connectors.points[${index}].id is required.`);
+    if (typeof item.nodeName !== 'string' || !item.nodeName.trim()) throw new Error(`Profile: connectors.points[${index}].nodeName is required.`);
     const id = item.id.trim();
     const nodeName = item.nodeName.trim();
-    if (pointIds.has(id)) throw new Error(`Профиль: connector id ${id} повторяется.`);
-    if (nodeNames.has(nodeName)) throw new Error(`Профиль: connector nodeName ${nodeName} повторяется.`);
+    if (pointIds.has(id)) throw new Error(`Profile: connector id ${id} is duplicated.`);
+    if (nodeNames.has(nodeName)) throw new Error(`Profile: connector nodeName ${nodeName} is duplicated.`);
     pointIds.add(id);
     nodeNames.add(nodeName);
     if (!Array.isArray(item.position) || item.position.length !== 3
       || item.position.some((coordinate) => typeof coordinate !== 'number' || !Number.isFinite(coordinate))) {
-      throw new Error(`Профиль: connectors.points[${index}].position должен содержать три конечных числа в метрах.`);
+      throw new Error(`Profile: connectors.points[${index}].position must contain three finite coordinates in meters.`);
     }
     if (item.forward !== undefined && (!Array.isArray(item.forward) || item.forward.length !== 3
       || item.forward.some((coordinate) => typeof coordinate !== 'number' || !Number.isFinite(coordinate))
       || Math.hypot(...item.forward as [number, number, number]) < 1e-8)) {
-      throw new Error(`Профиль: connectors.points[${index}].forward должен быть ненулевым вектором из трёх конечных чисел.`);
+      throw new Error(`Profile: connectors.points[${index}].forward must be a non-zero vector of three finite numbers.`);
     }
     return {
       id,
@@ -308,35 +308,35 @@ function parseConnectors(
   const directionToleranceDeg = value.directionToleranceDeg === undefined
     ? 5
     : readNonNegativeNumber(value, 'directionToleranceDeg', 'connectors');
-  if (directionToleranceDeg > 180) throw new Error('Профиль: connectors.directionToleranceDeg не может быть больше 180°.');
+  if (directionToleranceDeg > 180) throw new Error('Profile: connectors.directionToleranceDeg cannot exceed 180 degrees.');
   if (value.directionToleranceDeg !== undefined && points.every((point) => !point.forward)) {
-    throw new Error('Профиль: connectors.directionToleranceDeg задан, но ни у одной точки нет forward.');
+    throw new Error('Profile: connectors.directionToleranceDeg is set but no connector point has forward.');
   }
 
   const routeValues = value.routes ?? [];
-  if (!Array.isArray(routeValues)) throw new Error('Профиль: connectors.routes должен быть массивом.');
+  if (!Array.isArray(routeValues)) throw new Error('Profile: connectors.routes must be an array.');
   const routes = routeValues.map((item, index) => {
-    if (!isRecord(item)) throw new Error(`Профиль: connectors.routes[${index}] должен быть объектом.`);
+    if (!isRecord(item)) throw new Error(`Profile: connectors.routes[${index}] must be an object.`);
     assertOnlyKeys(item, ['from', 'to', 'agentIds', 'bidirectional'], `connectors.routes[${index}]`);
     if (typeof item.from !== 'string' || !pointIds.has(item.from)) {
-      throw new Error(`Профиль: connectors.routes[${index}].from должен ссылаться на существующий connector id.`);
+      throw new Error(`Profile: connectors.routes[${index}].from must reference an existing connector id.`);
     }
     if (typeof item.to !== 'string' || !pointIds.has(item.to) || item.to === item.from) {
-      throw new Error(`Профиль: connectors.routes[${index}].to должен ссылаться на другой connector id.`);
+      throw new Error(`Profile: connectors.routes[${index}].to must reference a different connector id.`);
     }
     let agentIds = agents.map((agent) => agent.id);
     if (item.agentIds !== undefined) {
       if (!Array.isArray(item.agentIds) || item.agentIds.some((agentId) => typeof agentId !== 'string')) {
-        throw new Error(`Профиль: connectors.routes[${index}].agentIds должен быть массивом строк.`);
+        throw new Error(`Profile: connectors.routes[${index}].agentIds must be an array of strings.`);
       }
       agentIds = item.agentIds as string[];
       if (new Set(agentIds).size !== agentIds.length || agentIds.some((id) => !agents.some((agent) => agent.id === id))) {
-        throw new Error(`Профиль: connectors.routes[${index}].agentIds содержит повтор или неизвестного агента.`);
+        throw new Error(`Profile: connectors.routes[${index}].agentIds contains a duplicate or unknown agent.`);
       }
     }
-    if (agentIds.length === 0) throw new Error(`Профиль: connectors.routes[${index}] должен включать хотя бы одного агента.`);
+    if (agentIds.length === 0) throw new Error(`Profile: connectors.routes[${index}] must include at least one agent.`);
     if (item.bidirectional !== undefined && typeof item.bidirectional !== 'boolean') {
-      throw new Error(`Профиль: connectors.routes[${index}].bidirectional должен быть логическим значением.`);
+      throw new Error(`Profile: connectors.routes[${index}].bidirectional must be a boolean.`);
     }
     return {
       from: item.from,
@@ -354,30 +354,30 @@ function parseConnectors(
 }
 
 export function parsePolicyProfile(value: unknown): PolicyProfile {
-  if (!isRecord(value)) throw new Error('Профиль должен быть JSON-объектом.');
-  assertOnlyKeys(value, ['id', 'name', 'assetType', 'checks', 'requiredNodes', 'walkabilityConfig', 'boundsMeters', 'budgets', 'agents', 'connectors', 'pivotNodeName', 'agent', 'voxel'], 'корне профиля');
-  if (typeof value.id !== 'string' || !value.id.trim()) throw new Error('В профиле отсутствует id.');
-  if (typeof value.name !== 'string' || !value.name.trim()) throw new Error('В профиле отсутствует name.');
+  if (!isRecord(value)) throw new Error('Profile must be a JSON object.');
+  assertOnlyKeys(value, ['id', 'name', 'assetType', 'checks', 'requiredNodes', 'walkabilityConfig', 'boundsMeters', 'budgets', 'agents', 'connectors', 'pivotNodeName', 'agent', 'voxel'], 'profile root');
+  if (typeof value.id !== 'string' || !value.id.trim()) throw new Error('Profile is missing id.');
+  if (typeof value.name !== 'string' || !value.name.trim()) throw new Error('Profile is missing name.');
 
   const bounds = isRecord(value.boundsMeters) ? value.boundsMeters : {};
   const budgets = isRecord(value.budgets) ? value.budgets : {};
-  if (value.boundsMeters !== undefined && !isRecord(value.boundsMeters)) throw new Error('Профиль: boundsMeters должен быть объектом.');
-  if (value.budgets !== undefined && !isRecord(value.budgets)) throw new Error('Профиль: budgets должен быть объектом.');
+  if (value.boundsMeters !== undefined && !isRecord(value.boundsMeters)) throw new Error('Profile: boundsMeters must be an object.');
+  if (value.budgets !== undefined && !isRecord(value.budgets)) throw new Error('Profile: budgets must be an object.');
   assertOnlyKeys(bounds, ['maxX', 'maxY', 'maxZ', 'maxPivotOffsetMeters', 'maxGroundOffsetMeters', 'minLargestDimensionMeters'], 'boundsMeters');
   assertOnlyKeys(budgets, ['maxTriangles', 'maxDrawCalls', 'maxVramMB', 'maxTextureSize'], 'budgets');
-  if (value.agent !== undefined && !isRecord(value.agent)) throw new Error('Профиль: agent должен быть объектом.');
-  if (value.voxel !== undefined && !isRecord(value.voxel)) throw new Error('Профиль: voxel должен быть объектом.');
+  if (value.agent !== undefined && !isRecord(value.agent)) throw new Error('Profile: agent must be an object.');
+  if (value.voxel !== undefined && !isRecord(value.voxel)) throw new Error('Profile: voxel must be an object.');
   const legacyAgent = isRecord(value.agent) ? value.agent : null;
   const legacyVoxel = isRecord(value.voxel) ? value.voxel : null;
   if (legacyAgent) assertOnlyKeys(legacyAgent, ['radius', 'height', 'maxStepHeight', 'maxSlopeDeg', 'minDoorWidth', 'minPassageWidth', 'navmesh'], 'agent');
   if (value.agents !== undefined && legacyAgent) {
-    throw new Error('Профиль: используйте либо новый agents[], либо старый agent, но не оба формата одновременно.');
+    throw new Error('Profile: use either the modern agents[] or the legacy agent, not both.');
   }
   if (value.agents === undefined && !legacyAgent && legacyVoxel) {
-    throw new Error('Профиль: voxel без agent или agents[] не используется.');
+    throw new Error('Profile: voxel is not used without agent or agents[].');
   }
   const checksValue = value.checks === undefined ? {} : value.checks;
-  if (!isRecord(checksValue)) throw new Error('Профиль: checks должен быть объектом.');
+  if (!isRecord(checksValue)) throw new Error('Profile: checks must be an object.');
   assertOnlyKeys(checksValue, ['performance', 'scale', 'pivot', 'walkability', 'connectors'], 'checks');
   const performance = checksValue.performance === undefined ? true : checksValue.performance;
   const scale = checksValue.scale === undefined ? true : checksValue.scale;
@@ -386,68 +386,68 @@ export function parsePolicyProfile(value: unknown): PolicyProfile {
   const connectorChecks = checksValue.connectors === undefined ? false : checksValue.connectors;
   if (typeof performance !== 'boolean' || typeof scale !== 'boolean' || typeof pivot !== 'boolean'
     || typeof walkability !== 'boolean' || typeof connectorChecks !== 'boolean') {
-    throw new Error('Профиль: checks.performance, scale, pivot, walkability и connectors должны быть логическими значениями.');
+    throw new Error('Profile: checks.performance, scale, pivot, walkability, and connectors must be boolean values.');
   }
 
   const assetTypes = ['generic', 'prop', 'building', 'outdoor'] as const;
   const assetType = value.assetType === undefined ? 'generic' : value.assetType;
   if (typeof assetType !== 'string' || !assetTypes.includes(assetType as typeof assetTypes[number])) {
-    throw new Error('Профиль: assetType должен быть generic, prop, building или outdoor.');
+    throw new Error('Profile: assetType must be generic, prop, building, or outdoor.');
   }
 
   const requiredNodes = readRequiredNodes(value.requiredNodes);
   const walkabilityConfig = parseWalkabilityConfig(value.walkabilityConfig);
   if (!walkability && requiredNodes.length > 0) {
-    throw new Error('Профиль: requiredNodes нельзя задавать при checks.walkability=false, так как это правила L4.');
+    throw new Error('Profile: requiredNodes cannot be set when checks.walkability=false because these are L4 rules.');
   }
   if (!walkability && value.agents !== undefined && Array.isArray(value.agents) && value.agents.length > 0) {
-    throw new Error('Профиль: agents[] нельзя задавать при checks.walkability=false, так как агенты не будут проверяться.');
+    throw new Error('Profile: agents[] cannot be set when checks.walkability=false because agents would not be validated.');
   }
   if (!walkability && legacyAgent) {
-    throw new Error('Профиль: agent нельзя задавать при checks.walkability=false, так как агент не будет проверяться.');
+    throw new Error('Profile: agent cannot be set when checks.walkability=false because the agent would not be validated.');
   }
   if (!walkability && value.walkabilityConfig !== undefined && hasNonDefaultWalkabilityConfig(walkabilityConfig)) {
-    throw new Error('Профиль: walkabilityConfig задан, но checks.walkability=false; эти правила не будут применены.');
+    throw new Error('Profile: walkabilityConfig is set but checks.walkability=false; these rules would be ignored.');
   }
   if (!connectorChecks && value.connectors !== undefined) {
-    throw new Error('Профиль: connectors заданы, но checks.connectors=false; включите проверку или удалите connectors.');
+    throw new Error('Profile: connectors are set but checks.connectors=false; enable the check or remove connectors.');
   }
   if (!pivot && value.pivotNodeName !== undefined) {
-    throw new Error('Профиль: pivotNodeName задан, но checks.pivot=false; включите проверку или удалите pivotNodeName.');
+    throw new Error('Profile: pivotNodeName is set but checks.pivot=false; enable the check or remove pivotNodeName.');
   }
 
   let agents: NavigationAgentProfile[];
   if (value.agents === undefined) {
     if (!legacyAgent || !legacyVoxel) {
-      if (walkability) throw new Error('Профиль: нужен agents[] или совместимая пара agent и voxel, когда checks.walkability включён.');
+      if (walkability) throw new Error('Profile: agents[] or a compatible agent + voxel pair is required when checks.walkability is enabled.');
       agents = [];
     } else {
       agents = [parseLegacyAgent(legacyAgent, legacyVoxel)];
     }
   } else {
-    if (!Array.isArray(value.agents)) throw new Error('Профиль: agents должен быть массивом.');
+    if (!Array.isArray(value.agents)) throw new Error('Profile: agents must be an array.');
     const fallbackVoxel = legacyVoxel ? parseVoxel(legacyVoxel, 'voxel') : undefined;
     if (fallbackVoxel && !value.agents.some((item) => isRecord(item) && item.voxel === undefined)) {
-      throw new Error('Профиль: общий voxel не используется ни одним агентом.');
+      throw new Error('Profile: the shared voxel is not used by any agent.');
     }
     agents = value.agents.map((item, index) => parseAgent(item, index, fallbackVoxel));
   }
   const agentIds = new Set<string>();
   for (const agent of agents) {
-    if (agentIds.has(agent.id)) throw new Error(`Профиль: agents.id ${agent.id} повторяется.`);
+    if (agentIds.has(agent.id)) throw new Error(`Profile: agents.id ${agent.id} is duplicated.`);
     agentIds.add(agent.id);
-    if (agent.maxSlopeDeg >= 90) throw new Error(`Профиль: agents.${agent.id}.maxSlopeDeg должен быть меньше 90°.`);
+    if (agent.maxSlopeDeg >= 90) throw new Error(`Profile: agents.${agent.id}.maxSlopeDeg must be less than 90 degrees.`);
   }
-  if (walkability && agents.length === 0) throw new Error('Профиль: для checks.walkability нужен хотя бы один агент в agents[].');
-  if (connectorChecks && !walkability) throw new Error('Профиль: checks.connectors требует checks.walkability=true для проверки маршрутов.');
+  if (walkability && agents.length === 0) throw new Error('Profile: checks.walkability requires at least one agent in agents[].');
+  if (connectorChecks && !walkability) throw new Error('Profile: checks.connectors requires checks.walkability=true for route validation.');
 
   const connectors = parseConnectors(value.connectors, agents);
   if (connectorChecks && (!connectors || connectors.points.length < 2 || connectors.routes.length === 0)) {
-    throw new Error('Профиль: checks.connectors требует connectors с двумя точками и минимум одним маршрутом.');
+    throw new Error('Profile: checks.connectors requires connectors with at least two points and one route.');
   }
   const pivotNodeName = value.pivotNodeName;
   if (pivotNodeName !== undefined && (typeof pivotNodeName !== 'string' || !pivotNodeName.trim())) {
-    throw new Error('Профиль: pivotNodeName должен быть непустой строкой.');
+    throw new Error('Profile: pivotNodeName must be a non-empty string.');
   }
 
   const primaryAgent = agents[0] ?? DISABLED_AGENT;
@@ -557,13 +557,13 @@ export async function loadProfile(input = 'smogport-slot-50x50'): Promise<Loaded
   try {
     bytes = await readFile(path);
   } catch {
-    throw new Error(`Не удалось прочитать JSON-профиль: ${path}`);
+    throw new Error(`Could not read JSON profile: ${path}`);
   }
   let parsed: unknown;
   try {
     parsed = JSON.parse(bytes.toString('utf8')) as unknown;
   } catch {
-    throw new Error(`Не удалось прочитать JSON-профиль: ${path}`);
+    throw new Error(`Could not read JSON profile: ${path}`);
   }
 
   return {

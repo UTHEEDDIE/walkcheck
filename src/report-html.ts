@@ -43,7 +43,7 @@ async function viewerBundle(): Promise<string> {
     legalComments: 'none',
   });
   const output = result.outputFiles[0];
-  if (!output) throw new Error('Не удалось собрать встроенный Three.js viewer.');
+  if (!output) throw new Error('Failed to build the embedded Three.js viewer.');
   return output.text;
 }
 

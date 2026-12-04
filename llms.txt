@@ -1,0 +1,124 @@
+# Gatekeeper
+
+> Agent-friendly local validation for game-ready glTF 2.0 scenes: CLI, compact JSON, repair targets and a minimal stdio MCP server. No upload, no database, no network MCP. Apache-2.0.
+
+## Repository Map
+
+- [SKILL.md](SKILL.md): Ready-to-use Agent Skill (`name: gatekeeper`) with the repair loop, CLI/MCP commands, exit codes and common fixes
+- [AGENTS.md](AGENTS.md): Detailed integration guide for Claude Code, Codex, Cursor, Blender MCP and shell agents
+- [docs/agent-setup.md](docs/agent-setup.md): Setup runbook and smoke test
+- [README.md](README.md): Overview, quickstart, CLI/MCP reference, profiles, validation layers and limits
+- [GUIDE.md](GUIDE.md): Human operator guide for the CLI, local server, Windows client and report package
+- [src/cli.ts](src/cli.ts): `check`, `profiles`, `serve`, `mcp`
+- [src/mcp.ts](src/mcp.ts): stdio MCP server and direct tool handlers
+- [src/analysis.ts](src/analysis.ts): glTF validation, metrics and report assembly
+- [src/walkability.ts](src/walkability.ts): L3 floor probes and L4 navmesh checks
+- [src/profile.ts](src/profile.ts): strict profile parser and profile summaries
+- [src/report-copy.ts](src/report-copy.ts): canonical English finding copy and localization
+- [policy-profiles](policy-profiles): Built-in policy profiles
+- [test_models](test_models): Small deterministic GLB fixtures used by the test suite
+
+## Quick Commands
+
+```bash
+npm install
+npm run build
+
+node ./dist/cli.js profiles --json
+node ./dist/cli.js check ./scene.glb --profile smogport-slot-50x50 --json --no-html --max-findings 25
+node ./dist/cli.js mcp
+node ./dist/cli.js serve ./output --scene ./scene.glb
+```
+
+After linking/installing, replace `node ./dist/cli.js` with `gatekeeper`.
+
+## CLI JSON Contract
+
+`check --json` emits exactly one JSON document on stdout. Logs go to stderr.
+
+- `walkableMesh.positions` and `walkableMesh.indices` are removed everywhere.
+- `INFO` findings are omitted.
+- Findings are ERROR first, then WARN, capped by `--max-findings`.
+- `totalFindings` and `findingsTruncated` describe actionable findings.
+- `report.json` is written in the same compact shape.
+
+Exit codes:
+
+- `0` PASS
+- `1` REJECT, or WARN with `--strict`/`--fail-on-warn`
+- `2` launch error (unreadable input, unsupported format, unknown profile, invalid argument)
+
+JSON launch error:
+
+```json
+{ "error": { "code": "INPUT_UNREADABLE", "message": "The scene file could not be read." } }
+```
+
+## Finding Targets
+
+Every actionable finding may include:
+
+```ts
+{
+  position?: [x, y, z];
+  targets?: {
+    nodeNames?: string[];      // up to 10
+    materialNames?: string[];  // up to 10
+    textureNames?: string[];   // up to 5, includes index, WxH and MiB
+  };
+}
+```
+
+L1 texture/VRAM findings list the heaviest textures. L1 draw-call findings list the heaviest nodes and materials. L2 detached clusters list stray instances. L3 single-sided walls list wall nodes and materials. L4 findings carry explicit marker/connector names and nearest nodes to the problem position.
+
+## Profiles
+
+`profiles --json` returns exact IDs, bounds, budgets, required tags, agent settings and naming rules.
+
+| ID | Asset | Checks |
+|---|---|---|
+| `smogport-slot-50x50` | city slot | L0–L4, pedestrian |
+| `smogport-street-slot-50x50` | street slot | L0–L4, pedestrian + vehicle, connectors |
+| `indie-interior` | interior | L0–L4, pedestrian |
+| `webgl-room` | generic room | L0–L4, pedestrian |
+| `prop-asset` | prop | L0–L2, pivot only |
+
+Tags: `SPAWN_`, `ZONE_`, `CONNECTOR_`, `COLLISION_`, `DECOR_`, `FOLIAGE_`.
+
+## MCP Server (`gatekeeper mcp`)
+
+Local stdio JSON-RPC 2.0, 3 tools:
+
+1. `list_profiles` — built-in profiles, budgets, agent settings, required tags and naming prefixes.
+2. `check_scene({ filePath, profile?, customProfilePath?, maxFindings?, writeHtmlReport? })` — runs the real analyzer; returns `{ exitCode, report }`; HTML is off by default.
+3. `inspect_scene_nodes({ filePath, maxNodes? })` — node names, world sizes, materials, triangle/instance counts and tags without L4.
+
+MCP config:
+
+```json
+{
+  "mcpServers": {
+    "gatekeeper": {
+      "command": "node",
+      "args": ["C:/path/to/walkcheck/dist/cli.js", "mcp"]
+    }
+  }
+}
+```
+
+## Validation Layers
+
+- L0: file/resource safety, Khronos glTF Validator, local containment, memory and size guards.
+- L1: triangles, draw calls, materials, textures, variants, texture size and VRAM estimate.
+- L2: world bounds, scale, pivot/ground alignment, detached clusters, connectors.
+- L3: floor holes, unguarded edges, single-sided walls, sampled surfaces.
+- L4: per-agent navmesh, zones, objectives, connector routes, bottlenecks, fall traps.
+
+## Notes
+
+- Node.js 22.12+.
+- Default input limit 256 MiB; configurable to 8192 MiB.
+- Browser preview limit 512 MiB.
+- Skinned/morph geometry is measured in bind/base pose and warned.
+- L3 sampling is shared from the first agent; L4 navmesh is per agent.
+- License: Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

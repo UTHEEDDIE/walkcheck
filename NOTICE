@@ -1,0 +1,17 @@
+Walkcheck / Gatekeeper
+Copyright 2026 UTHEEDDIE
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+Third-party components include:
+- gltf-validator, Copyright 2018-2025 The Khronos Group Inc., Apache-2.0
+- three.js, Copyright 2010-2025 three.js authors, MIT
+- three-mesh-bvh, Copyright 2018 Garrett Johnson, MIT
+- navcat, MIT
+- @gltf-transform/core, @gltf-transform/extensions, MIT
+- @modelcontextprotocol/sdk, MIT
+- Draco, Copyright Google LLC, Apache-2.0
+- meshoptimizer, Copyright 2016-2026 Arseny Kapoulkine, MIT
+
+See each package's license in node_modules for the complete text.

@@ -211,7 +211,7 @@ describe('Walkcheck Stage 1', () => {
     expect(() => parsePolicyProfile({
       ...modernProfileInput(prop.profile),
       requiredNodes: [{ prefix: 'ZONE_', min: 1, mustBeReachable: true }],
-    })).toThrow('requiredNodes нельзя задавать при checks.walkability=false');
+    })).toThrow('requiredNodes cannot be set when checks.walkability=false');
   });
 
   it('runs the real GLB analysis for a prop without inventing L3/L4 metrics', async () => {
@@ -255,7 +255,7 @@ describe('Walkcheck Stage 1', () => {
     expect(() => parsePolicyProfile({
       ...modernProfileInput(profile),
       requiredNodes: [{ prefix: 'OBJECTIVE_', min: -1, mustBeReachable: true }],
-    })).toThrow('min должен быть целым неотрицательным числом');
+    })).toThrow('min must be a non-negative integer');
   });
 
   it('loads older custom profiles without requiredNodes', async () => {
@@ -273,40 +273,40 @@ describe('Walkcheck Stage 1', () => {
     const { profile } = await loadProfile();
     const modern = modernProfileInput(profile);
 
-    expect(() => parsePolicyProfile({ ...modern, maxTrangles: 10 })).toThrow('неизвестные поля в корне профиля');
+    expect(() => parsePolicyProfile({ ...modern, maxTrangles: 10 })).toThrow('unknown fields in profile root');
     expect(() => parsePolicyProfile({ ...modern, checks: { ...profile.checks, walkabilty: false } }))
-      .toThrow('неизвестные поля в checks');
+      .toThrow('unknown fields in checks');
     expect(() => parsePolicyProfile({ ...modern, agents: [{ ...profile.agents[0], maxSlopDeg: 20 }] }))
-      .toThrow('неизвестные поля в agents[0]');
+      .toThrow('unknown fields in agents[0]');
     expect(() => parsePolicyProfile({ ...modern, agent: profile.agent, voxel: profile.voxel }))
-      .toThrow('либо новый agents[], либо старый agent');
+      .toThrow('use either the modern agents[] or the legacy agent');
     expect(() => parsePolicyProfile({
       ...modern,
       agents: [{ ...profile.agents[0], type: undefined }],
-    })).toThrow('agents[0].type должен быть');
+    })).toThrow('agents[0].type must be');
     expect(() => parsePolicyProfile({
       ...modern,
       agents: [{ ...profile.agents[0], minDoorWidth: 1.1 }],
-    })).toThrow('конфликтующие minPassageWidth и minDoorWidth');
+    })).toThrow('conflicting minPassageWidth and minDoorWidth');
     expect(() => parsePolicyProfile({ ...modern, requiredNodes: [], checks: { ...profile.checks, walkability: false } }))
-      .toThrow('agents[] нельзя задавать при checks.walkability=false');
+      .toThrow('agents[] cannot be set when checks.walkability=false');
     expect(() => parsePolicyProfile({ ...modern, connectors: { toleranceMeters: 0.1, points: [], routes: [] } }))
-      .toThrow('connectors заданы, но checks.connectors=false');
+      .toThrow('connectors are set but checks.connectors=false');
     expect(() => parsePolicyProfile({
       ...modern,
       agents: [{ ...profile.agents[0], navmesh: { ...profile.agents[0].navmesh, maxVerticesPerPoly: 7 } }],
-    })).toThrow('maxVerticesPerPoly должен быть целым числом от 3 до 6');
+    })).toThrow('maxVerticesPerPoly must be an integer from 3 to 6');
     expect(() => parsePolicyProfile({
       ...modern,
       walkabilityConfig: { ...profile.walkabilityConfig, geometry: { ...profile.walkabilityConfig.geometry, minimumTrangles: 10 } },
-    })).toThrow('неизвестные поля в walkabilityConfig.geometry');
+    })).toThrow('unknown fields in walkabilityConfig.geometry');
     expect(() => parsePolicyProfile({
       ...modern,
       requiredNodes: [],
       checks: { ...profile.checks, walkability: false },
       agents: [],
       walkabilityConfig: { minimumHoleAreaM2: 0.2 },
-    })).toThrow('walkabilityConfig задан, но checks.walkability=false');
+    })).toThrow('walkabilityConfig is set but checks.walkability=false');
     expect(() => parsePolicyProfile({
       ...modern,
       connectors: {
@@ -316,7 +316,7 @@ describe('Walkcheck Stage 1', () => {
         routes: [{ from: 'a', to: 'b' }],
       },
       checks: { ...profile.checks, connectors: true },
-    })).toThrow('directionToleranceDeg задан, но ни у одной точки нет forward');
+    })).toThrow('directionToleranceDeg is set but no connector point has forward');
   });
 
   it('parses extended walkability, navmesh build and connector direction parameters', async () => {

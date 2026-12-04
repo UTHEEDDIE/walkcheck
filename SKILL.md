@@ -1,6 +1,13 @@
-# Gatekeeper for agents
+---
+name: gatekeeper
+description: Validate game-ready glTF 2.0 scenes locally, get exact node/material/texture repair targets, and rerun after every Blender or Three.js export. Use for .glb/.gltf budgets, scale, pivot, floor holes, navmesh reachability, connector routes, fall traps, or an agent-driven repair loop.
+---
+
+# Gatekeeper — Agent Skill
 
 Gatekeeper is a local glTF 2.0 validator. Use it as the verification step in a scene-generation loop. It never uploads files.
+
+Related references: [`AGENTS.md`](AGENTS.md) for the detailed integration runbook, [`llms.txt`](llms.txt) for a machine-readable index, [`docs/agent-setup.md`](docs/agent-setup.md) for setup.
 
 ## The loop
 
@@ -22,8 +29,10 @@ npx gatekeeper check ./scene.glb --profile smogport-slot-50x50 --json --no-html 
 - stdout is exactly one JSON document;
 - diagnostics and progress go to stderr;
 - `walkableMesh.positions` and `walkableMesh.indices` are removed everywhere;
+- `INFO` checks are omitted;
 - findings are capped at `--max-findings` (default 25 with `--json`), ERROR first;
-- `totalFindings` and `findingsTruncated` tell you whether more problems exist.
+- `totalFindings` and `findingsTruncated` tell you whether more problems exist;
+- a clean PASS returns `findings: []`, `totalFindings: 0`, `findingsTruncated: false`.
 
 The same compact document is written to `report.json` in `--json` mode. `report.html` is only generated when `--no-html` is absent.
 
@@ -78,6 +87,8 @@ Scene tags:
 Run `npx gatekeeper profiles --json` for exact bounds, budgets and tag requirements.
 
 ## MCP (local stdio, no network server)
+
+Three compact tools; a clean check adds no INFO or render-mesh payload.
 
 ```json
 {

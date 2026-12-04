@@ -1,157 +1,239 @@
-# walkcheck
+# Gatekeeper
 
-Локальный CLI-валидатор игровых сцен glTF 2.0. Профиль выбирает класс актива и нужные проверки: одиночный prop, здание/интерьер или уличный участок. Результат сохраняется как JSON, Markdown и интерактивная HTML-страница с Three.js-вьювером.
+**Agent-friendly local validation for game-ready glTF 2.0 scenes — CLI, compact JSON, repair targets, and a minimal stdio MCP server.**
 
-## Требования
+Gatekeeper checks scene structure, budgets, scale, pivot placement, floor holes, navmesh reachability, connector routes and fall traps. It returns the exact node, material and texture names an agent needs to repair, so the loop stays local:
 
-- Node.js 22.12.0 или новее.
-- Windows, macOS или Linux.
+```text
+inspect -> check -> repair targets -> fix -> check again
+```
 
-Зависимости закреплены на актуальных версиях, с которыми собран и проверен проект.
+No uploads, no database, no network MCP server. The CLI and the MCP server call the same core analyzer.
 
-## Установка и запуск
+## Why Gatekeeper
 
-```powershell
+- **Built for agent loops.** `--json` prints exactly one JSON document; diagnostics go to `stderr`; render-only mesh arrays are removed.
+- **Repair targets, not vague findings.** Findings carry `position`, `targets.nodeNames`, `targets.materialNames`, and `targets.textureNames`.
+- **Token-aware.** `--max-findings` defaults to 25 in JSON mode, `totalFindings` reports the real count, and `INFO` checks are omitted from compact output. A clean PASS is small.
+- **Real headless checks.** Khronos glTF Validator, glTF Transform, Recast/navcat navigation, Three.js BVH floor and wall probes.
+- **Local by design.** No telemetry, no external URLs from scenes, no cloud dependency.
+- **Apache-2.0.** Explicit patent grant and trademark protection for studio and B2B use.
+
+## Quickstart
+
+Requires Node.js 22.12 or newer.
+
+```bash
 npm install
 npm run build
-npm run walkcheck -- check .\scene.glb --profile smogport-slot-50x50 --out .\output
+node ./dist/cli.js check ./scene.glb --profile smogport-slot-50x50 --out ./output
 ```
 
-Ввод ограничен 256 МиБ по умолчанию. Лимит можно увеличить до 8192 МиБ, если это позволяет доступная процессу память:
+Agent mode:
 
-```powershell
-npm run walkcheck -- check .\scene.gltf --profile smogport-slot-50x50 --out .\output --max-input-mib 8192
+```bash
+node ./dist/cli.js profiles --json
+node ./dist/cli.js check ./scene.glb --profile smogport-slot-50x50 --json --no-html --max-findings 25
+node ./dist/cli.js mcp
 ```
 
-Значение `8192` — настраиваемый потолок размера исходного набора, а не лимит или резерв RAM и не гарантия обработки 8 ГиБ на любой машине. Перед чтением сцены и каждого внешнего ресурса walkcheck сверяет расчётный рабочий набор с памятью, доступной процессу, и остатком системного ограничения процесса, если оно задано. Оценка оставляет 384 МиБ запаса и до трёх размеров входа на разбор и временные копии. Анализ пока держит вход и данные сцены в памяти; поэтому при малом остатке памяти он завершится контролируемой ошибкой.
+After `npm link` or installation, use the `gatekeeper` binary directly:
 
-Один файл `.glb` ограничен 32-битным полем длины и не может превышать 4 ГиБ. Для сцены с большим общим объёмом используйте `.gltf` с внешними `.bin` и текстурами. Большие данные не следует хранить как data URI внутри JSON.
-
-Команда печатает полный JSON-отчёт в консоль и сохраняет `report.json`, `report.md` и `report.html` в указанную папку. Код завершения — `1` для `REJECT`, `0` для `PASS` или `WARN`, `2` при ошибке запуска.
-
-ZIP не скачивается автоматически. Чтобы передать результат, запустите локальный сервер с исходной сценой и нажмите в HTML кнопку `Download ZIP`. Архив содержит HTML, JSON, Markdown, Windows launcher и сцену с внешними ресурсами, записанные потоково в ZIP64 без сборки архива в памяти. После распаковки нажмите `Open report.bat`, чтобы открыть HTML уже со сценой; нужен Node.js 22.12+ в `PATH`.
-
-Откройте готовый отчёт напрямую в браузере. Для запуска через локальный сервер выполните:
-
-```powershell
-npm run walkcheck -- serve .\output
+```bash
+gatekeeper check ./scene.glb --profile smogport-slot-50x50 --json --no-html
+gatekeeper profiles --json
+gatekeeper mcp
 ```
 
-Сервер слушает только `localhost:4173` и открывает отчёт в браузере. Передайте сцену, чтобы загрузить её в просмотрщик и разрешить ZIP-экспорт:
+## Agent Integration Files
 
-```powershell
-npm run walkcheck -- serve .\output --scene .\scene.glb --max-input-mib 8192
+| File | Purpose |
+|---|---|
+| [`SKILL.md`](SKILL.md) | Compact Agent Skill with the full repair loop, CLI/MCP commands, exit codes and common fixes |
+| [`AGENTS.md`](AGENTS.md) | Detailed integration guide for Claude Code, Codex, Cursor, Blender MCP and shell-based agents |
+| [`llms.txt`](llms.txt) | Machine-readable repository map, commands, JSON contract and MCP schema |
+| [`docs/agent-setup.md`](docs/agent-setup.md) | Step-by-step setup and smoke test |
+| [`GUIDE.md`](GUIDE.md) | Human operator guide for the CLI, Windows client, viewer, ZIP package and troubleshooting |
+
+## CLI Contract
+
+### `check`
+
+```bash
+gatekeeper check <scene.glb|scene.gltf> \
+  --profile <id|profile.json> \
+  --json \
+  --no-html \
+  --max-findings 25 \
+  --out ./output
 ```
 
-Для `.gltf` сервер найдёт связанные локальные `.bin` и текстуры. Просмотрщик ограничен 512 МиБ суммарно и может не открывать крупную сцену; проверка и потоковая ZIP-упаковка используют свой настраиваемый лимит. Внешние URL из сцены не загружаются.
+`--json` guarantees:
 
-Можно запускать собранную команду напрямую:
+- stdout is valid JSON and nothing else;
+- stderr carries logs and the saved-file notice;
+- `walkableMesh` is removed from the top level and every `agentResults` entry;
+- `INFO` findings are omitted;
+- `totalFindings` and `findingsTruncated` describe actionable findings;
+- the saved `report.json` uses the same compact shape.
 
-```powershell
-node .\dist\cli.js check .\scene.glb --profile indie-interior --out .\output
-node .\dist\cli.js serve .\output --scene .\scene.glb --max-input-mib 8192
+Exit codes:
+
+| Code | Meaning |
+|---:|---|
+| `0` | PASS |
+| `1` | REJECT; or WARN with `--strict` / `--fail-on-warn` |
+| `2` | Launch error: unreadable input, unsupported format, unknown profile, invalid argument |
+
+With `--json`, launch errors are:
+
+```json
+{ "error": { "code": "INPUT_UNREADABLE", "message": "The scene file could not be read." } }
 ```
 
-## Режим для ИИ-агентов
+### `profiles`
 
-Для автоматического цикла «проверил → увидел targets → починил → перепроверил»:
-
-```powershell
-npx gatekeeper check .\scene.glb --profile smogport-slot-50x50 --json --no-html --max-findings 25
-npx gatekeeper profiles --json
-npx gatekeeper mcp
+```bash
+gatekeeper profiles --json
 ```
 
-В режиме `--json` в `stdout` печатается только один JSON-документ, диагностика идёт в `stderr`, а `walkableMesh.positions`/`indices` удаляются. `--max-findings` по умолчанию равен 25 для `--json`; `totalFindings` и `findingsTruncated` показывают, что часть проблем не вошла в ответ. Каждый `Finding` содержит `position` и `targets` с именами нод, материалов и текстур. Коды выхода: `0` — PASS, `1` — REJECT или WARN с `--strict`/`--fail-on-warn`, `2` — ошибка запуска (в JSON-режиме с объектом `error`).
+Returns exact profile IDs, bounds, budgets, required `SPAWN_`/`ZONE_` tags, agent settings and naming rules (`COLLISION_`, `DECOR_`, `FOLIAGE_`).
 
-`gatekeeper mcp` поднимает локальный stdio MCP-сервер с инструментами `list_profiles`, `check_scene` и `inspect_scene_nodes`; подробная инструкция для Claude Code, Codex, Cursor и Blender MCP лежит в [SKILL.md](SKILL.md).
+### `serve`
 
-## Профили
+```bash
+gatekeeper serve ./output --scene ./scene.glb
+```
 
-Встроенные профили находятся в `policy-profiles/`:
+Serves the interactive HTML viewer and ZIP export on `localhost:4173`. Scene and resource hashes are verified against `report.json`; external scene URLs are blocked.
 
-- `smogport-slot-50x50`: городской слот Smogport, габариты 50 × 30 × 50 м, лимит VRAM 48 МиБ.
-- `smogport-street-slot-50x50`: шаблон уличного участка 50 × 50 м с пешеходным и автомобильным агентами и маршрутами между четырьмя стыками.
-- `prop-asset`: одиночный предмет; проверяет бюджеты, масштаб и `PIVOT_ROOT`, проходимость и стыки выключены.
-- `indie-interior`: интерьер/уровень 25 × 25 × 12 м, лимит VRAM 64 МиБ.
-- `webgl-room`: универсальная комната с теми же границами и бюджетами, что `indie-interior`.
+### `mcp`
 
-Собственный профиль можно передать через `--profile .\my-profile.json`. Профиль задаёт `assetType`, переключатели `checks`, границы, бюджеты и массив `agents`. Неизвестные поля и одновременно заданные новый `agents[]` и старый `agent` считаются ошибкой, чтобы опечатки и неиспользуемые правила не пропадали незаметно. Старые профили с парой `agent` + `voxel` продолжают читаться как один пешеходный агент.
+```bash
+gatekeeper mcp
+```
 
-### Переключатели и параметры
+Starts a local stdio JSON-RPC MCP server. It registers three lightweight tools:
 
-- `assetType`: `prop`, `building`, `outdoor` или `generic`. Это метка для отчёта; проверки включаются явно в `checks`, а не выбираются скрытыми правилами по типу.
-- `checks.performance`: L1-бюджеты треугольников, draw calls, текстур и оценка VRAM.
-- `checks.scale`: габариты по X/Y/Z и подозрительно малый или огромный масштаб в метрах.
-- `checks.pivot`: положение нижней точки относительно Y=0 и, если задан `pivotNodeName`, положение этой ноды относительно центра основания.
-- L2 всегда требует отображаемую треугольную геометрию. Переключатели `scale`, `pivot` и `connectors` отключают только соответствующие проверки этого слоя.
-- `checks.walkability`: включает L3-анализ поверхности и L4-проходы по navmesh. Если `false`, эти этапы пропускаются и их метрики не подменяются нулями.
-- `checks.connectors`: включает проверки точек стыка и маршрутов. Требует `walkability: true`.
-- `agents[]`: один отдельный прогон navmesh на каждого агента. Его поля: `id`, `name`, `type`, `radius`, `height`, `maxStepHeight`, `maxSlopeDeg`, `minPassageWidth`, `voxel.cellSize`/`voxel.cellHeight` и `navmesh`. Общий верхнеуровневый `voxel` может служить запасным значением для агентов без собственного `voxel`; неиспользуемый общий блок считается ошибкой.
-- `agents[].navmesh`: параметры генератора: `minRegionArea`, `mergeRegionArea`, `maxSimplificationError`, `maxEdgeLength`, `maxVerticesPerPoly`, `detailSampleDistance` и `detailSampleMaxError`. Размеры областей и границ зависят от сетки вокселей; `maxVerticesPerPoly` — число вершин, дистанции деталей задаются в метрах. Значения по умолчанию перечислены во встроенных JSON-профилях. Их влияние зависит от `cellSize`/`cellHeight`; визуально проверяйте navmesh после настройки.
-- `walkabilityConfig.geometry`: `includeNodePrefixes` принудительно сохраняет нужную геометрию, например `COLLISION_`, даже если меш меньше порогов автофильтра. `excludeNodePrefixes` убирает декорации вроде `DECOR_` и `FOLIAGE_`. Узлы `SPAWN_`, `ZONE_` и `CONNECTOR_` всегда считаются маркерами и не входят в столкновительную геометрию; исключение имеет приоритет над включением. Мелкие неразмеченные меши фильтруются по `minimumDimensionMeters`, `minimumApproxVolumeM3` и `minimumTriangles`. Если что-то отфильтровано, отчёт выдаёт `L4_SMALL_GEOMETRY_CULLED` и показывает количество в метриках.
-- `walkabilityConfig.minimumHoleAreaM2` задаёт минимальную площадь отверстия для проверки пола. `surfaceSampleStepMeters` задаёт шаг выборки L3; если поле отсутствует, шаг выбирается автоматически из радиуса агента и размера вокселя. Для пропов с `walkability: false` блок `walkabilityConfig` не задаётся.
-- `boundsMeters`: максимальные размеры `maxX`/`maxY`/`maxZ`, минимальный правдоподобный габарит `minLargestDimensionMeters`, порог нижней точки относительно Y=0 `maxGroundOffsetMeters` и порог именованного pivot `maxPivotOffsetMeters`.
-- `budgets`: максимальные `maxTriangles`, `maxDrawCalls`, `maxVramMB` и `maxTextureSize`.
-- `pivotNodeName`: необязательное точное имя ноды опоры; узел должен стоять у центра нижней плоскости. В `prop-asset` принят стандарт `PIVOT_ROOT`.
-- `requiredNodes`: минимумы произвольных префиксов и проверка достижимости L4; запрещено задавать при выключенном `walkability`, чтобы правило не пропало незаметно.
+| Tool | Purpose |
+|---|---|
+| `list_profiles` | Profile IDs, bounds, budgets, tag rules and agent parameters |
+| `check_scene` | Full validation with compact report, findings, targets; HTML off by default |
+| `inspect_scene_nodes` | Node names, world sizes, materials, triangles/instances and tags without L4 |
 
-Prop использует `walkability: false`, обычно без `agents`. Здание задаёт пешехода. Улица может задать обоих: например, пешехода с радиусом 0.35 м и автомобильную проекцию шириной 2.4 м (`radius: 1.2`, `height: 2.0`, шаг 0.15 м, уклон 18°). Транспортный прогон ограничен круглой проекцией ширины: он не симулирует длину кузова, радиус поворота или подвеску.
+MCP client configuration:
 
-`maxStepHeight` может быть нулём; `maxSlopeDeg` должен быть в диапазоне от 0 включительно до 90° не включительно. `radius`, `height`, `minPassageWidth`, `cellSize` и `cellHeight` должны быть больше нуля, а минимальная ширина не может быть меньше диаметра агента. Меньший `cellSize`/`cellHeight` повышает детализацию и стоимость расчёта; значения для шага и вокселя являются настройкой агента и целевой игры.
+```json
+{
+  "mcpServers": {
+    "gatekeeper": {
+      "command": "npx",
+      "args": ["gatekeeper", "mcp"]
+    }
+  }
+}
+```
 
-`connectors.points` задаёт уникальные `id`, точное имя ноды и ожидаемую мировую позицию в метрах. `toleranceMeters` задаёт допуск позиции. Если задать `forward` и общий `directionToleranceDeg`, дополнительно проверяется направление локальной оси +Z ноды в мировом пространстве. `connectors.routes` связывает точки; маршрут проверяется отдельно для указанных `agentIds` и, по умолчанию, в обоих направлениях. Ноды стыков должны быть в активной сцене. Координаты улицы в шаблоне предполагают участок 50 × 50 м с центром в начале координат; для своей сетки скопируйте JSON и измените координаты и пары маршрутов. glTF использует метры, +Y вверх и +Z вперёд.
+For a source checkout use:
 
-Пороговые бюджеты, размеры и шаг вокселя — настройки конкретной игры и целевой платформы, а не универсальные требования для всех моделей.
+```json
+{
+  "mcpServers": {
+    "gatekeeper": {
+      "command": "node",
+      "args": ["C:/path/to/walkcheck/dist/cli.js", "mcp"]
+    }
+  }
+}
+```
 
-Поле `requiredNodes` задаёт правила для любых имён нод с префиксом: `{ "prefix": "OBJECTIVE_", "min": 2, "mustBeReachable": true }`. Недостающее количество выдаёт `WARN`; если `mustBeReachable` включён, каждая такая цель проверяется от явного `SPAWN_`, а недостижимая цель выдаёт `ERROR`. Пустой массив отключает требования профиля к префиксам; старые пользовательские профили без этого поля читаются как `requiredNodes: []`. Проверки обычных `SPAWN_`/`ZONE_` остаются: при отсутствии полного набора выдаётся `WARN`, а при наличии зон проверяется достижимость. Профиль Smogport задаёт минимумы для `SPAWN_` и `ZONE_`; универсальные профили оставляют список пустым.
+`check_scene` accepts:
 
-## Проверки
+```json
+{
+  "filePath": "scene.glb",
+  "profile": "smogport-slot-50x50",
+  "customProfilePath": null,
+  "maxFindings": 25,
+  "writeHtmlReport": false
+}
+```
 
-- **L0 — структура и безопасность:** ограничение размера файла и текстур до разбора, локальные ресурсы только внутри папки сцены, проверка glTF 2.0 через Khronos Validator. При фатальной структурной ошибке последующие этапы прекращаются. Расширения, которые сам валидатор не поддерживает, отмечаются как предупреждения.
-- **L1 — бюджеты:** треугольники активной сцены, draw calls по экземплярам примитивов, уникальные материалы и текстуры, максимальный размер текстуры и оценка Runtime VRAM. GPU-инстансы учитываются в треугольниках, мировых границах и navmesh; текстуры из зарегистрированных glTF-расширений материалов входят в бюджет.
-- **L2 — габариты и опора:** мировой AABB с трансформациями узлов, допустимый масштаб, выравнивание основания и опциональная именованная нода pivot. По мировым AABB также ищутся разнесённые скопления меш-инстансов с зазором более 1,5 м по X/Z. Отдельный шумный кластер до 1% треугольников и не более пяти инстансов игнорируется; остальные боковые скопления дают `WARN`, если вместе содержат более 5% треугольников или более пяти инстансов. Уличный профиль дополнительно проверяет положение и наличие нод стыков.
-- **L3 — пол, края и односторонние стены:** вертикальные лучи с шагом не больше половины радиуса агента, ускоренные `three-mesh-bvh`. Ищутся внутренние отверстия в поверхности и протяжённые неограждённые края приподнятых полов. Крупные вертикальные поверхности с `doubleSided: false` дополнительно проверяются обратными лучами в том же узле: предупреждение выдаётся, если в пределах 0,05–0,6 м с обратной стороны нет опорной геометрии как минимум у 10% выборки. Малые декоративные поверхности не учитываются; при превышении безопасного лимита узла/лучей отчёт отдельно указывает, что часть геометрии осталась непроверенной. Открытые рёбра меша не используются.
-- **L4 — навигация:** отдельные многослойные `CompactHeightfield` и `NavMesh` из `navcat` для каждого агента с его высотой, радиусом, уклоном, шагом и воксельной точностью. Проверяются связность зон, ширина маршрута, покрытие проходимой площади, уровни по высоте, ловушки падения и заданные маршруты стыков. Проходы в пределах точности воксельной сетки получают предупреждение, а не автоматический отказ.
+## Finding Targets
 
-`prop-asset` выполняет L0–L2 и не сообщает ложные нулевые значения проходимости. `indie-interior` и `webgl-room` запускают пешеходный L0–L4. Уличный профиль запускает пешеходный и автомобильный прогоны; селектор агента в HTML-отчёте переключает соответствующий navmesh и его метрики.
+```json
+{
+  "ruleId": "L4_ZONE_UNREACHABLE",
+  "layer": "L4",
+  "severity": "ERROR",
+  "measured": "ZONE_back",
+  "limit": "complete path from the start point",
+  "position": [7, 0, 2],
+  "targets": {
+    "nodeNames": ["ZONE_back"],
+    "materialNames": [],
+    "textureNames": []
+  },
+  "message": "A zone cannot be reached from the start point.",
+  "hint": "Check passages, stairs, height changes, and surface continuity."
+}
+```
 
-Узлы с именами, начинающимися на `DECOR_` или `FOLIAGE_`, не участвуют в структурной геометрии для navmesh. `COLLISION_` помечает геометрию, которую нельзя удалять эвристикой малых объектов. Метки `SPAWN_`, `ZONE_` и `CONNECTOR_` являются маркерами, а не геометрией столкновения. Если полный набор `SPAWN_`/`ZONE_` отсутствует, инструмент выбирает стартовую поверхность автоматически и добавляет предупреждение.
+Targets are capped to protect context: up to 10 node/material names and 5 texture labels. L4 findings also include nearest nodes when a position is available.
 
-## HTML-отчёт
+## Built-in Profiles
 
-Отчёт содержит вердикт `PASS`, `WARN` или `REJECT`, метрики и список правил с координатами. Сцену можно загрузить отдельно. В Three.js-вьювере доступны:
+| ID | Asset | Bounds (m) | VRAM | Triangles | Tags |
+|---|---|---:|---:|---:|---|
+| `smogport-slot-50x50` | generic city slot | 50 × 30 × 50 | 48 MiB | 150,000 | `SPAWN_` ≥1, `ZONE_` ≥1 reachable |
+| `smogport-street-slot-50x50` | outdoor street | 50 × 30 × 50 | 48 MiB | 150,000 | pedestrian + vehicle, connectors |
+| `indie-interior` | building/interior | 25 × 12 × 25 | 64 MiB | 200,000 | optional `SPAWN_`/`ZONE_` |
+| `webgl-room` | generic room | 25 × 12 × 25 | 64 MiB | 200,000 | optional `SPAWN_`/`ZONE_` |
+| `prop-asset` | single prop | 10 × 10 × 10 | 32 MiB | 100,000 | `PIVOT_ROOT`, no walkability |
 
-- полупрозрачная проходимая область с переключателем X-Ray;
-- каркас габаритов профиля;
-- кликабельные маркеры ошибок и предупреждений, временный маркер информации по нажатию и переход камеры к координате;
-- повторное кадрирование загруженной сцены и локальное отображение её состава;
-- локальный экспорт PNG-карточки с телеметрией;
-- локальная запись пятисекундного поворота сцены в WebM;
-- скачивание ZIP-пакета с HTML, JSON, Markdown и исходными файлами сцены только по нажатию кнопки.
+Custom profiles are strict JSON. Unknown keys are rejected; tag and agent rules cannot be silently ignored.
 
-Сцены и отчёты остаются локальными. Потоковая ZIP-выгрузка использует только локальный сервер `localhost`; внешние сетевые ресурсы из сцен блокируются.
+## Validation Layers
 
-## Оценки и ограничения
+| Layer | Checks |
+|---|---|
+| **L0** | File/resource safety, Khronos glTF 2.0 validation, local resource containment, size and memory guards |
+| **L1** | Triangles, draw calls, unique materials/textures, texture size, variant materials, VRAM estimate |
+| **L2** | World bounds, scale anomalies, ground/pivot alignment, detached clusters, connector positions/directions |
+| **L3** | Floor holes, unguarded raised edges, single-sided wall backing, sampled floor surfaces |
+| **L4** | Per-agent navmesh, connectivity, zone/objective reachability, connector routes, bottlenecks, fall traps |
 
-Оценка текстурной VRAM использует RGBA8 и коэффициент 1.33 для mipmaps. Геометрическая VRAM суммирует уникальные массивы атрибутов и индексов. Это оценка загрузки, не замер видеодрайвера. L3/L4 ограничивают максимальный размер выборочной сетки и число треугольников, чтобы не раздувать время и память на чрезмерно больших сценах; при превышении лимита отчёт содержит предупреждение.
+Draco and meshopt compression are decoded. Normalized `KHR_mesh_quantization` positions are decoded before measurement. Skinned and morph-target scenes receive explicit warnings because bounds and walkability are measured in bind/base pose.
 
-Нормализованные целочисленные `POSITION` из `KHR_mesh_quantization` декодируются перед расчётом габаритов и navmesh. Draco и meshopt-сжатие читаются встроенными декодерами. Скелетная деформация и morph targets не применяются к AABB и проходимости: такие сцены получают предупреждения `L2_SKINNED_MESH_UNVERIFIED` и `L2_MORPH_TARGETS_UNVERIFIED`, а крайние позы нужно проверять в движке. L3-выборка пола рассчитывается один раз по первому агенту и переиспользуется для остальных; L4-navmesh строится отдельно для каждого агента.
+## Reports
 
-Если в сцене есть треугольники, но все вершины схлопнуты или масштаб узла равен нулю, выдаётся `L2_DEGENERATE_GEOMETRY`. Строгие нулевые допуски профиля (`maxGroundOffsetMeters`, `maxPivotOffsetMeters`, `toleranceMeters`, `minLargestDimensionMeters`) допустимы. `L4_NAVMESH_READY` появляется только при отсутствии ошибок и предупреждений L4 для данного агента.
+`check` writes:
 
-### Технические источники
+- `report.json` — machine-readable report; compact in `--json` mode;
+- `report.md` — repair-oriented Markdown with findings and targets;
+- `report.html` — interactive Three.js viewer with mesh overlays, findings, agent selector and ZIP export button (unless `--no-html`).
 
-- [Спецификация Khronos glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html): координаты модели, трансформации узлов и линейные размеры в метрах.
-- [Раздел GLB спецификации Khronos](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#binary-gltf-layout): GLB хранит длину в uint32; glTF может ссылаться на внешние файлы, а data URI увеличивает размер и стоимость декодирования.
-- [Node.js `process.availableMemory()` и `process.constrainedMemory()`](https://nodejs.org/api/process.html#processavailablememory): доступная память и системный предел процесса.
-- [Node.js Streams](https://nodejs.org/api/stream.html): потоковая передача с ограниченными буферами и backpressure.
-- [zip.js](https://github.com/gildas-lormeau/zip.js): потоковая запись ZIP64-архивов больше 4 ГиБ.
-- [Документация navcat](https://github.com/isaac-mason/navcat): радиус/высота/шаг/уклон агента, параметры voxel grid и запросы пути.
-- [Документация Recast](https://github.com/recastnavigation/recastnavigation/blob/main/Docs/Extern/Recast_api.txt): влияние размера ячейки на точность воксельных параметров, угла уклона и упрощения границ.
-- [glTF Transform CLI](https://gltf-transform.dev/cli): `inspect` для отдельной сводки по геометрии, текстурам и draw calls.
+The ZIP package is streamed by `serve` only on request and includes the HTML, JSON, Markdown, Windows launcher and source scene/resources.
 
-```powershell
-npm test
+## Limits
+
+- Input is limited to 256 MiB by default, configurable up to 8192 MiB with `--max-input-mib`.
+- A single `.glb` cannot exceed 4 GiB by format.
+- The analyzer keeps the scene in memory. It refuses work when the estimated working set plus a 384 MiB safety reserve exceeds available memory.
+- Browser preview is limited to 512 MiB.
+- L3 floor sampling is shared from the first agent; L4 navmesh is built per agent.
+- Vehicle clearance uses a circular footprint; body length, turning radius and suspension are not simulated.
+
+## Development
+
+```bash
+npm install
 npm run build
+npm test
 ```
+
+`npm test` serializes test files because the analyzer's memory guard is intentionally conservative. The functional tests use real GLB files, the real glTF Validator and real navcat; only the host free-memory probe is pinned for deterministic CI.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

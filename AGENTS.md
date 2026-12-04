@@ -1,0 +1,211 @@
+# Using Gatekeeper with AI Agents
+
+Gatekeeper is a local glTF 2.0 validator for game-ready scenes. It is designed so Claude Code, Codex, Cursor, Blender MCP and shell-based agents can run a deterministic repair loop with minimal context:
+
+```text
+inspect -> check -> read targets -> fix -> check again
+```
+
+All analysis is local. Gatekeeper has no upload, no database and no network MCP server.
+
+---
+
+## 1. Connect via MCP (`gatekeeper mcp`) — Recommended
+
+Gatekeeper exposes a small stdio JSON-RPC server with **3 tools**. The schema is deliberately compact; a clean pass contains no INFO findings and no render meshes.
+
+Build once:
+
+```bash
+npm install
+npm run build
+```
+
+MCP client config for a checkout:
+
+```json
+{
+  "mcpServers": {
+    "gatekeeper": {
+      "command": "node",
+      "args": ["C:/path/to/walkcheck/dist/cli.js", "mcp"]
+    }
+  }
+}
+```
+
+If `gatekeeper` is linked or installed globally:
+
+```json
+{
+  "mcpServers": {
+    "gatekeeper": {
+      "command": "npx",
+      "args": ["gatekeeper", "mcp"]
+    }
+  }
+}
+```
+
+### Exposed tools
+
+| Tool | Purpose |
+|---|---|
+| `list_profiles` | Exact profile IDs, bounds, budgets, agent settings and `SPAWN_`/`ZONE_`/`COLLISION_`/`DECOR_`/`FOLIAGE_` naming rules. |
+| `check_scene` | Runs real glTF validation, metrics, L3 floor probes and L4 navmesh; returns a compact report with findings and repair targets. HTML is off by default. |
+| `inspect_scene_nodes` | Returns node names, world sizes, materials, triangle/instance counts and tags without L4 or HTML. Use before/after editing to understand a scene quickly. |
+
+`check_scene` parameters:
+
+```json
+{
+  "filePath": "scene.glb",
+  "profile": "smogport-slot-50x50",
+  "customProfilePath": null,
+  "maxFindings": 25,
+  "writeHtmlReport": false
+}
+```
+
+`customProfilePath` takes precedence over `profile`. `writeHtmlReport: true` writes a full report next to the scene as `<name>.gatekeeper.html`.
+
+The tool result contains `exitCode` and `report`:
+
+```json
+{
+  "exitCode": 1,
+  "report": {
+    "verdict": "REJECT",
+    "findings": [
+      {
+        "ruleId": "L4_ZONE_UNREACHABLE",
+        "severity": "ERROR",
+        "position": [7, 0, 2],
+        "targets": { "nodeNames": ["ZONE_back"] },
+        "message": "A zone cannot be reached from the start point.",
+        "hint": "Check passages, stairs, height changes, and surface continuity."
+      }
+    ],
+    "totalFindings": 1,
+    "findingsTruncated": false
+  }
+}
+```
+
+---
+
+## 2. Use via CLI
+
+If the agent has a shell tool, the CLI is enough:
+
+```bash
+node ./dist/cli.js profiles --json
+node ./dist/cli.js check ./scene.glb --profile smogport-slot-50x50 --json --no-html --max-findings 25
+```
+
+After linking/installing:
+
+```bash
+gatekeeper check ./scene.glb --profile smogport-slot-50x50 --json --no-html
+```
+
+`--json` contract:
+
+- stdout is exactly one JSON document;
+- logs and saved-file notices go to stderr;
+- `walkableMesh` is removed from the top level and every `agentResults` entry;
+- `INFO` findings are omitted;
+- findings are ERROR first, then WARN, capped by `--max-findings`;
+- `totalFindings` and `findingsTruncated` report what was omitted;
+- `report.json` uses the same compact shape.
+
+Exit codes:
+
+| Code | Meaning | Agent action |
+|---:|---|---|
+| `0` | PASS | Continue |
+| `1` | REJECT, or WARN with `--strict`/`--fail-on-warn` | Repair and rerun |
+| `2` | Launch error | Fix path, profile or arguments; with `--json`, read `{ "error": { "code", "message" } }` |
+
+Invalid input paths and unsupported extensions are launch errors (`2`). Malformed glTF content is a scene finding (`1`).
+
+---
+
+## 3. Token-Efficient Repair Loop
+
+1. **Inspect once.** Call `inspect_scene_nodes` to learn node names, sizes, materials and tags. Do not parse `report.html`.
+2. **Check after every export.** Use `check_scene` with `maxFindings: 25` or `check --json --no-html`.
+3. **Read only actionable fields.** Use `severity`, `ruleId`, `position`, `targets`, `message`, `hint`.
+4. **Select exact objects.** Prefer `targets.nodeNames`, `targets.materialNames`, `targets.textureNames`. If a target list is empty, use `position` and the hint.
+5. **Fix and rerun.** Do not ask for a full HTML report unless a human needs it.
+
+Clean PASS output is intentionally small: `findings: []`, `totalFindings: 0`, `findingsTruncated: false`.
+
+---
+
+## 4. Typical Repairs
+
+| Rule | Fix |
+|---|---|
+| `L1_TEXTURE_SIZE`, `L1_VRAM_BUDGET` | Resize/remove the listed textures; check variant materials too |
+| `L1_DRAW_CALL_BUDGET` | Join primitives or reduce material splits on the listed nodes/materials |
+| `L1_TRIANGLE_BUDGET` | Decimate the largest meshes |
+| `L2_DETACHED_CLUSTERS` | Delete or move the listed stray instances |
+| `L2_BOUNDS_*`, `L2_SCALE_ANOMALY` | Fix export scale or dimensions |
+| `L2_GROUND_ALIGNMENT`, `L2_PIVOT_*` | Put the pivot at the bottom center; Y=0 contact |
+| `L2_SKINNED_MESH_UNVERIFIED`, `L2_MORPH_TARGETS_UNVERIFIED` | Verify deformation and collision in-engine |
+| `L3_FLOOR_HOLE`, `L3_FLOOR_EDGE` | Close the opening or add a wall/railing at `position` |
+| `L3_SINGLE_SIDED_WALLS` | Add thickness/backfaces or enable double-sided on listed materials |
+| `L4_ZONE_UNREACHABLE`, `L4_REQUIRED_NODE_UNREACHABLE` | Fix the path/door/stairs to the listed node |
+| `L4_BOTTLENECK` | Widen the passage at `position` |
+| `L4_CONNECTOR_ROUTE_UNREACHABLE` | Align the listed connector nodes and clearance |
+| `L4_FALL_TRAP` | Add a return route or guard the drop |
+| `L4_SPAWN_NOT_ON_NAVMESH` | Move the listed `SPAWN_` onto the floor |
+
+Scene tags:
+
+- `SPAWN_` — agent starts;
+- `ZONE_` — reachable gameplay targets;
+- `CONNECTOR_` — slot edges and routes;
+- `COLLISION_` — geometry that must survive small-object filtering;
+- `DECOR_`, `FOLIAGE_` — excluded from navmesh where the profile says so.
+
+---
+
+## 5. Blender MCP Loop
+
+1. Export `.glb` from Blender.
+2. `inspect_scene_nodes` to confirm object/material names.
+3. `check_scene` with the target profile.
+4. Edit the returned `targets` in Blender.
+5. Export again and repeat until `exitCode: 0`.
+
+For a human-viewable result, pass `writeHtmlReport: true`, but do not feed the HTML into the model context.
+
+---
+
+## 6. Profiles and Rules
+
+Run `list_profiles` or `gatekeeper profiles --json` before generating a scene. The profile defines:
+
+- bounds and budgets;
+- required tags and reachability;
+- agent radius, height, step, slope and passage width;
+- voxel size and navmesh build settings;
+- geometry include/exclude prefixes.
+
+Unknown profile keys are rejected. Do not guess a profile shape; copy a built-in JSON profile.
+
+---
+
+## 7. Limitations
+
+- Skinned/morph geometry is measured in bind/base pose and receives a warning.
+- L3 floor sampling is shared from the first agent; L4 navmesh is per agent.
+- `inspect_scene_nodes` sizes are world-space bind-pose bounds.
+- Findings are capped for context; `position` and `targets` remain authoritative.
+- The analyzer refuses to run when the host has insufficient free memory; close other applications or use a larger machine.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

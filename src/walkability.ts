@@ -308,8 +308,8 @@ function findFloorHoles(data: SceneGeometry, profile: PolicyProfile, findings: F
   if (data.triangleCount > MAX_GEOMETRY_TRIANGLES) {
     findings.push(finding(
       'L3_SAMPLE_LIMIT', 'L3', 'WARN', data.triangleCount, MAX_GEOMETRY_TRIANGLES, undefined,
-      'Проверка пола пропущена: геометрия превышает лимит raycast-выборки.',
-      'Уменьшите размер сцены или используйте меньшие отдельные участки.',
+      'Floor sampling skipped: geometry exceeds the raycast sampling limit.',
+      'Reduce the scene size or use smaller sections.',
     ));
     return noHoles;
   }
@@ -321,8 +321,8 @@ function findFloorHoles(data: SceneGeometry, profile: PolicyProfile, findings: F
   if (width * depth > MAX_GRID_CELLS) {
     findings.push(finding(
       'L3_GRID_LIMIT', 'L3', 'WARN', width * depth, MAX_GRID_CELLS, undefined,
-      'Проверка пола пропущена: сетка raycast превышает безопасный размер.',
-      'Используйте профиль с более крупным шагом вокселей или разделите сцену.',
+      'Floor sampling skipped: the raycast grid exceeds the safe size.',
+      'Use a larger voxel step or split the scene into sections.',
     ));
     return noHoles;
   }
@@ -571,9 +571,9 @@ function reportUnguardedEdges(navMesh: NavMesh, edges: Array<{ position: Vec3; l
     const snapped = snapPoint(navMesh, edge.position, profile);
     if (!snapped.success || Math.abs(snapped.position[1] - edge.position[1]) > verticalTolerance) continue;
     findings.push(finding(
-      'L3_FLOOR_EDGE', 'L3', 'WARN', edge.length, 'непрерывный край с защитным ограждением', edge.position,
-      'У приподнятой проходимой поверхности найден протяжённый край без геометрического ограждения.',
-      'Добавьте стену или перила вдоль края либо проверьте, что открытый край является намеренной игровой зоной.',
+      'L3_FLOOR_EDGE', 'L3', 'WARN', edge.length, 'continuous edge with a protective barrier', edge.position,
+      'A long edge without a geometric barrier was found on an elevated walkable surface.',
+      'Add a wall or railing along the edge, or confirm that the open edge is an intentional gameplay area.',
     ));
   }
 }
@@ -589,8 +589,8 @@ function reportFloorHoles(navMesh: NavMesh, holes: HoleProbe[], profile: PolicyP
     confirmed.push(hole);
     if (emitFindings) findings.push(finding(
       'L3_FLOOR_HOLE', 'L3', 'ERROR', hole.area, 0, hole.position,
-      'Внутри горизонтальной поверхности, связанной с проходимым navmesh, найден участок без опоры на ожидаемой высоте.',
-      'Закройте проём геометрией пола или отметьте его как намеренную лестничную/падательную зону.',
+      'A support gap was found inside a horizontal surface connected to the walkable navmesh.',
+      'Close the opening with floor geometry or mark it as an intentional stair/drop area.',
     ));
   }
   return confirmed;
@@ -952,13 +952,13 @@ function analyzeReachability(
     && profile.requiredNodes.some((rule) => rule.prefix === 'ZONE_');
   if ((!explicitSpawn || zoneTags.length === 0) && !configuresSpawnAndZones) {
     const startNote = explicitSpawn
-      ? `Использована явная стартовая метка ${explicitSpawn.name}.`
-      : 'Старт автоматически выбран на крупной проходимой поверхности у основания сцены.';
+      ? `Using explicit start marker ${explicitSpawn.name}.`
+      : 'Start was chosen automatically on the largest walkable surface near the scene base.';
     findings.push(finding(
-      'L4_TAGS_MISSING', 'L4', 'WARN', `${spawnTags.length} SPAWN, ${zoneTags.length} ZONE`, 'как минимум одна SPAWN_ и одна ZONE_ нода',
+      'L4_TAGS_MISSING', 'L4', 'WARN', `${spawnTags.length} SPAWN, ${zoneTags.length} ZONE`, 'at least one SPAWN_ and one ZONE_ node',
       start,
-      `В сцене нет полного набора явных меток SPAWN_/ZONE_. ${startNote}`,
-      'Добавьте ноды SPAWN_ и ZONE_ рядом с игровыми точками, чтобы проверить достижимость целевых зон.',
+      `The scene does not contain the full set of explicit SPAWN_/ZONE_ markers. ${startNote}`,
+      'Add SPAWN_ and ZONE_ nodes near gameplay locations to validate target reachability.',
     ));
   }
 
@@ -971,8 +971,8 @@ function analyzeReachability(
     if (matches.length < rule.min) {
       findings.push(finding(
         'L4_REQUIRED_NODES_MISSING', 'L4', 'WARN', matches.length, rule.min, matches[0]?.position ?? start,
-        `В сцене найдено ${matches.length} нод с префиксом ${rule.prefix}; профиль ожидает не менее ${rule.min}.`,
-        `Добавьте не менее ${rule.min} игровых нод с именами, начинающимися на ${rule.prefix}.`,
+        `The scene has ${matches.length} node(s) with prefix ${rule.prefix}; the profile requires at least ${rule.min}.`,
+        `Add at least ${rule.min} gameplay node(s) whose names start with ${rule.prefix}.`,
       ));
     }
   }
@@ -980,9 +980,9 @@ function analyzeReachability(
   const startSnap = markerSnap(actual.mesh, start, profile);
   if (!startSnap) {
     findings.push(finding(
-      'L4_SPAWN_NOT_ON_NAVMESH', 'L4', 'ERROR', start.join(', '), 'точка на navmesh', start,
-      'Не удалось привязать стартовую точку к проходимой поверхности.',
-      'Переместите SPAWN_ на пол или проверьте высоту агента и геометрию пола.',
+      'L4_SPAWN_NOT_ON_NAVMESH', 'L4', 'ERROR', start.join(', '), 'point on navmesh', start,
+      'The start point could not be snapped to a walkable surface.',
+      'Move SPAWN_ onto the floor and check agent height and floor geometry.',
       explicitSpawn ? { nodeNames: [explicitSpawn.name] } : undefined,
     ));
     return;
@@ -994,9 +994,9 @@ function analyzeReachability(
     if (targets.length === 0) continue;
     if (!explicitSpawn) {
       findings.push(finding(
-        'L4_REQUIRED_NODE_START_MISSING', 'L4', 'WARN', targets.length, 'явная SPAWN_ нода', targets[0].position,
-        `Нельзя проверить достижимость нод ${rule.prefix}: в сцене нет явной стартовой SPAWN_ ноды.`,
-        'Добавьте SPAWN_ в точке появления агента, чтобы проверить цели от игрового старта.',
+        'L4_REQUIRED_NODE_START_MISSING', 'L4', 'WARN', targets.length, 'explicit SPAWN_ node', targets[0].position,
+        `Cannot check reachability for nodes with prefix ${rule.prefix}: no explicit SPAWN_ start node is present.`,
+        'Add a SPAWN_ node at the agent start point to validate targets from the gameplay start.',
       ));
       continue;
     }
@@ -1004,18 +1004,18 @@ function analyzeReachability(
       const targetSnap = markerSnap(actual.mesh, target.position, profile);
       if (!targetSnap) {
         findings.push(finding(
-          'L4_REQUIRED_NODE_NOT_ON_NAVMESH', 'L4', 'ERROR', target.name, 'точка на navmesh', target.position,
-          `Метка ${target.name} не попадает на проходимую поверхность.`,
-          'Поставьте метку на пол и проверьте локальный зазор над поверхностью.',
+          'L4_REQUIRED_NODE_NOT_ON_NAVMESH', 'L4', 'ERROR', target.name, 'point on navmesh', target.position,
+          `Marker ${target.name} does not land on a walkable surface.`,
+          'Place the marker on the floor and check local clearance above it.',
           { nodeNames: [target.name] },
         ));
         continue;
       }
       if (!completePath(actual.mesh, start, target.position, profile)) {
         findings.push(finding(
-          'L4_REQUIRED_NODE_UNREACHABLE', 'L4', 'ERROR', target.name, 'полный путь от стартовой точки', target.position,
-          `Нода ${target.name} недостижима от SPAWN_ по navmesh.`,
-          'Проверьте проходы, лестницы, перепады высот и непрерывность поверхности.',
+          'L4_REQUIRED_NODE_UNREACHABLE', 'L4', 'ERROR', target.name, 'complete path from the start point', target.position,
+          `Node ${target.name} is unreachable from SPAWN_ on the navmesh.`,
+          'Check passages, stairs, height changes and surface continuity.',
           { nodeNames: [target.name] },
         ));
       }
@@ -1028,9 +1028,9 @@ function analyzeReachability(
     const zoneSnap = markerSnap(actual.mesh, zone.position, profile);
     if (!zoneSnap) {
       findings.push(finding(
-        'L4_ZONE_NOT_ON_NAVMESH', 'L4', 'ERROR', zone.name, 'точка на navmesh', zone.position,
-        `Метка ${zone.name} не попадает на проходимую поверхность.`,
-        'Поставьте зону на пол и проверьте локальный зазор над поверхностью.',
+        'L4_ZONE_NOT_ON_NAVMESH', 'L4', 'ERROR', zone.name, 'point on navmesh', zone.position,
+        `Zone ${zone.name} does not land on a walkable surface.`,
+        'Place the zone marker on the floor and check local clearance above it.',
         { nodeNames: [zone.name] },
       ));
       continue;
@@ -1040,9 +1040,9 @@ function analyzeReachability(
     const reachable = path.success && (path.flags & FindPathResultFlags.COMPLETE_PATH) !== 0;
     if (!reachable) {
       findings.push(finding(
-        'L4_ZONE_UNREACHABLE', 'L4', 'ERROR', zone.name, 'полный путь от стартовой точки', zone.position,
-        `Зона ${zone.name} недостижима из стартовой точки по navmesh.`,
-        'Проверьте проходы, лестницы, перепады высот и непрерывность поверхности.',
+        'L4_ZONE_UNREACHABLE', 'L4', 'ERROR', zone.name, 'complete path from the start point', zone.position,
+        `Zone ${zone.name} is unreachable from the start point on the navmesh.`,
+        'Check passages, stairs, height changes and surface continuity.',
         { nodeNames: [zone.name] },
       ));
     }
@@ -1057,11 +1057,11 @@ function analyzeReachability(
         findings.push(finding(
           'L4_BOTTLENECK', 'L4', severity, round(bottleneck.width), profile.agent.minDoorWidth, location,
           severity === 'ERROR'
-            ? 'На кратчайшем маршруте найдено горлышко уже минимальной ширины проёма.'
-            : 'Оценка ширины прохода ниже порога в пределах точности воксельной сетки.',
+            ? 'The shortest route contains a passage narrower than the minimum doorway width.'
+            : 'The passage width estimate is below the threshold within voxel-grid tolerance.',
           severity === 'ERROR'
-            ? 'Расширьте проход, чтобы агент с заданными параметрами мог пройти.'
-            : 'Для уточнения уменьшите размер вокселя или немного расширьте проход.',
+            ? 'Widen the passage so the configured agent can pass.'
+            : 'Reduce the voxel size or slightly widen the passage to confirm.',
         ));
       }
     }
@@ -1126,8 +1126,8 @@ function analyzeReachability(
     const severity: Finding['severity'] = zonesAtLanding(landing) ? 'ERROR' : 'WARN';
     findings.push(finding(
       'L4_FALL_TRAP', 'L4', severity, round(hole.position[1] - hole.lowerY), profile.agent.maxStepHeight, landing,
-      'Через проём можно упасть в нижнюю проходимую зону без обратного пути к верхнему уровню.',
-      'Добавьте лестницу/маршрут назад или оградите край падения. Если нижняя зона игровая, пометьте её ZONE_.',
+      'The opening allows a fall into a lower walkable area without a return route to the upper level.',
+      'Add a return stair/route or guard the drop. If the lower area is gameplay space, tag it with ZONE_.',
     ));
   }
 
@@ -1135,9 +1135,9 @@ function analyzeReachability(
   const coverage = totalNavmeshArea > 0 ? main.area / totalNavmeshArea * 100 : 0;
   if (totalNavmeshArea <= 0) {
     findings.push(finding(
-      'L4_NO_WALKABLE_SURFACE', 'L4', 'ERROR', 0, '> 0 м²', undefined,
-      'В сцене не найдено горизонтальных поверхностей, пригодных для ходьбы.',
-      'Добавьте полы или проверьте порядок вершин и угол наклона поверхностей.',
+      'L4_NO_WALKABLE_SURFACE', 'L4', 'ERROR', 0, '> 0 m²', undefined,
+      'No horizontal surfaces suitable for walking were found.',
+      'Add floors or check vertex winding and surface slope.',
     ));
   } else if (coverage < 20) {
     findings.push(finding(
@@ -1183,9 +1183,9 @@ export function analyzeWalkability(
   if (geometry.culledSmallNodes > 0) {
     findings.push(finding(
       'L4_SMALL_GEOMETRY_CULLED', 'L4', 'WARN', geometry.culledSmallNodes,
-      'неотфильтрованные малые геометрические экземпляры', undefined,
-      'Часть небольших мешей исключена из navmesh по порогам размера профиля.',
-      'Проверьте метрику culledSmallGeometryInstances; добавьте нужные блокеры через includeNodePrefixes или снизьте пороги geometry.',
+      'unculled small geometry instances', undefined,
+      'Some small meshes were excluded from the navmesh by profile size thresholds.',
+      'Review culledSmallGeometryInstances; add required blockers via includeNodePrefixes or lower geometry thresholds.',
     ));
   }
   const emptyResult = (surfaceResult = noSurfaceResult): WalkabilityResult => ({
@@ -1209,33 +1209,33 @@ export function analyzeWalkability(
   });
   if (geometry.triangleCount === 0) {
     findings.push(finding(
-      'L4_NO_STRUCTURAL_GEOMETRY', 'L4', 'ERROR', geometry.triangleCount, '> 0 треугольников', undefined,
-      'После применения правил фильтрации не осталось геометрии для навигационного анализа.',
-      'Проверьте префиксы включения и исключения walkabilityConfig.geometry в профиле.',
+      'L4_NO_STRUCTURAL_GEOMETRY', 'L4', 'ERROR', geometry.triangleCount, '> 0 triangles', undefined,
+      'No geometry remains for navigation analysis after filtering.',
+      'Check the walkabilityConfig.geometry include/exclude prefixes in the profile.',
     ));
     return emptyResult();
   }
   if (geometry.triangleCount > MAX_GEOMETRY_TRIANGLES) {
     findings.push(finding(
       'L4_GEOMETRY_LIMIT', 'L4', 'WARN', geometry.triangleCount, MAX_GEOMETRY_TRIANGLES, undefined,
-      'Построение navmesh пропущено: структурная геометрия превышает безопасный лимит.',
-      'Уменьшите геометрию сцены перед анализом проходимости.',
+      'Navmesh build skipped: structural geometry exceeds the safe limit.',
+      'Reduce scene geometry before walkability analysis.',
     ));
     return emptyResult();
   }
   if (geometry.indices.length < 3) {
     findings.push(finding(
-      'L4_NO_STRUCTURAL_GEOMETRY', 'L4', 'ERROR', geometry.triangleCount, '> 0 треугольников', undefined,
-      'После применения правил фильтрации не осталось треугольной геометрии для навигационного анализа.',
-      'Проверьте порядок вершин, режим примитивов и правила фильтрации walkabilityConfig.geometry.',
+      'L4_NO_STRUCTURAL_GEOMETRY', 'L4', 'ERROR', geometry.triangleCount, '> 0 triangles', undefined,
+      'No triangle geometry remains for navigation analysis after filtering.',
+      'Check vertex winding, primitive mode and walkabilityConfig.geometry filtering.',
     ));
     return emptyResult();
   }
   if (geometry.horizontalArea <= 0) {
     findings.push(finding(
-      'L4_NO_WALKABLE_SURFACE', 'L4', 'ERROR', 0, '> 0 м²', undefined,
-      'В сцене не найдено горизонтальных поверхностей, пригодных для ходьбы.',
-      'Добавьте полы или проверьте порядок вершин и угол наклона поверхностей.',
+      'L4_NO_WALKABLE_SURFACE', 'L4', 'ERROR', 0, '> 0 m²', undefined,
+      'No horizontal surfaces suitable for walking were found.',
+      'Add floors or check vertex winding and surface slope.',
     ));
     return emptyResult();
   }
@@ -1260,8 +1260,8 @@ export function analyzeWalkability(
   if (!Number.isFinite(voxelGridCells) || voxelGridCells > MAX_NAV_CELLS) {
     findings.push(finding(
       'L4_GRID_LIMIT', 'L4', 'WARN', voxelGridCells, MAX_NAV_CELLS, undefined,
-      'Построение многослойного heightfield пропущено: XZ-сетка превышает безопасный лимит.',
-      'Увеличьте cellSize или разделите сцену на участки.',
+      'Layered heightfield build skipped: XZ grid exceeds the safe limit.',
+      'Increase cellSize or split the scene into sections.',
     ));
     return emptyResult(floorResult);
   }
@@ -1274,14 +1274,14 @@ export function analyzeWalkability(
     const actualOptions = navOptions(profile, profile.agent.radius);
     rawResult = generateSoloNavMesh(input, rawOptions);
     actualResult = generateSoloNavMesh(input, actualOptions);
-    if (!actualResult.navMesh) throw new Error('navcat не вернул navmesh с учётом радиуса агента.');
-    if (!rawResult.navMesh) throw new Error('navcat не вернул исходный navmesh для анализа горлышек.');
+    if (!actualResult.navMesh) throw new Error('navcat did not return a navmesh using the agent radius.');
+    if (!rawResult.navMesh) throw new Error('navcat did not return a raw navmesh for bottleneck analysis.');
   } catch (error) {
     findings.push(finding(
       'L4_NAVMESH_BUILD_FAILED', 'L4', 'ERROR', error instanceof Error ? error.message : String(error),
-      'успешный CompactHeightfield/NavMesh', undefined,
-      'Не удалось построить многослойный воксельный navmesh.',
-      'Проверьте мировые трансформации геометрии, диапазон координат и параметры профиля.',
+      'successful CompactHeightfield/NavMesh', undefined,
+      'Could not build the layered voxel navmesh.',
+      'Check world transforms, coordinate range and profile settings.',
     ));
     return emptyResult(floorResult);
   }
@@ -1302,9 +1302,9 @@ export function analyzeWalkability(
   const main = findMainComponent(actualGraph.components);
   if (!main) {
     findings.push(finding(
-      'L4_NAVMESH_EMPTY', 'L4', 'ERROR', actualResult.intermediates.compactHeightfield.spanCount, '> 0 связных полигонов', undefined,
-      'После вокселизации не осталось связного navmesh для заданных параметров агента.',
-      'Увеличьте проходы, уберите слишком низкие потолки или проверьте ориентацию пола.',
+      'L4_NAVMESH_EMPTY', 'L4', 'ERROR', actualResult.intermediates.compactHeightfield.spanCount, '> 0 connected polygons', undefined,
+      'No connected navmesh remains for the configured agent after voxelization.',
+      'Widen passages, remove low ceilings or check floor orientation.',
     ));
     return emptyResult(floorResult);
   }
@@ -1340,11 +1340,11 @@ export function analyzeWalkability(
     const hasSpawn = nodes.some((node) => node.getName().startsWith('SPAWN_'));
     const hasZone = nodes.some((node) => node.getName().startsWith('ZONE_'));
     findings.push(finding(
-      'L4_NAVMESH_READY', 'L4', 'INFO', actualGraph.polygons.length, 'navmesh построен', main.center,
-      'Многослойный navmesh построен с учётом размера агента, допустимого шага и уклона.',
+      'L4_NAVMESH_READY', 'L4', 'INFO', actualGraph.polygons.length, 'navmesh built', main.center,
+      'A layered navmesh was built for the agent size, step and slope.',
       hasSpawn && hasZone
-        ? 'Маршруты от SPAWN_ проверены; ошибки недостижимости перечислены в отчёте отдельно.'
-        : 'Добавьте полный набор SPAWN_ и ZONE_ для проверки игровых маршрутов.',
+        ? 'Reachability from SPAWN_ was checked; unreachable nodes are listed separately.'
+        : 'Add a complete SPAWN_/ZONE_ set to validate gameplay routes.',
     ));
   }
 
@@ -1403,9 +1403,9 @@ function analyzeConnectorRoutes(
       const from = pointProfiles.get(route.from)!;
       const to = pointProfiles.get(route.to)!;
       findings.push(finding(
-        'L4_CONNECTOR_ROUTE_UNREACHABLE', 'L4', 'ERROR', failedDirections.join('; '), 'полный путь между стыками', resolvePoint(route.from) ?? undefined,
-        `Маршрут между стыками ${from.id} и ${to.id} недоступен для агента по navmesh: ${failedDirections.join('; ')}.`,
-        'Проверьте непрерывность поверхности у краёв участка, ширину прохода и соответствие координат соседних участков.',
+        'L4_CONNECTOR_ROUTE_UNREACHABLE', 'L4', 'ERROR', failedDirections.join('; '), 'complete path between connectors', resolvePoint(route.from) ?? undefined,
+        `The connector route between ${from.id} and ${to.id} is unreachable for the agent on the navmesh: ${failedDirections.join('; ')}.`,
+        'Check surface continuity at slot edges, passage width and neighboring slot coordinates.',
         { nodeNames: [from.nodeName, to.nodeName] },
       ));
     }

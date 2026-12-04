@@ -69,9 +69,9 @@ export async function serveOutput(directory: string, scenePath?: string, options
   const root = await realpath(resolve(directory));
   const reportPath = resolve(root, 'report.html');
   const reportRealPath = await realpath(reportPath);
-  if (!inside(root, reportRealPath)) throw new Error('report.html находится за пределами папки отчёта.');
+  if (!inside(root, reportRealPath)) throw new Error('report.html is outside the report directory.');
   const reportInfo = await stat(reportRealPath);
-  if (!reportInfo.isFile()) throw new Error(`В папке нет файла report.html: ${root}`);
+  if (!reportInfo.isFile()) throw new Error(`The report directory has no report.html: ${root}`);
   let sceneRealPath: string | null = null;
   let sceneDirectory: string | null = null;
   let sceneExtension: string | null = null;
@@ -84,24 +84,24 @@ export async function serveOutput(directory: string, scenePath?: string, options
   if (scenePath) {
     const sceneCandidate = resolve(scenePath);
     sceneExtension = extname(sceneCandidate).toLowerCase();
-    if (sceneExtension !== '.glb' && sceneExtension !== '.gltf') throw new Error('Параметр --scene поддерживает файлы .glb и .gltf.');
+    if (sceneExtension !== '.glb' && sceneExtension !== '.gltf') throw new Error('--scene supports only .glb and .gltf files.');
     sceneRealPath = await realpath(sceneCandidate);
     sceneDirectory = await realpath(dirname(sceneRealPath));
     const sceneInfo = await stat(sceneRealPath);
-    if (!sceneInfo.isFile()) throw new Error(`Сцена не является файлом: ${sceneRealPath}`);
-    if (sceneInfo.size === 0 || sceneInfo.size > maxInputBytes) throw new Error(`Размер сцены должен быть больше 0 и не превышать установленный лимит ${maxInputMiB} МиБ.`);
+    if (!sceneInfo.isFile()) throw new Error(`Scene is not a file: ${sceneRealPath}`);
+    if (sceneInfo.size === 0 || sceneInfo.size > maxInputBytes) throw new Error(`Scene size must be greater than 0 and no larger than the configured ${maxInputMiB} MiB limit.`);
     sceneSize = sceneInfo.size;
     sceneAndResourcesSize = sceneInfo.size;
 
     const reportJsonPath = resolve(root, 'report.json');
     const reportJsonRealPath = await realpath(reportJsonPath);
-    if (!inside(root, reportJsonRealPath)) throw new Error('report.json находится за пределами папки отчёта.');
+    if (!inside(root, reportJsonRealPath)) throw new Error('report.json is outside the report directory.');
     const reportJson = JSON.parse(await readFile(reportJsonRealPath, 'utf8')) as { source?: unknown; sourceSha256?: unknown; sourceResources?: unknown };
     if (typeof reportJson.source === 'string' && extname(reportJson.source).toLowerCase() !== sceneExtension) {
-      throw new Error('Расширение сцены из --scene не совпадает с исходным файлом в report.json.');
+      throw new Error('The --scene extension does not match the source file in report.json.');
     }
     if (typeof reportJson.sourceSha256 !== 'string' || !/^[a-f\d]{64}$/i.test(reportJson.sourceSha256)) {
-      throw new Error('В report.json нет корректной SHA-256 подписи сцены; повторите анализ и затем запустите serve.');
+      throw new Error('report.json has no valid scene SHA-256 signature; re-run analysis and then serve.');
     }
     sceneSourceSha256 = reportJson.sourceSha256.toLowerCase();
     const sourceResourceHashes = new Map<string, string>();
@@ -120,7 +120,7 @@ export async function serveOutput(directory: string, scenePath?: string, options
       }
     }
     if (await fileSha256(sceneRealPath) !== sceneSourceSha256) {
-      throw new Error('Файл из --scene не совпадает с исходной сценой из report.json (SHA-256). Перезапустите анализ для выбранного файла.');
+      throw new Error('The --scene file does not match the analyzed scene in report.json (SHA-256). Re-run analysis for this file.');
     }
     if (sceneDirectory) {
       let resourceUris = [...sourceResourceHashes.keys()];
@@ -128,7 +128,7 @@ export async function serveOutput(directory: string, scenePath?: string, options
         packageIntegrityProblems.push('This report predates external-resource hashes; run the latest analysis before exporting its ZIP.');
         if (sceneExtension === '.gltf') {
           let legacyDocument: { buffers?: Array<{ uri?: unknown }>; images?: Array<{ uri?: unknown }> };
-          try { legacyDocument = JSON.parse(await readFile(sceneRealPath, 'utf8')) as typeof legacyDocument; } catch { throw new Error('Файл --scene.gltf содержит некорректный JSON.'); }
+          try { legacyDocument = JSON.parse(await readFile(sceneRealPath, 'utf8')) as typeof legacyDocument; } catch { throw new Error('The --scene.gltf file contains invalid JSON.'); }
           resourceUris = [...(legacyDocument.buffers ?? []), ...(legacyDocument.images ?? [])]
             .map((resource) => resource.uri)
             .filter((uri): uri is string => typeof uri === 'string' && uri.length > 0 && !/^(?:data|blob):/i.test(uri) && !/^[a-z][a-z\d+.-]*:/i.test(uri) && !uri.startsWith('//') && !uri.startsWith('/'));
