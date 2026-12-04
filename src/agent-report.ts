@@ -1,0 +1,72 @@
+import type { AnalysisReport, CompactAnalysisReport, Finding } from './types.js';
+
+export const DEFAULT_AGENT_MAX_FINDINGS = 25;
+const LAUNCH_RULES: Record<string, string> = {
+  L0_INPUT_UNREADABLE: 'INPUT_UNREADABLE',
+  L0_INPUT_NOT_FILE: 'INPUT_NOT_FILE',
+  L0_UNSUPPORTED_FORMAT: 'UNSUPPORTED_FORMAT',
+};
+
+export class AgentLaunchError extends Error {
+  readonly code: string;
+
+  constructor(code: string, message: string) {
+    super(message);
+    this.name = 'AgentLaunchError';
+    this.code = code;
+  }
+}
+
+export function classifyLaunchError(error: unknown): AgentLaunchError {
+  if (error instanceof AgentLaunchError) return error;
+  const message = error instanceof Error ? error.message : String(error);
+  if (/профил|profile/i.test(message)) return new AgentLaunchError('PROFILE_ERROR', message);
+  if (/--max-input-mib|whole number|цел(?:ое|ым)/i.test(message)) return new AgentLaunchError('INVALID_ARGUMENT', message);
+  return new AgentLaunchError('LAUNCH_ERROR', message);
+}
+
+export function launchErrorFromReport(report: AnalysisReport): AgentLaunchError | null {
+  if (report.stoppedAt !== 'L0') return null;
+  for (const finding of report.findings) {
+    const code = LAUNCH_RULES[finding.ruleId];
+    if (code) return new AgentLaunchError(code, finding.message);
+  }
+  return null;
+}
+
+export function exitCodeForReport(report: AnalysisReport, failOnWarn = false): 0 | 1 {
+  if (report.verdict === 'REJECT') return 1;
+  if (failOnWarn && report.findings.some((finding) => finding.severity === 'WARN')) return 1;
+  return 0;
+}
+
+function trimFinding(finding: Finding): Finding {
+  return finding;
+}
+
+export function compactAgentReport(report: AnalysisReport, maxFindings = DEFAULT_AGENT_MAX_FINDINGS): CompactAnalysisReport {
+  const totalFindings = report.findings.length;
+  const limit = Number.isFinite(maxFindings) ? Math.max(1, Math.floor(maxFindings)) : DEFAULT_AGENT_MAX_FINDINGS;
+  const findings = report.findings.slice(0, limit).map(trimFinding);
+  const agentResults = report.agentResults?.map(({ walkableMesh: _walkableMesh, ...agent }) => agent);
+  const { walkableMesh: _walkableMesh, agentResults: _agentResults, ...rest } = report;
+  return {
+    ...rest,
+    findings,
+    ...(agentResults ? { agentResults } : {}),
+    totalFindings,
+    findingsTruncated: findings.length < totalFindings,
+  };
+}
+
+export function agentErrorPayload(error: unknown): { error: { code: string; message: string } } {
+  if (error instanceof AgentLaunchError) {
+    return { error: { code: error.code, message: error.message } };
+  }
+  return {
+    error: {
+      code: 'LAUNCH_ERROR',
+      message: error instanceof Error ? error.message : String(error),
+    },
+  };
+}

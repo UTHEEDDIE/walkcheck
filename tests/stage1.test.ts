@@ -1,0 +1,415 @@
+import { deflateSync } from 'node:zlib';
+import { Accessor, Document, NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS, EXTMeshGPUInstancing, KHRMaterialsClearcoat, KHRMeshQuantization } from '@gltf-transform/extensions';
+import { describe, expect, it } from 'vitest';
+import { analyzeSceneBytes } from '../src/analysis.js';
+import { loadProfile, parsePolicyProfile } from '../src/profile.js';
+import type { PolicyProfile } from '../src/types.js';
+
+function modernProfileInput(profile: PolicyProfile): Record<string, unknown> {
+  const { agent: _legacyAgent, voxel: _legacyVoxel, ...modern } = profile;
+  return modern;
+}
+
+function crc32(bytes: Uint8Array): number {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit += 1) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function pngChunk(type: string, payload: Buffer): Buffer {
+  const name = Buffer.from(type, 'ascii');
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(payload.length);
+  const checksum = Buffer.alloc(4);
+  checksum.writeUInt32BE(crc32(Buffer.concat([name, payload])));
+  return Buffer.concat([length, name, payload, checksum]);
+}
+
+function makePng(width: number, height: number): Buffer {
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 6;
+  const rawPixels = Buffer.alloc((width * 4 + 1) * height);
+  const idat = deflateSync(rawPixels, { level: 1 });
+  return Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    pngChunk('IHDR', ihdr),
+    pngChunk('IDAT', idat),
+    pngChunk('IEND', Buffer.alloc(0)),
+  ]);
+}
+
+async function makeScene(options: { width?: number; textureSize?: number } = {}): Promise<Uint8Array> {
+  const span = options.width ?? 1;
+  const document = new Document();
+  const buffer = document.createBuffer('scene-buffer');
+  const position = document.createAccessor('positions', buffer)
+    .setType(Accessor.Type.VEC3)
+    .setArray(new Float32Array([0, 0, 0, span, 0, 0, 0, 0, 1]));
+  const indices = document.createAccessor('indices', buffer)
+    .setType(Accessor.Type.SCALAR)
+    .setArray(new Uint16Array([0, 1, 2]));
+
+  const primitive = document.createPrimitive()
+    .setAttribute('POSITION', position)
+    .setIndices(indices);
+
+  if (options.textureSize) {
+    const uv = document.createAccessor('uv', buffer)
+      .setType(Accessor.Type.VEC2)
+      .setArray(new Float32Array([0, 0, 1, 0, 0, 1]));
+    primitive.setAttribute('TEXCOORD_0', uv);
+    const texture = document.createTexture('large-texture')
+      .setImage(makePng(options.textureSize, options.textureSize))
+      .setMimeType('image/png');
+    const material = document.createMaterial('textured-material').setBaseColorTexture(texture);
+    primitive.setMaterial(material);
+  }
+
+  const mesh = document.createMesh('surface').addPrimitive(primitive);
+  const node = document.createNode('surface-node').setMesh(mesh);
+  const scene = document.createScene('main-scene').addChild(node);
+  document.getRoot().setDefaultScene(scene);
+  return new NodeIO().writeBinary(document);
+}
+
+async function makePropScene(): Promise<Uint8Array> {
+  const document = await new NodeIO().readBinary(await makeScene());
+  const scene = document.getRoot().getDefaultScene();
+  if (!scene) throw new Error('Test scene is missing its default scene.');
+  scene.addChild(document.createNode('PIVOT_ROOT').setTranslation([0.5, 0, 0.5]));
+  return new NodeIO().writeBinary(document);
+}
+
+async function makeInstancedScene(): Promise<Uint8Array> {
+  const document = new Document();
+  const buffer = document.createBuffer('scene-buffer');
+  const positions = document.createAccessor('positions', buffer)
+    .setType(Accessor.Type.VEC3)
+    .setArray(new Float32Array([0, 0, 0, 0, 0, 4, 4, 0, 4, 4, 0, 0]));
+  const indices = document.createAccessor('indices', buffer)
+    .setType(Accessor.Type.SCALAR)
+    .setArray(new Uint32Array([0, 1, 2, 0, 2, 3]));
+  const primitive = document.createPrimitive().setAttribute('POSITION', positions).setIndices(indices);
+  const mesh = document.createMesh('instanced-floor').addPrimitive(primitive);
+  const translations = document.createAccessor('instance-translations', buffer)
+    .setType(Accessor.Type.VEC3)
+    .setArray(new Float32Array([0, 0, 0, 10, 0, 0]));
+  const instancing = document.createExtension(EXTMeshGPUInstancing).createInstancedMesh()
+    .setAttribute('TRANSLATION', translations);
+  const node = document.createNode('STRUCTURE_instanced').setMesh(mesh)
+    .setExtension(EXTMeshGPUInstancing.EXTENSION_NAME, instancing);
+  document.getRoot().setDefaultScene(document.createScene('main-scene').addChild(node));
+  return new NodeIO().registerExtensions(ALL_EXTENSIONS).writeBinary(document);
+}
+
+async function makeQuantizedPropScene(): Promise<Uint8Array> {
+  const document = new Document();
+  document.createExtension(KHRMeshQuantization).setRequired(true);
+  const buffer = document.createBuffer('scene-buffer');
+  const positions = document.createAccessor('positions', buffer)
+    .setType(Accessor.Type.VEC3)
+    .setArray(new Int16Array([-32767, 0, -32767, 32767, 0, -32767, -32767, 0, 32767]))
+    .setNormalized(true);
+  const indices = document.createAccessor('indices', buffer)
+    .setType(Accessor.Type.SCALAR)
+    .setArray(new Uint16Array([0, 2, 1]));
+  const primitive = document.createPrimitive().setAttribute('POSITION', positions).setIndices(indices);
+  const mesh = document.createMesh('surface').addPrimitive(primitive);
+  const scene = document.createScene('main-scene');
+  const pivot = document.createNode('PIVOT_ROOT');
+  pivot.addChild(document.createNode('surface-node').setMesh(mesh));
+  scene.addChild(pivot);
+  document.getRoot().setDefaultScene(scene);
+  return new NodeIO().registerExtensions(ALL_EXTENSIONS).writeBinary(document);
+}
+
+async function makeZeroScaleScene(): Promise<Uint8Array> {
+  const document = new Document();
+  const buffer = document.createBuffer('scene-buffer');
+  const positions = document.createAccessor('positions', buffer)
+    .setType(Accessor.Type.VEC3)
+    .setArray(new Float32Array([0, 0, 0, 1, 0, 0, 0, 0, 1]));
+  const indices = document.createAccessor('indices', buffer)
+    .setType(Accessor.Type.SCALAR)
+    .setArray(new Uint16Array([0, 2, 1]));
+  const primitive = document.createPrimitive().setAttribute('POSITION', positions).setIndices(indices);
+  const mesh = document.createMesh('surface').addPrimitive(primitive);
+  const scene = document.createScene('main-scene');
+  const pivot = document.createNode('PIVOT_ROOT');
+  pivot.addChild(document.createNode('surface-node').setMesh(mesh).setScale([0, 0, 0]));
+  scene.addChild(pivot);
+  document.getRoot().setDefaultScene(scene);
+  return new NodeIO().writeBinary(document);
+}
+
+async function makeClearcoatTexturedScene(): Promise<Uint8Array> {
+  const document = new Document();
+  const buffer = document.createBuffer('scene-buffer');
+  const positions = document.createAccessor('positions', buffer)
+    .setType(Accessor.Type.VEC3)
+    .setArray(new Float32Array([0, 0, 0, 4, 0, 0, 0, 0, 4]));
+  const indices = document.createAccessor('indices', buffer)
+    .setType(Accessor.Type.SCALAR)
+    .setArray(new Uint16Array([0, 1, 2]));
+  const uv = document.createAccessor('uv', buffer)
+    .setType(Accessor.Type.VEC2)
+    .setArray(new Float32Array([0, 0, 1, 0, 0, 1]));
+  const texture = document.createTexture('clearcoat-map').setImage(makePng(8, 8)).setMimeType('image/png');
+  const clearcoat = document.createExtension(KHRMaterialsClearcoat).createClearcoat().setClearcoatTexture(texture);
+  const material = document.createMaterial('clearcoat-material')
+    .setExtension(KHRMaterialsClearcoat.EXTENSION_NAME, clearcoat);
+  const primitive = document.createPrimitive().setAttribute('POSITION', positions).setAttribute('TEXCOORD_0', uv).setIndices(indices).setMaterial(material);
+  const mesh = document.createMesh('clearcoat-mesh').addPrimitive(primitive);
+  document.getRoot().setDefaultScene(document.createScene('main-scene').addChild(document.createNode('STRUCTURE_clearcoat').setMesh(mesh)));
+  return new NodeIO().registerExtensions(ALL_EXTENSIONS).writeBinary(document);
+}
+
+describe('Walkcheck Stage 1', () => {
+  it('loads the Smogport built-in profile under its requested id', async () => {
+    const { profile } = await loadProfile('smogport-slot-50x50');
+    expect(profile.id).toBe('smogport-slot-50x50');
+    expect(profile.boundsMeters.maxX).toBe(50);
+    expect(profile.budgets.maxVramMB).toBe(48);
+    expect(profile.requiredNodes).toEqual([
+      { prefix: 'SPAWN_', min: 1, mustBeReachable: false },
+      { prefix: 'ZONE_', min: 1, mustBeReachable: true },
+    ]);
+  });
+
+  it('keeps universal profiles free of required node tags', async () => {
+    const indie = await loadProfile('indie-interior');
+    const webgl = await loadProfile('webgl-room');
+
+    expect(indie.profile.requiredNodes).toEqual([]);
+    expect(webgl.profile.requiredNodes).toEqual([]);
+    expect(webgl.profile.boundsMeters).toEqual(indie.profile.boundsMeters);
+  });
+
+  it('loads separate prop and outdoor policies with explicit agent behavior', async () => {
+    const prop = await loadProfile('prop-asset');
+    const street = await loadProfile('smogport-street-slot-50x50');
+
+    expect(prop.profile.assetType).toBe('prop');
+    expect(prop.profile.checks.walkability).toBe(false);
+    expect(prop.profile.agents).toEqual([]);
+    expect(parsePolicyProfile(modernProfileInput(prop.profile)).checks.walkability).toBe(false);
+    expect(street.profile.assetType).toBe('outdoor');
+    expect(street.profile.checks.connectors).toBe(true);
+    expect(street.profile.agents.map((agent) => agent.id)).toEqual(['pedestrian', 'vehicle']);
+    expect(street.profile.agents[1]).toMatchObject({ radius: 1.2, height: 2, maxStepHeight: 0.15, maxSlopeDeg: 18, minPassageWidth: 2.4 });
+  });
+
+  it('rejects L4 node requirements when walkability is disabled', async () => {
+    const prop = await loadProfile('prop-asset');
+    expect(() => parsePolicyProfile({
+      ...modernProfileInput(prop.profile),
+      requiredNodes: [{ prefix: 'ZONE_', min: 1, mustBeReachable: true }],
+    })).toThrow('requiredNodes нельзя задавать при checks.walkability=false');
+  });
+
+  it('runs the real GLB analysis for a prop without inventing L3/L4 metrics', async () => {
+    const report = await analyzeSceneBytes(await makePropScene(), 'chair.glb', await loadProfile('prop-asset'));
+
+    expect(report.verdict).not.toBe('REJECT');
+    expect(report.assetType).toBe('prop');
+    expect(report.checksPerformed).toEqual(['L0', 'L1', 'L2']);
+    expect(report.metrics?.triangles).toBe(1);
+    expect(report.metrics?.walkableAreaPercent).toBeUndefined();
+    expect(report.metrics?.floorHoleCount).toBeUndefined();
+    expect(report.findings.some((finding) => finding.layer === 'L3' || finding.layer === 'L4')).toBe(false);
+  }, 30_000);
+
+  it('keeps the mandatory geometry layer visible when optional thresholds are disabled', async () => {
+    const loaded = await loadProfile('prop-asset');
+    loaded.profile.checks = { performance: false, scale: false, pivot: false, walkability: false, connectors: false };
+    const report = await analyzeSceneBytes(await makePropScene(), 'checks-disabled.glb', loaded);
+
+    expect(report.checksPerformed).toEqual(['L0', 'L2']);
+  }, 30_000);
+
+  it('stops cleanly on empty, null-root, and malformed glTF payloads', async () => {
+    const profile = await loadProfile('prop-asset');
+    const cases: Array<[string, Uint8Array]> = [
+      ['empty.glb', new Uint8Array()],
+      ['null.gltf', Buffer.from('null')],
+      ['malformed.gltf', Buffer.from('{"asset":')],
+    ];
+    for (const [name, payload] of cases) {
+      const report = await analyzeSceneBytes(payload, name, profile);
+      expect(report.stoppedAt).toBe('L0');
+      expect(report.checksPerformed).toEqual(['L0']);
+      expect(report.findings.some((finding) => finding.layer !== 'L0')).toBe(false);
+    }
+  });
+
+  it('rejects malformed required node rules in custom profiles', async () => {
+    const { profile } = await loadProfile();
+
+    expect(() => parsePolicyProfile({
+      ...modernProfileInput(profile),
+      requiredNodes: [{ prefix: 'OBJECTIVE_', min: -1, mustBeReachable: true }],
+    })).toThrow('min должен быть целым неотрицательным числом');
+  });
+
+  it('loads older custom profiles without requiredNodes', async () => {
+    const { profile } = await loadProfile();
+    const legacyProfile: Record<string, unknown> = modernProfileInput(profile);
+    delete legacyProfile.agents;
+    legacyProfile.agent = profile.agent;
+    legacyProfile.voxel = profile.voxel;
+    delete legacyProfile.requiredNodes;
+
+    expect(parsePolicyProfile(legacyProfile).requiredNodes).toEqual([]);
+  });
+
+  it('rejects profile typos, conflicting formats, and settings that would be ignored', async () => {
+    const { profile } = await loadProfile();
+    const modern = modernProfileInput(profile);
+
+    expect(() => parsePolicyProfile({ ...modern, maxTrangles: 10 })).toThrow('неизвестные поля в корне профиля');
+    expect(() => parsePolicyProfile({ ...modern, checks: { ...profile.checks, walkabilty: false } }))
+      .toThrow('неизвестные поля в checks');
+    expect(() => parsePolicyProfile({ ...modern, agents: [{ ...profile.agents[0], maxSlopDeg: 20 }] }))
+      .toThrow('неизвестные поля в agents[0]');
+    expect(() => parsePolicyProfile({ ...modern, agent: profile.agent, voxel: profile.voxel }))
+      .toThrow('либо новый agents[], либо старый agent');
+    expect(() => parsePolicyProfile({
+      ...modern,
+      agents: [{ ...profile.agents[0], type: undefined }],
+    })).toThrow('agents[0].type должен быть');
+    expect(() => parsePolicyProfile({
+      ...modern,
+      agents: [{ ...profile.agents[0], minDoorWidth: 1.1 }],
+    })).toThrow('конфликтующие minPassageWidth и minDoorWidth');
+    expect(() => parsePolicyProfile({ ...modern, requiredNodes: [], checks: { ...profile.checks, walkability: false } }))
+      .toThrow('agents[] нельзя задавать при checks.walkability=false');
+    expect(() => parsePolicyProfile({ ...modern, connectors: { toleranceMeters: 0.1, points: [], routes: [] } }))
+      .toThrow('connectors заданы, но checks.connectors=false');
+    expect(() => parsePolicyProfile({
+      ...modern,
+      agents: [{ ...profile.agents[0], navmesh: { ...profile.agents[0].navmesh, maxVerticesPerPoly: 7 } }],
+    })).toThrow('maxVerticesPerPoly должен быть целым числом от 3 до 6');
+    expect(() => parsePolicyProfile({
+      ...modern,
+      walkabilityConfig: { ...profile.walkabilityConfig, geometry: { ...profile.walkabilityConfig.geometry, minimumTrangles: 10 } },
+    })).toThrow('неизвестные поля в walkabilityConfig.geometry');
+    expect(() => parsePolicyProfile({
+      ...modern,
+      requiredNodes: [],
+      checks: { ...profile.checks, walkability: false },
+      agents: [],
+      walkabilityConfig: { minimumHoleAreaM2: 0.2 },
+    })).toThrow('walkabilityConfig задан, но checks.walkability=false');
+    expect(() => parsePolicyProfile({
+      ...modern,
+      connectors: {
+        toleranceMeters: 0.1,
+        directionToleranceDeg: 5,
+        points: [{ id: 'a', nodeName: 'A', position: [0, 0, 0] }, { id: 'b', nodeName: 'B', position: [1, 0, 0] }],
+        routes: [{ from: 'a', to: 'b' }],
+      },
+      checks: { ...profile.checks, connectors: true },
+    })).toThrow('directionToleranceDeg задан, но ни у одной точки нет forward');
+  });
+
+  it('parses extended walkability, navmesh build and connector direction parameters', async () => {
+    const { profile } = await loadProfile('smogport-street-slot-50x50');
+    const modern = modernProfileInput(profile);
+    const source = {
+      ...modern,
+      walkabilityConfig: {
+        geometry: {
+          includeNodePrefixes: ['COLLISION_'],
+          excludeNodePrefixes: ['DECOR_', 'FOLIAGE_'],
+          minimumDimensionMeters: 0,
+          minimumApproxVolumeM3: 0,
+          minimumTriangles: 0,
+        },
+        minimumHoleAreaM2: 0.04,
+        surfaceSampleStepMeters: 0.05,
+      },
+      agents: profile.agents.map((agent, index) => index === 1 ? {
+        ...agent,
+        navmesh: { ...agent.navmesh, minRegionArea: 2, mergeRegionArea: 4, maxVerticesPerPoly: 4 },
+      } : agent),
+      connectors: {
+        ...profile.connectors,
+        directionToleranceDeg: 3,
+        points: profile.connectors!.points.map((point) => ({ ...point, forward: [0, 0, 1] })),
+      },
+    };
+    const parsed = parsePolicyProfile(source);
+
+    expect(parsed.walkabilityConfig.geometry.includeNodePrefixes).toEqual(['COLLISION_']);
+    expect(parsed.walkabilityConfig.minimumHoleAreaM2).toBe(0.04);
+    expect(parsed.walkabilityConfig.surfaceSampleStepMeters).toBe(0.05);
+    expect(parsed.agents[1].navmesh).toMatchObject({ minRegionArea: 2, mergeRegionArea: 4, maxVerticesPerPoly: 4 });
+    expect(parsed.connectors?.directionToleranceDeg).toBe(3);
+    expect(parsed.connectors?.points[0].forward).toEqual([0, 0, 1]);
+  });
+
+  it('reports a synthetic GLB that exceeds the scene bounds', async () => {
+    const profile = await loadProfile('smogport-slot-50x50');
+    const scene = await makeScene({ width: 60 });
+    const report = await analyzeSceneBytes(scene, 'oversized.glb', profile);
+
+    expect(report.verdict).toBe('REJECT');
+    expect(report.metrics?.boundsMeters.size[0]).toBe(60);
+    expect(report.findings.some((finding) => finding.ruleId === 'L2_BOUNDS_X')).toBe(true);
+  });
+
+  it('reports a synthetic GLB that exceeds the texture and VRAM budgets', async () => {
+    const profile = await loadProfile('smogport-slot-50x50');
+    const scene = await makeScene({ textureSize: 4096 });
+    const report = await analyzeSceneBytes(scene, 'high-vram.glb', profile);
+
+    expect(report.verdict).toBe('REJECT');
+    expect(report.metrics?.maxTextureSize).toBe(4096);
+    expect(report.findings.some((finding) => finding.ruleId === 'L1_TEXTURE_SIZE')).toBe(true);
+    expect(report.findings.some((finding) => finding.ruleId === 'L1_VRAM_BUDGET')).toBe(true);
+    expect(report.metrics?.textureBreakdown?.[0]).toMatchObject({ width: 4096, height: 4096 });
+    expect(report.findings.find((finding) => finding.ruleId === 'L1_VRAM_BUDGET')?.hint).toContain('rough 4:1 planning estimate, not measured');
+  });
+
+  it('counts every GPU instance in triangle count, world bounds and navmesh', async () => {
+    const profile = await loadProfile('smogport-slot-50x50');
+    const report = await analyzeSceneBytes(await makeInstancedScene(), 'instanced.glb', profile);
+
+    expect(report.metrics?.triangles).toBe(4);
+    expect(report.metrics?.drawCalls).toBe(1);
+    expect(report.metrics?.boundsMeters.size[0]).toBe(14);
+    expect(report.metrics?.navmeshPolygons).toBeGreaterThan(0);
+    expect(report.findings.some((finding) => finding.ruleId === 'GLTF_UNSUPPORTED_EXTENSION' && finding.severity === 'WARN')).toBe(true);
+    expect(report.findings.some((finding) => finding.ruleId === 'GLTF_UNUSED_OBJECT')).toBe(false);
+  }, 30_000);
+
+  it('counts textures referenced by registered material extensions', async () => {
+    const profile = await loadProfile('smogport-slot-50x50');
+    const report = await analyzeSceneBytes(await makeClearcoatTexturedScene(), 'clearcoat.glb', profile);
+
+    expect(report.metrics?.uniqueTextures).toBe(1);
+    expect(report.metrics?.maxTextureSize).toBe(8);
+  }, 30_000);
+
+  it('decodes normalized KHR_mesh_quantization positions before measuring bounds', async () => {
+    const report = await analyzeSceneBytes(await makeQuantizedPropScene(), 'quantized.glb', await loadProfile('prop-asset'));
+
+    expect(report.verdict).not.toBe('REJECT');
+    expect(report.metrics?.boundsMeters.size).toEqual([2, 0, 2]);
+    expect(report.findings.some((finding) => finding.ruleId.startsWith('L2_BOUNDS_'))).toBe(false);
+  }, 30_000);
+
+  it('rejects a non-zero triangle with zero scene extent', async () => {
+    const report = await analyzeSceneBytes(await makeZeroScaleScene(), 'zero-scale.glb', await loadProfile('prop-asset'));
+
+    expect(report.verdict).toBe('REJECT');
+    expect(report.findings.some((finding) => finding.ruleId === 'L2_DEGENERATE_GEOMETRY' && finding.severity === 'ERROR')).toBe(true);
+  }, 30_000);
+});

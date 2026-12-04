@@ -1,0 +1,89 @@
+{
+  "id": "smogport-street-slot-50x50",
+  "name": "Smogport street slot 50 × 50 m (template)",
+  "assetType": "outdoor",
+  "checks": { "performance": true, "scale": true, "pivot": true, "walkability": true, "connectors": true },
+  "requiredNodes": [
+    { "prefix": "SPAWN_", "min": 1, "mustBeReachable": false },
+    { "prefix": "ZONE_", "min": 1, "mustBeReachable": true }
+  ],
+  "walkabilityConfig": {
+    "geometry": {
+      "includeNodePrefixes": ["COLLISION_"],
+      "excludeNodePrefixes": ["DECOR_", "FOLIAGE_"],
+      "minimumDimensionMeters": 0.3,
+      "minimumApproxVolumeM3": 0.003,
+      "minimumTriangles": 500
+    },
+    "minimumHoleAreaM2": 0.1
+  },
+  "boundsMeters": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "minLargestDimensionMeters": 0.5,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25
+  },
+  "budgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048
+  },
+  "agents": [
+    {
+      "id": "pedestrian",
+      "name": "Пешеход",
+      "type": "pedestrian",
+      "radius": 0.35,
+      "height": 1.8,
+      "maxStepHeight": 0.35,
+      "maxSlopeDeg": 45,
+      "minPassageWidth": 0.9,
+      "voxel": { "cellSize": 0.12, "cellHeight": 0.1 },
+      "navmesh": {
+        "minRegionArea": 4,
+        "mergeRegionArea": 8,
+        "maxSimplificationError": 1.1,
+        "maxEdgeLength": 16,
+        "maxVerticesPerPoly": 6,
+        "detailSampleDistance": 0.48,
+        "detailSampleMaxError": 0.1
+      }
+    },
+    {
+      "id": "vehicle",
+      "name": "Машина (круговая проекция)",
+      "type": "vehicle",
+      "radius": 1.2,
+      "height": 2.0,
+      "maxStepHeight": 0.15,
+      "maxSlopeDeg": 18,
+      "minPassageWidth": 2.4,
+      "voxel": { "cellSize": 0.2, "cellHeight": 0.05 },
+      "navmesh": {
+        "minRegionArea": 4,
+        "mergeRegionArea": 8,
+        "maxSimplificationError": 1.1,
+        "maxEdgeLength": 16,
+        "maxVerticesPerPoly": 6,
+        "detailSampleDistance": 0.8,
+        "detailSampleMaxError": 0.05
+      }
+    }
+  ],
+  "connectors": {
+    "toleranceMeters": 0.05,
+    "points": [
+      { "id": "west", "nodeName": "CONNECTOR_WEST", "position": [-25, 0, 0] },
+      { "id": "east", "nodeName": "CONNECTOR_EAST", "position": [25, 0, 0] },
+      { "id": "south", "nodeName": "CONNECTOR_SOUTH", "position": [0, 0, -25] },
+      { "id": "north", "nodeName": "CONNECTOR_NORTH", "position": [0, 0, 25] }
+    ],
+    "routes": [
+      { "from": "west", "to": "east", "agentIds": ["pedestrian", "vehicle"], "bidirectional": true },
+      { "from": "south", "to": "north", "agentIds": ["pedestrian", "vehicle"], "bidirectional": true }
+    ]
+  }
+}

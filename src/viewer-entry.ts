@@ -1,0 +1,1198 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import type { AnalysisReport, Finding } from './types.js';
+import { findingCopy } from './report-copy.js';
+import type { EmbeddedScenePackage } from './report-package.js';
+import { UI_COPY, UI_LANGUAGES, type UiCopyKey, type UiLanguage } from './ui-locales.js';
+import { prepareSceneDataForLoader, type SceneDetail } from './scene-detail.js';
+
+interface ViewerGlobals {
+  walkcheckReport: AnalysisReport;
+  walkcheckScene: string | null;
+  walkcheckEmbeddedScene?: EmbeddedScenePackage | null;
+}
+
+const globals = window as unknown as ViewerGlobals;
+const report = globals.walkcheckReport;
+// Reports written before multi-agent navigation did not contain agentResults.
+// Normalize once so every viewer path can safely consume both report shapes.
+const agentResults = report.agentResults ?? [];
+const embeddedScene = globals.walkcheckScene;
+const embeddedScenePackage = globals.walkcheckEmbeddedScene ?? null;
+const findingsList = document.querySelector<HTMLDivElement>('#findings')!;
+const details = document.querySelector<HTMLDivElement>('#details')!;
+const statusLine = document.querySelector<HTMLDivElement>('#load-status')!;
+const sourceNote = document.querySelector<HTMLSpanElement>('#source-note')!;
+const fileInput = document.querySelector<HTMLInputElement>('#scene-files')!;
+const canvasHost = document.querySelector<HTMLDivElement>('#canvas-host')!;
+const agentSelector = document.querySelector<HTMLSelectElement>('#agent-select');
+const languageSelector = document.querySelector<HTMLSelectElement>('#language-select')!;
+const detailSelector = document.querySelector<HTMLSelectElement>('#scene-detail')!;
+const progressElement = document.querySelector<HTMLProgressElement>('#scene-progress')!;
+const copySignatureButton = document.querySelector<HTMLButtonElement>('#copy-signature');
+let language: UiLanguage = 'en';
+let statusKey = 'noEmbedded';
+let statusValues: Record<string, string | number> = {};
+let selectedFindingIndex: number | null = null;
+let sceneSource: ArrayBuffer | string | null = null;
+let sceneFileMap: Map<string, string> | undefined;
+let sceneObjectUrls: string[] = [];
+let parseGeneration = 0;
+
+function tr(key: UiCopyKey, values: Record<string, string | number> = {}): string {
+  return (UI_COPY[language][key] ?? UI_COPY.en[key] ?? key).replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? ''));
+}
+
+function setStatus(key: UiCopyKey, values: Record<string, string | number> = {}): void {
+  statusKey = key;
+  statusValues = values;
+  statusLine.classList.remove('integrity-warning');
+  statusLine.textContent = tr(key, values);
+  refreshSceneLoadIndicators();
+}
+
+function formatSceneFileSize(bytes: number): string {
+  return bytes < 1024 * 1024 ? `${Math.max(1, Math.ceil(bytes / 1024))} KiB` : `${(bytes / (1024 * 1024)).toFixed(1)} MiB`;
+}
+
+function refreshSceneLoadIndicators(): void {
+  sourceNote.textContent = loadedSceneInfo
+    ? tr('loadedLocally', { nodes: loadedSceneInfo.nodes })
+    : statusKey === 'downloadingScene' || statusKey === 'downloadingUnknown' || statusKey === 'preparingScene' || statusKey === 'loadingAssets'
+      ? `${tr('sceneLoading')} · ${sceneFileName}`
+      : tr('notEmbeddedScene');
+  sourceNote.title = loadedSceneInfo
+    ? tr('sceneFileInfo', { name: loadedSceneInfo.name, size: loadedSceneInfo.size })
+    : sceneFileBytes > 0 ? `${sceneFileName} · ${formatSceneFileSize(sceneFileBytes)}` : '';
+
+  if (!sceneIntegrityDisplay || (statusKey !== 'sceneReady' && statusKey !== 'sceneResourcesFailed')) return;
+  statusLine.classList.toggle('integrity-warning', sceneIntegrityDisplay.incomplete);
+  const fileInfo = loadedSceneInfo ? ` · ${tr('sceneFileInfo', { name: loadedSceneInfo.name, size: loadedSceneInfo.size })}` : '';
+  statusLine.textContent = `${tr(statusKey as UiCopyKey, statusValues)}${fileInfo} · ${tr('sceneParts', sceneIntegrityDisplay.values)}`;
+  if (sceneIntegrityDisplay.sceneVariants > 1) statusLine.textContent += ` · ${tr('sceneVariants', { count: sceneIntegrityDisplay.sceneVariants })}`;
+  if (sceneIntegrityDisplay.incomplete) statusLine.textContent += ` · ${tr('sceneIncomplete')}`;
+}
+
+function setProgress(value: number | null, visible: boolean): void {
+  progressElement.hidden = !visible;
+  if (!visible) {
+    progressElement.removeAttribute('value');
+    return;
+  }
+  if (value === null || !Number.isFinite(value)) progressElement.removeAttribute('value');
+  else progressElement.value = Math.max(0, Math.min(100, value));
+}
+
+function sceneDetailLabel(): string {
+  const key: UiCopyKey = detailSelector.value === 'full' ? 'detailFullMaterials' : detailSelector.value === 'baseColor' ? 'detailBaseColor' : 'detailGeometry';
+  return tr(key);
+}
+
+function agentTypeName(type: string): string {
+  return type === 'pedestrian' ? tr('typePedestrian') : type === 'vehicle' ? tr('typeVehicle') : tr('typeCustom');
+}
+
+function agentLabel(agent: (typeof agentResults)[number]): string {
+  const canonicalName = agent.type === 'pedestrian' ? 'Pedestrian' : agent.type === 'vehicle' ? 'Vehicle' : '';
+  return agent.name === canonicalName ? agentTypeName(agent.type) : `${agent.name} (${agentTypeName(agent.type)})`;
+}
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setClearColor(0x10151b, 1);
+canvasHost.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x10151b);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.01, 10000);
+camera.up.set(0, 1, 0);
+camera.position.set(8, 7, 10);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.target.set(0, 0, 0);
+let pointerInteracting = false;
+renderer.domElement.addEventListener('pointerdown', () => { pointerInteracting = true; invalidate(); });
+renderer.domElement.addEventListener('pointermove', () => { if (pointerInteracting) invalidate(); });
+renderer.domElement.addEventListener('wheel', invalidate, { passive: true });
+window.addEventListener('pointerup', () => { pointerInteracting = false; });
+
+scene.add(new THREE.HemisphereLight(0xddeeff, 0x242a32, 2.1));
+const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
+keyLight.position.set(6, 10, 5);
+scene.add(keyLight);
+scene.add(new THREE.GridHelper(100, 100, 0x46515d, 0x2c343e));
+
+const sceneGroup = new THREE.Group();
+scene.add(sceneGroup);
+const markerGroup = new THREE.Group();
+scene.add(markerGroup);
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+const markerMeshes: THREE.Mesh[] = [];
+let currentModel: THREE.Object3D | null = null;
+let xray: THREE.Mesh | null = null;
+const agentOverlays = new Map<string, THREE.Mesh>();
+let slotBox: THREE.Box3Helper | null = null;
+let slotBounds: THREE.Box3 | null = null;
+let currentFocus: { fromPosition: THREE.Vector3; fromTarget: THREE.Vector3; toPosition: THREE.Vector3; toTarget: THREE.Vector3; start: number } | null = null;
+let recordingStartedAt = 0;
+let recordingStartPosition: THREE.Vector3 | null = null;
+let renderFrame: number | null = null;
+let renderRequested = true;
+let activeLoadingManager: THREE.LoadingManager | null = null;
+let activeReader: ReadableStreamDefaultReader<Uint8Array> | null = null;
+let activeFetchController: AbortController | null = null;
+let sceneIntegrityDisplay: { values: Record<string, number>; sceneVariants: number; incomplete: boolean } | null = null;
+let sceneFileName = report.source;
+let sceneFileBytes = 0;
+let loadedSceneInfo: { name: string; size: string; nodes: number } | null = null;
+let temporaryInfoMarker: THREE.Mesh | null = null;
+let temporaryInfoMarkerTimeout: number | null = null;
+
+function invalidate(): void {
+  renderRequested = true;
+  if (renderFrame === null) renderFrame = requestAnimationFrame(animate);
+}
+controls.addEventListener('change', invalidate);
+
+const verdictClass = report.verdict.toLowerCase();
+document.querySelector<HTMLElement>('#verdict')!.textContent = report.verdict;
+document.querySelector<HTMLElement>('#verdict')!.className = `verdict ${verdictClass}`;
+document.querySelector<HTMLElement>('#profile')!.textContent = `${report.profileName} · ${report.profile}`;
+document.querySelector<HTMLElement>('#source-name')!.textContent = report.source;
+document.querySelector<HTMLElement>('#signature')!.textContent = report.sourceSha256
+  ? `${report.sourceSha256.slice(0, 8)}…${report.sourceSha256.slice(-7)}`
+  : 'Not available';
+document.querySelector<HTMLElement>('#signature')!.title = report.sourceSha256 ?? 'Not available';
+
+function format(value: number | undefined, digits = 1): string {
+  return typeof value === 'number' && Number.isFinite(value) ? value.toFixed(digits) : '—';
+}
+
+copySignatureButton?.addEventListener('click', async () => {
+  if (!report.sourceSha256 || !copySignatureButton) return;
+  const button = copySignatureButton;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(report.sourceSha256);
+    } else {
+      const field = document.createElement('textarea');
+      field.value = report.sourceSha256;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.append(field);
+      field.select();
+      const copied = document.execCommand('copy');
+      field.remove();
+      if (!copied) throw new Error('Clipboard access is unavailable.');
+    }
+    button.classList.add('copied');
+    button.setAttribute('aria-label', tr('hashCopied'));
+    button.title = tr('hashCopied');
+  } catch {
+    button.setAttribute('aria-label', tr('hashCopyFailed'));
+    button.title = tr('hashCopyFailed');
+  }
+  window.setTimeout(() => {
+    button.classList.remove('copied');
+    button.setAttribute('aria-label', tr('copyHash'));
+    button.title = tr('copyHash');
+  }, 1800);
+});
+
+function updateTelemetry(): void {
+  const metrics = report.metrics;
+  const activeAgentMetrics = agentResults.find((agent) => agent.id === agentSelector?.value)?.metrics ?? metrics;
+  const budgets = report.profileBudgets;
+  const navigationTelemetry = report.checksPerformed.includes('L3') ? [
+    `<span><b>${tr('navInput')}</b> ${activeAgentMetrics?.navInputTriangles ?? '—'} ${tr('trianglesUnit')} · ${activeAgentMetrics?.culledSmallGeometryInstances ?? '—'} ${tr('smallFiltered')}</span>`,
+    `<span><b>${tr('floorSampling')}</b> ${format(activeAgentMetrics?.surfaceSampleStepMeters, 2)} m · ${activeAgentMetrics?.surfaceSampleCells?.toLocaleString() ?? '—'} ${tr('cells')}</span>`,
+  ] : [];
+  document.querySelector<HTMLElement>('#telemetry')!.innerHTML = [
+    `<span><b>${tr('triangles')}</b> ${metrics?.triangles ?? '—'} / ${budgets.maxTriangles}</span>`,
+    `<span><b>${tr('vram')}</b> ${format(metrics?.estimatedVramMB)} / ${budgets.maxVramMB} MB</span>`,
+    `<span><b>${tr('drawCalls')}</b> ${metrics?.drawCalls ?? '—'} / ${budgets.maxDrawCalls}</span>`,
+    `<span><b>${tr('connected')}</b> ${format(activeAgentMetrics?.walkableAreaPercent)}%</span>`,
+    ...(report.checksPerformed.includes('L3') ? [`<span><b>${tr('areaBreakdown')}</b> ${format(activeAgentMetrics?.navmeshAreaM2, 2)} / ${format(activeAgentMetrics?.rawHorizontalAreaM2, 2)} m²</span>`] : []),
+    `<span><b>${tr('verdict')}</b> ${report.verdict}</span>`,
+    ...navigationTelemetry,
+  ].join('');
+}
+
+function selectAgentOverlay(agentId: string): void {
+  for (const [id, mesh] of agentOverlays) mesh.visible = id === agentId;
+  xray = agentOverlays.get(agentId) ?? null;
+  const toggle = document.querySelector<HTMLButtonElement>('#toggle-xray')!;
+  toggle.disabled = !xray;
+  toggle.classList.toggle('active', Boolean(xray?.visible));
+  toggle.textContent = !xray ? tr('xrayUnavailable') : xray.visible ? tr('xrayOn') : tr('xrayOff');
+  const agent = agentResults.find((item) => item.id === agentId);
+  if (agent) {
+    const walkable = document.querySelector<HTMLElement>('#metric-walkable');
+    const holes = document.querySelector<HTMLElement>('#metric-holes');
+    const polygons = document.querySelector<HTMLElement>('#metric-polygons');
+    if (walkable) walkable.textContent = `${agent.metrics.walkableAreaPercent?.toFixed(1) ?? '—'}%`;
+    if (holes) holes.textContent = String(agent.metrics.floorHoleCount ?? '—');
+    if (polygons) polygons.textContent = agent.metrics.navmeshPolygons?.toLocaleString() ?? '—';
+  }
+  updateTelemetry();
+  invalidate();
+}
+
+function markerPosition(finding: Finding): THREE.Vector3 {
+  if (finding.position) return new THREE.Vector3(...finding.position);
+  const bounds = report.metrics?.boundsMeters;
+  if (bounds) return new THREE.Vector3(
+    (bounds.min[0] + bounds.max[0]) / 2,
+    (bounds.min[1] + bounds.max[1]) / 2,
+    (bounds.min[2] + bounds.max[2]) / 2,
+  );
+  return new THREE.Vector3();
+}
+
+function renderFindingDetails(index: number): void {
+  const finding = report.findings[index];
+  if (!finding) return;
+  const copy = findingCopy(finding, language);
+  details.innerHTML = '';
+  const title = document.createElement('h3');
+  title.textContent = finding.ruleId;
+  const message = document.createElement('p');
+  message.textContent = copy.message;
+  const hint = document.createElement('p');
+  hint.className = 'hint';
+  hint.textContent = copy.hint;
+  const measured = document.createElement('div');
+  measured.className = 'measurement';
+  measured.textContent = `${tr('measured')}: ${finding.measured} · ${tr('limit')}: ${typeof finding.limit === 'string' && /[\u0400-\u04ff]/.test(finding.limit) ? copy.limit ?? 'See profile settings' : finding.limit}`;
+  details.append(title, message, hint, measured);
+}
+
+function removeTemporaryInfoMarker(): void {
+  if (temporaryInfoMarkerTimeout !== null) window.clearTimeout(temporaryInfoMarkerTimeout);
+  temporaryInfoMarkerTimeout = null;
+  if (!temporaryInfoMarker) return;
+  markerGroup.remove(temporaryInfoMarker);
+  const markerIndex = markerMeshes.indexOf(temporaryInfoMarker);
+  if (markerIndex >= 0) markerMeshes.splice(markerIndex, 1);
+  temporaryInfoMarker.geometry.dispose();
+  const material = temporaryInfoMarker.material;
+  if (Array.isArray(material)) material.forEach((item) => item.dispose());
+  else material.dispose();
+  temporaryInfoMarker = null;
+  invalidate();
+}
+
+function createFindingMarker(finding: Finding, index: number): THREE.Mesh {
+  const color = finding.severity === 'ERROR' ? 0xff465d : finding.severity === 'WARN' ? 0xffc247 : 0x56c7ff;
+  const marker = new THREE.Mesh(
+    new THREE.SphereGeometry(Math.max(sceneScale() * 0.018, 0.06), 18, 14),
+    new THREE.MeshBasicMaterial({ color, depthTest: false }),
+  );
+  marker.position.copy(markerPosition(finding));
+  marker.renderOrder = 20;
+  marker.userData.findingIndex = index;
+  return marker;
+}
+
+function showTemporaryInfoMarker(index: number): void {
+  removeTemporaryInfoMarker();
+  const finding = report.findings[index];
+  if (!finding || finding.severity !== 'INFO') return;
+  temporaryInfoMarker = createFindingMarker(finding, index);
+  markerGroup.add(temporaryInfoMarker);
+  markerMeshes.push(temporaryInfoMarker);
+  temporaryInfoMarkerTimeout = window.setTimeout(removeTemporaryInfoMarker, 3200);
+  invalidate();
+}
+
+function selectFinding(index: number): void {
+  const finding = report.findings[index];
+  if (!finding) return;
+  selectedFindingIndex = index;
+  document.querySelectorAll<HTMLElement>('.finding-row').forEach((row) => row.classList.remove('selected'));
+  document.querySelector<HTMLElement>(`[data-finding="${index}"]`)?.classList.add('selected');
+  renderFindingDetails(index);
+  if (finding.severity === 'INFO') showTemporaryInfoMarker(index);
+  else removeTemporaryInfoMarker();
+  const position = markerPosition(finding);
+  focusOn(position);
+}
+
+function renderFindingRows(): void {
+  findingsList.innerHTML = '';
+  if (report.findings.length === 0) {
+    const row = document.createElement('div');
+    row.className = 'empty-findings';
+    row.textContent = tr('noFindings');
+    findingsList.appendChild(row);
+    return;
+  }
+  report.findings.forEach((finding, index) => {
+    const copy = findingCopy(finding, language);
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = `finding-row ${finding.severity.toLowerCase()}`;
+    row.dataset.finding = String(index);
+    const title = document.createElement('strong');
+    title.textContent = finding.ruleId;
+    const text = document.createElement('span');
+    text.textContent = copy.message;
+    const layer = document.createElement('small');
+    const agent = finding.agentId ? agentResults.find((item) => item.id === finding.agentId) : undefined;
+    const agentName = finding.agentId
+      ? agent ? agentLabel(agent) : finding.agentId
+      : null;
+    const severity = finding.severity === 'ERROR' ? tr('severityError') : finding.severity === 'WARN' ? tr('severityWarn') : tr('severityInfo');
+    layer.textContent = `${finding.layer} · ${severity}${agentName ? ` · ${agentName}` : ''}`;
+    row.append(title, text, layer);
+    row.addEventListener('click', () => selectFinding(index));
+    if (selectedFindingIndex === index) row.classList.add('selected');
+    findingsList.appendChild(row);
+  });
+}
+
+function buildMarkers(): void {
+  report.findings.forEach((finding, index) => {
+    if (finding.severity === 'INFO') return;
+    const marker = createFindingMarker(finding, index);
+    markerGroup.add(marker);
+    markerMeshes.push(marker);
+  });
+}
+
+function applyLanguage(nextLanguage: UiLanguage): void {
+  language = nextLanguage;
+  document.documentElement.lang = language;
+  document.querySelectorAll<HTMLElement>('[data-copy]').forEach((element) => {
+    const key = element.dataset.copy as UiCopyKey | undefined;
+    if (key) element.textContent = tr(key);
+  });
+  languageSelector.setAttribute('aria-label', tr('language'));
+  detailSelector.setAttribute('aria-label', tr('renderDetail'));
+  document.querySelector<HTMLButtonElement>('#toggle-xray')!.textContent = !xray
+    ? tr('xrayUnavailable')
+    : xray.visible ? tr('xrayOn') : tr('xrayOff');
+  if (agentSelector) {
+    agentSelector.setAttribute('aria-label', tr('agent'));
+    for (const option of Array.from(agentSelector.options)) {
+      const agent = agentResults.find((item) => item.id === option.value);
+      if (agent) option.textContent = agentLabel(agent);
+    }
+  }
+  for (const option of Array.from(detailSelector.options)) {
+    const key = option.dataset.copy as UiCopyKey | undefined;
+    if (key) option.textContent = tr(key);
+  }
+  renderFindingRows();
+  if (selectedFindingIndex !== null) renderFindingDetails(selectedFindingIndex);
+  updateTelemetry();
+  if (statusKey === 'preparingScene' || statusKey === 'loadingAssets' || statusKey === 'sceneReady' || statusKey === 'sceneResourcesFailed') {
+    statusValues = { ...statusValues, stage: sceneDetailLabel() };
+  }
+  setStatus(statusKey as UiCopyKey, statusValues);
+  copySignatureButton?.setAttribute('aria-label', tr('copyHash'));
+  if (copySignatureButton) copySignatureButton.title = tr('copyHash');
+  refreshSceneLoadIndicators();
+}
+
+function sceneScale(): number {
+  const size = report.metrics?.boundsMeters.size;
+  return size ? Math.max(size[0], size[1], size[2], 1) : 1;
+}
+
+function fitCamera(object?: THREE.Object3D): void {
+  let box = object ? new THREE.Box3().setFromObject(object) : new THREE.Box3();
+  if (!object && currentModel) box = new THREE.Box3().setFromObject(currentModel);
+  // Default framing uses the analyzed scene bounds, never the slot bounds.
+  if (box.isEmpty() && report.metrics) {
+    box = new THREE.Box3(new THREE.Vector3(...report.metrics.boundsMeters.min), new THREE.Vector3(...report.metrics.boundsMeters.max));
+  }
+  fitCameraBounds(box);
+}
+
+function fitCameraBounds(input: THREE.Box3, distanceScale = 0.88): void {
+  const box = input.clone();
+  if (box.isEmpty()) box.setFromCenterAndSize(new THREE.Vector3(), new THREE.Vector3(4, 3, 4));
+  const center = box.getCenter(new THREE.Vector3());
+  const sphere = box.getBoundingSphere(new THREE.Sphere());
+  const aspect = Math.max(camera.aspect || canvasHost.clientWidth / Math.max(canvasHost.clientHeight, 1), 0.1);
+  const verticalHalfFov = THREE.MathUtils.degToRad(camera.fov / 2);
+  const horizontalHalfFov = Math.atan(Math.tan(verticalHalfFov) * aspect);
+  const limitingHalfFov = Math.min(verticalHalfFov, horizontalHalfFov);
+  const distance = Math.max(sphere.radius / Math.sin(limitingHalfFov) * distanceScale, 3);
+  controls.target.copy(center);
+  camera.position.copy(center).add(new THREE.Vector3(0.75, 0.56, 1).normalize().multiplyScalar(distance));
+  camera.near = Math.max((distance - sphere.radius * 1.5) / 100, 0.005);
+  camera.far = distance + sphere.radius * 4 + 10;
+  camera.updateProjectionMatrix();
+  controls.update();
+  invalidate();
+}
+
+function buildOverlays(): void {
+  const overlayEntries = agentResults.length > 0
+    ? agentResults.map((agent) => ({ id: agent.id, type: agent.type, mesh: agent.walkableMesh }))
+    : report.walkableMesh ? [{ id: 'default', type: 'pedestrian' as const, mesh: report.walkableMesh }] : [];
+  for (const agent of overlayEntries) {
+    if (agent.mesh.positions.length < 9) continue;
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(agent.mesh.positions, 3));
+    geometry.setIndex(agent.mesh.indices);
+    geometry.computeVertexNormals();
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
+      color: agent.type === 'vehicle' ? 0x55c7ff : 0x31f5a3,
+      transparent: true,
+      opacity: 0.32,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      depthTest: false,
+    }));
+    mesh.renderOrder = 10;
+    mesh.visible = agentOverlays.size === 0;
+    scene.add(mesh);
+    agentOverlays.set(agent.id, mesh);
+  }
+  const firstRenderedId = agentOverlays.keys().next().value as string | undefined;
+  if (firstRenderedId) {
+    if (agentSelector) agentSelector.value = firstRenderedId;
+    selectAgentOverlay(firstRenderedId);
+  } else {
+    const toggle = document.querySelector<HTMLButtonElement>('#toggle-xray')!;
+    toggle.disabled = true;
+    toggle.classList.remove('active');
+    toggle.textContent = tr('xrayUnavailable');
+  }
+
+  const bounds = report.metrics?.boundsMeters;
+  if (bounds && report.assetType !== 'prop') {
+    const centerX = (bounds.min[0] + bounds.max[0]) / 2;
+    const centerZ = (bounds.min[2] + bounds.max[2]) / 2;
+    const halfX = report.profileBounds.maxX / 2;
+    const halfZ = report.profileBounds.maxZ / 2;
+    const hasSpaceFinding = report.findings.some((finding) => finding.ruleId.startsWith('L2_BOUNDS_')
+      || finding.ruleId === 'L2_PIVOT_OFFSET'
+      || finding.ruleId === 'L2_GROUND_ALIGNMENT'
+      || finding.ruleId.startsWith('L2_PIVOT_NODE_')
+      || finding.ruleId.startsWith('L2_CONNECTOR_'));
+    const fits = !hasSpaceFinding && bounds.size[0] <= report.profileBounds.maxX && bounds.size[1] <= report.profileBounds.maxY && bounds.size[2] <= report.profileBounds.maxZ;
+    const box = new THREE.Box3(
+      new THREE.Vector3(centerX - halfX, 0, centerZ - halfZ),
+      new THREE.Vector3(centerX + halfX, report.profileBounds.maxY, centerZ + halfZ),
+    );
+    slotBounds = box;
+    slotBox = new THREE.Box3Helper(box, fits ? 0x37d996 : 0xff465d);
+    scene.add(slotBox);
+  }
+}
+
+function focusOn(position: THREE.Vector3): void {
+  const currentOffset = camera.position.clone().sub(controls.target);
+  if (currentOffset.length() < sceneScale() * 0.12) currentOffset.set(1, 0.8, 1);
+  const distance = Math.max(currentOffset.length(), sceneScale() * 0.22, 1.5);
+  currentOffset.setLength(distance);
+  currentFocus = {
+    fromPosition: camera.position.clone(),
+    fromTarget: controls.target.clone(),
+    toPosition: position.clone().add(currentOffset),
+    toTarget: position.clone(),
+    start: performance.now(),
+  };
+  invalidate();
+}
+
+function disposeModel(model: THREE.Object3D): void {
+  const textures = new Set<THREE.Texture>();
+  model.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    if (mesh.geometry) mesh.geometry.dispose();
+    const materials = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : [];
+    for (const material of materials) {
+      for (const value of Object.values(material)) if (value instanceof THREE.Texture) textures.add(value);
+      material.dispose();
+    }
+  });
+  textures.forEach((texture) => texture.dispose());
+}
+
+function sceneIntegrity(gltf: GLTF): {
+  loadedNodes: number; expectedNodes: number; loadedParts: number; expectedParts: number; sceneVariants: number;
+} {
+  const json = gltf.parser.json as { nodes?: Array<{ children?: number[]; mesh?: number }>; meshes?: Array<{ primitives?: unknown[] }>; scenes?: Array<{ nodes?: number[] }>; scene?: number };
+  const nodes = Array.isArray(json.nodes) ? json.nodes : [];
+  const scenes = Array.isArray(json.scenes) ? json.scenes : [];
+  const activeScene = scenes[Number.isInteger(json.scene) ? json.scene! : 0];
+  const reachable = new Set<number>();
+  const pending = [...(activeScene?.nodes ?? [])];
+  let expectedParts = 0;
+  while (pending.length) {
+    const index = pending.pop()!;
+    if (!Number.isInteger(index) || index < 0 || index >= nodes.length || reachable.has(index)) continue;
+    reachable.add(index);
+    const node = nodes[index]!;
+    for (const child of node.children ?? []) pending.push(child);
+    if (Number.isInteger(node.mesh)) expectedParts += json.meshes?.[node.mesh!]?.primitives?.length ?? 0;
+  }
+  let loadedNodes = 0;
+  let loadedParts = 0;
+  gltf.scene.traverse((object) => {
+    const association = gltf.parser.associations.get(object);
+    if (association?.nodes !== undefined) loadedNodes += 1;
+    if (association?.primitives !== undefined) loadedParts += 1;
+  });
+  return {
+    loadedNodes,
+    expectedNodes: reachable.size,
+    loadedParts,
+    expectedParts,
+    sceneVariants: scenes.length,
+  };
+}
+
+function releaseCurrentTextures(): void {
+  if (!currentModel) return;
+  const textures = new Set<THREE.Texture>();
+  currentModel.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    const materials = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : [];
+    for (const material of materials) {
+      for (const [key, value] of Object.entries(material)) {
+        if (value instanceof THREE.Texture) {
+          textures.add(value);
+          (material as unknown as Record<string, unknown>)[key] = null;
+        }
+      }
+      if (material instanceof THREE.MeshStandardMaterial) {
+        material.color.setRGB(0.68, 0.71, 0.74);
+        material.metalness = 0;
+        material.roughness = 1;
+        material.emissive.setRGB(0, 0, 0);
+        material.needsUpdate = true;
+      }
+    }
+  });
+  textures.forEach((texture) => texture.dispose());
+  invalidate();
+}
+
+function cancelActiveLoad(): void {
+  try { activeLoadingManager?.abort(); } catch { /* A browser may not support aborting a loader request. */ }
+  activeLoadingManager = null;
+  activeFetchController?.abort();
+  activeFetchController = null;
+  if (activeReader) {
+    void activeReader.cancel().catch(() => undefined);
+    activeReader = null;
+  }
+}
+
+function detailForView(): SceneDetail {
+  return detailSelector.value === 'full' || detailSelector.value === 'baseColor' ? detailSelector.value : 'geometry';
+}
+
+async function renderCurrentScene(): Promise<void> {
+  if (sceneSource === null) return;
+  const generation = ++parseGeneration;
+  try { activeLoadingManager?.abort(); } catch { /* The old parse is still guarded by its generation token. */ }
+  activeLoadingManager = null;
+  const detail = detailForView();
+  setProgress(null, true);
+  setStatus('preparingScene', { stage: sceneDetailLabel() });
+  // Give the browser one frame to paint the selected loading phase before decoding a large GLB JSON chunk.
+  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  if (generation !== parseGeneration || sceneSource === null) return;
+  const source = sceneSource;
+  if (source === null) return;
+
+  const manager = new THREE.LoadingManager();
+  activeLoadingManager = manager;
+  let loadedResources = 0;
+  let totalResources = 0;
+  const failedResources: string[] = [];
+  const updateAssetProgress = (): void => {
+    if (generation !== parseGeneration) return;
+    const percent = totalResources > 0 ? (loadedResources / totalResources) * 100 : null;
+    setProgress(percent, true);
+    setStatus('loadingAssets', { stage: sceneDetailLabel(), loaded: loadedResources, total: totalResources });
+  };
+  manager.onStart = (_url, itemsLoaded, itemsTotal) => {
+    loadedResources = itemsLoaded;
+    totalResources = itemsTotal;
+    updateAssetProgress();
+  };
+  manager.onProgress = (_url, itemsLoaded, itemsTotal) => {
+    loadedResources = itemsLoaded;
+    totalResources = itemsTotal;
+    updateAssetProgress();
+  };
+  manager.onError = (url) => {
+    failedResources.push(url.split(/[\\/]/).pop() || url);
+  };
+  const fileMapForScene = sceneFileMap;
+  manager.setURLModifier((url) => {
+    if (/^(?:data|blob):/i.test(url)) return url;
+    // A dropped scene must never reach the network, even when it contains an
+    // absolute URL or a resource the user did not select. Only locally mapped
+    // object URLs are allowed to pass.
+    if (/^[a-z][a-z\d+.-]*:/i.test(url) || url.startsWith('//')) return 'about:blank';
+    if (!fileMapForScene) return 'about:blank';
+    const exactMatch = fileMapForScene.get(url);
+    if (exactMatch) return exactMatch;
+    let clean = url.split(/[?#]/, 1)[0] ?? url;
+    try { clean = decodeURIComponent(clean); } catch { /* Keep the original encoded path for basename matching. */ }
+    clean = clean.replace(/\\/g, '/');
+    const basename = clean.split('/').pop() ?? clean;
+    return fileMapForScene.get(clean) ?? fileMapForScene.get(basename) ?? 'about:blank';
+  });
+  const loader = new GLTFLoader(manager);
+  try {
+    const prepared = prepareSceneDataForLoader(source, detail);
+    releaseCurrentTextures();
+    try {
+      // GLTFLoader parses the JSON and copies the GLB BIN chunk synchronously in parse(); restore the retained source at once.
+      loader.parse(prepared.data, '', (gltf) => {
+      if (generation !== parseGeneration) {
+        disposeModel(gltf.scene);
+        return;
+      }
+      activeLoadingManager = null;
+      if (currentModel) {
+        sceneGroup.remove(currentModel);
+        disposeModel(currentModel);
+      }
+      currentModel = gltf.scene;
+      currentModel.traverse((object) => {
+        if (object instanceof THREE.Mesh) {
+          object.castShadow = true;
+          object.receiveShadow = true;
+        }
+      });
+      sceneGroup.add(currentModel);
+      canvasHost.querySelector('.viewer-empty')?.remove();
+      invalidate();
+      fitCamera(currentModel);
+      setProgress(100, true);
+      const integrity = sceneIntegrity(gltf);
+      const incomplete = integrity.loadedNodes !== integrity.expectedNodes || integrity.loadedParts !== integrity.expectedParts;
+      if (failedResources.length) {
+        const names = [...new Set(failedResources)].slice(0, 3).join(', ');
+        setStatus('sceneResourcesFailed', { stage: sceneDetailLabel(), count: failedResources.length, error: names });
+      } else {
+        setStatus('sceneReady', { stage: sceneDetailLabel() });
+      }
+      sceneIntegrityDisplay = {
+        values: { nodes: integrity.loadedNodes, expectedNodes: integrity.expectedNodes, parts: integrity.loadedParts, expectedParts: integrity.expectedParts },
+        sceneVariants: integrity.sceneVariants,
+        incomplete,
+      };
+      loadedSceneInfo = { name: sceneFileName, size: formatSceneFileSize(sceneFileBytes), nodes: integrity.loadedNodes };
+      refreshSceneLoadIndicators();
+      window.setTimeout(() => {
+        if (generation === parseGeneration) setProgress(null, false);
+      }, 1800);
+      }, (error) => {
+        if (generation !== parseGeneration) return;
+        activeLoadingManager = null;
+        setProgress(null, false);
+        setStatus('loadError', { error: error instanceof Error ? error.message : String(error) });
+      });
+    } finally {
+      prepared.restore();
+    }
+  } catch (error) {
+    if (generation === parseGeneration) {
+      activeLoadingManager = null;
+      setProgress(null, false);
+      setStatus('loadError', { error: error instanceof Error ? error.message : String(error) });
+    }
+  }
+}
+
+async function readStream(reader: ReadableStreamDefaultReader<Uint8Array>, totalBytes: number, name: string, generation: number): Promise<Uint8Array> {
+  activeReader = reader;
+  const knownTotal = Number.isFinite(totalBytes) && totalBytes > 0 ? totalBytes : 0;
+  const output = knownTotal ? new Uint8Array(knownTotal) : null;
+  const chunks: Uint8Array[] = [];
+  let loaded = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (generation !== parseGeneration) throw new Error('Scene loading was superseded by a newer selection.');
+      loaded += value.byteLength;
+      if (output) {
+        if (loaded > output.byteLength) throw new Error('Scene response exceeded its declared content length.');
+        output.set(value, loaded - value.byteLength);
+      } else chunks.push(value);
+      const loadedMiB = (loaded / (1024 * 1024)).toFixed(1);
+      const totalMiB = knownTotal ? (knownTotal / (1024 * 1024)).toFixed(1) : undefined;
+      const messageValues: Record<string, string | number> = totalMiB ? { name, loaded: loadedMiB, total: totalMiB } : { name, loaded: loadedMiB };
+      setStatus(totalMiB ? 'downloadingScene' : 'downloadingUnknown', messageValues);
+      setProgress(knownTotal ? (loaded / knownTotal) * 100 : null, true);
+    }
+  } finally {
+    if (activeReader === reader) activeReader = null;
+    reader.releaseLock();
+  }
+  if (knownTotal && loaded !== knownTotal) throw new Error(`Scene download ended early (${loaded} of ${knownTotal} bytes).`);
+  if (output) return output;
+  const combined = new Uint8Array(loaded);
+  let offset = 0;
+  for (const chunk of chunks) {
+    combined.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return combined;
+}
+
+const MAX_BROWSER_PREVIEW_BYTES = 512 * 1024 * 1024;
+
+function setSceneSource(source: ArrayBuffer | string, fileMap: Map<string, string> | undefined, generation: number): void {
+  if (generation !== parseGeneration) return;
+  sceneSource = source;
+  sceneFileMap = fileMap;
+  detailSelector.disabled = false;
+  void renderCurrentScene();
+}
+
+function revokeSceneFiles(): void {
+  for (const url of sceneObjectUrls) URL.revokeObjectURL(url);
+  sceneObjectUrls = [];
+}
+
+function externalResourceUris(resources: Array<{ uri: string; sha256: string; size: number }> | undefined): string[] {
+  return (resources ?? [])
+    .map((resource) => resource.uri)
+    .filter((uri) => typeof uri === 'string' && uri.length > 0 && !/^(?:data|blob):/i.test(uri) && !/^[a-z][a-z\d+.-]*:/i.test(uri) && !uri.startsWith('//') && !uri.startsWith('/'));
+}
+
+function externalUrisFromGlb(bytes: Uint8Array): string[] {
+  if (bytes.byteLength < 20) throw new Error('The selected GLB header is incomplete.');
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (view.getUint32(0, true) !== 0x46546c67 || view.getUint32(4, true) !== 2 || view.getUint32(8, true) !== bytes.byteLength) {
+    throw new Error('The selected GLB header is invalid.');
+  }
+  let offset = 12;
+  while (offset + 8 <= bytes.byteLength) {
+    const chunkLength = view.getUint32(offset, true);
+    const chunkType = view.getUint32(offset + 4, true);
+    const start = offset + 8;
+    const end = start + chunkLength;
+    if (end > bytes.byteLength) throw new Error('The selected GLB contains a truncated chunk.');
+    if (chunkType === 0x4e4f534a) {
+      let document: { buffers?: Array<{ uri?: unknown }>; images?: Array<{ uri?: unknown }> };
+      try { document = JSON.parse(new TextDecoder().decode(bytes.subarray(start, end))) as typeof document; }
+      catch { throw new Error('The selected GLB JSON chunk is invalid.'); }
+      return [...(document.buffers ?? []), ...(document.images ?? [])]
+        .map((resource) => resource.uri)
+        .filter((uri): uri is string => typeof uri === 'string' && uri.length > 0 && !/^(?:data|blob):/i.test(uri) && !/^[a-z][a-z\d+.-]*:/i.test(uri) && !uri.startsWith('//') && !uri.startsWith('/'));
+    }
+    offset = end;
+  }
+  throw new Error('The selected GLB has no JSON chunk.');
+}
+
+function makeSceneFileMap(uris: string[], files: File[]): Map<string, string> {
+  const fileMap = new Map<string, string>();
+  for (const file of files) {
+    const url = URL.createObjectURL(file);
+    sceneObjectUrls.push(url);
+    fileMap.set(file.name, url);
+    const relativeName = (file as File & { webkitRelativePath?: string }).webkitRelativePath;
+    if (relativeName) {
+      fileMap.set(relativeName.replace(/^[^/]+\//, ''), url);
+      fileMap.set(relativeName, url);
+    }
+  }
+  for (const uri of uris) {
+    let clean = uri.split(/[?#]/, 1)[0] ?? uri;
+    try { clean = decodeURIComponent(clean); } catch { /* Keep URL-escaped path segments for the filename fallback. */ }
+    clean = clean.replace(/\\/g, '/').replace(/^\.\//, '');
+    const exact = fileMap.get(uri) ?? fileMap.get(clean) ?? fileMap.get(clean.split('/').pop() ?? clean);
+    if (exact) {
+      fileMap.set(uri, exact);
+      fileMap.set(clean, exact);
+    }
+  }
+  return fileMap;
+}
+
+function acceptFiles(files: FileList | File[]): void {
+  const list = Array.from(files);
+  const modelFile = list.find((file) => /\.(glb|gltf)$/i.test(file.name));
+  if (!modelFile) {
+    setStatus('chooseScene');
+    return;
+  }
+  cancelActiveLoad();
+  const generation = ++parseGeneration;
+  revokeSceneFiles();
+  sceneSource = null;
+  sceneFileMap = undefined;
+  sceneIntegrityDisplay = null;
+  loadedSceneInfo = null;
+  sceneFileName = modelFile.name;
+  sceneFileBytes = modelFile.size;
+  detailSelector.disabled = true;
+  setProgress(null, true);
+  setStatus('downloadingScene', {
+    name: modelFile.name,
+    loaded: '0.0',
+    total: (modelFile.size / (1024 * 1024)).toFixed(1),
+  });
+  const selectedBytes = list.reduce((sum, file) => sum + file.size, 0);
+  if (selectedBytes > MAX_BROWSER_PREVIEW_BYTES) {
+    setProgress(null, false);
+    setStatus('loadError', { error: 'The interactive browser preview is limited to 512 MiB total. Analysis and ZIP packaging are separate and can use a higher configured limit.' });
+    return;
+  }
+  const resourceFiles = list.filter((file) => file !== modelFile);
+  void (async () => {
+    try {
+      const reader = modelFile.stream().getReader();
+      const bytes = await readStream(reader, modelFile.size, modelFile.name, generation);
+      if (generation !== parseGeneration) return;
+      if (!bytes.byteLength) throw new Error('The selected scene file is empty.');
+      if (/\.glb$/i.test(modelFile.name)) {
+        const uriMap = makeSceneFileMap(externalUrisFromGlb(bytes), resourceFiles);
+        setSceneSource(bytes.buffer as ArrayBuffer, uriMap.size ? uriMap : undefined, generation);
+      } else {
+        const source = new TextDecoder().decode(bytes);
+        let document: { buffers?: Array<{ uri?: unknown }>; images?: Array<{ uri?: unknown }> };
+        try { document = JSON.parse(source) as typeof document; } catch { throw new Error('The selected glTF file is not valid JSON.'); }
+        const resourceUris = [...(document.buffers ?? []), ...(document.images ?? [])]
+          .map((resource) => resource.uri)
+          .filter((uri): uri is string => typeof uri === 'string' && uri.length > 0 && !/^(?:data|blob):/i.test(uri) && !/^[a-z][a-z\d+.-]*:/i.test(uri) && !uri.startsWith('//') && !uri.startsWith('/'));
+        const uriMap = makeSceneFileMap(resourceUris, resourceFiles);
+        setSceneSource(source, uriMap.size ? uriMap : undefined, generation);
+      }
+    } catch (error) {
+      if (generation !== parseGeneration) return;
+      setProgress(null, false);
+      setStatus('loadError', { error: error instanceof Error ? error.message : String(error) });
+      revokeSceneFiles();
+    }
+  })();
+}
+
+async function loadServedScene(): Promise<void> {
+  cancelActiveLoad();
+  const generation = ++parseGeneration;
+  sceneIntegrityDisplay = null;
+  loadedSceneInfo = null;
+  sceneFileName = report.source;
+  sceneFileBytes = 0;
+  const controller = new AbortController();
+  activeFetchController = controller;
+  setProgress(null, true);
+  try {
+    const isGltf = report.source.toLowerCase().endsWith('.gltf');
+    const response = await fetch(isGltf ? '/__walkcheck/scene.gltf' : '/__walkcheck/scene.glb', { cache: 'no-store', signal: controller.signal });
+    if (!response.ok) throw new Error(`Local scene request failed (${response.status}).`);
+    const total = Number(response.headers.get('content-length')) || 0;
+    if (total > MAX_BROWSER_PREVIEW_BYTES) throw new Error('The interactive browser preview is limited to 512 MiB. Analysis and ZIP packaging are separate and can use a higher configured limit.');
+    if (!response.body) throw new Error('The local scene response has no readable body.');
+    const bytes = await readStream(response.body.getReader(), total, report.source, generation);
+    if (activeFetchController === controller) activeFetchController = null;
+    if (generation !== parseGeneration) return;
+    if (!bytes.byteLength) throw new Error('The local scene response was empty.');
+    sceneFileBytes = bytes.byteLength;
+    if (isGltf) {
+      const source = new TextDecoder().decode(bytes);
+      let document: { buffers?: Array<{ uri?: unknown }>; images?: Array<{ uri?: unknown }> };
+      try { document = JSON.parse(source) as typeof document; } catch { throw new Error('The local glTF response is not valid JSON.'); }
+      const resourceUris = [...(document.buffers ?? []), ...(document.images ?? [])]
+        .map((resource) => resource.uri)
+        .filter((uri): uri is string => typeof uri === 'string' && uri.length > 0 && !/^(?:data|blob):/i.test(uri) && !/^[a-z][a-z\d+.-]*:/i.test(uri) && !uri.startsWith('//') && !uri.startsWith('/'));
+      const fileMap = makeServedSceneFileMap(resourceUris);
+      setSceneSource(source, fileMap, generation);
+    } else {
+      const fileMap = makeServedSceneFileMap(externalResourceUris(report.sourceResources));
+      setSceneSource(bytes.buffer as ArrayBuffer, fileMap.size ? fileMap : undefined, generation);
+    }
+  } catch (error) {
+    if (generation !== parseGeneration) return;
+    if (activeFetchController === controller) activeFetchController = null;
+    setProgress(null, false);
+    setStatus('loadError', { error: error instanceof Error ? error.message : String(error) });
+  }
+}
+
+function makeServedSceneFileMap(uris: string[]): Map<string, string> {
+  const fileMap = new Map<string, string>();
+  for (const uri of uris) {
+    let clean = uri.split(/[?#]/, 1)[0] ?? uri;
+    try { clean = decodeURIComponent(clean); } catch { /* Keep URL-escaped path segments when decoding is not valid. */ }
+    clean = clean.replace(/\\/g, '/');
+    const endpoint = `/__walkcheck/assets/${clean.split('/').map((part) => encodeURIComponent(part)).join('/')}`;
+    const localUrl = new URL(endpoint, window.location.href).href;
+    fileMap.set(uri, localUrl);
+    fileMap.set(clean, localUrl);
+  }
+  return fileMap;
+}
+
+fileInput.addEventListener('change', () => {
+  if (fileInput.files?.length) acceptFiles(fileInput.files);
+});
+canvasHost.addEventListener('dragover', (event) => {
+  event.preventDefault();
+  canvasHost.classList.add('dragging');
+});
+canvasHost.addEventListener('dragleave', () => canvasHost.classList.remove('dragging'));
+canvasHost.addEventListener('drop', (event) => {
+  event.preventDefault();
+  canvasHost.classList.remove('dragging');
+  if (event.dataTransfer?.files.length) acceptFiles(event.dataTransfer.files);
+});
+
+renderer.domElement.addEventListener('click', (event) => {
+  const rect = renderer.domElement.getBoundingClientRect();
+  pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hit = raycaster.intersectObjects(markerMeshes, false)[0]?.object;
+  if (hit) selectFinding(Number(hit.userData.findingIndex));
+});
+
+document.querySelector<HTMLButtonElement>('#toggle-xray')!.addEventListener('click', (event) => {
+  if (!xray) return;
+  xray.visible = !xray.visible;
+  (event.currentTarget as HTMLButtonElement).classList.toggle('active', xray.visible);
+  (event.currentTarget as HTMLButtonElement).textContent = xray.visible ? tr('xrayOn') : tr('xrayOff');
+  invalidate();
+});
+
+document.querySelector<HTMLButtonElement>('#fit-scene')?.addEventListener('click', () => fitCamera());
+
+document.querySelector<HTMLButtonElement>('#fit-slot')?.addEventListener('click', () => {
+  if (slotBounds) fitCameraBounds(slotBounds, 1.18);
+});
+document.querySelector<HTMLButtonElement>('#choose-scene')?.addEventListener('click', () => fileInput.click());
+
+agentSelector?.addEventListener('change', () => selectAgentOverlay(agentSelector.value));
+languageSelector.addEventListener('change', () => applyLanguage(UI_LANGUAGES.find((item) => item.code === languageSelector.value)?.code ?? 'en'));
+detailSelector.addEventListener('change', () => void renderCurrentScene());
+
+const downloadReportButton = document.querySelector<HTMLButtonElement>('#download-report');
+downloadReportButton?.addEventListener('click', (event) => {
+  const button = event.currentTarget as HTMLButtonElement;
+  if (window.location.protocol !== 'http:' || !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+    setStatus('reportPackageError', { error: 'Open the report through the Walkcheck local server to create a streamed ZIP package.' });
+    return;
+  }
+  const link = document.createElement('a');
+  link.href = '/__walkcheck/report.zip';
+  link.download = `${fileStem()}-walkcheck-report.zip`;
+  link.hidden = true;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  button.disabled = true;
+  setStatus('preparingReportPackage');
+  window.setTimeout(() => { button.disabled = false; }, 2000);
+});
+if (new URLSearchParams(window.location.search).get('package') === '1') downloadReportButton?.remove();
+
+document.querySelector<HTMLButtonElement>('#export-png')!.addEventListener('click', () => {
+  const source = renderer.domElement;
+  const output = document.createElement('canvas');
+  const bannerHeight = 82;
+  output.width = source.width;
+  output.height = source.height + bannerHeight;
+  const context = output.getContext('2d');
+  if (!context) return;
+  context.drawImage(source, 0, 0);
+  context.fillStyle = '#111820';
+  context.fillRect(0, source.height, output.width, bannerHeight);
+  const margin = Math.max(12, Math.min(28, Math.round(output.width * 0.022)));
+  const gap = Math.max(8, Math.round(output.width * 0.012));
+  const columnWidth = (output.width - margin * 2 - gap * 3) / 4;
+  const baseFontSize = Math.max(11, Math.min(18, Math.round(output.width * 0.018)));
+  const drawFittedText = (text: string, x: number, y: number, maxWidth: number, color: string, weight = 600): void => {
+    let fontSize = baseFontSize;
+    context!.fillStyle = color;
+    context!.textAlign = 'left';
+    context!.font = `${weight} ${fontSize}px Arial, sans-serif`;
+    while (fontSize > 10 && context!.measureText(text).width > maxWidth) {
+      fontSize -= 1;
+      context!.font = `${weight} ${fontSize}px Arial, sans-serif`;
+    }
+    context!.fillText(text, x, y, Math.max(1, maxWidth));
+  };
+  const firstRow = [
+    `Triangles ${report.metrics?.triangles ?? '—'} / ${report.profileBudgets.maxTriangles}`,
+    `VRAM ${format(report.metrics?.estimatedVramMB)} / ${report.profileBudgets.maxVramMB} MB`,
+    `Draw Calls ${report.metrics?.drawCalls ?? '—'} / ${report.profileBudgets.maxDrawCalls}`,
+    `${tr('connected')} ${format(report.metrics?.walkableAreaPercent)}%`,
+  ];
+  firstRow.forEach((text, index) => drawFittedText(text, margin + index * (columnWidth + gap), source.height + 30, columnWidth, '#edf4fa'));
+  const secondRowY = source.height + 61;
+  const verdictWidth = Math.min(columnWidth, output.width * 0.24);
+  const metadataX = margin + verdictWidth + gap;
+  const metadataWidth = Math.max(1, output.width - margin - metadataX);
+  drawFittedText(`Verdict ${report.verdict}`, margin, secondRowY, verdictWidth, report.verdict === 'REJECT' ? '#ff6479' : report.verdict === 'WARN' ? '#ffcb5c' : '#42dfa3');
+  drawFittedText(`Verified locally by Gatekeeper v0.1 · Profile: ${report.profileName} · 0 bytes uploaded`, metadataX, secondRowY, metadataWidth, '#aab7c4', 400);
+  output.toBlob((blob) => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    download(url, `${fileStem()}-xray.png`);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }, 'image/png');
+});
+
+document.querySelector<HTMLButtonElement>('#record-webm')!.addEventListener('click', () => {
+  const canvas = renderer.domElement as HTMLCanvasElement & { captureStream?: (fps?: number) => MediaStream };
+  if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+    setStatus('webmUnavailable');
+    return;
+  }
+  const stream = canvas.captureStream(30);
+  const chunks: BlobPart[] = [];
+  const mimeType = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
+    .find((candidate) => MediaRecorder.isTypeSupported(candidate));
+  if (!mimeType) {
+    stream.getTracks().forEach((track) => track.stop());
+    setStatus('webmUnsupported');
+    return;
+  }
+  let recorder: MediaRecorder;
+  try {
+    recorder = new MediaRecorder(stream, { mimeType });
+  } catch {
+    stream.getTracks().forEach((track) => track.stop());
+    setStatus('webmStartError');
+    return;
+  }
+  recordingStartPosition = camera.position.clone();
+  recordingStartedAt = performance.now();
+  recorder.addEventListener('dataavailable', (event) => {
+    if (event.data.size) chunks.push(event.data);
+  });
+  recorder.addEventListener('stop', () => {
+    if (recordingStartPosition) camera.position.copy(recordingStartPosition);
+    controls.update();
+    stream.getTracks().forEach((track) => track.stop());
+    const blob = new Blob(chunks, { type: 'video/webm' });
+    const url = URL.createObjectURL(blob);
+    download(url, `${fileStem()}-orbit.webm`);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setStatus('webmReady');
+    recordingStartPosition = null;
+    invalidate();
+  });
+  setStatus('webmRecording');
+  try {
+    recorder.start();
+    invalidate();
+  } catch {
+    stream.getTracks().forEach((track) => track.stop());
+    recordingStartPosition = null;
+    setStatus('webmStartError');
+    return;
+  }
+  window.setTimeout(() => recorder.state === 'recording' && recorder.stop(), 5000);
+});
+
+function fileStem(): string {
+  return report.source.replace(/\.[^.]+$/, '').replace(/[^a-z0-9_-]+/gi, '-') || 'scene';
+}
+
+function download(url: string, filename: string): void {
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+}
+
+function resize(): void {
+  const width = Math.max(1, canvasHost.clientWidth);
+  const height = Math.max(1, canvasHost.clientHeight);
+  renderer.setSize(width, height, false);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+  invalidate();
+}
+window.addEventListener('resize', resize);
+new ResizeObserver(resize).observe(canvasHost);
+resize();
+
+function animate(time: number): void {
+  renderFrame = null;
+  let animated = false;
+  if (currentFocus) {
+    const t = Math.min(1, (time - currentFocus.start) / 650);
+    const eased = 1 - (1 - t) * (1 - t) * (1 - t);
+    camera.position.lerpVectors(currentFocus.fromPosition, currentFocus.toPosition, eased);
+    controls.target.lerpVectors(currentFocus.fromTarget, currentFocus.toTarget, eased);
+    animated = true;
+    if (t >= 1) currentFocus = null;
+  }
+  if (recordingStartPosition) {
+    const t = Math.min(1, (time - recordingStartedAt) / 5000);
+    const offset = recordingStartPosition.clone().sub(controls.target);
+    offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), t * Math.PI * 2);
+    camera.position.copy(controls.target).add(offset);
+    animated = true;
+  }
+  const controlsChanged = controls.update();
+  if (renderRequested || animated || controlsChanged) renderer.render(scene, camera);
+  renderRequested = false;
+  if ((animated || controlsChanged) && renderFrame === null) renderFrame = requestAnimationFrame(animate);
+}
+
+renderFindingRows();
+buildMarkers();
+updateTelemetry();
+buildOverlays();
+applyLanguage('en');
+fitCamera();
+invalidate();
+
+function decodeEmbeddedBase64(data: string): Uint8Array {
+  if (data.length * 3 / 4 > MAX_BROWSER_PREVIEW_BYTES) {
+    throw new Error('The embedded scene exceeds the 512 MiB browser preview limit.');
+  }
+  const binary = atob(data);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+  return bytes;
+}
+
+try {
+  if (embeddedScenePackage?.format === 'glb') {
+    const bytes = decodeEmbeddedBase64(embeddedScenePackage.data);
+    sceneFileName = report.source;
+    sceneFileBytes = bytes.byteLength;
+    setSceneSource(bytes.buffer as ArrayBuffer, undefined, parseGeneration);
+  } else if (embeddedScenePackage?.format === 'gltf') {
+    if (!Array.isArray(embeddedScenePackage.resourceData)) throw new Error('The embedded glTF resource list is invalid.');
+    sceneFileName = report.source;
+    sceneFileBytes = new TextEncoder().encode(embeddedScenePackage.data).byteLength
+      + embeddedScenePackage.resourceData.reduce((sum, resource) => {
+        const separator = resource.indexOf(',');
+        const base64 = separator >= 0 ? resource.slice(separator + 1) : '';
+        const padding = base64.endsWith('==') ? 2 : base64.endsWith('=') ? 1 : 0;
+        return sum + Math.max(0, Math.floor(base64.length * 3 / 4) - padding);
+      }, 0);
+    if (sceneFileBytes > MAX_BROWSER_PREVIEW_BYTES) throw new Error('The embedded scene exceeds the 512 MiB browser preview limit.');
+    setSceneSource(embeddedScenePackage.data, new Map(Object.entries(embeddedScenePackage.resources).map(([path, index]) => [path, embeddedScenePackage.resourceData[index]!])), parseGeneration);
+  } else if (embeddedScene) {
+    const bytes = decodeEmbeddedBase64(embeddedScene);
+    sceneFileName = report.source;
+    sceneFileBytes = bytes.byteLength;
+    setSceneSource(bytes.buffer as ArrayBuffer, undefined, parseGeneration);
+  } else if (new URLSearchParams(window.location.search).get('scene') === 'served') {
+    void loadServedScene();
+  } else {
+    setStatus('noEmbedded');
+  }
+} catch (error) {
+  setProgress(null, false);
+  setStatus('loadError', { error: error instanceof Error ? error.message : String(error) });
+}
+
+window.addEventListener('pagehide', revokeSceneFiles);

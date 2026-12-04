@@ -1,0 +1,53 @@
+{
+  "id": "smogport-slot-50x50",
+  "name": "Smogport city slot 50 × 50 m",
+  "assetType": "generic",
+  "checks": { "performance": true, "scale": true, "pivot": true, "walkability": true, "connectors": false },
+  "requiredNodes": [
+    { "prefix": "SPAWN_", "min": 1, "mustBeReachable": false },
+    { "prefix": "ZONE_", "min": 1, "mustBeReachable": true }
+  ],
+  "walkabilityConfig": {
+    "geometry": {
+      "includeNodePrefixes": ["COLLISION_"],
+      "excludeNodePrefixes": ["DECOR_", "FOLIAGE_"],
+      "minimumDimensionMeters": 0.3,
+      "minimumApproxVolumeM3": 0.003,
+      "minimumTriangles": 500
+    },
+    "minimumHoleAreaM2": 0.1
+  },
+  "boundsMeters": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25
+  },
+  "budgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048
+  },
+  "agent": {
+    "radius": 0.35,
+    "height": 1.8,
+    "maxStepHeight": 0.35,
+    "maxSlopeDeg": 45,
+    "minDoorWidth": 0.9,
+    "navmesh": {
+      "minRegionArea": 4,
+      "mergeRegionArea": 8,
+      "maxSimplificationError": 1.1,
+      "maxEdgeLength": 16,
+      "maxVerticesPerPoly": 6,
+      "detailSampleDistance": 0.48,
+      "detailSampleMaxError": 0.1
+    }
+  },
+  "voxel": {
+    "cellSize": 0.12,
+    "cellHeight": 0.1
+  }
+}

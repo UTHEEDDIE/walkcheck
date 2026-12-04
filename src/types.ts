@@ -1,0 +1,239 @@
+export type AssetType = 'generic' | 'prop' | 'building' | 'outdoor';
+export type AgentType = 'pedestrian' | 'vehicle' | 'custom';
+
+export interface VoxelProfile {
+  cellSize: number;
+  cellHeight: number;
+}
+
+export interface NavMeshBuildProfile {
+  minRegionArea: number;
+  mergeRegionArea: number;
+  maxSimplificationError: number;
+  maxEdgeLength: number;
+  maxVerticesPerPoly: number;
+  detailSampleDistance: number;
+  detailSampleMaxError: number;
+}
+
+export interface NavigationAgentProfile {
+  id: string;
+  name: string;
+  type: AgentType;
+  radius: number;
+  height: number;
+  maxStepHeight: number;
+  maxSlopeDeg: number;
+  minPassageWidth: number;
+  voxel: VoxelProfile;
+  navmesh: NavMeshBuildProfile;
+}
+
+export interface WalkabilityGeometryProfile {
+  includeNodePrefixes: string[];
+  excludeNodePrefixes: string[];
+  minimumDimensionMeters: number;
+  minimumApproxVolumeM3: number;
+  minimumTriangles: number;
+}
+
+export interface WalkabilityConfigProfile {
+  geometry: WalkabilityGeometryProfile;
+  minimumHoleAreaM2: number;
+  surfaceSampleStepMeters?: number;
+}
+
+export interface ConnectorPointProfile {
+  id: string;
+  nodeName: string;
+  position: [number, number, number];
+  /** Expected world-space direction of this connector's local +Z axis. */
+  forward?: [number, number, number];
+}
+
+export interface ConnectorRouteProfile {
+  from: string;
+  to: string;
+  agentIds: string[];
+  bidirectional: boolean;
+}
+
+export interface ConnectorProfile {
+  toleranceMeters: number;
+  directionToleranceDeg?: number;
+  points: ConnectorPointProfile[];
+  routes: ConnectorRouteProfile[];
+}
+
+export interface PolicyProfile {
+  id: string;
+  name: string;
+  assetType: AssetType;
+  checks: {
+    performance: boolean;
+    scale: boolean;
+    pivot: boolean;
+    walkability: boolean;
+    connectors: boolean;
+  };
+  requiredNodes: Array<{
+    prefix: string;
+    min: number;
+    mustBeReachable: boolean;
+  }>;
+  walkabilityConfig: WalkabilityConfigProfile;
+  boundsMeters: {
+    maxX: number;
+    maxY: number;
+    maxZ: number;
+    maxPivotOffsetMeters: number;
+    maxGroundOffsetMeters: number;
+    minLargestDimensionMeters: number;
+  };
+  budgets: {
+    maxTriangles: number;
+    maxDrawCalls: number;
+    maxVramMB: number;
+    maxTextureSize: number;
+  };
+  agents: NavigationAgentProfile[];
+  connectors?: ConnectorProfile;
+  pivotNodeName?: string;
+  /** Compatibility aliases for profiles created before `agents[]` was added. */
+  agent: {
+    radius: number;
+    height: number;
+    maxStepHeight: number;
+    maxSlopeDeg: number;
+    minDoorWidth: number;
+    navmesh: NavMeshBuildProfile;
+  };
+  voxel: {
+    cellSize: number;
+    cellHeight: number;
+  };
+}
+
+export interface LoadedProfile {
+  profile: PolicyProfile;
+  sha256: string;
+}
+
+export interface FindingTargets {
+  nodeNames?: string[];
+  materialNames?: string[];
+  /** Texture labels include index, resolution, and estimated RGBA8 cost. */
+  textureNames?: string[];
+}
+
+export interface Finding {
+  ruleId: string;
+  layer: 'L0' | 'L1' | 'L2' | 'L3' | 'L4';
+  severity: 'ERROR' | 'WARN' | 'INFO';
+  measured: number | string;
+  limit: number | string;
+  position?: [number, number, number];
+  agentId?: string;
+  targets?: FindingTargets;
+  message: string;
+  hint: string;
+}
+
+export interface SceneMetrics {
+  triangles: number;
+  drawCalls: number;
+  uniqueMaterials: number;
+  uniqueTextures: number;
+  maxTextureSize: number;
+  textureVramMB: number;
+  /** Largest textures by estimated RGBA8 runtime memory, including mip overhead. */
+  textureBreakdown?: Array<{
+    index: number;
+    name: string;
+    width: number;
+    height: number;
+    rgba8MB: number;
+    compressedApproxMB: number;
+  }>;
+  /** Largest sources of draw calls, for agent repair targets. */
+  drawCallBreakdown?: Array<{
+    nodeName: string;
+    materialNames: string[];
+    primitives: number;
+  }>;
+  geometryVramMB: number;
+  estimatedVramMB: number;
+  floorHoleCount?: number;
+  walkableAreaPercent?: number;
+  /** Sum of all horizontal source triangles before agent clearance filtering. */
+  rawHorizontalAreaM2?: number;
+  /** Total area retained in the agent-specific navigation mesh. */
+  navmeshAreaM2?: number;
+  /** Area of the largest connected navigation-mesh component. */
+  mainConnectedAreaM2?: number;
+  navmeshPolygons?: number;
+  stackedVoxelColumns?: number;
+  maxLayersPerColumn?: number;
+  navInputTriangles?: number;
+  excludedGeometryNodes?: number;
+  culledSmallGeometryInstances?: number;
+  surfaceSampleStepMeters?: number;
+  surfaceSampleCells?: number;
+  boundsMeters: {
+    min: [number, number, number];
+    max: [number, number, number];
+    size: [number, number, number];
+  };
+  activeNodes: number;
+}
+
+export interface WalkableMeshData {
+  positions: number[];
+  indices: number[];
+}
+
+export interface AgentAnalysisSummary {
+  id: string;
+  name: string;
+  type: AgentType;
+  metrics: Pick<SceneMetrics,
+    'floorHoleCount' | 'walkableAreaPercent' | 'rawHorizontalAreaM2' | 'navmeshAreaM2' | 'mainConnectedAreaM2' | 'navmeshPolygons' | 'stackedVoxelColumns' | 'maxLayersPerColumn'
+    | 'navInputTriangles' | 'excludedGeometryNodes' | 'culledSmallGeometryInstances'
+    | 'surfaceSampleStepMeters' | 'surfaceSampleCells'>;
+  walkableMesh: WalkableMeshData;
+}
+
+export type CompactAgentAnalysisSummary = Omit<AgentAnalysisSummary, 'walkableMesh'>;
+
+export interface CompactAnalysisReport extends Omit<AnalysisReport, 'agentResults' | 'walkableMesh'> {
+  agentResults?: CompactAgentAnalysisSummary[];
+  totalFindings?: number;
+  findingsTruncated?: boolean;
+}
+
+export interface AnalysisReport {
+  version: '0.1.0';
+  verdict: 'PASS' | 'WARN' | 'REJECT';
+  source: string;
+  sourceSha256: string | null;
+  /** Configured combined limit for the analyzed scene and referenced resources, in MiB. */
+  inputLimitMiB?: number;
+  /** SHA-256 values for each unique external glTF URI, so later ZIP export can verify the exact analyzed inputs. */
+  sourceResources?: Array<{ uri: string; sha256: string; size: number }>;
+  profile: string;
+  profileName: string;
+  profileSha256: string;
+  assetType: AssetType;
+  checksPerformed: Array<'L0' | 'L1' | 'L2' | 'L3' | 'L4'>;
+  profileBounds: PolicyProfile['boundsMeters'];
+  profileBudgets: PolicyProfile['budgets'];
+  metrics: SceneMetrics | null;
+  findings: Finding[];
+  /** Optional for reports written before per-agent navigation was introduced. */
+  agentResults?: AgentAnalysisSummary[];
+  walkableMesh?: WalkableMeshData;
+  stoppedAt?: 'L0';
+  /** Present only in compact agent reports. */
+  totalFindings?: number;
+  findingsTruncated?: boolean;
+}

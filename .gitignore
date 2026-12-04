@@ -1,0 +1,11 @@
+node_modules/
+dist/
+output/
+example/
+файлы на обработку/
+.walkcheck-settings.json
+audit-temp/
+coverage/
+.vite/
+.vitest-cache/
+*.log

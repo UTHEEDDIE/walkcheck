@@ -1,0 +1,101 @@
+# Gatekeeper for agents
+
+Gatekeeper is a local glTF 2.0 validator. Use it as the verification step in a scene-generation loop. It never uploads files.
+
+## The loop
+
+1. `inspect_scene_nodes` (MCP) or the node checklist below to learn names and tags.
+2. `check_scene` / `check --json` after every export.
+3. Read severity, `targets`, `position`, `message`, `hint`.
+4. Fix those exact nodes/materials/textures in Blender or Three.js.
+5. Export again and repeat until exit code `0`.
+
+## CLI
+
+```bash
+npx gatekeeper profiles --json
+npx gatekeeper check ./scene.glb --profile smogport-slot-50x50 --json --no-html --max-findings 25
+```
+
+`--json` guarantees:
+
+- stdout is exactly one JSON document;
+- diagnostics and progress go to stderr;
+- `walkableMesh.positions` and `walkableMesh.indices` are removed everywhere;
+- findings are capped at `--max-findings` (default 25 with `--json`), ERROR first;
+- `totalFindings` and `findingsTruncated` tell you whether more problems exist.
+
+The same compact document is written to `report.json` in `--json` mode. `report.html` is only generated when `--no-html` is absent.
+
+### Exit codes
+
+| code | meaning | action |
+| ---: | --- | --- |
+| `0` | PASS | continue; with `--strict`/`--fail-on-warn`, WARN also returns `1` |
+| `1` | REJECT or strict WARN | repair and rerun |
+| `2` | launch error | fix path/profile/arguments; stdout is `{ "error": { "code", "message" } }` with `--json` |
+
+Invalid file paths and unsupported extensions are launch errors (`2`). Malformed glTF content is a scene finding (`1`).
+
+## Finding targets
+
+Every actionable finding has a compact `targets` object:
+
+- `nodeNames`: scene nodes to select in Blender;
+- `materialNames`: materials to edit;
+- `textureNames`: texture labels with index, `WxH`, and estimated MiB;
+- `position`: world-space `[x, y, z]` for geometry and walkability problems.
+
+Use `targets` before falling back to searching by name. Names are limited to 10 entries to protect the context window.
+
+## Typical repairs
+
+| rule | repair |
+| --- | --- |
+| `L1_TEXTURE_SIZE`, `L1_VRAM_BUDGET` | resize or remove the listed `textureNames`; check variant materials too |
+| `L1_DRAW_CALL_BUDGET` | join primitives or reduce material splits on the listed nodes/materials |
+| `L1_TRIANGLE_BUDGET` | decimate the largest meshes |
+| `L2_DETACHED_CLUSTERS` | delete or move the listed stray node instances |
+| `L2_BOUNDS_*`, `L2_SCALE_ANOMALY` | fix export scale or dimensions |
+| `L2_GROUND_ALIGNMENT`, `L2_PIVOT_*` | put the pivot at the bottom center; Y=0 contact |
+| `L2_SKINNED_MESH_UNVERIFIED`, `L2_MORPH_TARGETS_UNVERIFIED` | verify deformation/collision in-engine |
+| `L3_FLOOR_HOLE`, `L3_FLOOR_EDGE` | close the opening or add a wall/railing; inspect `position` |
+| `L3_SINGLE_SIDED_WALLS` | add thickness/backfaces or enable double-sided on listed materials |
+| `L4_ZONE_UNREACHABLE`, `L4_REQUIRED_NODE_UNREACHABLE` | fix the path/door/stairs to the listed node |
+| `L4_BOTTLENECK` | widen the passage at `position` |
+| `L4_CONNECTOR_ROUTE_UNREACHABLE` | align the listed connector nodes and their surface clearance |
+| `L4_FALL_TRAP` | add a return route or guard the drop at `position` |
+| `L4_SPAWN_NOT_ON_NAVMESH` | move the listed SPAWN_ onto the floor |
+
+Scene tags:
+
+- `SPAWN_` start points;
+- `ZONE_` reachable gameplay targets;
+- `CONNECTOR_` slot edges;
+- `COLLISION_` keep-through-filter geometry;
+- `DECOR_`, `FOLIAGE_` excluded from navmesh where the profile says so.
+
+Run `npx gatekeeper profiles --json` for exact bounds, budgets and tag requirements.
+
+## MCP (local stdio, no network server)
+
+```json
+{
+  "mcpServers": {
+    "gatekeeper": {
+      "command": "npx",
+      "args": ["gatekeeper", "mcp"]
+    }
+  }
+}
+```
+
+For a source checkout use `node`, with the absolute path to `dist/cli.js` and `mcp`.
+
+Tools:
+
+- `list_profiles` — exact profile IDs, bounds, budgets, required tags.
+- `check_scene` — `{ filePath, profile?, customProfilePath?, maxFindings?, writeHtmlReport? }`; returns `{ exitCode, report }` with no render meshes. HTML is off by default.
+- `inspect_scene_nodes` — node names, world sizes, materials, triangle/instance counts and tags without L4.
+
+For Blender MCP: export GLB, call `inspect_scene_nodes` to confirm names, call `check_scene`, edit the returned `targets`, export, repeat. Do not read `report.html` into context.

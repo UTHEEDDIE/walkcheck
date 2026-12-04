@@ -1,0 +1,44 @@
+{
+  "name": "walkcheck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local CLI validation for game-ready glTF scenes",
+  "type": "module",
+  "bin": {
+    "gatekeeper": "dist/cli.js",
+    "walkcheck": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "walkcheck": "node dist/cli.js",
+    "test": "vitest run",
+    "demo:models": "vitest run test_models/create_demo_models.test.ts"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@zip.js/zip.js": "2.25.0",
+    "commander": "15.1.0",
+    "draco3d": "1.5.9",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.3",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "meshoptimizer": "1.1.1",
+    "navcat": "0.4.1",
+    "three": "0.187.0",
+    "three-mesh-bvh": "0.9.18",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/three": "0.187.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}

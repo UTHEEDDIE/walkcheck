@@ -1,0 +1,53 @@
+{
+  "id": "indie-interior",
+  "name": "Indie interior 25 × 25 × 12 m",
+  "assetType": "building",
+  "checks": { "performance": true, "scale": true, "pivot": true, "walkability": true, "connectors": false },
+  "requiredNodes": [],
+  "walkabilityConfig": {
+    "geometry": {
+      "includeNodePrefixes": ["COLLISION_"],
+      "excludeNodePrefixes": ["DECOR_", "FOLIAGE_"],
+      "minimumDimensionMeters": 0.3,
+      "minimumApproxVolumeM3": 0.003,
+      "minimumTriangles": 500
+    },
+    "minimumHoleAreaM2": 0.1
+  },
+  "boundsMeters": {
+    "maxX": 25,
+    "maxY": 12,
+    "maxZ": 25,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 0.5
+  },
+  "budgets": {
+    "maxTriangles": 200000,
+    "maxDrawCalls": 120,
+    "maxVramMB": 64,
+    "maxTextureSize": 2048
+  },
+  "agents": [
+    {
+      "id": "pedestrian",
+      "name": "Пешеход",
+      "type": "pedestrian",
+      "radius": 0.35,
+      "height": 1.8,
+      "maxStepHeight": 0.35,
+      "maxSlopeDeg": 45,
+      "minPassageWidth": 0.9,
+      "voxel": { "cellSize": 0.1, "cellHeight": 0.1 },
+      "navmesh": {
+        "minRegionArea": 4,
+        "mergeRegionArea": 8,
+        "maxSimplificationError": 1.1,
+        "maxEdgeLength": 16,
+        "maxVerticesPerPoly": 6,
+        "detailSampleDistance": 0.4,
+        "detailSampleMaxError": 0.1
+      }
+    }
+  ]
+}
