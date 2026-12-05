@@ -1193,27 +1193,20 @@ function checkMaterialHealth(document: Document, findings: Finding[]): void {
       if (material.getDoubleSided()) {
         const positions = decodedAccessorArray(primitive.getAttribute('POSITION'));
         const indices = primitive.getIndices()?.getArray();
+        const primitiveTriangles = countTriangles(primitive);
         let worldArea = 0;
         if (positions) {
-          for (let triangle = 0; triangle < countTriangles(primitive); triangle += 1) {
-            const local = primitiveTriangleIndices(primitive, triangle, indices ?? undefined);
-            if (!local) continue;
-            const ia = local[0] * 3;
-            const ib = local[1] * 3;
-            const ic = local[2] * 3;
-            const abx = Number(positions[ib]) - Number(positions[ia]);
-            const aby = Number(positions[ib + 1]) - Number(positions[ia + 1]);
-            const abz = Number(positions[ib + 2]) - Number(positions[ia + 2]);
-            const acx = Number(positions[ic]) - Number(positions[ia]);
-            const acy = Number(positions[ic + 1]) - Number(positions[ia + 1]);
-            const acz = Number(positions[ic + 2]) - Number(positions[ia + 2]);
-            const cx = aby * acz - abz * acy;
-            const cy = abz * acx - abx * acz;
-            const cz = abx * acy - aby * acx;
-            worldArea += Math.hypot(cx, cy, cz) * 0.5;
+          for (const matrix of worldInstanceMatrices(node)) {
+            for (let triangle = 0; triangle < primitiveTriangles; triangle += 1) {
+              const local = primitiveTriangleIndices(primitive, triangle, indices ?? undefined);
+              if (!local) continue;
+              const a = new Vector3(Number(positions[local[0] * 3]), Number(positions[local[0] * 3 + 1]), Number(positions[local[0] * 3 + 2])).applyMatrix4(matrix);
+              const b = new Vector3(Number(positions[local[1] * 3]), Number(positions[local[1] * 3 + 1]), Number(positions[local[1] * 3 + 2])).applyMatrix4(matrix);
+              const c = new Vector3(Number(positions[local[2] * 3]), Number(positions[local[2] * 3 + 1]), Number(positions[local[2] * 3 + 2])).applyMatrix4(matrix);
+              worldArea += b.clone().sub(a).cross(c.clone().sub(a)).length() * 0.5;
+            }
           }
         }
-        worldArea *= instanceCount(node);
         if (worldArea >= 10) add(doubleSided, nodeName, materialName);
       }
     }
