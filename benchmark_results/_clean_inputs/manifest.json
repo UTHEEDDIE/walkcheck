@@ -1,0 +1,27 @@
+[
+  {
+    "file": "01_prop-box.glb",
+    "profile": "prop-asset",
+    "expected": "PASS"
+  },
+  {
+    "file": "02_room-clear-door.glb",
+    "profile": "indie-interior",
+    "expected": "PASS"
+  },
+  {
+    "file": "04_street-clear.glb",
+    "profile": "smogport-street-slot-50x50",
+    "expected": "PASS"
+  },
+  {
+    "file": "05_textured_tiled_room.glb",
+    "profile": "indie-interior",
+    "expected": "PASS"
+  },
+  {
+    "file": "06_textured_tiled_prop.glb",
+    "profile": "prop-asset",
+    "expected": "PASS"
+  }
+]

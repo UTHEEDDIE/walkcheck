@@ -1,0 +1,646 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "new_york_city._manhattan.glb",
+  "sourceSha256": "fe2290e3065713975554395ba39c9a9ab61875703e82f87851c7501da63a3c68",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "40e3a829e8bf5f682930740b7161952f204f534da567e5298d1f897b60cd90ae",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 336574,
+    "drawCalls": 15,
+    "uniqueMaterials": 1,
+    "uniqueTextures": 1,
+    "maxTextureSize": 4096,
+    "textureVramMB": 21.28,
+    "textureVramRawMB": 85.12,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 4096,
+        "height": 4096,
+        "rgba8MB": 85.12,
+        "compressedApproxMB": 21.28
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Object_10",
+        "materialNames": [
+          "BuildingMat-00360"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_11",
+        "materialNames": [
+          "BuildingMat-00360"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_12",
+        "materialNames": [
+          "BuildingMat-00360"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_13",
+        "materialNames": [
+          "BuildingMat-00360"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_14",
+        "materialNames": [
+          "BuildingMat-00360"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_15",
+        "materialNames": [
+          "BuildingMat-00360"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_16",
+        "materialNames": [
+          "BuildingMat-00360"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_2",
+        "materialNames": [
+          "BuildingMat-00360"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_3",
+        "materialNames": [
+          "BuildingMat-00360"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_4",
+        "materialNames": [
+          "BuildingMat-00360"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "BuildingMat-00360",
+        "primitives": 15
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Object_7",
+        "triangles": 24843,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_13",
+        "triangles": 24327,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_11",
+        "triangles": 24286,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_8",
+        "triangles": 24268,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_5",
+        "triangles": 24267,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_9",
+        "triangles": 24267,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_12",
+        "triangles": 24260,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_6",
+        "triangles": 24247,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_14",
+        "triangles": 24171,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_10",
+        "triangles": 24109,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 31.75,
+    "estimatedVramMB": 53.03,
+    "boundsMeters": {
+      "min": [
+        -3.9,
+        -1.66,
+        -6
+      ],
+      "max": [
+        4.17,
+        0.63,
+        5.92
+      ],
+      "size": [
+        8.07,
+        2.29,
+        11.93
+      ]
+    },
+    "activeNodes": 17,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 62.94,
+    "rawHorizontalAreaM2": 123.42,
+    "navmeshAreaM2": 10.57,
+    "mainConnectedAreaM2": 6.65,
+    "navmeshPolygons": 23,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 1,
+    "navInputTriangles": 336574,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0.12,
+    "surfaceSampleCells": 6800
+  },
+  "findings": [
+    {
+      "ruleId": "L1_TRIANGLE_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 336574,
+      "limit": 150000,
+      "message": "Triangle count exceeds the profile budget.",
+      "hint": "Decimate the heaviest mesh nodes listed in targets. Top nodes: Object_7 (24,843 tris), Object_13 (24,327 tris), Object_11 (24,286 tris), Object_8 (24,268 tris), Object_5 (24,267 tris).",
+      "targets": {
+        "nodeNames": [
+          "Object_7",
+          "Object_13",
+          "Object_11",
+          "Object_8",
+          "Object_5"
+        ]
+      },
+      "remediation": {
+        "action": "decimate",
+        "targetNodes": [
+          "Object_7",
+          "Object_13",
+          "Object_11",
+          "Object_8",
+          "Object_5",
+          "Object_9",
+          "Object_12",
+          "Object_6"
+        ],
+        "current": 336574,
+        "limit": 150000,
+        "targetRatio": 0.45
+      }
+    },
+    {
+      "ruleId": "L1_VRAM_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 53.026,
+      "limit": 48,
+      "message": "Estimated runtime VRAM exceeds the profile budget.",
+      "hint": "Reduce texture sizes, texture count, or vertex and index data.\n\nTexture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation):\n- Texture 1 [texture 0], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective",
+      "targets": {
+        "textureNames": [
+          "Texture 1 [texture 0] 4096x4096 85.12 MiB"
+        ],
+        "nodeNames": [
+          "Object_7",
+          "Object_13",
+          "Object_11",
+          "Object_8",
+          "Object_5"
+        ]
+      },
+      "remediation": {
+        "action": "reduce_vram",
+        "targetTextures": [
+          "Texture 1 [texture 0] 4096x4096 85.12 MiB"
+        ],
+        "targetNodes": [
+          "Object_7",
+          "Object_13",
+          "Object_11",
+          "Object_8",
+          "Object_5"
+        ],
+        "current": 53.026,
+        "limit": 48,
+        "mode": "compressed-engine"
+      }
+    },
+    {
+      "ruleId": "L1_TEXTURE_SIZE",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 4096,
+      "limit": 2048,
+      "message": "A texture exceeds the maximum size allowed by the profile.",
+      "hint": "Resize or re-export the texture within the profile limit.\n\nTexture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation):\n- Texture 1 [texture 0], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective",
+      "targets": {
+        "textureNames": [
+          "Texture 1 [texture 0] 4096x4096 85.12 MiB"
+        ]
+      },
+      "remediation": {
+        "action": "resize_texture",
+        "targets": [
+          "Texture 1 [texture 0] 4096x4096 85.12 MiB"
+        ],
+        "maxDim": 2048
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": -1.6626,
+      "limit": 0.25,
+      "message": "The scene bottom is 1.6626 m below Y = 0.",
+      "hint": "Suggested root offset: translate root by +1.6626 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": 1.6626
+      }
+    },
+    {
+      "ruleId": "L4_REQUIRED_NODES_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": 1,
+      "position": [
+        0.01867310523986802,
+        -1.0293006817499795,
+        -3.0240688514709473
+      ],
+      "message": "The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1.",
+      "hint": "Add at least 1 node(s) whose names start with SPAWN_.",
+      "remediation": {
+        "action": "add_required_node",
+        "prefix": "SPAWN_",
+        "min": 1,
+        "suggestedPosition": [
+          0.01867310523986802,
+          -1.0293006817499795,
+          -3.0240688514709473
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_REQUIRED_NODES_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": 1,
+      "position": [
+        0.01867310523986802,
+        -1.0293006817499795,
+        -3.0240688514709473
+      ],
+      "message": "The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
+      "hint": "Add at least 1 node(s) whose names start with ZONE_.",
+      "remediation": {
+        "action": "add_required_node",
+        "prefix": "ZONE_",
+        "min": 1,
+        "suggestedPosition": [
+          0.01867310523986802,
+          -1.0293006817499795,
+          -3.0240688514709473
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_BOTTLENECK",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0.24,
+      "limit": 0.9,
+      "position": [
+        0.41867310523986845,
+        -1.0626340150833127,
+        -2.1640688514709474
+      ],
+      "message": "A route bottleneck is narrower than the configured agent clearance.",
+      "hint": "Widen the passage or refine voxel resolution for a more precise estimate.",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model",
+          "ny_clean_up2.obj.cleaner.materialmerger.gles",
+          "Object_2"
+        ]
+      },
+      "remediation": {
+        "action": "widen_passage",
+        "position": [
+          0.41867310523986845,
+          -1.0626340150833127,
+          -2.1640688514709474
+        ],
+        "requiredWidth": 0.9
+      }
+    },
+    {
+      "ruleId": "L4_WALKABLE_AREA_LOW",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 10.57,
+      "limit": 12,
+      "position": [
+        -1.8427597951930317,
+        -0.9386441160934137,
+        -3.634397855799951
+      ],
+      "message": "The total agent-valid navmesh area is only 10.57 m², below the profile minimum of 12 m².",
+      "hint": "A high connected percentage on a tiny surface (a car roof, shelf or 1–2 m AI building) is not a playable slot. Add real floor area or use a prop/interior profile with explicit small-area limits.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "increase_walkable_area",
+        "current": 10.57,
+        "limit": 12,
+        "position": [
+          -1.8427597951930317,
+          -0.9386441160934137,
+          -3.634397855799951
+        ]
+      }
+    },
+    {
+      "ruleId": "L1_DOUBLE_SIDED_LARGE",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 14,
+      "limit": "material/UV contract",
+      "message": "Large primitives use doubleSided=true, which doubles fragment work and can hide inverted normals.",
+      "hint": "Disable doubleSided after fixing winding; keep it only for intentional thin cards.",
+      "targets": {
+        "nodeNames": [
+          "Object_3",
+          "Object_4",
+          "Object_5",
+          "Object_6",
+          "Object_7",
+          "Object_8",
+          "Object_9",
+          "Object_10",
+          "Object_11",
+          "Object_12"
+        ],
+        "materialNames": [
+          "BuildingMat-00360"
+        ]
+      },
+      "remediation": {
+        "action": "disable_double_sided",
+        "targetMaterials": [
+          "BuildingMat-00360"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "3 edge(s); 2.4 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        0.41,
+        -0.72,
+        2.46
+      ],
+      "targets": {
+        "nodeNames": [
+          "Object_15"
+        ]
+      },
+      "message": "Found 3 unguarded edge segment(s) on an elevated walkable surface, 2.4 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          0.41,
+          -0.72,
+          2.46
+        ],
+        "targetNodes": [
+          "Object_15"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "1 edge(s); 1.68 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        0,
+        -0.62,
+        3.06
+      ],
+      "targets": {
+        "nodeNames": [
+          "Object_13"
+        ]
+      },
+      "message": "Found 1 unguarded edge segment(s) on an elevated walkable surface, 1.68 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          0,
+          -0.62,
+          3.06
+        ],
+        "targetNodes": [
+          "Object_13"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "1 edge(s); 0.6 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        -0.05,
+        -0.75,
+        3.92
+      ],
+      "targets": {
+        "nodeNames": [
+          "Object_13"
+        ]
+      },
+      "message": "Found 1 unguarded edge segment(s) on an elevated walkable surface, 0.6 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          -0.05,
+          -0.75,
+          3.92
+        ],
+        "targetNodes": [
+          "Object_13"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "1 edge(s); 0.6 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        -3.41,
+        -0.55,
+        3.94
+      ],
+      "targets": {
+        "nodeNames": [
+          "Object_12"
+        ]
+      },
+      "message": "Found 1 unguarded edge segment(s) on an elevated walkable surface, 0.6 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          -3.41,
+          -0.55,
+          3.94
+        ],
+        "targetNodes": [
+          "Object_12"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_DISCONNECTED_ISLANDS",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 2,
+      "limit": "1 connected walkable component",
+      "position": [
+        -1.8427597951930317,
+        -0.9386441160934137,
+        -3.634397855799951
+      ],
+      "message": "The agent-valid navigation mesh contains multiple disconnected walkable islands.",
+      "hint": "Check door openings, floor continuity, and whether separate areas should be connected.\n\nNearest component centers: [-1.84, -0.94, -3.63] (6.65 m²) and [1.91, -0.99, 3.64] (3.13 m²), approximately 8.19 m apart",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model",
+          "ny_clean_up2.obj.cleaner.materialmerger.gles",
+          "Object_2"
+        ]
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 62.94,
+        "rawHorizontalAreaM2": 123.42,
+        "navmeshAreaM2": 10.57,
+        "mainConnectedAreaM2": 6.65,
+        "navmeshPolygons": 23,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 1,
+        "navInputTriangles": 336574,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.12,
+        "surfaceSampleCells": 6800
+      }
+    }
+  ],
+  "totalFindings": 14,
+  "findingsTruncated": false
+}

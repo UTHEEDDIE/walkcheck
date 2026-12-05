@@ -1,0 +1,47 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "city.glb",
+  "sourceSha256": "98a8ec73f7100a5f289951254231892fbde353e137eb21d767c5b2ebcdacaa1f",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "40e3a829e8bf5f682930740b7161952f204f534da567e5298d1f897b60cd90ae",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": null,
+  "findings": [
+    {
+      "ruleId": "GLTF_ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+      "layer": "L0",
+      "severity": "ERROR",
+      "measured": 64,
+      "limit": "valid glTF 2.0 structure",
+      "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors. (repeated 64 times).",
+      "hint": "Review up to five affected glTF JSON paths: /animations/0/samplers/0/output, /animations/0/samplers/1/output, /animations/0/samplers/2/output, /animations/0/samplers/3/output, /animations/0/samplers/4/output."
+    }
+  ],
+  "stoppedAt": "L0",
+  "agentResults": [],
+  "totalFindings": 1,
+  "findingsTruncated": false
+}

@@ -1,0 +1,421 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "x-city-part--7-.glb",
+  "sourceSha256": "7ca95ba76ae4fdd4720d0dbb4f392ff9075c846124f34d85c4f091f866532f39",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "40e3a829e8bf5f682930740b7161952f204f534da567e5298d1f897b60cd90ae",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 1959681,
+    "drawCalls": 18,
+    "uniqueMaterials": 1,
+    "uniqueTextures": 2,
+    "maxTextureSize": 4096,
+    "textureVramMB": 42.56,
+    "textureVramRawMB": 170.24,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 4096,
+        "height": 4096,
+        "rgba8MB": 85.12,
+        "compressedApproxMB": 21.28
+      },
+      {
+        "index": 1,
+        "name": "Texture 2",
+        "width": 4096,
+        "height": 4096,
+        "rgba8MB": 85.12,
+        "compressedApproxMB": 21.28
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Object_10",
+        "materialNames": [
+          "tripo_material_91a6785f-3dcf-4fcd-a267-fd1282d31e53"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_11",
+        "materialNames": [
+          "tripo_material_91a6785f-3dcf-4fcd-a267-fd1282d31e53"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_12",
+        "materialNames": [
+          "tripo_material_91a6785f-3dcf-4fcd-a267-fd1282d31e53"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_13",
+        "materialNames": [
+          "tripo_material_91a6785f-3dcf-4fcd-a267-fd1282d31e53"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_14",
+        "materialNames": [
+          "tripo_material_91a6785f-3dcf-4fcd-a267-fd1282d31e53"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_15",
+        "materialNames": [
+          "tripo_material_91a6785f-3dcf-4fcd-a267-fd1282d31e53"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_16",
+        "materialNames": [
+          "tripo_material_91a6785f-3dcf-4fcd-a267-fd1282d31e53"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_17",
+        "materialNames": [
+          "tripo_material_91a6785f-3dcf-4fcd-a267-fd1282d31e53"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_18",
+        "materialNames": [
+          "tripo_material_91a6785f-3dcf-4fcd-a267-fd1282d31e53"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_19",
+        "materialNames": [
+          "tripo_material_91a6785f-3dcf-4fcd-a267-fd1282d31e53"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "tripo_material_91a6785f-3dcf-4fcd-a267-fd1282d31e53",
+        "primitives": 18
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Object_4",
+        "triangles": 118150,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_13",
+        "triangles": 116519,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_16",
+        "triangles": 116037,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_14",
+        "triangles": 114009,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_5",
+        "triangles": 113904,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_20",
+        "triangles": 113491,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_8",
+        "triangles": 112780,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_10",
+        "triangles": 112317,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_19",
+        "triangles": 112188,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_15",
+        "triangles": 112031,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 83.7,
+    "estimatedVramMB": 126.26,
+    "boundsMeters": {
+      "min": [
+        -0.65,
+        -0.4,
+        -0.62
+      ],
+      "max": [
+        0.63,
+        0.4,
+        0.63
+      ],
+      "size": [
+        1.29,
+        0.8,
+        1.26
+      ]
+    },
+    "activeNodes": 22,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 0,
+    "rawHorizontalAreaM2": 1.07,
+    "navmeshAreaM2": 0,
+    "mainConnectedAreaM2": 0,
+    "navmeshPolygons": 0,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 0,
+    "navInputTriangles": 1959681,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0.12,
+    "surfaceSampleCells": 121
+  },
+  "findings": [
+    {
+      "ruleId": "L1_TRIANGLE_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 1959681,
+      "limit": 150000,
+      "message": "Triangle count exceeds the profile budget.",
+      "hint": "Decimate the heaviest mesh nodes listed in targets. Top nodes: Object_4 (118,150 tris), Object_13 (116,519 tris), Object_16 (116,037 tris), Object_14 (114,009 tris), Object_5 (113,904 tris).",
+      "targets": {
+        "nodeNames": [
+          "Object_4",
+          "Object_13",
+          "Object_16",
+          "Object_14",
+          "Object_5"
+        ]
+      },
+      "remediation": {
+        "action": "decimate",
+        "targetNodes": [
+          "Object_4",
+          "Object_13",
+          "Object_16",
+          "Object_14",
+          "Object_5",
+          "Object_20",
+          "Object_8",
+          "Object_10",
+          "Object_19",
+          "Object_15"
+        ],
+        "current": 1959681,
+        "limit": 150000,
+        "targetRatio": 0.08
+      }
+    },
+    {
+      "ruleId": "L1_VRAM_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 126.2611,
+      "limit": 48,
+      "message": "Estimated runtime VRAM exceeds the profile budget.",
+      "hint": "Reduce texture sizes, texture count, or vertex and index data.\n\nTexture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation):\n- Texture 1 [texture 0], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective\n- Texture 2 [texture 1], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective",
+      "targets": {
+        "textureNames": [
+          "Texture 1 [texture 0] 4096x4096 85.12 MiB",
+          "Texture 2 [texture 1] 4096x4096 85.12 MiB"
+        ],
+        "nodeNames": [
+          "Object_4",
+          "Object_13",
+          "Object_16",
+          "Object_14",
+          "Object_5"
+        ]
+      },
+      "remediation": {
+        "action": "reduce_vram",
+        "targetTextures": [
+          "Texture 1 [texture 0] 4096x4096 85.12 MiB",
+          "Texture 2 [texture 1] 4096x4096 85.12 MiB"
+        ],
+        "targetNodes": [
+          "Object_4",
+          "Object_13",
+          "Object_16",
+          "Object_14",
+          "Object_5"
+        ],
+        "current": 126.2611,
+        "limit": 48,
+        "mode": "compressed-engine"
+      }
+    },
+    {
+      "ruleId": "L1_TEXTURE_SIZE",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 4096,
+      "limit": 2048,
+      "message": "A texture exceeds the maximum size allowed by the profile.",
+      "hint": "Resize or re-export the texture within the profile limit.\n\nTexture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation):\n- Texture 1 [texture 0], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective\n- Texture 2 [texture 1], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective",
+      "targets": {
+        "textureNames": [
+          "Texture 1 [texture 0] 4096x4096 85.12 MiB",
+          "Texture 2 [texture 1] 4096x4096 85.12 MiB"
+        ]
+      },
+      "remediation": {
+        "action": "resize_texture",
+        "targets": [
+          "Texture 1 [texture 0] 4096x4096 85.12 MiB",
+          "Texture 2 [texture 1] 4096x4096 85.12 MiB"
+        ],
+        "maxDim": 2048
+      }
+    },
+    {
+      "ruleId": "L2_SCALE_ANOMALY",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 1.2899,
+      "limit": "expected dimensions around 4-5000 m",
+      "message": "The asset scale is outside the expected range.",
+      "hint": "Check the source units and export scale."
+    },
+    {
+      "ruleId": "L4_NAVMESH_EMPTY",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 37,
+      "limit": "> 0 connected polygons",
+      "message": "No connected navigation mesh remains for the configured agent.",
+      "hint": "Widen passages, raise low ceilings, and check floor orientation.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L1_TEXEL_DENSITY",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 3175.5529,
+      "limit": "px per meter",
+      "message": "A 4096px texture is used on a 1.29m object; texel density is likely wasted.",
+      "hint": "Use a smaller texture for small props, or split the texture budget toward the actual gameplay footprint.",
+      "targets": {
+        "textureNames": [
+          "Texture 1 4096x4096",
+          "Texture 2 4096x4096"
+        ]
+      },
+      "remediation": {
+        "action": "resize_texture",
+        "targets": [
+          "Texture 1 4096x4096",
+          "Texture 2 4096x4096"
+        ],
+        "maxDim": 1024,
+        "note": "reduce texel density for small object"
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": -0.4014,
+      "limit": 0.25,
+      "message": "The scene bottom is 0.4014 m below Y = 0.",
+      "hint": "Suggested root offset: translate root by +0.4014 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": 0.4014
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 0,
+        "rawHorizontalAreaM2": 1.07,
+        "navmeshAreaM2": 0,
+        "mainConnectedAreaM2": 0,
+        "navmeshPolygons": 0,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 0,
+        "navInputTriangles": 1959681,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.12,
+        "surfaceSampleCells": 121
+      }
+    }
+  ],
+  "totalFindings": 7,
+  "findingsTruncated": false
+}

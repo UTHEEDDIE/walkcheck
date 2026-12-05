@@ -1,0 +1,188 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "02_negative_scale.glb",
+  "sourceSha256": "d1763c9d6717dfd272e1d0b3c661c86cb81df981bd68af4bd933e20c8977a38a",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "40e3a829e8bf5f682930740b7161952f204f534da567e5298d1f897b60cd90ae",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 86,
+    "drawCalls": 1,
+    "uniqueMaterials": 0,
+    "uniqueTextures": 0,
+    "maxTextureSize": 0,
+    "textureVramMB": 0,
+    "textureVramRawMB": 0,
+    "textureBreakdown": [],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "STRUCTURE_demo",
+        "materialNames": [
+          "(default material)"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "(default material)",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "STRUCTURE_demo",
+        "triangles": 86,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0,
+    "estimatedVramMB": 0,
+    "boundsMeters": {
+      "min": [
+        -8,
+        0,
+        0
+      ],
+      "max": [
+        0,
+        2.5,
+        4
+      ],
+      "size": [
+        8,
+        2.5,
+        4
+      ]
+    },
+    "activeNodes": 3,
+    "floorHoleCount": 1,
+    "walkableAreaPercent": 0,
+    "rawHorizontalAreaM2": 3.33,
+    "navmeshAreaM2": 0,
+    "mainConnectedAreaM2": 0,
+    "navmeshPolygons": 0,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 0,
+    "navInputTriangles": 86,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0.12,
+    "surfaceSampleCells": 2278
+  },
+  "findings": [
+    {
+      "ruleId": "L2_NEGATIVE_SCALE",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 1,
+      "limit": "positive-determinant world matrix",
+      "message": "Found 1 mesh node(s) with a negative world-matrix determinant. Mirrored transforms invert normals and backface winding.",
+      "hint": "Apply the scale in Blender (Object > Apply > Scale), or remove the negative axis scale, then re-export.",
+      "targets": {
+        "nodeNames": [
+          "STRUCTURE_demo"
+        ]
+      },
+      "remediation": {
+        "action": "apply_scale",
+        "targetNodes": [
+          "STRUCTURE_demo"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_SINGLE_SIDED_WALLS",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": "1 node(s); 136.86 / 137.46 m² sampled open",
+      "limit": "< 10% reverse-side rays entering open space for each node",
+      "message": "Found 1 large vertical single-sided mesh node(s) with open space behind their reverse faces.",
+      "hint": "Add thickness or a back face, enable double-sided rendering where appropriate, or confirm that the surface should be visible from only one side.\n\nAffected nodes (up to 5): STRUCTURE_demo: 99.56% exposed (136.86 / 137.46 m²), node center [-4, 1.25, 2], sample points [-2.67, 1.67, 0], [-5.33, 0.83, 0], [-5.33, 0.83, 0.12], [-2.67, 1.67, 0.12], [-2.67, 1.67, 3.88].",
+      "position": [
+        -4,
+        1.25,
+        2
+      ],
+      "targets": {
+        "nodeNames": [
+          "STRUCTURE_demo"
+        ],
+        "materialNames": [
+          "(default material)"
+        ]
+      },
+      "remediation": {
+        "action": "add_thickness_or_backfaces",
+        "targetNodes": [
+          "STRUCTURE_demo"
+        ],
+        "targetMaterials": [
+          "(default material)"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_NAVMESH_EMPTY",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": "> 0 connected polygons",
+      "message": "No connected navigation mesh remains for the configured agent.",
+      "hint": "Widen passages, raise low ceilings, and check floor orientation.",
+      "agentId": "pedestrian"
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 1,
+        "walkableAreaPercent": 0,
+        "rawHorizontalAreaM2": 3.33,
+        "navmeshAreaM2": 0,
+        "mainConnectedAreaM2": 0,
+        "navmeshPolygons": 0,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 0,
+        "navInputTriangles": 86,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.12,
+        "surfaceSampleCells": 2278
+      }
+    }
+  ],
+  "totalFindings": 3,
+  "findingsTruncated": false
+}

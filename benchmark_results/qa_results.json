@@ -1,0 +1,510 @@
+{
+  "generatedAt": "2026-12-05T21:55:56.928Z",
+  "tool": {
+    "name": "walkcheck",
+    "version": "0.1.0",
+    "gitCommit": "0b72654b0bdcbae2ae61452a8a864fe440d4f5bb",
+    "node": "v22.14.0",
+    "platform": "win32 10.0.22631",
+    "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+    "cpuCount": 8,
+    "totalMemoryMB": 8072
+  },
+  "profile": "smogport-slot-50x50",
+  "npxProfilesMs": 5891,
+  "nodeProfilesMs": 360,
+  "npxCheckMs": 18172,
+  "contract": {
+    "profiles --json (node)": "valid JSON, 5 profiles, exit 0, 360 ms",
+    "profiles --json (npx)": "valid JSON, 5 profiles, exit 0, 5891 ms",
+    "stdout purity": "6/6 runs returned exactly one JSON document; extra text: 0",
+    "project config": "layers L0–L2 → PASS; waiver → PASS (waived 1); rule:error → REJECT",
+    "walkableMesh in compact JSON": "removed from top level and agentResults",
+    "walkableMesh in full report": "present (top level), as expected for report.html",
+    "exit codes": "0 PASS / 1 REJECT / 2 missing file / 1 strict WARN — all correct",
+    "targets": "368/600 actionable findings have targets across 78 saved reports; wrong-type L1_TRIANGLE_BUDGET texture targets: 0",
+    "remediation": "466/600 actionable findings include a structured remediation object",
+    "independent glTF-Validator": "65 A/B scenes pass gltf-validator but Gatekeeper rejects; 0 inverse cases; 5/5 clean controls PASS",
+    "edge cases": "00_empty_0byte.glb: exit 1, REJECT, L0_GLB_INVALID_HEADER; 01_malformed_text.glb: exit 1, REJECT, L0_GLB_INVALID_HEADER",
+    "batch continuation": "edge cases ran first; Group A/B rows followed"
+  },
+  "stdoutPurity": {
+    "checked": 6,
+    "validJsonCount": 6,
+    "extraTextCount": 0,
+    "checks": [
+      {
+        "name": "good WARN",
+        "validJson": true,
+        "firstChar": "{",
+        "lastChar": "}",
+        "extraText": false,
+        "stdoutChars": 1881,
+        "stdoutBytes": 1881,
+        "stderrChars": 123,
+        "hasSavedNoticeOnStderr": true,
+        "exitCode": 0,
+        "durationMs": 1420
+      },
+      {
+        "name": "reject",
+        "validJson": true,
+        "firstChar": "{",
+        "lastChar": "}",
+        "extraText": false,
+        "stdoutChars": 14458,
+        "stdoutBytes": 14466,
+        "stderrChars": 125,
+        "hasSavedNoticeOnStderr": true,
+        "exitCode": 1,
+        "durationMs": 18921
+      },
+      {
+        "name": "missing file",
+        "validJson": true,
+        "firstChar": "{",
+        "lastChar": "}",
+        "extraText": false,
+        "stdoutChars": 84,
+        "stdoutBytes": 84,
+        "stderrChars": 0,
+        "hasSavedNoticeOnStderr": false,
+        "exitCode": 2,
+        "durationMs": 335
+      },
+      {
+        "name": "strict WARN",
+        "validJson": true,
+        "firstChar": "{",
+        "lastChar": "}",
+        "extraText": false,
+        "stdoutChars": 3633,
+        "stdoutBytes": 3633,
+        "stderrChars": 125,
+        "hasSavedNoticeOnStderr": true,
+        "exitCode": 1,
+        "durationMs": 2532
+      },
+      {
+        "name": "full report",
+        "validJson": true,
+        "firstChar": "{",
+        "lastChar": "}",
+        "extraText": false,
+        "stdoutChars": 1340439,
+        "stdoutBytes": 1340447,
+        "stderrChars": 123,
+        "hasSavedNoticeOnStderr": true,
+        "exitCode": 1,
+        "durationMs": 14388
+      },
+      {
+        "name": "npx check",
+        "validJson": true,
+        "firstChar": "{",
+        "lastChar": "}",
+        "extraText": false,
+        "stdoutChars": 14458,
+        "stdoutBytes": 14466,
+        "stderrChars": 122,
+        "hasSavedNoticeOnStderr": true,
+        "exitCode": 1,
+        "durationMs": 18172
+      }
+    ]
+  },
+  "config": {
+    "layers": {
+      "exitCode": 0,
+      "verdict": "PASS",
+      "checksPerformed": [
+        "L0",
+        "L1",
+        "L2"
+      ]
+    },
+    "waiver": {
+      "exitCode": 0,
+      "verdict": "PASS",
+      "waiversApplied": 1
+    },
+    "severityError": {
+      "exitCode": 1,
+      "verdict": "REJECT"
+    }
+  },
+  "walkableMesh": {
+    "checked": 78,
+    "compactLeakCount": 0,
+    "compactSample": {
+      "top": false,
+      "agents": 0
+    },
+    "fullSample": {
+      "top": true,
+      "agents": 1
+    },
+    "compactBytes": 14458,
+    "compactTokens": 3615,
+    "fullBytes": 1340439,
+    "fullTokens": 335110,
+    "savingsPercent": 98.9,
+    "fullHasPositions": true,
+    "fullHasIndices": true,
+    "compactHasTopLevelMesh": false
+  },
+  "exitCodes": {
+    "passWarn": {
+      "file": "01_prop-box.glb",
+      "expected": 0,
+      "actual": 0,
+      "verdict": "PASS"
+    },
+    "reject": {
+      "file": "pack_-_low_poly_-_15_building.glb",
+      "expected": 1,
+      "actual": 1,
+      "verdict": "REJECT"
+    },
+    "missingFile": {
+      "file": "definitely_missing_scene.glb",
+      "expected": 2,
+      "actual": 2,
+      "errorCode": "INPUT_UNREADABLE"
+    },
+    "strictWarn": {
+      "file": "test_models/09_room-small-mesh.glb",
+      "expected": 1,
+      "actual": 1,
+      "verdict": "WARN"
+    },
+    "summary": "0/1/2/strict verified live",
+    "checks": [
+      {
+        "name": "PASS",
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "name": "REJECT",
+        "expected": 1,
+        "actual": 1
+      },
+      {
+        "name": "missing file",
+        "expected": 2,
+        "actual": 2
+      },
+      {
+        "name": "WARN --strict",
+        "expected": 1,
+        "actual": 1
+      }
+    ]
+  },
+  "targets": {
+    "actionableTotal": 600,
+    "actionableWithTargets": 368,
+    "actionableWithRemediation": 466,
+    "remediationTotal": 466,
+    "byRule": {
+      "L1_DRAW_CALL_BUDGET": {
+        "total": 15,
+        "withTargets": 15
+      },
+      "L1_VRAM_BUDGET": {
+        "total": 27,
+        "withTargets": 27
+      },
+      "L1_TEXTURE_SIZE": {
+        "total": 19,
+        "withTargets": 19
+      },
+      "L1_TRIANGLE_BUDGET": {
+        "total": 23,
+        "withTargets": 23
+      },
+      "L2_DETACHED_CLUSTERS": {
+        "total": 2,
+        "withTargets": 2
+      },
+      "L3_SINGLE_SIDED_WALLS": {
+        "total": 13,
+        "withTargets": 13
+      }
+    },
+    "missingExamples": [],
+    "wrongType": {
+      "L1_TRIANGLE_BUDGET_textureTargets": 0,
+      "examples": []
+    }
+  },
+  "edgeCases": {
+    "rows": [
+      {
+        "group": "Edge_Case",
+        "fileName": "00_empty_0byte.glb",
+        "relativePath": "_edge_inputs/00_empty_0byte.glb",
+        "fileSizeMB": 0,
+        "executionStatus": "ERROR",
+        "errorText": "L0_GLB_INVALID_HEADER: The GLB header is invalid (0 bytes). An empty, truncated or non-GLB file has no parseable glTF JSON chunk.",
+        "durationMs": 1001,
+        "rawDurationMs": 777,
+        "rawReportBytes": 1244,
+        "rawReportChars": 1244,
+        "rawReportTokensEst": 311,
+        "agentJsonBytes": 1296,
+        "agentJsonChars": 1296,
+        "agentJsonTokensEst": 324,
+        "agentJson1000Bytes": 1296,
+        "agentJson1000TokensEst": 324,
+        "l0GlTFValidatorPassed": false,
+        "l0GlTFValidatorErrors": 1,
+        "l0GlTFValidatorWarnings": 0,
+        "l0GlTFValidatorCodes": "GLB_UNEXPECTED_END_OF_HEADER",
+        "l0GlTFValidatorError": "",
+        "gatekeeperVerdict": "REJECT",
+        "exitCode": 1,
+        "stoppedAt": "L0",
+        "profile": "smogport-slot-50x50",
+        "triangles": null,
+        "drawCalls": null,
+        "uniqueMaterials": null,
+        "uniqueTextures": null,
+        "estimatedVramMB": null,
+        "maxTextureSize": null,
+        "boundsSizeX": null,
+        "boundsSizeY": null,
+        "boundsSizeZ": null,
+        "boundsMaxDimension": null,
+        "connectedNavmeshPercent": null,
+        "navmeshAreaM2": null,
+        "floorHoleCount": null,
+        "detachedClusterCount": 0,
+        "singleSidedWallCount": 0,
+        "topErrorRules": "L0_GLB_INVALID_HEADER",
+        "topWarnRules": "",
+        "errorRuleCounts": {
+          "L0_GLB_INVALID_HEADER": 1
+        },
+        "warnRuleCounts": {},
+        "suspiciousFlag": "NO_METRICS",
+        "outOfProfileBounds": false,
+        "targetCoverage": {
+          "actionableFindings": 1,
+          "findingsWithTargets": 0,
+          "l1WithTargets": 0,
+          "l1Total": 0,
+          "detachedTotal": 0,
+          "detachedWithTargets": 0,
+          "singleSidedTotal": 0,
+          "singleSidedWithTargets": 0
+        },
+        "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results\\_runs\\2026-12-05T21-31-33-260Z\\Edge_Case\\001_00_empty_0byte\\agent\\report.json",
+        "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results\\_runs\\2026-12-05T21-31-33-260Z\\Edge_Case\\001_00_empty_0byte\\validator.stdout.json",
+        "notes": "L0 stop: L0_GLB_INVALID_HEADER"
+      },
+      {
+        "group": "Edge_Case",
+        "fileName": "01_malformed_text.glb",
+        "relativePath": "_edge_inputs/01_malformed_text.glb",
+        "fileSizeMB": 0,
+        "executionStatus": "ERROR",
+        "errorText": "L0_GLB_INVALID_HEADER: The GLB header is invalid (22 bytes). An empty, truncated or non-GLB file has no parseable glTF JSON chunk.",
+        "durationMs": 757,
+        "rawDurationMs": 889,
+        "rawReportBytes": 1249,
+        "rawReportChars": 1249,
+        "rawReportTokensEst": 313,
+        "agentJsonBytes": 1301,
+        "agentJsonChars": 1301,
+        "agentJsonTokensEst": 326,
+        "agentJson1000Bytes": 1301,
+        "agentJson1000TokensEst": 326,
+        "l0GlTFValidatorPassed": false,
+        "l0GlTFValidatorErrors": 1,
+        "l0GlTFValidatorWarnings": 0,
+        "l0GlTFValidatorCodes": "GLB_INVALID_MAGIC",
+        "l0GlTFValidatorError": "",
+        "gatekeeperVerdict": "REJECT",
+        "exitCode": 1,
+        "stoppedAt": "L0",
+        "profile": "smogport-slot-50x50",
+        "triangles": null,
+        "drawCalls": null,
+        "uniqueMaterials": null,
+        "uniqueTextures": null,
+        "estimatedVramMB": null,
+        "maxTextureSize": null,
+        "boundsSizeX": null,
+        "boundsSizeY": null,
+        "boundsSizeZ": null,
+        "boundsMaxDimension": null,
+        "connectedNavmeshPercent": null,
+        "navmeshAreaM2": null,
+        "floorHoleCount": null,
+        "detachedClusterCount": 0,
+        "singleSidedWallCount": 0,
+        "topErrorRules": "L0_GLB_INVALID_HEADER",
+        "topWarnRules": "",
+        "errorRuleCounts": {
+          "L0_GLB_INVALID_HEADER": 1
+        },
+        "warnRuleCounts": {},
+        "suspiciousFlag": "NO_METRICS",
+        "outOfProfileBounds": false,
+        "targetCoverage": {
+          "actionableFindings": 1,
+          "findingsWithTargets": 0,
+          "l1WithTargets": 0,
+          "l1Total": 0,
+          "detachedTotal": 0,
+          "detachedWithTargets": 0,
+          "singleSidedTotal": 0,
+          "singleSidedWithTargets": 0
+        },
+        "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results\\_runs\\2026-12-05T21-31-33-260Z\\Edge_Case\\002_01_malformed_text\\agent\\report.json",
+        "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results\\_runs\\2026-12-05T21-31-33-260Z\\Edge_Case\\002_01_malformed_text\\validator.stdout.json",
+        "notes": "L0 stop: L0_GLB_INVALID_HEADER"
+      }
+    ],
+    "batchContinued": true,
+    "live": [
+      {
+        "file": "00_empty_0byte.glb",
+        "exitCode": 1,
+        "validJson": true,
+        "verdict": "REJECT",
+        "firstRule": "L0_GLB_INVALID_HEADER",
+        "durationMs": 409
+      },
+      {
+        "file": "01_malformed_text.glb",
+        "exitCode": 1,
+        "validJson": true,
+        "verdict": "REJECT",
+        "firstRule": "L0_GLB_INVALID_HEADER",
+        "durationMs": 405
+      }
+    ]
+  },
+  "independence": {
+    "validatorPassGatekeeperRejectAbCount": 65,
+    "validatorPassGatekeeperReject": [
+      "2024_porsche_992_gt3_r.glb",
+      "apocalyptic_city.glb",
+      "asia_building.glb",
+      "bench_-__street_furniture.glb",
+      "building__interior_effect.glb",
+      "building_test_phantom_4_pro_-_20mp_cam.glb",
+      "car_scene.glb",
+      "ccity_building_set_1.glb",
+      "city (1).glb",
+      "city_scene_tokyo.glb",
+      "city-_shanghai-sandboxie.glb",
+      "cyberpunk_city.glb",
+      "destroyed_car_07_raw_scan.glb",
+      "destroyed_cars.glb",
+      "employee_set_-_office_furniture.glb",
+      "free_gmc_motorhome_reimagined_low_poly.glb",
+      "free_loft_17_interior_floors_view_of_the_city..glb",
+      "free_simple_storefront_interior_pack.glb",
+      "general_supermarket_-_furniture.glb",
+      "low_poly_building.glb",
+      "low_poly_furniture_pack.glb",
+      "low-poly_city_buildings.glb",
+      "modern_apartment_interior.glb",
+      "new_york_city._manhattan.glb",
+      "pack_-_low_poly_-_15_building.glb",
+      "persian_city.glb",
+      "pool_room_furniture_scene_-_for_client.glb",
+      "postwar_city_-_exterior_scene.glb",
+      "san_francisco_city.glb",
+      "sellers_mansion.glb",
+      "tavern_furniture.glb",
+      "the_bathroom_free.glb",
+      "vandalized_car.glb",
+      "warehouse_building.glb",
+      "abandoned_warehouse.glb",
+      "algkai.glb",
+      "antique_french_wooden_dresser.glb",
+      "automotive_workshop.glb",
+      "cartoon_building_7.glb",
+      "city_ruins_1.glb",
+      "dalle3xtripo3d_stalker_furniture_benchmark.glb",
+      "destroyed_x_building_3.glb",
+      "digimon_adv_02_steel_city.glb",
+      "free_hyper-realistic_model_of_bmw_m8_competition.glb",
+      "free_sci-fi_flying_car_cyberpunk_edition.glb",
+      "futuristic_x_building-i.glb",
+      "humber_armoured_car1941-1960s.glb",
+      "interior_15__minimalist_panoramic_viem.glb",
+      "low_poly_classical_new_york_city_homes.glb",
+      "model (1).glb",
+      "model.glb",
+      "neon_alley_3d_detailed.glb",
+      "neon_alley_3d.glb",
+      "neon_alley_full_3d_v3.glb",
+      "old_soviet_apartment_building.glb",
+      "old_urban_motel_building.glb",
+      "sample (1).glb",
+      "sample.glb",
+      "tipoca_city_interior.glb",
+      "two_story_brick_interior.glb",
+      "underground_speakeasy_passage.glb",
+      "white_mesh.glb",
+      "x-city-part--13-.glb",
+      "x-city-part--6-.glb",
+      "x-city-part--7-.glb"
+    ],
+    "validatorFalseGatekeeperPass": [],
+    "validatorOnlyFailures": []
+  },
+  "heavy": [
+    {
+      "file": "destroyed_cars.glb",
+      "fileSizeMB": 195.612,
+      "status": "ERROR",
+      "verdict": "REJECT",
+      "durationMs": 2296,
+      "stoppedAt": "L0",
+      "validatorPassed": true
+    },
+    {
+      "file": "digimon_adv_02_steel_city.glb",
+      "fileSizeMB": 162.653,
+      "status": "OK",
+      "verdict": "REJECT",
+      "durationMs": 33852,
+      "stoppedAt": null,
+      "validatorPassed": true
+    },
+    {
+      "file": "the_bathroom_free.glb",
+      "fileSizeMB": 160.93,
+      "status": "OK",
+      "verdict": "REJECT",
+      "durationMs": 8497,
+      "stoppedAt": null,
+      "validatorPassed": true
+    },
+    {
+      "file": "cyberpunk_city.glb",
+      "fileSizeMB": 156.585,
+      "status": "OK",
+      "verdict": "REJECT",
+      "durationMs": 19480,
+      "stoppedAt": null,
+      "validatorPassed": true
+    },
+    {
+      "file": "sellers_mansion.glb",
+      "fileSizeMB": 125.21,
+      "status": "ERROR",
+      "verdict": "REJECT",
+      "durationMs": 3079,
+      "stoppedAt": "L0",
+      "validatorPassed": true
+    }
+  ]
+}

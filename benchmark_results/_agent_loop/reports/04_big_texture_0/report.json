@@ -1,0 +1,157 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "04_big_texture.glb",
+  "sourceSha256": "b5771e5f4832edf7b7e6a19b2f71bd296727b0a0e3281c2eeb07e73168e29275",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "40e3a829e8bf5f682930740b7161952f204f534da567e5298d1f897b60cd90ae",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 86,
+    "drawCalls": 1,
+    "uniqueMaterials": 1,
+    "uniqueTextures": 1,
+    "maxTextureSize": 4096,
+    "textureVramMB": 21.28,
+    "textureVramRawMB": 85.12,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "AI_4k",
+        "width": 4096,
+        "height": 4096,
+        "rgba8MB": 85.12,
+        "compressedApproxMB": 21.28
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "STRUCTURE_demo",
+        "materialNames": [
+          "AI_4k_material"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "AI_4k_material",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "STRUCTURE_demo",
+        "triangles": 86,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0,
+    "estimatedVramMB": 21.28,
+    "boundsMeters": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        8,
+        2.5,
+        4
+      ],
+      "size": [
+        8,
+        2.5,
+        4
+      ]
+    },
+    "activeNodes": 3,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 100,
+    "rawHorizontalAreaM2": 35.33,
+    "navmeshAreaM2": 18.58,
+    "mainConnectedAreaM2": 18.58,
+    "navmeshPolygons": 10,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 1,
+    "navInputTriangles": 86,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0.12,
+    "surfaceSampleCells": 2278
+  },
+  "findings": [
+    {
+      "ruleId": "L1_TEXTURE_SIZE",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 4096,
+      "limit": 2048,
+      "message": "A texture exceeds the maximum size allowed by the profile.",
+      "hint": "Resize or re-export the texture within the profile limit.\n\nTexture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation):\n- AI_4k [texture 0], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective",
+      "targets": {
+        "textureNames": [
+          "AI_4k [texture 0] 4096x4096 85.12 MiB"
+        ]
+      },
+      "remediation": {
+        "action": "resize_texture",
+        "targets": [
+          "AI_4k [texture 0] 4096x4096 85.12 MiB"
+        ],
+        "maxDim": 2048
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 100,
+        "rawHorizontalAreaM2": 35.33,
+        "navmeshAreaM2": 18.58,
+        "mainConnectedAreaM2": 18.58,
+        "navmeshPolygons": 10,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 1,
+        "navInputTriangles": 86,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.12,
+        "surfaceSampleCells": 2278
+      }
+    }
+  ],
+  "totalFindings": 1,
+  "findingsTruncated": false
+}

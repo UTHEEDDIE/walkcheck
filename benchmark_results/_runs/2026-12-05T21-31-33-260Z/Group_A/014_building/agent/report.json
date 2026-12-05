@@ -1,0 +1,47 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "building.glb",
+  "sourceSha256": "bb3b94c2cfbf176b19c957b3fcf747194a1c7f09c88c6100cf914b452d14fb86",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "40e3a829e8bf5f682930740b7161952f204f534da567e5298d1f897b60cd90ae",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": null,
+  "findings": [
+    {
+      "ruleId": "GLTF_MESH_PRIMITIVE_NO_TANGENT_SPACE",
+      "layer": "L0",
+      "severity": "ERROR",
+      "measured": "MESH_PRIMITIVE_NO_TANGENT_SPACE",
+      "limit": "valid glTF 2.0 structure",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it and the material does not contain a normal map to generate it.",
+      "hint": "Open /meshes/1/primitives/0/material in the glTF JSON and review this validator finding."
+    }
+  ],
+  "stoppedAt": "L0",
+  "agentResults": [],
+  "totalFindings": 1,
+  "findingsTruncated": false
+}

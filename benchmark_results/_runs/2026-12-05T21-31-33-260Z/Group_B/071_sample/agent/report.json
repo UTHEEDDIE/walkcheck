@@ -1,0 +1,175 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "sample.glb",
+  "sourceSha256": "af0d9f34c09650e06e8e41d07d725cce7000026592da139d90e998f5c6a211f9",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "40e3a829e8bf5f682930740b7161952f204f534da567e5298d1f897b60cd90ae",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 33987,
+    "drawCalls": 1,
+    "uniqueMaterials": 1,
+    "uniqueTextures": 1,
+    "maxTextureSize": 1024,
+    "textureVramMB": 1.33,
+    "textureVramRawMB": 5.32,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "geometry_0",
+        "materialNames": [
+          "(default material)"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "(default material)",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "geometry_0",
+        "triangles": 33987,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0.88,
+    "estimatedVramMB": 2.21,
+    "boundsMeters": {
+      "min": [
+        -0.5,
+        -0.24,
+        -0.32
+      ],
+      "max": [
+        0.5,
+        0.25,
+        0.32
+      ],
+      "size": [
+        1,
+        0.48,
+        0.64
+      ]
+    },
+    "activeNodes": 2,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 0,
+    "rawHorizontalAreaM2": 1.26,
+    "navmeshAreaM2": 0,
+    "mainConnectedAreaM2": 0,
+    "navmeshPolygons": 0,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 0,
+    "navInputTriangles": 33987,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0.12,
+    "surfaceSampleCells": 54
+  },
+  "findings": [
+    {
+      "ruleId": "L2_SCALE_ANOMALY",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 1.0005,
+      "limit": "expected dimensions around 4-5000 m",
+      "message": "The asset scale is outside the expected range.",
+      "hint": "Check the source units and export scale."
+    },
+    {
+      "ruleId": "L4_NAVMESH_EMPTY",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 18,
+      "limit": "> 0 connected polygons",
+      "message": "No connected navigation mesh remains for the configured agent.",
+      "hint": "Widen passages, raise low ceilings, and check floor orientation.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L2_DEGENERATE_TRIANGLES",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": 2,
+      "limit": 0,
+      "message": "Found 2 zero-area or non-finite triangle(s) across 1 mesh node(s).",
+      "hint": "Remove degenerate faces and duplicate vertices before export; they waste triangles and can break normals/tangents.",
+      "targets": {
+        "nodeNames": [
+          "geometry_0"
+        ]
+      },
+      "remediation": {
+        "action": "remove_degenerate_triangles",
+        "targetNodes": [
+          "geometry_0"
+        ]
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 0,
+        "rawHorizontalAreaM2": 1.26,
+        "navmeshAreaM2": 0,
+        "mainConnectedAreaM2": 0,
+        "navmeshPolygons": 0,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 0,
+        "navInputTriangles": 33987,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.12,
+        "surfaceSampleCells": 54
+      }
+    }
+  ],
+  "totalFindings": 3,
+  "findingsTruncated": false
+}

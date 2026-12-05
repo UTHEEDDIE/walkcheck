@@ -1,0 +1,742 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "the_bathroom_free.glb",
+  "sourceSha256": "277730dbbea821d4fe7fb4267f0c8e71aff6110a82e3017a7bff907147931816",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "40e3a829e8bf5f682930740b7161952f204f534da567e5298d1f897b60cd90ae",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 62123,
+    "drawCalls": 106,
+    "uniqueMaterials": 11,
+    "uniqueTextures": 32,
+    "maxTextureSize": 4096,
+    "textureVramMB": 202.16,
+    "textureVramRawMB": 808.64,
+    "textureBreakdown": [
+      {
+        "index": 22,
+        "name": "Texture 23",
+        "width": 4096,
+        "height": 4096,
+        "rgba8MB": 85.12,
+        "compressedApproxMB": 21.28
+      },
+      {
+        "index": 23,
+        "name": "Texture 24",
+        "width": 4096,
+        "height": 4096,
+        "rgba8MB": 85.12,
+        "compressedApproxMB": 21.28
+      },
+      {
+        "index": 24,
+        "name": "Texture 25",
+        "width": 4096,
+        "height": 4096,
+        "rgba8MB": 85.12,
+        "compressedApproxMB": 21.28
+      },
+      {
+        "index": 4,
+        "name": "Texture 5",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 5,
+        "name": "Texture 6",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Bath_Bath_0",
+        "materialNames": [
+          "Bath"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Bath.001_Bath_0",
+        "materialNames": [
+          "Bath"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Candle_Candle_0",
+        "materialNames": [
+          "Candle"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Candle.001_Candle_0",
+        "materialNames": [
+          "Candle"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Candle.002_Candle_0",
+        "materialNames": [
+          "Candle"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Candle.003_Candle_0",
+        "materialNames": [
+          "Candle"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Candle.004_Candle_0",
+        "materialNames": [
+          "Candle"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Candle.005_Candle_0",
+        "materialNames": [
+          "Candle"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Cap_Can_1_Cups_0",
+        "materialNames": [
+          "Cups"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Cap_Can_1.001_Cups_0",
+        "materialNames": [
+          "Cups"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "Wall_Trim",
+        "primitives": 30
+      },
+      {
+        "materialName": "Cups",
+        "primitives": 20
+      },
+      {
+        "materialName": "Door_and_windows",
+        "primitives": 19
+      },
+      {
+        "materialName": "Fabric",
+        "primitives": 14
+      },
+      {
+        "materialName": "Candle",
+        "primitives": 6
+      },
+      {
+        "materialName": "Frames",
+        "primitives": 6
+      },
+      {
+        "materialName": "Bathtube",
+        "primitives": 3
+      },
+      {
+        "materialName": "Bath",
+        "primitives": 2
+      },
+      {
+        "materialName": "Floor",
+        "primitives": 2
+      },
+      {
+        "materialName": "Glass",
+        "primitives": 2
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Curtain_flat_Door and windows_0",
+        "triangles": 3204,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Curtain_flat.002_Door and windows_0",
+        "triangles": 3204,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Candle_Candle_0",
+        "triangles": 2482,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Candle.001_Candle_0",
+        "triangles": 2482,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Candle.002_Candle_0",
+        "triangles": 2482,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Candle.003_Candle_0",
+        "triangles": 2482,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Candle.004_Candle_0",
+        "triangles": 2482,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Candle.005_Candle_0",
+        "triangles": 2482,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Curtain_flat.001_Door and windows_0",
+        "triangles": 2308,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Bath_Bath_0",
+        "triangles": 2296,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 3.29,
+    "estimatedVramMB": 205.45,
+    "boundsMeters": {
+      "min": [
+        -4.25,
+        -0.08,
+        -3.78
+      ],
+      "max": [
+        7.27,
+        4.18,
+        18.67
+      ],
+      "size": [
+        11.53,
+        4.26,
+        22.45
+      ]
+    },
+    "activeNodes": 209,
+    "floorHoleCount": 1,
+    "walkableAreaPercent": 58.58,
+    "rawHorizontalAreaM2": 66.76,
+    "navmeshAreaM2": 7.93,
+    "mainConnectedAreaM2": 4.64,
+    "navmeshPolygons": 17,
+    "stackedVoxelColumns": 114,
+    "maxLayersPerColumn": 2,
+    "navInputTriangles": 55425,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 25,
+    "surfaceSampleStepMeters": 0.12,
+    "surfaceSampleCells": 18236
+  },
+  "findings": [
+    {
+      "ruleId": "L1_DRAW_CALL_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 106,
+      "limit": 80,
+      "message": "Draw calls exceed the profile budget.",
+      "hint": "Merge primitives on the listed nodes and materials. Top nodes: Bath_Bath_0 (1 primitives), Bath.001_Bath_0 (1 primitives), Candle_Candle_0 (1 primitives), Candle.001_Candle_0 (1 primitives), Candle.002_Candle_0 (1 primitives). Top materials by primitive count: Wall_Trim (30), Cups (20), Door_and_windows (19), Fabric (14), Candle (6). Merge enough groups to save at least 26 draw calls.",
+      "targets": {
+        "nodeNames": [
+          "Bath_Bath_0",
+          "Bath.001_Bath_0",
+          "Candle_Candle_0",
+          "Candle.001_Candle_0",
+          "Candle.002_Candle_0"
+        ],
+        "materialNames": [
+          "Wall_Trim",
+          "Cups",
+          "Door_and_windows",
+          "Fabric",
+          "Candle",
+          "Frames",
+          "Bathtube",
+          "Bath",
+          "Floor",
+          "Glass"
+        ]
+      },
+      "remediation": {
+        "action": "merge_primitives",
+        "targetNodes": [
+          "Bath_Bath_0",
+          "Bath.001_Bath_0",
+          "Candle_Candle_0",
+          "Candle.001_Candle_0",
+          "Candle.002_Candle_0"
+        ],
+        "targetMaterials": [
+          "Wall_Trim",
+          "Cups",
+          "Door_and_windows",
+          "Fabric",
+          "Candle",
+          "Frames",
+          "Bathtube",
+          "Bath",
+          "Floor",
+          "Glass"
+        ],
+        "current": 106,
+        "limit": 80,
+        "mergeAtLeast": 26
+      }
+    },
+    {
+      "ruleId": "L1_VRAM_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 205.4529,
+      "limit": 48,
+      "message": "Estimated runtime VRAM exceeds the profile budget.",
+      "hint": "Reduce texture sizes, texture count, or vertex and index data.\n\nTexture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation):\n- Texture 23 [texture 22], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective\n- Texture 24 [texture 23], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective\n- Texture 25 [texture 24], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective\n- Texture 5 [texture 4], 2048×2048: 21.28 MiB raw RGBA8; about 5.32 MiB effective\n- Texture 6 [texture 5], 2048×2048: 21.28 MiB raw RGBA8; about 5.32 MiB effective",
+      "targets": {
+        "textureNames": [
+          "Texture 23 [texture 22] 4096x4096 85.12 MiB",
+          "Texture 24 [texture 23] 4096x4096 85.12 MiB",
+          "Texture 25 [texture 24] 4096x4096 85.12 MiB",
+          "Texture 5 [texture 4] 2048x2048 21.28 MiB",
+          "Texture 6 [texture 5] 2048x2048 21.28 MiB"
+        ],
+        "nodeNames": [
+          "Curtain_flat_Door and windows_0",
+          "Curtain_flat.002_Door and windows_0",
+          "Candle_Candle_0",
+          "Candle.001_Candle_0",
+          "Candle.002_Candle_0"
+        ]
+      },
+      "remediation": {
+        "action": "reduce_vram",
+        "targetTextures": [
+          "Texture 23 [texture 22] 4096x4096 85.12 MiB",
+          "Texture 24 [texture 23] 4096x4096 85.12 MiB",
+          "Texture 25 [texture 24] 4096x4096 85.12 MiB",
+          "Texture 5 [texture 4] 2048x2048 21.28 MiB",
+          "Texture 6 [texture 5] 2048x2048 21.28 MiB"
+        ],
+        "targetNodes": [
+          "Curtain_flat_Door and windows_0",
+          "Curtain_flat.002_Door and windows_0",
+          "Candle_Candle_0",
+          "Candle.001_Candle_0",
+          "Candle.002_Candle_0"
+        ],
+        "current": 205.4529,
+        "limit": 48,
+        "mode": "compressed-engine"
+      }
+    },
+    {
+      "ruleId": "L1_TEXTURE_SIZE",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 4096,
+      "limit": 2048,
+      "message": "A texture exceeds the maximum size allowed by the profile.",
+      "hint": "Resize or re-export the texture within the profile limit.\n\nTexture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation):\n- Texture 23 [texture 22], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective\n- Texture 24 [texture 23], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective\n- Texture 25 [texture 24], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective\n- Texture 5 [texture 4], 2048×2048: 21.28 MiB raw RGBA8; about 5.32 MiB effective\n- Texture 6 [texture 5], 2048×2048: 21.28 MiB raw RGBA8; about 5.32 MiB effective",
+      "targets": {
+        "textureNames": [
+          "Texture 23 [texture 22] 4096x4096 85.12 MiB",
+          "Texture 24 [texture 23] 4096x4096 85.12 MiB",
+          "Texture 25 [texture 24] 4096x4096 85.12 MiB",
+          "Texture 5 [texture 4] 2048x2048 21.28 MiB",
+          "Texture 6 [texture 5] 2048x2048 21.28 MiB"
+        ]
+      },
+      "remediation": {
+        "action": "resize_texture",
+        "targets": [
+          "Texture 23 [texture 22] 4096x4096 85.12 MiB",
+          "Texture 24 [texture 23] 4096x4096 85.12 MiB",
+          "Texture 25 [texture 24] 4096x4096 85.12 MiB",
+          "Texture 5 [texture 4] 2048x2048 21.28 MiB",
+          "Texture 6 [texture 5] 2048x2048 21.28 MiB"
+        ],
+        "maxDim": 2048
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_HOLE",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": 4.26,
+      "limit": 0,
+      "position": [
+        0.01,
+        2.73,
+        1.62
+      ],
+      "targets": {
+        "nodeNames": [
+          "Cap_Can_1.001_Cups_0",
+          "Curtain_flat.001_Door and windows_0",
+          "Fabric_Towel_folded2_Fabric_0",
+          "Cup_Ceramic_4.001_Cups_0",
+          "Curtain_flat_Door and windows_0",
+          "Wall_Dam1_long.001_Wall_Trim_0"
+        ]
+      },
+      "message": "A support gap was found inside a horizontal walkable surface.",
+      "hint": "Close the floor opening or mark it as an intentional stair or drop area.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "close_opening",
+        "position": [
+          0.01,
+          2.73,
+          1.62
+        ],
+        "areaM2": 4.26
+      }
+    },
+    {
+      "ruleId": "L4_REQUIRED_NODES_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": 1,
+      "position": [
+        -0.11231375440618274,
+        0.01887972024196119,
+        0.0565333731987363
+      ],
+      "message": "The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1.",
+      "hint": "Add at least 1 node(s) whose names start with SPAWN_.",
+      "remediation": {
+        "action": "add_required_node",
+        "prefix": "SPAWN_",
+        "min": 1,
+        "suggestedPosition": [
+          -0.11231375440618274,
+          0.01887972024196119,
+          0.0565333731987363
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_REQUIRED_NODES_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": 1,
+      "position": [
+        -0.11231375440618274,
+        0.01887972024196119,
+        0.0565333731987363
+      ],
+      "message": "The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
+      "hint": "Add at least 1 node(s) whose names start with ZONE_.",
+      "remediation": {
+        "action": "add_required_node",
+        "prefix": "ZONE_",
+        "min": 1,
+        "suggestedPosition": [
+          -0.11231375440618274,
+          0.01887972024196119,
+          0.0565333731987363
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_BOTTLENECK",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0.18,
+      "limit": 0.9,
+      "position": [
+        1.507686245593817,
+        0.01887972024196119,
+        -2.4634666268012637
+      ],
+      "message": "A route bottleneck is narrower than the configured agent clearance.",
+      "hint": "Widen the passage or refine voxel resolution for a more precise estimate.",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "Wall_Clear_Short.003",
+          "Wall_Clear_Short.003_Wall_Trim_0",
+          "Wall_Clear_long.001"
+        ]
+      },
+      "remediation": {
+        "action": "widen_passage",
+        "position": [
+          1.507686245593817,
+          0.01887972024196119,
+          -2.4634666268012637
+        ],
+        "requiredWidth": 0.9
+      }
+    },
+    {
+      "ruleId": "L4_WALKABLE_AREA_LOW",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 7.93,
+      "limit": 12,
+      "position": [
+        -0.22315096370850854,
+        0.0743965161075943,
+        -1.0958232159485506
+      ],
+      "message": "The total agent-valid navmesh area is only 7.93 m², below the profile minimum of 12 m².",
+      "hint": "A high connected percentage on a tiny surface (a car roof, shelf or 1–2 m AI building) is not a playable slot. Add real floor area or use a prop/interior profile with explicit small-area limits.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "increase_walkable_area",
+        "current": 7.93,
+        "limit": 12,
+        "position": [
+          -0.22315096370850854,
+          0.0743965161075943,
+          -1.0958232159485506
+        ]
+      }
+    },
+    {
+      "ruleId": "L1_ALPHA_BLEND_MATERIAL",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 13,
+      "limit": "material/UV contract",
+      "message": "Large primitives use ALPHA_MODE_BLEND, which can break depth sorting and mobile compatibility.",
+      "hint": "Use OPAQUE or MASK for opaque architecture; keep BLEND for glass and foliage only.",
+      "targets": {
+        "nodeNames": [
+          "HookTowel_Fabric_0",
+          "Door_Door and windows_0",
+          "Curtain_flat_Door and windows_0",
+          "Fabric_ Towel_Bath_Fabric_0",
+          "Cup_Ceramic_2_Cups_0",
+          "Cup_Ceramic_4_Cups_0",
+          "HookTowel.001_Fabric_0",
+          "Door.001_Door and windows_0",
+          "Curtain_flat.001_Door and windows_0",
+          "Fabric_ Towel_Bath.001_Fabric_0"
+        ],
+        "materialNames": [
+          "Fabric",
+          "Door_and_windows",
+          "Cups"
+        ]
+      },
+      "remediation": {
+        "action": "set_material_opaque",
+        "targetMaterials": [
+          "Fabric",
+          "Door_and_windows",
+          "Cups"
+        ]
+      }
+    },
+    {
+      "ruleId": "L1_DOUBLE_SIDED_LARGE",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 14,
+      "limit": "material/UV contract",
+      "message": "Large primitives use doubleSided=true, which doubles fragment work and can hide inverted normals.",
+      "hint": "Disable doubleSided after fixing winding; keep it only for intentional thin cards.",
+      "targets": {
+        "nodeNames": [
+          "Wall_corner_shelf_Wall_Trim_0",
+          "Wall_Clear_long_Wall_Trim_0",
+          "Wall_Dam1_long_Wall_Trim_0",
+          "Wall_Corner_Wall_Trim_0",
+          "Floor tile.001_Floor_0",
+          "Selling_top.001_Selling_Bump_0",
+          "Wall_corner_shelf.001_Wall_Trim_0",
+          "Wall_Clear_long.001_Wall_Trim_0",
+          "Wall_Dam1_long.001_Wall_Trim_0",
+          "Wall_Corner.001_Wall_Trim_0"
+        ],
+        "materialNames": [
+          "Wall_Trim",
+          "Floor",
+          "Selling_Bump"
+        ]
+      },
+      "remediation": {
+        "action": "disable_double_sided",
+        "targetMaterials": [
+          "Wall_Trim",
+          "Floor",
+          "Selling_Bump"
+        ]
+      }
+    },
+    {
+      "ruleId": "L2_DETACHED_CLUSTERS",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": 1,
+      "limit": "≤ 5% of scene triangles and ≤ 5 detached mesh instances",
+      "message": "Detected 1 spatially detached geometry cluster(s); the scene may include an asset kit or forgotten objects placed aside.",
+      "hint": "Main cluster: 65 instance(s) / 40,036 triangles at [0.44, 1.32, -0.36]. Detached clusters: 41 instance(s) / 22,087 triangles at [1.51, 2.08, 12] (35.55% of scene triangles).",
+      "position": [
+        1.51,
+        2.08,
+        12
+      ],
+      "targets": {
+        "nodeNames": [
+          "Candle_Candle_0",
+          "Bath_Bath_0",
+          "Sink_Bathtube_0",
+          "Pic 1_Frames_0",
+          "Pic 2_Frames_0",
+          "Mirror_Frames_0",
+          "Hook_Door and windows_0",
+          "HookTowel_Fabric_0",
+          "Door_Door and windows_0",
+          "Door_Hinges_Door and windows_0"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_SMALL_GEOMETRY_CULLED",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 25,
+      "limit": "unculled small geometry instances",
+      "message": "Some small meshes were excluded from the navigation mesh by profile size thresholds.",
+      "hint": "Review the filtered-instance metric; include important blockers or lower the geometry thresholds.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L4_DISCONNECTED_ISLANDS",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 4,
+      "limit": "1 connected walkable component",
+      "position": [
+        2.167686245593817,
+        0.01887972024196119,
+        6.356533373198737
+      ],
+      "message": "The agent-valid navigation mesh contains multiple disconnected walkable islands.",
+      "hint": "Check door openings, floor continuity, and whether separate areas should be connected.\n\nNearest component centers: [2.17, 0.02, 6.36] (0.65 m²) and [2.29, 0.02, 8.7] (1.04 m²), approximately 2.34 m apart",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "Fabric_Carpet",
+          "Fabric_Carpet_Fabric_0",
+          "Fabric_Carpet Small"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_FALL_TRAP",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 2.72,
+      "limit": 0.35,
+      "position": [
+        0.01,
+        0.11,
+        1.62
+      ],
+      "message": "A drop leads to a lower walkable area without a return route.",
+      "hint": "Add a return route or guard the drop; mark an intended lower area as a zone.",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "Wall_Clear_long.002",
+          "Wall_Clear_long.002_Wall_Trim_0",
+          "Wall_Doorway_Door.002"
+        ]
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 1,
+        "walkableAreaPercent": 58.58,
+        "rawHorizontalAreaM2": 66.76,
+        "navmeshAreaM2": 7.93,
+        "mainConnectedAreaM2": 4.64,
+        "navmeshPolygons": 17,
+        "stackedVoxelColumns": 114,
+        "maxLayersPerColumn": 2,
+        "navInputTriangles": 55425,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 25,
+        "surfaceSampleStepMeters": 0.12,
+        "surfaceSampleCells": 18236
+      }
+    }
+  ],
+  "totalFindings": 14,
+  "findingsTruncated": false
+}

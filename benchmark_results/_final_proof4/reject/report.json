@@ -1,0 +1,798 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "model (1).glb",
+  "sourceSha256": "91953c084160ac8228fcfa8a3c86124990c56ab5959e4570c21779bbbfb11a77",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "40e3a829e8bf5f682930740b7161952f204f534da567e5298d1f897b60cd90ae",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 5668,
+    "drawCalls": 7,
+    "uniqueMaterials": 7,
+    "uniqueTextures": 14,
+    "maxTextureSize": 512,
+    "textureVramMB": 4.65,
+    "textureVramRawMB": 18.62,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 1,
+        "name": "Texture 2",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 2,
+        "name": "Texture 3",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 3,
+        "name": "Texture 4",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 4,
+        "name": "Texture 5",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "brick",
+        "materialNames": [
+          "brick"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "concrete",
+        "materialNames": [
+          "concrete"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "dark",
+        "materialNames": [
+          "dark"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "glass",
+        "materialNames": [
+          "glass"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "rust",
+        "materialNames": [
+          "rust"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "steel",
+        "materialNames": [
+          "steel"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "wood",
+        "materialNames": [
+          "wood"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "brick",
+        "primitives": 1
+      },
+      {
+        "materialName": "concrete",
+        "primitives": 1
+      },
+      {
+        "materialName": "dark",
+        "primitives": 1
+      },
+      {
+        "materialName": "glass",
+        "primitives": 1
+      },
+      {
+        "materialName": "rust",
+        "primitives": 1
+      },
+      {
+        "materialName": "steel",
+        "primitives": 1
+      },
+      {
+        "materialName": "wood",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "wood",
+        "triangles": 3168,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "rust",
+        "triangles": 860,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "concrete",
+        "triangles": 660,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "steel",
+        "triangles": 524,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "brick",
+        "triangles": 288,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "glass",
+        "triangles": 132,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "dark",
+        "triangles": 36,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0.13,
+    "estimatedVramMB": 4.79,
+    "boundsMeters": {
+      "min": [
+        -6.14,
+        -0.28,
+        -5.14
+      ],
+      "max": [
+        6.14,
+        7.67,
+        5.14
+      ],
+      "size": [
+        12.28,
+        7.95,
+        10.28
+      ]
+    },
+    "activeNodes": 8,
+    "floorHoleCount": 5,
+    "walkableAreaPercent": 71.83,
+    "rawHorizontalAreaM2": 291.68,
+    "navmeshAreaM2": 94.69,
+    "mainConnectedAreaM2": 68.01,
+    "navmeshPolygons": 85,
+    "stackedVoxelColumns": 4562,
+    "maxLayersPerColumn": 3,
+    "navInputTriangles": 5668,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0.12,
+    "surfaceSampleCells": 8858
+  },
+  "findings": [
+    {
+      "ruleId": "L3_FLOOR_HOLE",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": 0.29,
+      "limit": 0,
+      "position": [
+        -4.46,
+        3.12,
+        -2.32
+      ],
+      "targets": {
+        "nodeNames": [
+          "wood"
+        ]
+      },
+      "message": "A support gap was found inside a horizontal walkable surface.",
+      "hint": "Close the floor opening or mark it as an intentional stair or drop area.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "close_opening",
+        "position": [
+          -4.46,
+          3.12,
+          -2.32
+        ],
+        "areaM2": 0.29
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_HOLE",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": 0.17,
+      "limit": 0,
+      "position": [
+        -4.94,
+        3.14,
+        -2.08
+      ],
+      "targets": {
+        "nodeNames": [
+          "wood"
+        ]
+      },
+      "message": "A support gap was found inside a horizontal walkable surface.",
+      "hint": "Close the floor opening or mark it as an intentional stair or drop area.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "close_opening",
+        "position": [
+          -4.94,
+          3.14,
+          -2.08
+        ],
+        "areaM2": 0.17
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_HOLE",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": 0.19,
+      "limit": 0,
+      "position": [
+        4.84,
+        3.13,
+        -1.48
+      ],
+      "targets": {
+        "nodeNames": [
+          "rust",
+          "concrete"
+        ]
+      },
+      "message": "A support gap was found inside a horizontal walkable surface.",
+      "hint": "Close the floor opening or mark it as an intentional stair or drop area.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "close_opening",
+        "position": [
+          4.84,
+          3.13,
+          -1.48
+        ],
+        "areaM2": 0.19
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_HOLE",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": 0.14,
+      "limit": 0,
+      "position": [
+        -5.06,
+        3.13,
+        -1.12
+      ],
+      "targets": {
+        "nodeNames": [
+          "wood"
+        ]
+      },
+      "message": "A support gap was found inside a horizontal walkable surface.",
+      "hint": "Close the floor opening or mark it as an intentional stair or drop area.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "close_opening",
+        "position": [
+          -5.06,
+          3.13,
+          -1.12
+        ],
+        "areaM2": 0.14
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_HOLE",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": 0.14,
+      "limit": 0,
+      "position": [
+        5.02,
+        3.13,
+        1.4
+      ],
+      "targets": {
+        "nodeNames": [
+          "concrete",
+          "steel"
+        ]
+      },
+      "message": "A support gap was found inside a horizontal walkable surface.",
+      "hint": "Close the floor opening or mark it as an intentional stair or drop area.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "close_opening",
+        "position": [
+          5.02,
+          3.13,
+          1.4
+        ],
+        "areaM2": 0.14
+      }
+    },
+    {
+      "ruleId": "L4_REQUIRED_NODES_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": 1,
+      "position": [
+        -3.779999866485596,
+        0.01999999880790715,
+        -2.739999866485596
+      ],
+      "message": "The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1.",
+      "hint": "Add at least 1 node(s) whose names start with SPAWN_.",
+      "targets": {
+        "nodeNames": [
+          "world",
+          "brick",
+          "wood"
+        ]
+      },
+      "remediation": {
+        "action": "add_required_node",
+        "prefix": "SPAWN_",
+        "min": 1
+      }
+    },
+    {
+      "ruleId": "L4_REQUIRED_NODES_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": 1,
+      "position": [
+        -3.779999866485596,
+        0.01999999880790715,
+        -2.739999866485596
+      ],
+      "message": "The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
+      "hint": "Add at least 1 node(s) whose names start with ZONE_.",
+      "targets": {
+        "nodeNames": [
+          "world",
+          "brick",
+          "wood"
+        ]
+      },
+      "remediation": {
+        "action": "add_required_node",
+        "prefix": "ZONE_",
+        "min": 1
+      }
+    },
+    {
+      "ruleId": "L1_DOUBLE_SIDED_LARGE",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 1,
+      "limit": "material/UV contract",
+      "message": "Large primitives use doubleSided=true, which doubles fragment work and can hide inverted normals.",
+      "hint": "Disable doubleSided after fixing winding; keep it only for intentional thin cards.",
+      "targets": {
+        "nodeNames": [
+          "wood"
+        ],
+        "materialNames": [
+          "wood"
+        ]
+      },
+      "remediation": {
+        "action": "disable_double_sided",
+        "targetMaterials": [
+          "wood"
+        ]
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": -0.28,
+      "limit": 0.25,
+      "message": "The scene bottom is 0.28 m below Y = 0.",
+      "hint": "Suggested root offset: translate root by +0.28 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "world"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": 0.28
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "18 edge(s); 37.68 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        -3.82,
+        3.11,
+        1.61
+      ],
+      "targets": {
+        "nodeNames": [
+          "wood"
+        ]
+      },
+      "message": "Found 18 unguarded edge segment(s) on an elevated walkable surface, 37.68 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          -3.82,
+          3.11,
+          1.61
+        ],
+        "targetNodes": [
+          "wood"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "16 edge(s); 35.88 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        4.29,
+        3.12,
+        2.47
+      ],
+      "targets": {
+        "nodeNames": [
+          "concrete"
+        ]
+      },
+      "message": "Found 16 unguarded edge segment(s) on an elevated walkable surface, 35.88 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          4.29,
+          3.12,
+          2.47
+        ],
+        "targetNodes": [
+          "concrete"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "14 edge(s); 31.8 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        -3.57,
+        3.1,
+        -2.25
+      ],
+      "targets": {
+        "nodeNames": [
+          "wood"
+        ]
+      },
+      "message": "Found 14 unguarded edge segment(s) on an elevated walkable surface, 31.8 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          -3.57,
+          3.1,
+          -2.25
+        ],
+        "targetNodes": [
+          "wood"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "9 edge(s); 23.76 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        3.92,
+        3.12,
+        -1.92
+      ],
+      "targets": {
+        "nodeNames": [
+          "rust"
+        ]
+      },
+      "message": "Found 9 unguarded edge segment(s) on an elevated walkable surface, 23.76 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          3.92,
+          3.12,
+          -1.92
+        ],
+        "targetNodes": [
+          "rust"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "5 edge(s); 12.24 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        3.05,
+        3.08,
+        -3.31
+      ],
+      "targets": {
+        "nodeNames": [
+          "wood"
+        ]
+      },
+      "message": "Found 5 unguarded edge segment(s) on an elevated walkable surface, 12.24 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          3.05,
+          3.08,
+          -3.31
+        ],
+        "targetNodes": [
+          "wood"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_DISCONNECTED_ISLANDS",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 4,
+      "limit": "1 connected walkable component",
+      "position": [
+        -4.013459942531222,
+        3.182693281444155,
+        -0.2844713493753297
+      ],
+      "message": "The agent-valid navigation mesh contains multiple disconnected walkable islands.",
+      "hint": "Check door openings, floor continuity, and whether separate areas should be connected.\n\nNearest component centers: [-4.01, 3.18, -0.28] (11.36 m²) and [-2.68, 3.21, 3.96] (0.55 m²), approximately 4.45 m apart",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "world",
+          "brick",
+          "wood"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_FALL_TRAP",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 3.12,
+      "limit": 0.35,
+      "position": [
+        -4.46,
+        0.1,
+        -2.32
+      ],
+      "message": "A drop leads to a lower walkable area without a return route.",
+      "hint": "Add a return route or guard the drop; mark an intended lower area as a zone.",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "world",
+          "brick",
+          "wood"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_FALL_TRAP",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 3.14,
+      "limit": 0.35,
+      "position": [
+        -4.94,
+        0.1,
+        -2.08
+      ],
+      "message": "A drop leads to a lower walkable area without a return route.",
+      "hint": "Add a return route or guard the drop; mark an intended lower area as a zone.",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "world",
+          "brick",
+          "wood"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_FALL_TRAP",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 3.13,
+      "limit": 0.35,
+      "position": [
+        4.84,
+        0.1,
+        -1.48
+      ],
+      "message": "A drop leads to a lower walkable area without a return route.",
+      "hint": "Add a return route or guard the drop; mark an intended lower area as a zone.",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "world",
+          "brick",
+          "wood"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_FALL_TRAP",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 3.13,
+      "limit": 0.35,
+      "position": [
+        -5.06,
+        0.1,
+        -1.12
+      ],
+      "message": "A drop leads to a lower walkable area without a return route.",
+      "hint": "Add a return route or guard the drop; mark an intended lower area as a zone.",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "world",
+          "brick",
+          "wood"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_FALL_TRAP",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 3.13,
+      "limit": 0.35,
+      "position": [
+        5.02,
+        0.1,
+        1.4
+      ],
+      "message": "A drop leads to a lower walkable area without a return route.",
+      "hint": "Add a return route or guard the drop; mark an intended lower area as a zone.",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "world",
+          "brick",
+          "wood"
+        ]
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 5,
+        "walkableAreaPercent": 71.83,
+        "rawHorizontalAreaM2": 291.68,
+        "navmeshAreaM2": 94.69,
+        "mainConnectedAreaM2": 68.01,
+        "navmeshPolygons": 85,
+        "stackedVoxelColumns": 4562,
+        "maxLayersPerColumn": 3,
+        "navInputTriangles": 5668,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.12,
+        "surfaceSampleCells": 8858
+      }
+    }
+  ],
+  "totalFindings": 20,
+  "findingsTruncated": false
+}

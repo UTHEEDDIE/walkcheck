@@ -1,0 +1,525 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "employee_set_-_office_furniture.glb",
+  "sourceSha256": "1644c969a7143b6659bb81f6cea26e7aef966f2be7eb288907ea1f25f501cb66",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "40e3a829e8bf5f682930740b7161952f204f534da567e5298d1f897b60cd90ae",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 858582,
+    "drawCalls": 42,
+    "uniqueMaterials": 12,
+    "uniqueTextures": 12,
+    "maxTextureSize": 2048,
+    "textureVramMB": 18.29,
+    "textureVramRawMB": 73.15,
+    "textureBreakdown": [
+      {
+        "index": 1,
+        "name": "Texture 2",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 4,
+        "name": "Texture 5",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 3,
+        "name": "Texture 4",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 5,
+        "name": "Texture 6",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Object_10",
+        "materialNames": [
+          "wire_198225087"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_11",
+        "materialNames": [
+          "wire_012012012"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_12",
+        "materialNames": [
+          "wire_012012012"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_13",
+        "materialNames": [
+          "wire_012012012"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_14",
+        "materialNames": [
+          "wire_034034034"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_15",
+        "materialNames": [
+          "wire_034034034"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_16",
+        "materialNames": [
+          "wire_034034034"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_17",
+        "materialNames": [
+          "wire_034034034"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_18",
+        "materialNames": [
+          "wire_034034034"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_19",
+        "materialNames": [
+          "wire_034034034"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "wire_086086086",
+        "primitives": 11
+      },
+      {
+        "materialName": "wire_073073073",
+        "primitives": 10
+      },
+      {
+        "materialName": "wire_034034034",
+        "primitives": 7
+      },
+      {
+        "materialName": "wire_012012012",
+        "primitives": 3
+      },
+      {
+        "materialName": "wire_177148027",
+        "primitives": 3
+      },
+      {
+        "materialName": "wire_149149149",
+        "primitives": 2
+      },
+      {
+        "materialName": "wire_007007007",
+        "primitives": 1
+      },
+      {
+        "materialName": "wire_057008136",
+        "primitives": 1
+      },
+      {
+        "materialName": "wire_088177027",
+        "primitives": 1
+      },
+      {
+        "materialName": "wire_115115115",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Object_2",
+        "triangles": 114414,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_35",
+        "triangles": 107632,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_12",
+        "triangles": 80642,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_22",
+        "triangles": 62396,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_15",
+        "triangles": 61285,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_14",
+        "triangles": 61224,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_26",
+        "triangles": 29984,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_25",
+        "triangles": 28230,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_24",
+        "triangles": 27846,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_3",
+        "triangles": 24638,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 26.5,
+    "estimatedVramMB": 44.79,
+    "boundsMeters": {
+      "min": [
+        -31.78,
+        0,
+        -52.66
+      ],
+      "max": [
+        31.78,
+        39.21,
+        52.66
+      ],
+      "size": [
+        63.55,
+        39.21,
+        105.33
+      ]
+    },
+    "activeNodes": 44,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 38.89,
+    "rawHorizontalAreaM2": 16084.15,
+    "navmeshAreaM2": 6417.27,
+    "mainConnectedAreaM2": 2495.56,
+    "navmeshPolygons": 1220,
+    "stackedVoxelColumns": 118808,
+    "maxLayersPerColumn": 6,
+    "navInputTriangles": 858582,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0,
+    "surfaceSampleCells": 0
+  },
+  "findings": [
+    {
+      "ruleId": "L1_TRIANGLE_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 858582,
+      "limit": 150000,
+      "message": "Triangle count exceeds the profile budget.",
+      "hint": "Decimate the heaviest mesh nodes listed in targets. Top nodes: Object_2 (114,414 tris), Object_35 (107,632 tris), Object_12 (80,642 tris), Object_22 (62,396 tris), Object_15 (61,285 tris).",
+      "targets": {
+        "nodeNames": [
+          "Object_2",
+          "Object_35",
+          "Object_12",
+          "Object_22",
+          "Object_15"
+        ]
+      },
+      "remediation": {
+        "action": "decimate",
+        "targetNodes": [
+          "Object_2",
+          "Object_35",
+          "Object_12",
+          "Object_22",
+          "Object_15",
+          "Object_14",
+          "Object_26",
+          "Object_25",
+          "Object_24",
+          "Object_3"
+        ],
+        "current": 858582,
+        "limit": 150000,
+        "targetRatio": 0.17
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_X",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 63.5516,
+      "limit": 50,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "x",
+        "current": 63.5516,
+        "limit": 50
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_Y",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 39.21,
+      "limit": 30,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "y",
+        "current": 39.21,
+        "limit": 30
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_Z",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 105.3282,
+      "limit": 50,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "z",
+        "current": 105.3282,
+        "limit": 50
+      }
+    },
+    {
+      "ruleId": "L3_GRID_LIMIT",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": 465340,
+      "limit": 400000,
+      "message": "Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed.",
+      "hint": "Use a larger voxel step or split the scene into sections; do not treat a skipped L3 check as a pass.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L4_REQUIRED_NODES_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": 1,
+      "position": [
+        16.684199295043943,
+        26.49999999999999,
+        -9.324100646972651
+      ],
+      "message": "The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1.",
+      "hint": "Add at least 1 node(s) whose names start with SPAWN_.",
+      "remediation": {
+        "action": "add_required_node",
+        "prefix": "SPAWN_",
+        "min": 1,
+        "suggestedPosition": [
+          16.684199295043943,
+          26.49999999999999,
+          -9.324100646972651
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_REQUIRED_NODES_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": 1,
+      "position": [
+        16.684199295043943,
+        26.49999999999999,
+        -9.324100646972651
+      ],
+      "message": "The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
+      "hint": "Add at least 1 node(s) whose names start with ZONE_.",
+      "remediation": {
+        "action": "add_required_node",
+        "prefix": "ZONE_",
+        "min": 1,
+        "suggestedPosition": [
+          16.684199295043943,
+          26.49999999999999,
+          -9.324100646972651
+        ]
+      }
+    },
+    {
+      "ruleId": "L1_DOUBLE_SIDED_LARGE",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 38,
+      "limit": "material/UV contract",
+      "message": "Large primitives use doubleSided=true, which doubles fragment work and can hide inverted normals.",
+      "hint": "Disable doubleSided after fixing winding; keep it only for intentional thin cards.",
+      "targets": {
+        "nodeNames": [
+          "Object_2",
+          "Object_3",
+          "Object_4",
+          "Object_5",
+          "Object_7",
+          "Object_8",
+          "Object_9",
+          "Object_10",
+          "Object_11",
+          "Object_12"
+        ],
+        "materialNames": [
+          "wire_149149149",
+          "wire_007007007",
+          "wire_057008136",
+          "wire_088177027",
+          "wire_115115115",
+          "wire_153228184",
+          "wire_198225087",
+          "wire_012012012",
+          "wire_034034034",
+          "wire_073073073"
+        ]
+      },
+      "remediation": {
+        "action": "disable_double_sided",
+        "targetMaterials": [
+          "wire_149149149",
+          "wire_007007007",
+          "wire_057008136",
+          "wire_088177027",
+          "wire_115115115",
+          "wire_153228184",
+          "wire_198225087",
+          "wire_012012012",
+          "wire_034034034",
+          "wire_073073073"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_DISCONNECTED_ISLANDS",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 50,
+      "limit": "1 connected walkable component",
+      "position": [
+        -24.505026099648717,
+        1.1999999999999909,
+        -31.87910753309961
+      ],
+      "message": "The agent-valid navigation mesh contains multiple disconnected walkable islands.",
+      "hint": "Check door openings, floor continuity, and whether separate areas should be connected.\n\nNearest component centers: [-24.51, 1.2, -31.88] (85.74 m²) and [-24.02, 1.6, -31.52] (0.98 m²), approximately 0.72 m apart",
+      "agentId": "pedestrian"
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 38.89,
+        "rawHorizontalAreaM2": 16084.15,
+        "navmeshAreaM2": 6417.27,
+        "mainConnectedAreaM2": 2495.56,
+        "navmeshPolygons": 1220,
+        "stackedVoxelColumns": 118808,
+        "maxLayersPerColumn": 6,
+        "navInputTriangles": 858582,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0,
+        "surfaceSampleCells": 0
+      }
+    }
+  ],
+  "totalFindings": 9,
+  "findingsTruncated": false
+}

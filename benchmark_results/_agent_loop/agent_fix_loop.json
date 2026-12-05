@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-05T21:18:09.581Z",
+  "base": "test_models/02_room-clear-door.glb",
+  "profile": "smogport-slot-50x50",
+  "results": [
+    {
+      "name": "01_ground_shift",
+      "initial": {
+        "verdict": "REJECT",
+        "rules": [
+          "L2_GROUND_ALIGNMENT"
+        ],
+        "tokens": 883
+      },
+      "final": {
+        "verdict": "PASS",
+        "exitCode": 0,
+        "iterations": 1,
+        "rules": []
+      }
+    },
+    {
+      "name": "02_negative_scale",
+      "initial": {
+        "verdict": "REJECT",
+        "rules": [
+          "L2_NEGATIVE_SCALE",
+          "L3_SINGLE_SIDED_WALLS",
+          "L4_NAVMESH_EMPTY"
+        ],
+        "tokens": 1267
+      },
+      "final": {
+        "verdict": "PASS",
+        "exitCode": 0,
+        "iterations": 1,
+        "rules": []
+      }
+    },
+    {
+      "name": "03_missing_tags",
+      "initial": {
+        "verdict": "REJECT",
+        "rules": [
+          "L4_REQUIRED_NODES_MISSING",
+          "L4_REQUIRED_NODES_MISSING"
+        ],
+        "tokens": 1049
+      },
+      "final": {
+        "verdict": "PASS",
+        "exitCode": 0,
+        "iterations": 1,
+        "rules": []
+      }
+    },
+    {
+      "name": "04_big_texture",
+      "initial": {
+        "verdict": "REJECT",
+        "rules": [
+          "L1_TEXTURE_SIZE"
+        ],
+        "tokens": 965
+      },
+      "final": {
+        "verdict": "PASS",
+        "exitCode": 0,
+        "iterations": 2,
+        "rules": []
+      }
+    },
+    {
+      "name": "05_triangle_budget",
+      "initial": {
+        "verdict": "REJECT",
+        "rules": [
+          "L1_TRIANGLE_BUDGET",
+          "L2_BOUNDS_OUTLIER"
+        ],
+        "tokens": 1104
+      },
+      "final": {
+        "verdict": "PASS",
+        "exitCode": 0,
+        "iterations": 2,
+        "rules": []
+      }
+    }
+  ]
+}

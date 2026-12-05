@@ -1,0 +1,46 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "header12.glb",
+  "sourceSha256": "54267b825b3110a5cdaba82e19d4a7a89a2fa1fc73f37efa0b56e496120e22f6",
+  "inputLimitMiB": 256,
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "40e3a829e8bf5f682930740b7161952f204f534da567e5298d1f897b60cd90ae",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": null,
+  "findings": [
+    {
+      "ruleId": "L0_GLB_INVALID_HEADER",
+      "layer": "L0",
+      "severity": "ERROR",
+      "measured": 12,
+      "limit": ">= 20 bytes and magic \"glTF\" version 2",
+      "message": "The GLB header is invalid (12 bytes). An empty, truncated or non-GLB file has no parseable glTF JSON chunk.",
+      "hint": "Export the file again as GLB 2.0. For a malformed input, the independent Khronos validator reports GLB_UNEXPECTED_END_OF_HEADER or GLB_INVALID_MAGIC."
+    }
+  ],
+  "stoppedAt": "L0",
+  "agentResults": [],
+  "totalFindings": 1,
+  "findingsTruncated": false
+}
