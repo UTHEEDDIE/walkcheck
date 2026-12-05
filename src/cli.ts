@@ -84,8 +84,14 @@ program
       const failOnWarn = options.strict === true || options.failOnWarn === true;
       const config = await loadProjectConfig(options.config);
       const profileInput = options.profile ?? config?.extends ?? 'smogport-slot-50x50';
-      const { analyzeSceneFile } = await import('./analysis.js');
-      const report = applyConfigToReport(await analyzeSceneFile(scene, profileInput, { maxInputMiB, config }), config);
+      const { preflightL0 } = await import('./l0-preflight.js');
+      const fastL0 = await preflightL0(scene, profileInput, { maxInputMiB, config });
+      let sourceReport = fastL0;
+      if (!sourceReport) {
+        const { analyzeSceneFile } = await import('./analysis.js');
+        sourceReport = await analyzeSceneFile(scene, profileInput, { maxInputMiB, config });
+      }
+      const report = applyConfigToReport(sourceReport, config);
       const launchError = launchErrorFromReport(report);
       if (launchError) throw launchError;
 
