@@ -421,6 +421,7 @@ lines.push(`- **targets:** ${targetTotals.actionable > 0 ? `${targetTotals.withT
 lines.push(`- **L2_DETACHED_CLUSTERS targets:** ${targetTotals.detachedWithTargets}/${targetTotals.detached} finding(s) с targets.`);
 if (qaData?.targets?.actionableTotal) {
   lines.push(`- **Структурированная починка:** ${qaData.targets.actionableWithRemediation}/${qaData.targets.actionableTotal} actionable findings содержат объект \`remediation\` (action + target nodes/position/limit).`);
+  lines.push('- **Почему у части L4 targets пустые:** `L4_REQUIRED_NODES_MISSING` и `L4_WALKABLE_AREA_LOW` умышленно не обвиняют случайный меш; вместо этого `remediation.suggestedPosition` / `position` указывает, где создать маркер или добавить площадь. `L2_BOUNDS_*` не имеет node-target, но имеет `remediation.fix_bounds` с осью и текущим/допустимым значением. `L1_ORPHAN_RESOURCE` теперь перечисляет mesh/material/texture names.');
 }
 const independentExample = results.find((row) => row.fileName === 'destroyed_cars.glb');
 const validatorFailExample = results.find((row) => row.fileName === 'city.glb' && row.group === 'Group_A');
@@ -540,7 +541,7 @@ lines.push('');
 
 lines.push('## Раздел 3. Проверка качества выборки (Sanity Check)');
 lines.push('');
-lines.push('Критерии выброса: пустая сцена/нет метрик, одиночный проп < 1 м, «взорванный» масштаб > 500 м, плоский 2.5D-рельеф (Y < 2 м при X/Z > 10 м), нет navmesh, либо сработал safety-preflight Gatekeeper.');
+lines.push('Критерии выброса: пустая сцена/нет метрик, одиночный проп < 1 м, малые габариты < 4 м, `SCALE_ANOMALY_ERROR`, «взорванный» масштаб > 500 м, плоский 2.5D-рельеф (Y < 2 м при X/Z > 10 м), крошечный navmesh < 1 м², нет navmesh, либо сработал safety/preflight-лимит Gatekeeper.');
 lines.push('');
 const outlierRows = benchmarkRows.filter((row) => row.suspiciousFlag);
 lines.push(`Выбросов: **${outlierRows.length}** из ${benchmarkRows.length} (edge cases не входят).`);
