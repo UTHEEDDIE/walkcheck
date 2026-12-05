@@ -1,5 +1,6 @@
 export type AssetType = 'generic' | 'prop' | 'building' | 'outdoor';
 export type AgentType = 'pedestrian' | 'vehicle' | 'custom';
+export type ProfileScope = 'general' | 'example-game';
 
 export interface VoxelProfile {
   cellSize: number;
@@ -72,6 +73,9 @@ export interface ConnectorProfile {
 export interface PolicyProfile {
   id: string;
   name: string;
+  /** General-purpose profiles are safe defaults; example-game profiles encode a specific project contract. */
+  scope: ProfileScope;
+  useCase: string;
   assetType: AssetType;
   checks: {
     performance: boolean;
@@ -79,6 +83,8 @@ export interface PolicyProfile {
     pivot: boolean;
     walkability: boolean;
     connectors: boolean;
+    /** Warn when an AI-generated asset is likely still normalized to a 0.5-2 m envelope. */
+    aiScaleWarning?: boolean;
   };
   requiredNodes: Array<{
     prefix: string;
@@ -96,6 +102,8 @@ export interface PolicyProfile {
   };
   budgets: {
     maxTriangles: number;
+    /** Optional lower threshold that produces a WARN before the hard triangle budget is exceeded. */
+    maxTrianglesWarn?: number;
     maxDrawCalls: number;
     maxVramMB: number;
     maxTextureSize: number;
@@ -153,7 +161,8 @@ export type RemediationAction =
   | 'repair_geometry'
   | 'prune_resources'
   | 'fix_bounds'
-  | 'increase_walkable_area';
+  | 'increase_walkable_area'
+  | 'rescale_to_meters';
 
 export interface FindingRemediation {
   action: RemediationAction;

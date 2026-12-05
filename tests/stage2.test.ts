@@ -199,6 +199,19 @@ describe('Walkcheck Stage 2', () => {
     expect(report.findings.filter((item) => item.severity === 'ERROR')).toEqual([]);
   }, 30_000);
 
+  it('passes a playable interior without SPAWN_ or ZONE_ markers', async () => {
+    const positions: number[] = [];
+    const indices: number[] = [];
+    addRoom(positions, indices, 1.2);
+    const scene = await makeGlb(positions, indices);
+    const report = await analyzeSceneBytes(scene, 'untagged-interior.glb', await loadProfile('playable-interior'));
+
+    expect(report.profile).toBe('playable-interior');
+    expect(report.findings.some((item) => item.ruleId === 'L4_TAGS_MISSING')).toBe(false);
+    expect(report.findings.some((item) => item.ruleId === 'L4_REQUIRED_NODES_MISSING')).toBe(false);
+    expect(report.verdict).not.toBe('REJECT');
+  }, 30_000);
+
   it('finds disconnected floors and a blocked narrow doorway without gameplay markers', async () => {
     const positions: number[] = [];
     const indices: number[] = [];
@@ -318,12 +331,12 @@ describe('Walkcheck Stage 2', () => {
     expect(report.findings.some((item) => item.ruleId === 'L3_FLOOR_EDGE')).toBe(false);
   }, 30_000);
 
-  it('keeps an explicit spawn when zone tags are missing', async () => {
+  it('keeps an explicit spawn when zone tags are missing under the Smogport contract', async () => {
     const positions: number[] = [];
     const indices: number[] = [];
     addQuad(positions, indices, [0, 0, 0], [0, 0, 4], [4, 0, 4], [4, 0, 0]);
     const scene = await makeGlb(positions, indices, [{ name: 'SPAWN_start', position: [1, 0, 1] }]);
-    const report = await analyzeSceneBytes(scene, 'spawn-without-zone.glb', await loadProfile());
+    const report = await analyzeSceneBytes(scene, 'spawn-without-zone.glb', await loadProfile('smogport-slot-50x50'));
     const missingZone = report.findings.find((item) => item.ruleId === 'L4_REQUIRED_NODES_MISSING' && item.message.includes('ZONE_'));
 
     expect(missingZone?.measured).toBe(0);
@@ -371,12 +384,14 @@ describe('Walkcheck Stage 2', () => {
     }
     addQuad(positions, indices, [13.5, 6, 0], [13.5, 6, 4], [17.5, 6, 4], [17.5, 6, 0]);
     const scene = await makeGlb(positions, indices, [{ name: 'ZONE_upper', position: [15, 6, 2] }]);
-    const report = await analyzeSceneBytes(scene, 'untagged-multistory.glb', await loadProfile());
+    const report = await analyzeSceneBytes(scene, 'untagged-multistory.glb', await loadProfile('smogport-slot-50x50'));
     const missingSpawn = report.findings.find((item) => item.ruleId === 'L4_REQUIRED_NODES_MISSING' && item.message.includes('SPAWN_'));
 
     expect(report.findings.some((item) => item.ruleId === 'L4_ZONE_UNREACHABLE')).toBe(false);
     expect(report.findings.filter((item) => item.ruleId === 'L4_BOTTLENECK')).toEqual([]);
-    expect(missingSpawn?.position?.[1]).toBeLessThan(1);
+    expect(missingSpawn?.position).toBeUndefined();
+    expect(missingSpawn?.targets).toBeUndefined();
+    expect((missingSpawn?.remediation as { suggestedPosition?: number[] } | undefined)?.suggestedPosition?.[1]).toBeLessThan(1);
   }, 30_000);
 
   it('uses mesh nodes, not textures, as L1_TRIANGLE_BUDGET targets', async () => {

@@ -26,21 +26,30 @@ Requires Node.js 22.12 or newer.
 ```bash
 npm install
 npm run build
-node ./dist/cli.js check ./scene.glb --profile smogport-slot-50x50 --out ./output
+node ./dist/cli.js check ./scene.glb --out ./output
+```
+
+Without `--profile` and without `gatekeeper.config.json`, the default is the neutral
+`playable-interior` profile. It does not require `SPAWN_`, `ZONE_`, `FLOOR_` or any
+other game-specific tag. Choose a more specific profile when you know the asset class:
+
+```bash
+node ./dist/cli.js check ./chair.glb --profile game-prop --out ./output
+node ./dist/cli.js check ./block.glb --profile playable-level --out ./output
 ```
 
 Agent mode:
 
 ```bash
 node ./dist/cli.js profiles --json
-node ./dist/cli.js check ./scene.glb --profile smogport-slot-50x50 --json --no-html --max-findings 25
+node ./dist/cli.js check ./scene.glb --json --no-html --max-findings 25
 node ./dist/cli.js mcp
 ```
 
 After `npm link` or installation, use the `gatekeeper` binary directly:
 
 ```bash
-gatekeeper check ./scene.glb --profile smogport-slot-50x50 --json --no-html
+gatekeeper check ./scene.glb --json --no-html
 gatekeeper profiles --json
 gatekeeper mcp
 ```
@@ -97,7 +106,12 @@ With `--json`, launch errors are:
 gatekeeper profiles --json
 ```
 
-Returns exact profile IDs, bounds, budgets, required `SPAWN_`/`ZONE_` tags, agent settings and naming rules (`COLLISION_`, `DECOR_`, `FOLIAGE_`).
+Returns exact profile IDs plus machine-readable metadata for agents:
+
+- `id`, `scope` (`general` or `example-game`), `useCase`;
+- `enabledLayers` (`L0`–`L4`);
+- `boundsRangeMeters` and `requiredNodePrefixes`;
+- `vramMode`, budgets, agent settings and naming rules (`COLLISION_`, `DECOR_`, `FOLIAGE_`).
 
 ### `serve`
 
@@ -152,12 +166,15 @@ For a source checkout use:
 ```json
 {
   "filePath": "scene.glb",
-  "profile": "smogport-slot-50x50",
+  "profile": "playable-interior",
   "customProfilePath": null,
   "maxFindings": 25,
   "writeHtmlReport": false
 }
 ```
+
+`profile` is optional and defaults to `playable-interior`. Project config
+`extends` still wins when no explicit profile is passed.
 
 ## Finding Targets
 
@@ -179,19 +196,36 @@ For a source checkout use:
 }
 ```
 
-Targets are capped to protect context: up to 10 node/material names and 5 texture labels. L4 findings also include nearest nodes when a position is available.
+Targets are capped to protect context: up to 10 node/material names and 5 texture labels. `L2_BOUNDS_X/Y/Z` list the largest contributing mesh nodes. `L4_REQUIRED_NODES_MISSING` intentionally has no nearest-mesh target because the required node does not exist yet; its coordinate is in `remediation.suggestedPosition`.
 
 ## Built-in Profiles
 
-| ID | Asset | Bounds (m) | VRAM | Triangles | Tags |
-|---|---|---:|---:|---:|---|
-| `smogport-slot-50x50` | generic city slot | 50 × 30 × 50 | 48 MiB | 150,000 | `SPAWN_` ≥1, `ZONE_` ≥1 reachable |
-| `smogport-street-slot-50x50` | outdoor street | 50 × 30 × 50 | 48 MiB | 150,000 | pedestrian + vehicle, connectors |
-| `indie-interior` | building/interior | 25 × 12 × 25 | 64 MiB | 200,000 | optional `SPAWN_`/`ZONE_` |
-| `webgl-room` | generic room | 25 × 12 × 25 | 64 MiB | 200,000 | optional `SPAWN_`/`ZONE_` |
-| `prop-asset` | single prop | 10 × 10 × 10 | 32 MiB | 100,000 | `PIVOT_ROOT`, no walkability |
+Default profile: **`playable-interior`**. It works on a plain room with no custom tags.
 
-Custom profiles are strict JSON. Unknown keys are rejected; tag and agent rules cannot be silently ignored.
+| ID | Scope | Asset class | Layers | Bounds (m) | VRAM | Triangles | Required tags |
+|---|---|---|---|---|---|---|---|
+| `web-commerce` | general | Web product / showroom | L0–L2 | 0.05–10 | 64 MiB raw RGBA8 | 100,000 | none |
+| `game-prop` | general | Prop, furniture, vehicle | L0–L2 | 0.1–20 | 32 MiB compressed | 50,000 (WARN at 30,000) | none |
+| `playable-interior` | general | Room, interior, compact building | L0–L4 | 4–50 | 48 MiB compressed | 150,000 | none |
+| `playable-level` | general | Yard, street, city block, large map | L0–L4 | 10–120 | 128 MiB compressed | 350,000 | none |
+| `ai-raw-gate` | general | Fresh AI scan before cleanup | L0–L2 | 0.05–20 | 32 MiB compressed | 50,000 | none |
+| `smogport-slot-50x50` | example-game | Griftport/Smogport city slot | L0–L4 | 4–50 | 48 MiB compressed | 150,000 | `SPAWN_` ≥1, reachable `ZONE_` ≥1 |
+| `smogport-street-slot-50x50` | example-game | Griftport/Smogport street template | L0–L4 | 4–50 | 48 MiB compressed | 150,000 | `SPAWN_`, `ZONE_`, `CONNECTOR_` routes |
+
+`playable-level` uses a 0.30 m voxel and a 0.30 m floor-sample step so a 120 m scene fits the L3/L4 grid instead of stopping at `L3_GRID_LIMIT`/`L4_GRID_LIMIT`.
+
+Legacy IDs `prop-asset`, `indie-interior` and `webgl-room` are resolved as aliases to `game-prop`, `playable-interior` and `web-commerce`; they are not listed as separate built-ins.
+
+Custom profiles are strict JSON. Unknown keys are rejected; tag and agent rules cannot be silently ignored. Project configs use `extends` to inherit a built-in profile and then override layers, budgets, severities and waivers:
+
+```json
+{
+  "extends": "playable-interior",
+  "layers": ["L0", "L1", "L2"],
+  "rules": { "L1_VRAM_BUDGET": { "mode": "compressed-bptc", "maxMB": 64 } },
+  "waivers": [{ "rule": "L3_SINGLE_SIDED_WALLS", "node": "Flag_Banner_01" }]
+}
+```
 
 ## Validation Layers
 

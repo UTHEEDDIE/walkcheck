@@ -1,0 +1,26 @@
+{
+  "id": "web-commerce",
+  "name": "Web commerce product",
+  "scope": "general",
+  "useCase": "Single products and showroom assets for Three.js, Babylon.js and model-viewer. Grounded pivot, raw RGBA texture budget.",
+  "assetType": "prop",
+  "checks": { "performance": true, "scale": true, "pivot": true, "walkability": false, "connectors": false },
+  "requiredNodes": [],
+  "boundsMeters": {
+    "maxX": 10,
+    "maxY": 10,
+    "maxZ": 10,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0.05
+  },
+  "budgets": {
+    "maxTriangles": 100000,
+    "maxDrawCalls": 24,
+    "maxVramMB": 64,
+    "maxTextureSize": 2048,
+    "vramMode": "raw-rgba8",
+    "textureCompressionRatio": 1
+  },
+  "agents": []
+}

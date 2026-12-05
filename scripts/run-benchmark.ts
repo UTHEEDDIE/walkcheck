@@ -18,12 +18,18 @@ import { basename, dirname, extname, join, relative, resolve, sep } from 'node:p
 import { fileURLToPath } from 'node:url';
 import { compactAgentReport } from '../dist/agent-report.js';
 
+interface ClassificationFile {
+  excludeFromStats?: Array<{ key: string; duplicateOf?: string; reason?: string }>;
+  files?: Record<string, { profile: string; class?: string; why?: string; excludeFromStats?: boolean; duplicateOf?: string }>;
+}
+
 interface Options {
   groupA: string;
   groupB: string;
   edgeDir: string | null;
   cleanDir: string | null;
   profile: string;
+  classification: string | null;
   outDir: string;
   timeoutMs: number;
   validatorTimeoutMs: number;
@@ -110,7 +116,8 @@ function parseArgs(argv: string[]): Options {
     groupB: resolve(REPO_ROOT, 'файлы на обработку', 'чистый AI slop'),
     edgeDir: null,
     cleanDir: null,
-    profile: 'smogport-slot-50x50',
+    profile: 'playable-interior',
+    classification: null,
     outDir: resolve(REPO_ROOT, 'benchmark_results'),
     timeoutMs: 20 * 60 * 1000,
     validatorTimeoutMs: 5 * 60 * 1000,
@@ -132,6 +139,7 @@ function parseArgs(argv: string[]): Options {
       case '--edge-dir': defaults.edgeDir = resolve(value()); break;
       case '--clean-dir': defaults.cleanDir = resolve(value()); break;
       case '--profile': defaults.profile = value(); break;
+      case '--classification': defaults.classification = resolve(value()); break;
       case '--out': defaults.outDir = resolve(value()); break;
       case '--timeout-ms': defaults.timeoutMs = Number(value()); break;
       case '--validator-timeout-ms': defaults.validatorTimeoutMs = Number(value()); break;
@@ -144,7 +152,8 @@ function parseArgs(argv: string[]): Options {
           `  --b <dir>                 Group B directory\n` +
           `  --edge-dir <dir>          Optional edge-case directory, run first\n` +
           `  --clean-dir <dir>         Optional PASS-control directory with manifest.json\n` +
-          `  --profile <id>            Gatekeeper profile (default smogport-slot-50x50)\n` +
+          `  --profile <id>            Fallback Gatekeeper profile (default playable-interior)\n` +
+          `  --classification <file>   Per-file fair-class profile map (scripts/benchmark_profiles.json)\n` +
           `  --out <dir>               Output directory (default ./benchmark_results)\n` +
           `  --timeout-ms <n>          Per-check timeout (default 1200000)\n` +
           `  --validator-timeout-ms <n> gltf-validator timeout (default 300000)\n` +
@@ -304,6 +313,15 @@ function targetCoverage(findings: Array<{ ruleId: string; severity: string; targ
 
 async function main(): Promise<void> {
   const options = parseArgs(process.argv.slice(2));
+  const classification: ClassificationFile | null = options.classification
+    ? JSON.parse(await readFile(options.classification, 'utf8')) as ClassificationFile
+    : null;
+  const excludedKeys = new Set<string>([
+    ...(classification?.excludeFromStats ?? []).map((entry) => entry.key),
+    ...Object.entries(classification?.files ?? {})
+      .filter(([, entry]) => entry.excludeFromStats === true)
+      .map(([key]) => key),
+  ]);
   const dateTag = new Date().toISOString().replace(/[:.]/g, '-');
   const runDir = join(options.outDir, '_runs', dateTag);
   const progressPath = join(options.outDir, '_progress.jsonl');
@@ -328,7 +346,7 @@ async function main(): Promise<void> {
 
   const groups: Array<{ id: BenchmarkRow['group']; directory: string; profile: string }> = [];
   if (options.edgeDir) groups.push({ id: 'Edge_Case', directory: options.edgeDir, profile: options.profile });
-  if (options.cleanDir) groups.push({ id: 'Clean_Control', directory: options.cleanDir, profile: 'indie-interior' });
+  if (options.cleanDir) groups.push({ id: 'Clean_Control', directory: options.cleanDir, profile: 'playable-interior' });
   groups.push({ id: 'Group_A', directory: options.groupA, profile: options.profile });
   groups.push({ id: 'Group_B', directory: options.groupB, profile: options.profile });
 
@@ -351,6 +369,8 @@ async function main(): Promise<void> {
       totalMemoryMB: Math.round(totalmem() / 1024 / 1024),
     },
     profile: options.profile,
+    classification: options.classification,
+    excludedFromStats: [...excludedKeys],
     command: process.argv.join(' '),
     options,
     environment: {
@@ -376,13 +396,29 @@ async function main(): Promise<void> {
         // Fall back to the group profile if the optional manifest is malformed.
       }
     }
+    if (classification?.files && (group.id === 'Group_A' || group.id === 'Group_B')) {
+      for (const [key, entry] of Object.entries(classification.files)) {
+        const [groupId, ...rest] = key.split('/');
+        if (groupId === group.id) profileByFile.set(rest.join('/'), entry.profile);
+      }
+    }
     process.stdout.write(`\n[${group.id}] ${scenes.length} scene(s) in ${group.directory}\n`);
     for (const scene of scenes) {
+      const sceneBase = basename(scene);
+      const classKey = `${group.id}/${sceneBase}`;
+      if (excludedKeys.has(classKey)) {
+        process.stdout.write(`[skip] ${classKey} excluded from statistics (duplicate)\n`);
+        continue;
+      }
+      const mappedProfile = profileByFile.get(sceneBase);
+      if (classification && (group.id === 'Group_A' || group.id === 'Group_B') && !mappedProfile) {
+        process.stderr.write(`[warn] no classification for ${classKey}; using ${group.profile}\n`);
+      }
       index += 1;
       const sceneStat = await stat(scene).catch(() => null);
       const fileSizeMB = sceneStat ? Math.round(sceneStat.size / 1024 / 1024 * 1000) / 1000 : 0;
       const relativePath = relative(dirname(group.directory), scene).split(sep).join('/');
-      const sceneProfile = profileByFile.get(basename(scene)) ?? group.profile;
+      const sceneProfile = mappedProfile ?? group.profile;
       if (doneKeys.has(`${group.id}|${relativePath}`)) {
         process.stdout.write(`[${index}] ${group.id}/${basename(scene)} ... skip (already done)\n`);
         continue;

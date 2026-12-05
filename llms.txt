@@ -25,7 +25,7 @@ npm install
 npm run build
 
 node ./dist/cli.js profiles --json
-node ./dist/cli.js check ./scene.glb --profile smogport-slot-50x50 --json --no-html --max-findings 25
+node ./dist/cli.js check ./scene.glb --profile playable-interior --json --no-html --max-findings 25
 node ./dist/cli.js mcp
 node ./dist/cli.js serve ./output --scene ./scene.glb
 ```
@@ -73,17 +73,19 @@ L1 texture/VRAM findings list the heaviest textures. L1 draw-call findings list 
 
 ## Profiles
 
-`profiles --json` returns exact IDs, bounds, budgets, required tags, agent settings and naming rules.
+`profiles --json` returns exact IDs, `scope`, `useCase`, enabled layers, bounds, budgets, required tags, agent settings and naming rules.
 
-| ID | Asset | Checks |
-|---|---|---|
-| `smogport-slot-50x50` | city slot | L0–L4, pedestrian |
-| `smogport-street-slot-50x50` | street slot | L0–L4, pedestrian + vehicle, connectors |
-| `indie-interior` | interior | L0–L4, pedestrian |
-| `webgl-room` | generic room | L0–L4, pedestrian |
-| `prop-asset` | prop | L0–L2, pivot only |
+| ID | Scope | Asset | Checks |
+|---|---|---|---|
+| `web-commerce` | general | web product/showroom | L0–L2 |
+| `game-prop` | general | prop/furniture/vehicle | L0–L2 |
+| `playable-interior` | general | room/interior/building | L0–L4 (default) |
+| `playable-level` | general | street/city block/large map | L0–L4 |
+| `ai-raw-gate` | general | fresh AI scan gate | L0–L2 |
+| `smogport-slot-50x50` | example-game | Smogport city slot | L0–L4, `SPAWN_`/`ZONE_` |
+| `smogport-street-slot-50x50` | example-game | Smogport street | L0–L4, pedestrian + vehicle, connectors |
 
-Tags: `SPAWN_`, `ZONE_`, `CONNECTOR_`, `COLLISION_`, `DECOR_`, `FOLIAGE_`.
+General profiles have `requiredNodePrefixes: []`. Tags: `SPAWN_`, `ZONE_`, `CONNECTOR_`, `COLLISION_`, `DECOR_`, `FOLIAGE_`; the gameplay tags are required only by the example-game Smogport contracts.
 
 ## MCP Server (`gatekeeper mcp`)
 

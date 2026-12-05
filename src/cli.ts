@@ -13,7 +13,7 @@ import {
 } from './agent-report.js';
 import { applyConfigToReport, loadProjectConfig } from './config.js';
 import { DEFAULT_MAX_INPUT_MIB, MAX_CONFIGURED_INPUT_MIB } from './limits.js';
-import { listBuiltinProfileSummaries } from './profile.js';
+import { DEFAULT_PROFILE, listBuiltinProfileSummaries } from './profile.js';
 
 const program = new Command();
 const VERSION = '0.1.0';
@@ -53,7 +53,7 @@ program
 program
   .command('check <scene>')
   .description('Check a scene and optionally emit compact JSON for an agent')
-  .option('-p, --profile <profile>', 'Built-in profile or a JSON profile path')
+  .option('-p, --profile <profile>', `Built-in profile or a JSON profile path (default: ${DEFAULT_PROFILE})`)
   .option('--config <file>', 'Project config (default: ./gatekeeper.config.json when present)')
   .option('--out <directory>', 'Directory for report.json, report.md and report.html', './output')
   .option('--max-input-mib <MiB>', `Maximum combined scene and resource size (1-${MAX_CONFIGURED_INPUT_MIB} MiB)`, String(DEFAULT_MAX_INPUT_MIB))
@@ -83,7 +83,7 @@ program
       const maxFindings = validMaxFindings(options.maxFindings, json);
       const failOnWarn = options.strict === true || options.failOnWarn === true;
       const config = await loadProjectConfig(options.config);
-      const profileInput = options.profile ?? config?.extends ?? 'smogport-slot-50x50';
+      const profileInput = options.profile ?? config?.extends ?? DEFAULT_PROFILE;
       const { preflightL0 } = await import('./l0-preflight.js');
       const fastL0 = await preflightL0(scene, profileInput, { maxInputMiB, config });
       let sourceReport = fastL0;
@@ -131,7 +131,7 @@ program
 program
   .command('fix <scene>')
   .description('Apply safe, non-destructive fixes (ground alignment, negative scale, orphan textures) to a COPY')
-  .option('-p, --profile <profile>', 'Built-in profile or a JSON profile path')
+  .option('-p, --profile <profile>', `Built-in profile or a JSON profile path (default: ${DEFAULT_PROFILE})`)
   .option('--config <file>', 'Project config (default: ./gatekeeper.config.json when present)')
   .option('--out <file>', 'Output .glb path (required; the input is never modified)')
   .option('--json', 'Print the post-fix report JSON')
@@ -147,7 +147,7 @@ program
       await writeFile(resolve(options.out), await io.writeBinary(document));
       const config = await loadProjectConfig(options.config);
       const { analyzeSceneFile } = await import('./analysis.js');
-      const report = applyConfigToReport(await analyzeSceneFile(options.out, options.profile ?? config?.extends ?? 'smogport-slot-50x50', { config }), config);
+      const report = applyConfigToReport(await analyzeSceneFile(options.out, options.profile ?? config?.extends ?? DEFAULT_PROFILE, { config }), config);
       const payload = { output: resolve(options.out), actions, report };
       if (options.json) process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
       else process.stdout.write(`Fixed ${actions.length} item(s) into ${resolve(options.out)}: ${report.verdict}\n`);
@@ -196,8 +196,9 @@ program
         return;
       }
       for (const profile of profiles) {
-        process.stdout.write(`${profile.id} — ${profile.name} (${profile.assetType})\n`);
-        process.stdout.write(`  bounds X/Y/Z: ${profile.boundsMeters.maxX}/${profile.boundsMeters.maxY}/${profile.boundsMeters.maxZ} m; VRAM ${profile.budgets.maxVramMB} MiB; triangles ${profile.budgets.maxTriangles}\n`);
+        process.stdout.write(`${profile.id} — ${profile.name} (${profile.assetType}, ${profile.scope})\n`);
+        process.stdout.write(`  layers: ${profile.enabledLayers.join('/')}; use: ${profile.useCase}\n`);
+        process.stdout.write(`  bounds: ${profile.boundsRangeMeters.min}-${profile.boundsRangeMeters.max} m; VRAM ${profile.budgets.maxVramMB} MiB (${profile.vramMode}); triangles ${profile.budgets.maxTriangles}\n`);
         process.stdout.write(`  tags: ${profile.requiredNodes.map((rule) => `${rule.prefix}>=${rule.min}${rule.mustBeReachable ? ' reachable' : ''}`).join(', ') || 'none'}; exclude: ${profile.naming.excludeNodePrefixes.join(', ') || 'none'}\n`);
       }
     } catch (error) {

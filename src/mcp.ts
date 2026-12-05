@@ -14,7 +14,7 @@ import {
   launchErrorFromReport,
 } from './agent-report.js';
 import { inspectSceneNodes, type InspectedScene } from './inspect.js';
-import { listBuiltinProfileSummaries, type ProfileSummary } from './profile.js';
+import { DEFAULT_PROFILE, listBuiltinProfileSummaries, type ProfileSummary } from './profile.js';
 import { generateReportHtml } from './report-html.js';
 import type { CompactAnalysisReport } from './types.js';
 
@@ -36,7 +36,7 @@ export interface CheckSceneResult {
 export async function runCheckSceneTool(params: CheckSceneParams): Promise<CheckSceneResult> {
   try {
     const config = await loadProjectConfig();
-    const profileInput = params.customProfilePath ?? params.profile ?? config?.extends ?? 'smogport-slot-50x50';
+    const profileInput = params.customProfilePath ?? params.profile ?? config?.extends ?? DEFAULT_PROFILE;
     const report = applyConfigToReport(await analyzeSceneFile(params.filePath, profileInput, { config }), config);
     const launchError = launchErrorFromReport(report);
     if (launchError) return { exitCode: 2, error: agentErrorPayload(launchError).error };
@@ -91,7 +91,7 @@ export function createMcpServer(): McpServer {
     description: 'Run real glTF validation, metrics, L3/L4 walkability and return a compact agent report without walkableMesh arrays. Use exitCode 1 to detect REJECT.',
     inputSchema: z.object({
       filePath: z.string().min(1).describe('Absolute or relative path to a .glb or .gltf scene'),
-      profile: z.string().optional().describe('Built-in profile ID, for example smogport-slot-50x50'),
+      profile: z.string().optional().describe(`Built-in profile ID, for example ${DEFAULT_PROFILE}; defaults to ${DEFAULT_PROFILE}`),
       customProfilePath: z.string().optional().describe('Path to a custom JSON profile; takes precedence over profile'),
       maxFindings: z.number().int().min(1).optional().describe('Maximum findings, default 25'),
       writeHtmlReport: z.boolean().optional().describe('Write a full HTML report next to the scene; default false'),

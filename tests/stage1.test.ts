@@ -171,6 +171,52 @@ async function makeClearcoatTexturedScene(): Promise<Uint8Array> {
   return new NodeIO().registerExtensions(ALL_EXTENSIONS).writeBinary(document);
 }
 
+async function makeTexturedPlaneScene(options: { uvMax: number; wrap: number; doubleSided?: boolean; size?: number }): Promise<Uint8Array> {
+  const document = new Document();
+  const buffer = document.createBuffer('scene-buffer');
+  const size = options.size ?? 5;
+  const positions = document.createAccessor('positions', buffer)
+    .setType(Accessor.Type.VEC3)
+    .setArray(new Float32Array([0, 0, 0, size, 0, 0, 0, 0, size]));
+  const indices = document.createAccessor('indices', buffer)
+    .setType(Accessor.Type.SCALAR)
+    .setArray(new Uint16Array([0, 1, 2]));
+  const uv = document.createAccessor('uv', buffer)
+    .setType(Accessor.Type.VEC2)
+    .setArray(new Float32Array([0, 0, options.uvMax, 0, 0, options.uvMax]));
+  const texture = document.createTexture('tiled-texture').setImage(makePng(16, 16)).setMimeType('image/png');
+  const material = document.createMaterial('tiled-material')
+    .setBaseColorTexture(texture)
+    .setDoubleSided(options.doubleSided === true);
+  material.getBaseColorTextureInfo()!.setWrapS(options.wrap).setWrapT(options.wrap);
+  const primitive = document.createPrimitive()
+    .setAttribute('POSITION', positions)
+    .setAttribute('TEXCOORD_0', uv)
+    .setIndices(indices)
+    .setMaterial(material);
+  const mesh = document.createMesh('textured-plane').addPrimitive(primitive);
+  document.getRoot().setDefaultScene(document.createScene('main-scene').addChild(document.createNode('STRUCTURE_textured').setMesh(mesh)));
+  return new NodeIO().writeBinary(document);
+}
+
+async function makeOrphanScene(): Promise<Uint8Array> {
+  const document = await new NodeIO().readBinary(await makeScene());
+  const buffer = document.getRoot().listBuffers()[0];
+  const positions = document.createAccessor('orphan-positions', buffer)
+    .setType(Accessor.Type.VEC3)
+    .setArray(new Float32Array([0, 0, 0, 1, 0, 0, 0, 0, 1]));
+  const indices = document.createAccessor('orphan-indices', buffer)
+    .setType(Accessor.Type.SCALAR)
+    .setArray(new Uint16Array([0, 1, 2]));
+  document.createTexture('orphan-texture').setImage(makePng(8, 8)).setMimeType('image/png');
+  document.createMaterial('orphan-material');
+  const primitive = document.createPrimitive()
+    .setAttribute('POSITION', positions)
+    .setIndices(indices);
+  document.createMesh('orphan-mesh').addPrimitive(primitive);
+  return new NodeIO().writeBinary(document);
+}
+
 describe('Walkcheck Stage 1', () => {
   it('loads the Smogport built-in profile under its requested id', async () => {
     const { profile } = await loadProfile('smogport-slot-50x50');
@@ -183,13 +229,17 @@ describe('Walkcheck Stage 1', () => {
     ]);
   });
 
-  it('keeps universal profiles free of required node tags', async () => {
-    const indie = await loadProfile('indie-interior');
-    const webgl = await loadProfile('webgl-room');
+  it('keeps general playable and commerce profiles free of required node tags', async () => {
+    const interior = await loadProfile('playable-interior');
+    const commerce = await loadProfile('web-commerce');
 
-    expect(indie.profile.requiredNodes).toEqual([]);
-    expect(webgl.profile.requiredNodes).toEqual([]);
-    expect(webgl.profile.boundsMeters).toEqual(indie.profile.boundsMeters);
+    expect(interior.profile.scope).toBe('general');
+    expect(commerce.profile.scope).toBe('general');
+    expect(interior.profile.requiredNodes).toEqual([]);
+    expect(commerce.profile.requiredNodes).toEqual([]);
+    expect(commerce.profile.checks.walkability).toBe(false);
+    expect(commerce.profile.boundsMeters.maxX).toBe(10);
+    expect(interior.profile.boundsMeters.maxX).toBe(50);
   });
 
   it('loads separate prop and outdoor policies with explicit agent behavior', async () => {
@@ -370,7 +420,43 @@ describe('Walkcheck Stage 1', () => {
 
     expect(report.verdict).toBe('REJECT');
     expect(report.metrics?.boundsMeters.size[0]).toBe(60);
-    expect(report.findings.some((finding) => finding.ruleId === 'L2_BOUNDS_X')).toBe(true);
+    const bounds = report.findings.find((finding) => finding.ruleId === 'L2_BOUNDS_X');
+    expect(bounds?.targets?.nodeNames).toContain('surface-node');
+  });
+
+  it('does not flag tiled REPEAT UVs but does flag CLAMP_TO_EDGE UVs outside [0,1]', async () => {
+    const repeat = await analyzeSceneBytes(await makeTexturedPlaneScene({ uvMax: 4, wrap: 10497 }), 'repeat-tiled.glb', await loadProfile('game-prop'));
+    expect(repeat.findings.some((finding) => finding.ruleId === 'L1_UV_OUT_OF_RANGE')).toBe(false);
+
+    const clamp = await analyzeSceneBytes(await makeTexturedPlaneScene({ uvMax: 4, wrap: 33071 }), 'clamp-tiled.glb', await loadProfile('game-prop'));
+    expect(clamp.findings.some((finding) => finding.ruleId === 'L1_UV_OUT_OF_RANGE')).toBe(true);
+  });
+
+  it('measures double-sided world area instead of flagging small scans', async () => {
+    const small = await analyzeSceneBytes(await makeTexturedPlaneScene({ uvMax: 1, wrap: 10497, size: 0.25, doubleSided: true }), 'small-double-sided.glb', await loadProfile('game-prop'));
+    expect(small.findings.some((finding) => finding.ruleId === 'L1_DOUBLE_SIDED_HEAVY')).toBe(false);
+
+    const large = await analyzeSceneBytes(await makeTexturedPlaneScene({ uvMax: 1, wrap: 10497, size: 5, doubleSided: true }), 'large-double-sided.glb', await loadProfile('game-prop'));
+    const finding = large.findings.find((item) => item.ruleId === 'L1_DOUBLE_SIDED_HEAVY');
+    expect(finding?.severity).toBe('WARN');
+    expect(Number(finding?.measured)).toBeGreaterThan(10);
+  });
+
+  it('returns exact orphan resource targets and a prune remediation', async () => {
+    const report = await analyzeSceneBytes(await makeOrphanScene(), 'orphan-resources.glb', await loadProfile('game-prop'));
+    const finding = report.findings.find((item) => item.ruleId === 'L1_ORPHAN_RESOURCE');
+    expect(finding?.targets?.nodeNames?.some((name) => name.includes('mesh[') && name.includes('orphan-mesh'))).toBe(true);
+    expect(finding?.targets?.materialNames?.some((name) => name.includes('material[') && name.includes('orphan-material'))).toBe(true);
+    expect(finding?.targets?.textureNames?.some((name) => name.includes('texture[') && name.includes('orphan-texture'))).toBe(true);
+    expect(finding?.remediation?.action).toBe('prune_resources');
+  });
+
+  it('warns about normalized AI scale without treating it as a hard bounds error', async () => {
+    const report = await analyzeSceneBytes(await makeScene(), 'ai-normalized.glb', await loadProfile('ai-raw-gate'));
+    const finding = report.findings.find((item) => item.ruleId === 'L2_NORMALIZED_AI_SCALE');
+    expect(finding?.severity).toBe('WARN');
+    expect(finding?.remediation?.action).toBe('rescale_to_meters');
+    expect(report.verdict).not.toBe('REJECT');
   });
 
   it('reports a synthetic GLB that exceeds the texture and compressed VRAM budgets', async () => {

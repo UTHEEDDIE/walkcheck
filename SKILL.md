@@ -21,8 +21,16 @@ Related references: [`AGENTS.md`](AGENTS.md) for the detailed integration runboo
 
 ```bash
 npx gatekeeper profiles --json
-npx gatekeeper check ./scene.glb --profile smogport-slot-50x50 --json --no-html --max-findings 25
+npx gatekeeper check ./scene.glb --json --no-html --max-findings 25
+npx gatekeeper check ./chair.glb --profile game-prop --json --no-html
+npx gatekeeper check ./street.glb --profile playable-level --json --no-html
 ```
+
+Default profile is `playable-interior`; it has no required `SPAWN_`/`ZONE_` tags.
+Use `game-prop` for furniture, vehicles and static props, `web-commerce` for
+web product viewers, `playable-level` for 10–120 m locations, and `ai-raw-gate`
+for a strict first pass on fresh AI-generated assets. The Smogport profiles are
+example-game contracts and are never selected by default.
 
 `--json` guarantees:
 
@@ -64,7 +72,7 @@ Place `gatekeeper.config.json` in the project root (or pass `--config`). It can 
 
 ```json
 {
-  "extends": "smogport-slot-50x50",
+  "extends": "playable-interior",
   "layers": ["L0", "L1", "L2"],
   "rules": {
     "L1_VRAM_BUDGET": { "mode": "compressed-bptc", "maxMB": 64 },
@@ -95,7 +103,8 @@ Actionable findings also carry a structured `remediation` object, for example `{
 | `L1_DRAW_CALL_BUDGET` | join primitives or reduce material splits on the listed nodes/materials |
 | `L1_TRIANGLE_BUDGET` | decimate the largest meshes |
 | `L2_DETACHED_CLUSTERS` | delete or move the listed stray node instances |
-| `L2_BOUNDS_*`, `L2_SCALE_ANOMALY` | fix export scale or dimensions |
+| `L2_BOUNDS_*`, `L2_SCALE_ANOMALY` | fix export scale or dimensions; inspect the listed largest nodes |
+| `L2_NORMALIZED_AI_SCALE` | confirm units; rescale an AI asset from its normalized envelope to real meters |
 | `L2_GROUND_ALIGNMENT`, `L2_PIVOT_*` | put the pivot at the bottom center; Y=0 contact |
 | `L2_SKINNED_MESH_UNVERIFIED`, `L2_MORPH_TARGETS_UNVERIFIED` | verify deformation/collision in-engine |
 | `L3_FLOOR_HOLE`, `L3_FLOOR_EDGE` | close the opening or add a wall/railing; inspect `position` |
@@ -108,9 +117,12 @@ Actionable findings also carry a structured `remediation` object, for example `{
 
 Scene tags:
 
-- `SPAWN_` start points;
-- `ZONE_` reachable gameplay targets;
-- `CONNECTOR_` slot edges;
+Only the `example-game` Smogport profiles require these tags. General profiles
+do not.
+
+- `SPAWN_` start points (Smogport only);
+- `ZONE_` reachable gameplay targets (Smogport only);
+- `CONNECTOR_` slot edges (Smogport street only);
 - `COLLISION_` keep-through-filter geometry;
 - `DECOR_`, `FOLIAGE_` excluded from navmesh where the profile says so.
 
@@ -135,8 +147,8 @@ For a source checkout use `node`, with the absolute path to `dist/cli.js` and `m
 
 Tools:
 
-- `list_profiles` — exact profile IDs, bounds, budgets, required tags.
-- `check_scene` — `{ filePath, profile?, customProfilePath?, maxFindings?, writeHtmlReport? }`; returns `{ exitCode, report }` with no render meshes. HTML is off by default.
+- `list_profiles` — exact profile IDs, `scope`, `useCase`, enabled layers, bounds, budgets, required tags.
+- `check_scene` — `{ filePath, profile?, customProfilePath?, maxFindings?, writeHtmlReport? }`; returns `{ exitCode, report }` with no render meshes. HTML is off by default. `profile` defaults to `playable-interior`.
 - `inspect_scene_nodes` — node names, world sizes, materials, triangle/instance counts and tags without L4.
 
 For Blender MCP: export GLB, call `inspect_scene_nodes` to confirm names, call `check_scene`, edit the returned `targets`, export, repeat. Do not read `report.html` into context.

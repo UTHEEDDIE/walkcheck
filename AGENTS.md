@@ -60,7 +60,7 @@ If `gatekeeper` is linked or installed globally:
 ```json
 {
   "filePath": "scene.glb",
-  "profile": "smogport-slot-50x50",
+  "profile": "playable-interior",
   "customProfilePath": null,
   "maxFindings": 25,
   "writeHtmlReport": false
@@ -100,13 +100,13 @@ If the agent has a shell tool, the CLI is enough:
 
 ```bash
 node ./dist/cli.js profiles --json
-node ./dist/cli.js check ./scene.glb --profile smogport-slot-50x50 --json --no-html --max-findings 25
+node ./dist/cli.js check ./scene.glb --profile playable-interior --json --no-html --max-findings 25
 ```
 
 After linking/installing:
 
 ```bash
-gatekeeper check ./scene.glb --profile smogport-slot-50x50 --json --no-html
+gatekeeper check ./scene.glb --profile playable-interior --json --no-html
 ```
 
 `--json` contract:
@@ -188,13 +188,14 @@ For a human-viewable result, pass `writeHtmlReport: true`, but do not feed the H
 
 Run `list_profiles` or `gatekeeper profiles --json` before generating a scene. The profile defines:
 
-- bounds and budgets;
-- required tags and reachability;
+- `scope` (`general` or `example-game`) and `useCase`;
+- enabled layers (`L0`–`L4`), bounds and budgets;
+- required tags and reachability (empty for general profiles);
 - agent radius, height, step, slope and passage width;
-- voxel size and navmesh build settings;
+- voxel size, floor-sample step and navmesh build settings;
 - geometry include/exclude prefixes.
 
-Unknown profile keys are rejected. Do not guess a profile shape; copy a built-in JSON profile.
+The default is `playable-interior`. Use `game-prop` for props, `playable-level` for 10–120 m locations, `web-commerce` for web viewers and `ai-raw-gate` for fresh AI assets. The Smogport profiles are example-game contracts and are never selected implicitly. Unknown profile keys are rejected. Do not guess a profile shape; copy a built-in JSON profile or inherit one through `extends` in `gatekeeper.config.json`.
 
 ---
 

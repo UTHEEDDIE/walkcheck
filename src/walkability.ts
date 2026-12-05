@@ -1031,9 +1031,11 @@ function analyzeReachability(
   const explicitSpawn = spawnTags[0];
   const baseY = data.bounds.min[1];
   const start = explicitSpawn?.position ?? automaticStart(actual, main, baseY, profile);
-  const configuresSpawnAndZones = profile.requiredNodes.some((rule) => rule.prefix === 'SPAWN_')
-    && profile.requiredNodes.some((rule) => rule.prefix === 'ZONE_');
-  if ((!explicitSpawn || zoneTags.length === 0) && !configuresSpawnAndZones) {
+  // A general profile with requiredNodes: [] must not demand Smogport-style
+  // SPAWN_/ZONE_ markers. Only profiles that explicitly require one of these
+  // prefixes opt into the legacy tag-completeness check.
+  const requiresGameplayTags = profile.requiredNodes.some((rule) => rule.prefix === 'SPAWN_' || rule.prefix === 'ZONE_');
+  if (requiresGameplayTags && (!explicitSpawn || zoneTags.length === 0)) {
     const startNote = explicitSpawn
       ? `Using explicit start marker ${explicitSpawn.name}.`
       : 'Start was chosen automatically on the largest walkable surface near the scene base.';
@@ -1052,11 +1054,15 @@ function analyzeReachability(
       .map((node) => ({ name: node.getName(), position: node.getWorldTranslation() }));
     configuredNodes.set(rule.prefix, matches);
     if (matches.length < rule.min) {
-      findings.push(finding(
-        'L4_REQUIRED_NODES_MISSING', 'L4', 'ERROR', matches.length, rule.min, matches[0]?.position ?? start,
+      const missing = finding(
+        'L4_REQUIRED_NODES_MISSING', 'L4', 'ERROR', matches.length, rule.min, undefined,
         `The scene has ${matches.length} node(s) with prefix ${rule.prefix}; the profile requires at least ${rule.min}.`,
         `Add at least ${rule.min} gameplay node(s) whose names start with ${rule.prefix}.`,
-      ));
+      );
+      // The node does not exist yet, so there is no honest node target. The
+      // suggested coordinate belongs to the remediation payload only.
+      missing.remediation = { action: 'add_required_node', prefix: rule.prefix, min: rule.min, suggestedPosition: [...start] };
+      findings.push(missing);
     }
   }
 

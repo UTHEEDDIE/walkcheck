@@ -1,0 +1,27 @@
+{
+  "id": "game-prop",
+  "name": "Game prop",
+  "scope": "general",
+  "useCase": "Static props, furniture, vehicles and set dressing for Godot, Unity and other engines. No L3/L4 navmesh is built.",
+  "assetType": "prop",
+  "checks": { "performance": true, "scale": true, "pivot": true, "walkability": false, "connectors": false },
+  "requiredNodes": [],
+  "boundsMeters": {
+    "maxX": 20,
+    "maxY": 20,
+    "maxZ": 20,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0.1
+  },
+  "budgets": {
+    "maxTriangles": 50000,
+    "maxTrianglesWarn": 30000,
+    "maxDrawCalls": 16,
+    "maxVramMB": 32,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "agents": []
+}

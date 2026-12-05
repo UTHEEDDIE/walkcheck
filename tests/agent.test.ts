@@ -130,7 +130,7 @@ describe('agent-facing Gatekeeper contract', () => {
     try {
       const scene = join(directory, 'textured.glb');
       writeFileSync(scene, await makeTexturedScene());
-      const baseProfile = JSON.parse(readFileSync(join(root, 'policy-profiles', 'prop-asset.json'), 'utf8')) as {
+      const baseProfile = JSON.parse(readFileSync(join(root, 'policy-profiles', 'game-prop.json'), 'utf8')) as {
         id: string;
         name: string;
         budgets: Record<string, number>;
@@ -161,7 +161,7 @@ describe('agent-facing Gatekeeper contract', () => {
     try {
       const scene = join(directory, 'multi.glb');
       writeFileSync(scene, await makeMultiPrimitiveScene());
-      const baseProfile = JSON.parse(readFileSync(join(root, 'policy-profiles', 'prop-asset.json'), 'utf8')) as {
+      const baseProfile = JSON.parse(readFileSync(join(root, 'policy-profiles', 'game-prop.json'), 'utf8')) as {
         id: string;
         name: string;
         budgets: Record<string, number>;
@@ -232,7 +232,12 @@ describe('agent-facing Gatekeeper contract', () => {
     expect(JSON.stringify(result.report)).not.toContain('walkableMesh');
 
     const profiles = await runListProfilesTool();
-    expect(profiles.map((profile) => profile.id)).toContain('indie-interior');
+    expect(profiles.map((profile) => profile.id)).toContain('playable-interior');
+    const interior = profiles.find((profile) => profile.id === 'playable-interior');
+    expect(interior?.scope).toBe('general');
+    expect(interior?.requiredNodePrefixes).toEqual([]);
+    expect(interior?.enabledLayers).toEqual(['L0', 'L1', 'L2', 'L3', 'L4']);
+    expect(profiles.find((profile) => profile.id === 'smogport-slot-50x50')?.scope).toBe('example-game');
     const inspected = await runInspectSceneNodesTool('test_models/02_room-clear-door.glb');
     expect(inspected.tags.spawn).toContain('SPAWN_entry');
     expect(inspected.tags.zone).toContain('ZONE_back');

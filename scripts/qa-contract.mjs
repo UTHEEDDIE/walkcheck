@@ -172,15 +172,15 @@ const goodProfile = good.profile ?? raw.profile;
 const warnFixture = resolve(REPO_ROOT, 'test_models', '09_room-small-mesh.glb');
 
 const goodRun = nodeCli(['check', goodPath, '--profile', goodProfile, '--json', '--no-html', '--max-findings', '25', '--out', join(LIVE, 'good')]);
-const rejectRun = nodeCli(['check', rejectedPath, '--profile', raw.profile, '--json', '--no-html', '--max-findings', '25', '--out', join(LIVE, 'reject')]);
+const rejectRun = nodeCli(['check', rejectedPath, '--profile', rejected.profile ?? raw.profile, '--json', '--no-html', '--max-findings', '25', '--out', join(LIVE, 'reject')]);
 const missingRun = nodeCli(['check', join(LIVE, 'definitely_missing_scene.glb'), '--profile', raw.profile, '--json', '--no-html', '--out', join(LIVE, 'missing')], 60000);
-const strictRun = nodeCli(['check', warnFixture, '--profile', 'indie-interior', '--json', '--no-html', '--max-findings', '25', '--strict', '--out', join(LIVE, 'strict')]);
+const strictRun = nodeCli(['check', warnFixture, '--profile', 'playable-interior', '--json', '--no-html', '--max-findings', '25', '--strict', '--out', join(LIVE, 'strict')]);
 const goodJson = parseJson(goodRun.stdout);
 const rejectJson = parseJson(rejectRun.stdout);
 const missingJson = parseJson(missingRun.stdout);
 
 // --- 3. full vs compact ----------------------------------------------------
-const fullRun = nodeCli(['check', rejectedPath, '--profile', raw.profile, '--no-html', '--out', join(LIVE, 'full')], 300000);
+const fullRun = nodeCli(['check', rejectedPath, '--profile', rejected.profile ?? raw.profile, '--no-html', '--out', join(LIVE, 'full')], 300000);
 const fullJson = parseJson(fullRun.stdout);
 const compactLeak = goodJson.ok ? walkableMeshLeak(goodJson.value) : null;
 const fullLeak = fullJson.ok ? walkableMeshLeak(fullJson.value) : null;
@@ -190,7 +190,7 @@ const fullTokens = Math.ceil(fullText.length / 4);
 const compactTokens = Math.ceil(compactText.length / 4);
 
 // --- 4. npx check ----------------------------------------------------------
-const npxCheck = npxCli(['gatekeeper', 'check', rejectedPath, '--profile', raw.profile, '--json', '--no-html', '--max-findings', '25', '--out', join(LIVE, 'npx')], 180000);
+const npxCheck = npxCli(['gatekeeper', 'check', rejectedPath, '--profile', rejected.profile ?? raw.profile, '--json', '--no-html', '--max-findings', '25', '--out', join(LIVE, 'npx')], 180000);
 const npxCheckJson = parseJson(npxCheck.stdout);
 
 // --- 5. project config: layers, severity override and waiver ----------------
@@ -204,9 +204,9 @@ await writeFile(waiverConfig, JSON.stringify({ waivers: [{ rule: 'L4_SMALL_GEOME
 await writeFile(errorConfig, JSON.stringify({ rules: { L4_SMALL_GEOMETRY_CULLED: 'error' } }));
 const cleanRoom = resolve(REPO_ROOT, 'test_models', '02_room-clear-door.glb');
 const warnRoom = resolve(REPO_ROOT, 'test_models', '09_room-small-mesh.glb');
-const layersRun = nodeCli(['check', cleanRoom, '--profile', 'indie-interior', '--config', layersConfig, '--json', '--no-html', '--out', join(LIVE, 'config_layers')]);
-const waiverRun = nodeCli(['check', warnRoom, '--profile', 'indie-interior', '--config', waiverConfig, '--json', '--no-html', '--out', join(LIVE, 'config_waiver')]);
-const errorRun = nodeCli(['check', warnRoom, '--profile', 'indie-interior', '--config', errorConfig, '--json', '--no-html', '--out', join(LIVE, 'config_error')]);
+const layersRun = nodeCli(['check', cleanRoom, '--profile', 'playable-interior', '--config', layersConfig, '--json', '--no-html', '--out', join(LIVE, 'config_layers')]);
+const waiverRun = nodeCli(['check', warnRoom, '--profile', 'playable-interior', '--config', waiverConfig, '--json', '--no-html', '--out', join(LIVE, 'config_waiver')]);
+const errorRun = nodeCli(['check', warnRoom, '--profile', 'playable-interior', '--config', errorConfig, '--json', '--no-html', '--out', join(LIVE, 'config_error')]);
 const layersJson = parseJson(layersRun.stdout);
 const waiverJson = parseJson(waiverRun.stdout);
 const errorJson = parseJson(errorRun.stdout);
@@ -328,6 +328,7 @@ const extraTextCount = purityChecks.filter((check) => check.extraText).length;
 
 const qa = {
   generatedAt: new Date().toISOString(),
+  gitCommit: raw.tool?.gitCommit ?? null,
   tool: raw.tool,
   profile: raw.profile,
   npxProfilesMs: profilesNpx.durationMs,

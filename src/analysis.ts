@@ -588,13 +588,15 @@ function validatorFindings(result: ValidationResult, json: Record<string, unknow
 
 export async function analyzeSceneFile(
   scenePath: string,
-  profileInput = 'smogport-slot-50x50',
+  profileInput?: string,
   options: AnalysisOptions = {},
 ): Promise<AnalysisReport> {
+  const { DEFAULT_PROFILE } = await import('./profile.js');
+  const selectedProfile = profileInput ?? DEFAULT_PROFILE;
   const maxInputMiB = options.maxInputMiB ?? DEFAULT_MAX_INPUT_MIB;
   const maxInputBytes = configuredLimitBytes(options);
   const { loadProfile } = await import('./profile.js');
-  const loaded = await loadProfile(profileInput);
+  const loaded = await loadProfile(selectedProfile);
   applyConfigToProfile(loaded.profile, options.config ?? null);
   const absolutePath = resolve(scenePath);
   const sourceName = absolutePath.split(/[\\/]/).at(-1) ?? scenePath;
@@ -810,11 +812,11 @@ export async function analyzeSceneBytes(
   }
 
   const metrics = collectMetrics(document, findings, loaded.profile.checks.performance, loaded.profile);
-  if (loaded.profile.checks.performance) {
-    checkBudgets(metrics, loaded.profile, findings);
-    checkMaterialHealth(document, findings);
+  if (loaded.profile.checks.performance) checkBudgets(metrics, loaded.profile, findings);
+  if (loaded.profile.checks.performance || loaded.profile.checks.scale) {
+    checkMaterialAndGeometryHealth(document, findings, loaded.profile.checks.performance);
+    checkOrphans(document, findings);
   }
-  if (loaded.profile.checks.performance || loaded.profile.checks.scale) checkDegenerateAndOrphans(document, findings);
   if (loaded.profile.checks.scale) {
     checkDeformedGeometry(document, findings);
     checkBounds(document, metrics, loaded.profile, findings);
@@ -1152,11 +1154,18 @@ function checkNegativeScale(document: Document, findings: Finding[]): void {
   ));
 }
 
-function checkMaterialHealth(document: Document, findings: Finding[]): void {
+/**
+ * One pass over materialized primitives replaces three separate walks:
+ * degenerate-triangle detection, UV range checks and double-sided world area.
+ * Positions, indices and UVs are decoded once per primitive.
+ */
+function checkMaterialAndGeometryHealth(document: Document, findings: Finding[], reportMaterialRules: boolean): void {
   const missingUv = new Map<string, Set<string>>();
   const uvOutOfRange = new Map<string, Set<string>>();
   const alphaBlend = new Map<string, Set<string>>();
   const doubleSided = new Map<string, Set<string>>();
+  const degenerateByNode = new Map<string, number>();
+  let doubleSidedArea = 0;
   const add = (map: Map<string, Set<string>>, node: string, material: string): void => {
     const set = map.get(node) ?? new Set<string>();
     set.add(material);
@@ -1168,49 +1177,109 @@ function checkMaterialHealth(document: Document, findings: Finding[]): void {
     const nodeName = node.getName() || '(unnamed mesh node)';
     for (const primitive of mesh.listPrimitives()) {
       const material = primitive.getMaterial();
-      if (!material) continue;
-      const materialName = material.getName() || '(default material)';
-      const textured = [material.getBaseColorTexture(), material.getMetallicRoughnessTexture(), material.getNormalTexture(),
-        material.getOcclusionTexture(), material.getEmissiveTexture(), ...materialExtensionTextures(material)].some(Boolean);
-      const uv = primitive.getAttribute('TEXCOORD_0');
-      if (textured && !uv) add(missingUv, nodeName, materialName);
-      if (uv) {
-        const textureInfos = [
-          material.getBaseColorTextureInfo(),
-          material.getMetallicRoughnessTextureInfo(),
-          material.getNormalTextureInfo(),
-          material.getOcclusionTextureInfo(),
-          material.getEmissiveTextureInfo(),
-        ].filter((info): info is NonNullable<typeof info> => Boolean(info));
-        const clampToEdge = textureInfos.some((info) => info.getWrapS() === 33071 || info.getWrapT() === 33071);
-        const values = decodedAccessorArray(uv);
-        if (clampToEdge && values && Array.from(values).some((value) => !Number.isFinite(value) || value < -0.0001 || value > 1.0001)) {
-          add(uvOutOfRange, nodeName, materialName);
-        }
-      }
-      const triangles = countTriangles(primitive) * instanceCount(node);
-      if (material.getAlphaMode() === 'BLEND' && triangles >= 500) add(alphaBlend, nodeName, materialName);
-      if (material.getDoubleSided()) {
-        const positions = decodedAccessorArray(primitive.getAttribute('POSITION'));
-        const indices = primitive.getIndices()?.getArray();
-        const primitiveTriangles = countTriangles(primitive);
-        let worldArea = 0;
-        if (positions) {
-          for (const matrix of worldInstanceMatrices(node)) {
-            for (let triangle = 0; triangle < primitiveTriangles; triangle += 1) {
-              const local = primitiveTriangleIndices(primitive, triangle, indices ?? undefined);
-              if (!local) continue;
-              const a = new Vector3(Number(positions[local[0] * 3]), Number(positions[local[0] * 3 + 1]), Number(positions[local[0] * 3 + 2])).applyMatrix4(matrix);
-              const b = new Vector3(Number(positions[local[1] * 3]), Number(positions[local[1] * 3 + 1]), Number(positions[local[1] * 3 + 2])).applyMatrix4(matrix);
-              const c = new Vector3(Number(positions[local[2] * 3]), Number(positions[local[2] * 3 + 1]), Number(positions[local[2] * 3 + 2])).applyMatrix4(matrix);
-              worldArea += b.clone().sub(a).cross(c.clone().sub(a)).length() * 0.5;
+      const materialName = material?.getName() || '(default material)';
+      const positions = decodedAccessorArray(primitive.getAttribute('POSITION'));
+      const indices = primitive.getIndices()?.getArray();
+      const triangles = countTriangles(primitive);
+      const scanLimit = Math.min(triangles, 1_000_000);
+
+      if (material) {
+        const textured = [material.getBaseColorTexture(), material.getMetallicRoughnessTexture(), material.getNormalTexture(),
+          material.getOcclusionTexture(), material.getEmissiveTexture(), ...materialExtensionTextures(material)].some(Boolean);
+        const uv = primitive.getAttribute('TEXCOORD_0');
+        if (textured && !uv) add(missingUv, nodeName, materialName);
+        if (uv) {
+          const textureInfos = [
+            material.getBaseColorTextureInfo(),
+            material.getMetallicRoughnessTextureInfo(),
+            material.getNormalTextureInfo(),
+            material.getOcclusionTextureInfo(),
+            material.getEmissiveTextureInfo(),
+          ].filter((info): info is NonNullable<typeof info> => Boolean(info));
+          // Tiled floors, walls and roofs legitimately leave [0,1] when the
+          // sampler is REPEAT. Only CLAMP_TO_EDGE textures are a contract trap.
+          const clampToEdge = textureInfos.some((info) => info.getWrapS() === 33071 || info.getWrapT() === 33071);
+          if (clampToEdge) {
+            const values = decodedAccessorArray(uv);
+            if (values) {
+              let outside = false;
+              for (let index = 0; index < values.length; index += 1) {
+                const value = Number(values[index]);
+                if (!Number.isFinite(value) || value < -0.0001 || value > 1.0001) {
+                  outside = true;
+                  break;
+                }
+              }
+              if (outside) add(uvOutOfRange, nodeName, materialName);
             }
           }
         }
+        if (reportMaterialRules && material.getAlphaMode() === 'BLEND' && triangles * instanceCount(node) >= 500) {
+          add(alphaBlend, nodeName, materialName);
+        }
+      }
+
+      if (!positions || triangles <= 0) continue;
+      let degenerate = 0;
+      let worldArea = 0;
+      const doubleSidedMaterial = reportMaterialRules && material?.getDoubleSided() === true;
+      const matrices = doubleSidedMaterial ? [...worldInstanceMatrices(node)] : [];
+      for (let triangle = 0; triangle < scanLimit; triangle += 1) {
+        const local = primitiveTriangleIndices(primitive, triangle, indices ?? undefined);
+        if (!local) continue;
+        const ia = local[0] * 3;
+        const ib = local[1] * 3;
+        const ic = local[2] * 3;
+        const ax = Number(positions[ia]);
+        const ay = Number(positions[ia + 1]);
+        const az = Number(positions[ia + 2]);
+        const bx = Number(positions[ib]);
+        const by = Number(positions[ib + 1]);
+        const bz = Number(positions[ib + 2]);
+        const cx = Number(positions[ic]);
+        const cy = Number(positions[ic + 1]);
+        const cz = Number(positions[ic + 2]);
+        const abx = bx - ax;
+        const aby = by - ay;
+        const abz = bz - az;
+        const acx = cx - ax;
+        const acy = cy - ay;
+        const acz = cz - az;
+        const crossX = aby * acz - abz * acy;
+        const crossY = abz * acx - abx * acz;
+        const crossZ = abx * acy - aby * acx;
+        const finite = Number.isFinite(ax) && Number.isFinite(ay) && Number.isFinite(az)
+          && Number.isFinite(bx) && Number.isFinite(by) && Number.isFinite(bz)
+          && Number.isFinite(cx) && Number.isFinite(cy) && Number.isFinite(cz);
+        if (!finite || crossX * crossX + crossY * crossY + crossZ * crossZ <= 1e-24) degenerate += 1;
+        if (doubleSidedMaterial && finite) {
+          for (const matrix of matrices) {
+            const wa = new Vector3(ax, ay, az).applyMatrix4(matrix);
+            const wb = new Vector3(bx, by, bz).applyMatrix4(matrix);
+            const wc = new Vector3(cx, cy, cz).applyMatrix4(matrix);
+            worldArea += wb.clone().sub(wa).cross(wc.clone().sub(wa)).length() * 0.5;
+          }
+        }
+      }
+      if (degenerate > 0) degenerateByNode.set(nodeName, (degenerateByNode.get(nodeName) ?? 0) + degenerate * instanceCount(node));
+      if (doubleSidedMaterial && worldArea > 0) {
+        doubleSidedArea += worldArea;
         if (worldArea >= 10) add(doubleSided, nodeName, materialName);
       }
     }
   }
+
+  if (degenerateByNode.size > 0) {
+    const total = [...degenerateByNode.values()].reduce((sum, value) => sum + value, 0);
+    findings.push(makeFinding(
+      'L2_DEGENERATE_TRIANGLES', 'L2', 'WARN', total, 0,
+      `Found ${total} zero-area or non-finite triangle(s) across ${degenerateByNode.size} mesh node(s).`,
+      'Remove degenerate faces and duplicate vertices before export; they waste triangles and can break normals/tangents.',
+      { nodeNames: [...degenerateByNode.keys()].slice(0, 10) },
+    ));
+  }
+
+  if (!reportMaterialRules) return;
   const push = (map: Map<string, Set<string>>, ruleId: string, severity: Finding['severity'], message: string, hint: string): void => {
     if (map.size === 0) return;
     const nodes = [...map.keys()].slice(0, 10);
@@ -1229,60 +1298,20 @@ function checkMaterialHealth(document: Document, findings: Finding[]): void {
   push(alphaBlend, 'L1_ALPHA_BLEND_MATERIAL', 'WARN',
     'Large primitives use ALPHA_MODE_BLEND, which can break depth sorting and mobile compatibility.',
     'Use OPAQUE or MASK for opaque architecture; keep BLEND for glass and foliage only.');
-  push(doubleSided, 'L1_DOUBLE_SIDED_LARGE', 'WARN',
-    'Large primitives use doubleSided=true, which doubles fragment work and can hide inverted normals.',
-    'Disable doubleSided after fixing winding; keep it only for intentional thin cards.');
-}
-
-function checkDegenerateAndOrphans(document: Document, findings: Finding[]): void {
-  const degenerateByNode = new Map<string, number>();
-  for (const node of activeSceneNodes(document)) {
-    const mesh = node.getMesh();
-    if (!mesh) continue;
-    const nodeName = node.getName() || '(unnamed mesh node)';
-    for (const primitive of mesh.listPrimitives()) {
-      const positions = decodedAccessorArray(primitive.getAttribute('POSITION'));
-      if (!positions) continue;
-      const indices = primitive.getIndices()?.getArray();
-      const triangleCount = countTriangles(primitive);
-      const scanLimit = Math.min(triangleCount, 1_000_000);
-      let degenerate = 0;
-      for (let triangle = 0; triangle < scanLimit; triangle += 1) {
-        const local = primitiveTriangleIndices(primitive, triangle, indices ?? undefined);
-        if (!local) continue;
-        const ia = local[0] * 3;
-        const ib = local[1] * 3;
-        const ic = local[2] * 3;
-        const ax = Number(positions[ia]);
-        const ay = Number(positions[ia + 1]);
-        const az = Number(positions[ia + 2]);
-        const bx = Number(positions[ib]);
-        const by = Number(positions[ib + 1]);
-        const bz = Number(positions[ib + 2]);
-        const cx = Number(positions[ic]);
-        const cy = Number(positions[ic + 1]);
-        const cz = Number(positions[ic + 2]);
-        const crossX = (by - ay) * (cz - az) - (bz - az) * (cy - ay);
-        const crossY = (bz - az) * (cx - ax) - (bx - ax) * (cz - az);
-        const crossZ = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
-        if (!Number.isFinite(ax) || !Number.isFinite(ay) || !Number.isFinite(az)
-          || !Number.isFinite(bx) || !Number.isFinite(by) || !Number.isFinite(bz)
-          || !Number.isFinite(cx) || !Number.isFinite(cy) || !Number.isFinite(cz)
-          || crossX * crossX + crossY * crossY + crossZ * crossZ <= 1e-24) degenerate += 1;
-      }
-      if (degenerate > 0) degenerateByNode.set(nodeName, (degenerateByNode.get(nodeName) ?? 0) + degenerate);
-    }
-  }
-  if (degenerateByNode.size > 0) {
-    const total = [...degenerateByNode.values()].reduce((sum, value) => sum + value, 0);
+  if (doubleSided.size > 0) {
     findings.push(makeFinding(
-      'L2_DEGENERATE_TRIANGLES', 'L2', 'WARN', total, 0,
-      `Found ${total} zero-area or non-finite triangle(s) across ${degenerateByNode.size} mesh node(s).`,
-      'Remove degenerate faces and duplicate vertices before export; they waste triangles and can break normals/tangents.',
-      { nodeNames: [...degenerateByNode.keys()].slice(0, 10) },
+      'L1_DOUBLE_SIDED_HEAVY', 'L1', 'WARN', roundEvidence(doubleSidedArea), 10,
+      `Double-sided surfaces total ${roundEvidence(doubleSidedArea)} m² of world-space area; doubled fragment work can hide inverted normals.`,
+      'Disable doubleSided after fixing winding; keep it only for intentional thin cards or foliage.',
+      {
+        nodeNames: [...doubleSided.keys()].slice(0, 10),
+        materialNames: [...new Set([...doubleSided.values()].flatMap((set) => [...set]))].slice(0, 10),
+      },
     ));
   }
+}
 
+function checkOrphans(document: Document, findings: Finding[]): void {
   const activeMeshes = new Set(activeSceneNodes(document).map((node) => node.getMesh()).filter((mesh): mesh is NonNullable<typeof mesh> => Boolean(mesh)));
   const unusedMeshes = document.getRoot().listMeshes().filter((mesh) => !activeMeshes.has(mesh));
   const usedMaterials = new Set(document.getRoot().listMeshes().flatMap((mesh) => mesh.listPrimitives().map((primitive) => primitive.getMaterial()).filter((material): material is NonNullable<typeof material> => Boolean(material))));
@@ -1295,14 +1324,17 @@ function checkDegenerateAndOrphans(document: Document, findings: Finding[]): voi
   }
   const unusedTextures = document.getRoot().listTextures().filter((texture) => !usedTextures.has(texture));
   if (unusedMeshes.length + unusedMaterials.length + unusedTextures.length > 0) {
+    const meshNames = document.getRoot().listMeshes();
+    const materialNames = document.getRoot().listMaterials();
+    const textureNames = document.getRoot().listTextures();
     findings.push(makeFinding(
       'L1_ORPHAN_RESOURCE', 'L1', 'WARN', unusedMeshes.length + unusedMaterials.length + unusedTextures.length, 0,
       `Found ${unusedMeshes.length} unused mesh(es), ${unusedMaterials.length} unused material(s) and ${unusedTextures.length} unused texture(s) outside the active scene graph.`,
       'Run a prune pass before shipping; orphan resources inflate download size and GPU upload.',
       {
-        nodeNames: unusedMeshes.map((mesh) => mesh.getName() || '(unnamed mesh)').slice(0, 10),
-        materialNames: unusedMaterials.map((material) => material.getName() || '(unnamed material)').slice(0, 10),
-        textureNames: unusedTextures.map((texture) => texture.getName() || texture.getURI() || '(unnamed texture)').slice(0, 10),
+        nodeNames: unusedMeshes.map((mesh) => `mesh[${meshNames.indexOf(mesh)}] ${mesh.getName() || '(unnamed mesh)'}`),
+        materialNames: unusedMaterials.map((material) => `material[${materialNames.indexOf(material)}] ${material.getName() || '(unnamed material)'}`),
+        textureNames: unusedTextures.map((texture) => `texture[${textureNames.indexOf(texture)}] ${texture.getName() || texture.getURI() || '(unnamed texture)'}`),
       },
     ));
   }
@@ -1441,6 +1473,7 @@ function attachRemediations(findings: Finding[], metrics: SceneMetrics, profile:
         if (materialNames?.length) remediation = { action: 'set_material_opaque', targetMaterials: materialNames };
         break;
       case 'L1_DOUBLE_SIDED_LARGE':
+      case 'L1_DOUBLE_SIDED_HEAVY':
         if (materialNames?.length) remediation = { action: 'disable_double_sided', targetMaterials: materialNames };
         break;
       case 'L2_GROUND_ALIGNMENT': {
@@ -1455,6 +1488,14 @@ function attachRemediations(findings: Finding[], metrics: SceneMetrics, profile:
         break;
       case 'L2_NEGATIVE_SCALE':
         if (nodeNames?.length) remediation = { action: 'apply_scale', targetNodes: nodeNames };
+        break;
+      case 'L2_NORMALIZED_AI_SCALE':
+        remediation = {
+          action: 'rescale_to_meters',
+          current: numeric(finding.measured),
+          expected: '0.5-2.0 m envelope is suspicious for an intended real-world prop',
+          targetNodes: nodeNames ?? [],
+        };
         break;
       case 'L2_DEGENERATE_TRIANGLES':
         if (nodeNames?.length) remediation = { action: 'remove_degenerate_triangles', targetNodes: nodeNames };
@@ -1476,7 +1517,12 @@ function attachRemediations(findings: Finding[], metrics: SceneMetrics, profile:
         break;
       case 'L4_REQUIRED_NODES_MISSING': {
         const prefix = String(finding.message).match(/prefix\s+(\S+?);/i)?.[1] ?? String(finding.message).match(/(SPAWN_|ZONE_|CONNECTOR_)/)?.[1];
-        if (prefix) remediation = { action: 'add_required_node', prefix, min: numeric(finding.limit), suggestedPosition: finding.position ?? null };
+        if (prefix) {
+          const suggestedPosition = (finding.remediation as { suggestedPosition?: unknown } | undefined)?.suggestedPosition
+            ?? finding.position
+            ?? null;
+          remediation = { action: 'add_required_node', prefix, min: numeric(finding.limit), suggestedPosition };
+        }
         break;
       }
       case 'L4_WALKABLE_AREA_LOW':
@@ -1535,6 +1581,15 @@ function checkBudgets(metrics: SceneMetrics, profile: PolicyProfile, findings: F
         ? `${rule.hint} Top nodes: ${triangleNodes.slice(0, 5).map((entry) => `${entry.nodeName} (${entry.triangles.toLocaleString('en-US')} tris)`).join(', ')}.`
         : rule.hint;
     findings.push(makeFinding(rule.id, 'L1', 'ERROR', roundEvidence(rule.measured), rule.limit, rule.label, hint, targets));
+  }
+  const warnAt = profile.budgets.maxTrianglesWarn;
+  if (warnAt !== undefined && metrics.triangles > warnAt && metrics.triangles <= profile.budgets.maxTriangles) {
+    findings.push(makeFinding(
+      'L1_TRIANGLE_BUDGET', 'L1', 'WARN', roundEvidence(metrics.triangles), warnAt,
+      'Triangle count is above the profile warning threshold but still inside the hard budget.',
+      `Plan a decimation pass before the asset grows past ${profile.budgets.maxTriangles.toLocaleString('en-US')} triangles.${triangleNodes.length > 0 ? ` Top nodes: ${triangleNodes.slice(0, 5).map((entry) => `${entry.nodeName} (${entry.triangles.toLocaleString('en-US')} tris)`).join(', ')}.` : ''}`,
+      heavyNodeTargets.length > 0 ? { nodeNames: heavyNodeTargets } : undefined,
+    ));
   }
 }
 
@@ -2018,6 +2073,26 @@ function checkSingleSidedWalls(document: Document, findings: Finding[]): void {
   findings.push(finding);
 }
 
+function largestNodesOnAxis(document: Document, axis: 0 | 1 | 2): Array<{ name: string; size: number }> {
+  const sizes: Array<{ name: string; size: number }> = [];
+  for (const node of activeSceneNodes(document)) {
+    const mesh = node.getMesh();
+    if (!mesh) continue;
+    const bounds = emptyWorldBounds();
+    for (const primitive of mesh.listPrimitives()) {
+      const accessor = primitive.getAttribute('POSITION');
+      const local = accessor ? accessorBounds(accessor) : null;
+      if (!local) continue;
+      for (const matrix of worldInstanceMatrices(node)) includeWorldBounds(bounds, transformBounds(local, matrix));
+    }
+    if (!Number.isFinite(bounds.min[axis]) || !Number.isFinite(bounds.max[axis])) continue;
+    sizes.push({ name: node.getName() || '(unnamed mesh node)', size: bounds.max[axis] - bounds.min[axis] });
+  }
+  return sizes
+    .sort((a, b) => b.size - a.size || a.name.localeCompare(b.name))
+    .slice(0, 3);
+}
+
 function checkBounds(document: Document, metrics: SceneMetrics, profile: PolicyProfile, findings: Finding[]): void {
   if (metrics.activeNodes === 0 || metrics.triangles === 0) {
     findings.push(makeFinding(
@@ -2044,10 +2119,12 @@ function checkBounds(document: Document, metrics: SceneMetrics, profile: PolicyP
     for (const axis of axes) {
       const measured = metrics.boundsMeters.size[axis.index];
       if (measured > axis.limit) {
+        const largest = largestNodesOnAxis(document, axis.index);
         findings.push(makeFinding(
           `L2_BOUNDS_${axis.name}`, 'L2', 'ERROR', roundEvidence(measured), axis.limit,
           `Scene size on axis ${axis.name} exceeds the allowed bound.`,
-          `Reduce the scene on axis ${axis.name} or choose a profile with larger bounds.`,
+          `Reduce the scene on axis ${axis.name} or choose a profile with larger bounds. Largest nodes on this axis: ${largest.map((node) => `${node.name} (${round(node.size)} m)`).join(', ')}.`,
+          largest.length > 0 ? { nodeNames: largest.map((node) => node.name) } : undefined,
         ));
       }
     }
@@ -2100,6 +2177,18 @@ function checkBounds(document: Document, metrics: SceneMetrics, profile: PolicyP
   }
 
   const largestAllowed = Math.max(profile.boundsMeters.maxX, profile.boundsMeters.maxY, profile.boundsMeters.maxZ);
+  if (profile.checks.aiScaleWarning && largestDimension >= 0.5 && largestDimension <= 2.0) {
+    const rootTargets = activeSceneNodes(document)
+      .filter((node) => node.getParentNode() === null && node.getName())
+      .map((node) => node.getName())
+      .slice(0, 3);
+    findings.push(makeFinding(
+      'L2_NORMALIZED_AI_SCALE', 'L2', 'WARN', roundEvidence(largestDimension), 'real-world meters above the 0.5-2.0 m normalized envelope',
+      `The asset fits inside a ${roundEvidence(largestDimension)} m envelope. AI generators often export normalized [-1, 1] geometry; this may be a unit-scale mistake rather than an intentionally small prop.`,
+      'Confirm the intended size. If the source was normalized, scale it to real-world meters before cleanup and engine import.',
+      rootTargets.length > 0 ? { nodeNames: rootTargets } : undefined,
+    ));
+  }
   if (profile.checks.scale && (largestDimension > largestAllowed * 100 || (largestDimension > 0 && largestDimension < profile.boundsMeters.minLargestDimensionMeters))) {
     const tooSmall = largestDimension > 0 && largestDimension < profile.boundsMeters.minLargestDimensionMeters;
     findings.push(makeFinding(

@@ -1,6 +1,8 @@
 {
-  "id": "webgl-room",
-  "name": "WebGL room 25 x 25 x 12 m",
+  "id": "playable-interior",
+  "name": "Playable interior",
+  "scope": "general",
+  "useCase": "Rooms, apartments, shops and compact buildings (4-50 m) where an agent must be able to walk from an automatically chosen start to the playable floor.",
   "assetType": "building",
   "checks": { "performance": true, "scale": true, "pivot": true, "walkability": true, "connectors": false },
   "requiredNodes": [],
@@ -13,20 +15,20 @@
       "minimumTriangles": 500
     },
     "minimumHoleAreaM2": 0.1,
-    "minWalkableAreaM2": 4
+    "minWalkableAreaM2": 6
   },
   "boundsMeters": {
-    "maxX": 25,
-    "maxY": 12,
-    "maxZ": 25,
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
     "maxPivotOffsetMeters": 0.25,
     "maxGroundOffsetMeters": 0.25,
-    "minLargestDimensionMeters": 0.5
+    "minLargestDimensionMeters": 4
   },
   "budgets": {
-    "maxTriangles": 200000,
-    "maxDrawCalls": 120,
-    "maxVramMB": 64,
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
     "maxTextureSize": 2048,
     "vramMode": "compressed-engine",
     "textureCompressionRatio": 4
@@ -41,14 +43,14 @@
       "maxStepHeight": 0.35,
       "maxSlopeDeg": 45,
       "minPassageWidth": 0.9,
-      "voxel": { "cellSize": 0.1, "cellHeight": 0.1 },
+      "voxel": { "cellSize": 0.15, "cellHeight": 0.1 },
       "navmesh": {
         "minRegionArea": 4,
         "mergeRegionArea": 8,
         "maxSimplificationError": 1.1,
         "maxEdgeLength": 16,
         "maxVerticesPerPoly": 6,
-        "detailSampleDistance": 0.4,
+        "detailSampleDistance": 0.6,
         "detailSampleMaxError": 0.1
       }
     }

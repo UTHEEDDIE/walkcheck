@@ -1,0 +1,26 @@
+{
+  "id": "ai-raw-gate",
+  "name": "AI raw asset gate",
+  "scope": "general",
+  "useCase": "Strict first-pass filter for freshly generated Tripo, Meshy, Hunyuan or Trellis assets before cleanup. Flags normalized scale and common AI topology traps.",
+  "assetType": "prop",
+  "checks": { "performance": true, "scale": true, "pivot": true, "walkability": false, "connectors": false, "aiScaleWarning": true },
+  "requiredNodes": [],
+  "boundsMeters": {
+    "maxX": 20,
+    "maxY": 20,
+    "maxZ": 20,
+    "maxPivotOffsetMeters": 0.1,
+    "maxGroundOffsetMeters": 0.1,
+    "minLargestDimensionMeters": 0.05
+  },
+  "budgets": {
+    "maxTriangles": 50000,
+    "maxDrawCalls": 24,
+    "maxVramMB": 32,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "agents": []
+}

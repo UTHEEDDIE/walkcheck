@@ -18,7 +18,7 @@ npm run build
 Run the CLI:
 
 ```bash
-node ./dist/cli.js check ./scene.glb --profile smogport-slot-50x50 --out ./output
+node ./dist/cli.js check ./scene.glb --profile playable-interior --out ./output
 ```
 
 After `npm link`, use `gatekeeper` directly.
@@ -60,15 +60,17 @@ Exit codes: `0` PASS, `1` REJECT/strict WARN, `2` launch error.
 
 ## Profiles
 
-Built-in profiles:
+The default profile is `playable-interior`. Built-in profiles:
 
-- `smogport-slot-50x50` — city slot, 50 × 30 × 50 m, pedestrian;
-- `smogport-street-slot-50x50` — street slot with pedestrian, vehicle and connectors;
-- `indie-interior` — 25 × 12 × 25 m interior;
-- `webgl-room` — generic room;
-- `prop-asset` — single prop, L0–L2 only, requires `PIVOT_ROOT`.
+- `web-commerce` — single product/showroom asset, L0–L2, raw RGBA8 VRAM;
+- `game-prop` — furniture, vehicle or static prop, L0–L2;
+- `playable-interior` — room/interior/compact building, L0–L4, no required tags;
+- `playable-level` — street/city block/large map, L0–L4, 10–120 m;
+- `ai-raw-gate` — strict first pass on fresh AI-generated assets, L0–L2;
+- `smogport-slot-50x50` — example-game city slot with `SPAWN_`/`ZONE_`;
+- `smogport-street-slot-50x50` — example-game street slot with pedestrian/vehicle routes.
 
-Copy a built-in JSON profile to customize bounds, budgets, required tags, agents, voxel and navmesh settings. Unknown fields are rejected so typos do not disappear silently.
+Legacy IDs `prop-asset`, `indie-interior` and `webgl-room` resolve as aliases. Copy a built-in JSON profile or use `extends` in `gatekeeper.config.json` to customize bounds, budgets, layers, severities and waivers. Unknown fields are rejected so typos do not disappear silently.
 
 ## Reports
 

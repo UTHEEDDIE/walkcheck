@@ -15,7 +15,7 @@ Verify:
 
 ```bash
 node ./dist/cli.js profiles --json
-node ./dist/cli.js check ./test_models/02_room-clear-door.glb --profile indie-interior --json --no-html
+node ./dist/cli.js check ./test_models/02_room-clear-door.glb --profile playable-interior --json --no-html
 ```
 
 The last command should exit `0` and print compact JSON without `walkableMesh`.
@@ -71,7 +71,7 @@ Use [`SKILL.md`](../SKILL.md) directly in clients that load Agent Skills.
 
 ```bash
 node ./dist/cli.js check ./test_models/03_room-tight-door.glb \
-  --profile indie-interior --json --no-html --max-findings 5
+  --profile playable-interior --json --no-html --max-findings 5
 ```
 
 Expected: exit `1`, `verdict: "REJECT"`, findings for `ZONE_back` and a bottleneck, each with `position` and `targets.nodeNames`.
@@ -80,7 +80,7 @@ A clean scene:
 
 ```bash
 node ./dist/cli.js check ./test_models/02_room-clear-door.glb \
-  --profile indie-interior --json --no-html
+  --profile playable-interior --json --no-html
 ```
 
 Expected: exit `0`, `findings: []`, `totalFindings: 0`, no `walkableMesh`.

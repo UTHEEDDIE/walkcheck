@@ -13,13 +13,24 @@ import type {
   WalkabilityConfigProfile,
 } from './types.js';
 
-const BUILTIN_PROFILES = new Set([
+const GENERAL_PROFILES = [
+  'web-commerce',
+  'game-prop',
+  'playable-interior',
+  'playable-level',
+  'ai-raw-gate',
+] as const;
+const EXAMPLE_GAME_PROFILES = [
   'smogport-slot-50x50',
   'smogport-street-slot-50x50',
-  'indie-interior',
-  'webgl-room',
-  'prop-asset',
-]);
+] as const;
+const BUILTIN_PROFILES = new Set<string>([...GENERAL_PROFILES, ...EXAMPLE_GAME_PROFILES]);
+const LEGACY_PROFILE_ALIASES: Record<string, string> = {
+  'prop-asset': 'game-prop',
+  'indie-interior': 'playable-interior',
+  'webgl-room': 'web-commerce',
+};
+export const DEFAULT_PROFILE = 'playable-interior';
 const PROFILE_DIRECTORY = fileURLToPath(new URL('../policy-profiles/', import.meta.url));
 const DEFAULT_VOXEL: VoxelProfile = { cellSize: 0.1, cellHeight: 0.1 };
 const DEFAULT_NAVMESH_BUILD: Omit<NavMeshBuildProfile, 'detailSampleDistance' | 'detailSampleMaxError'> = {
@@ -365,16 +376,24 @@ function parseConnectors(
 
 export function parsePolicyProfile(value: unknown): PolicyProfile {
   if (!isRecord(value)) throw new Error('Profile must be a JSON object.');
-  assertOnlyKeys(value, ['id', 'name', 'assetType', 'checks', 'requiredNodes', 'walkabilityConfig', 'boundsMeters', 'budgets', 'agents', 'connectors', 'pivotNodeName', 'agent', 'voxel'], 'profile root');
+  assertOnlyKeys(value, ['id', 'name', 'scope', 'useCase', 'assetType', 'checks', 'requiredNodes', 'walkabilityConfig', 'boundsMeters', 'budgets', 'agents', 'connectors', 'pivotNodeName', 'agent', 'voxel'], 'profile root');
   if (typeof value.id !== 'string' || !value.id.trim()) throw new Error('Profile is missing id.');
   if (typeof value.name !== 'string' || !value.name.trim()) throw new Error('Profile is missing name.');
+  const scope = value.scope === undefined ? 'general' : value.scope;
+  if (scope !== 'general' && scope !== 'example-game') {
+    throw new Error('Profile: scope must be general or example-game.');
+  }
+  const useCase = value.useCase === undefined ? value.name.trim() : value.useCase;
+  if (typeof useCase !== 'string' || !useCase.trim()) {
+    throw new Error('Profile: useCase must be a non-empty string when provided.');
+  }
 
   const bounds = isRecord(value.boundsMeters) ? value.boundsMeters : {};
   const budgets = isRecord(value.budgets) ? value.budgets : {};
   if (value.boundsMeters !== undefined && !isRecord(value.boundsMeters)) throw new Error('Profile: boundsMeters must be an object.');
   if (value.budgets !== undefined && !isRecord(value.budgets)) throw new Error('Profile: budgets must be an object.');
   assertOnlyKeys(bounds, ['maxX', 'maxY', 'maxZ', 'maxPivotOffsetMeters', 'maxGroundOffsetMeters', 'minLargestDimensionMeters'], 'boundsMeters');
-  assertOnlyKeys(budgets, ['maxTriangles', 'maxDrawCalls', 'maxVramMB', 'maxTextureSize', 'vramMode', 'textureCompressionRatio'], 'budgets');
+  assertOnlyKeys(budgets, ['maxTriangles', 'maxTrianglesWarn', 'maxDrawCalls', 'maxVramMB', 'maxTextureSize', 'vramMode', 'textureCompressionRatio'], 'budgets');
   if (value.agent !== undefined && !isRecord(value.agent)) throw new Error('Profile: agent must be an object.');
   if (value.voxel !== undefined && !isRecord(value.voxel)) throw new Error('Profile: voxel must be an object.');
   const legacyAgent = isRecord(value.agent) ? value.agent : null;
@@ -388,15 +407,17 @@ export function parsePolicyProfile(value: unknown): PolicyProfile {
   }
   const checksValue = value.checks === undefined ? {} : value.checks;
   if (!isRecord(checksValue)) throw new Error('Profile: checks must be an object.');
-  assertOnlyKeys(checksValue, ['performance', 'scale', 'pivot', 'walkability', 'connectors'], 'checks');
+  assertOnlyKeys(checksValue, ['performance', 'scale', 'pivot', 'walkability', 'connectors', 'aiScaleWarning'], 'checks');
   const performance = checksValue.performance === undefined ? true : checksValue.performance;
   const scale = checksValue.scale === undefined ? true : checksValue.scale;
   const pivot = checksValue.pivot === undefined ? true : checksValue.pivot;
   const walkability = checksValue.walkability === undefined ? true : checksValue.walkability;
   const connectorChecks = checksValue.connectors === undefined ? false : checksValue.connectors;
+  const aiScaleWarning = checksValue.aiScaleWarning === undefined ? false : checksValue.aiScaleWarning;
   if (typeof performance !== 'boolean' || typeof scale !== 'boolean' || typeof pivot !== 'boolean'
-    || typeof walkability !== 'boolean' || typeof connectorChecks !== 'boolean') {
-    throw new Error('Profile: checks.performance, scale, pivot, walkability, and connectors must be boolean values.');
+    || typeof walkability !== 'boolean' || typeof connectorChecks !== 'boolean'
+    || typeof aiScaleWarning !== 'boolean') {
+    throw new Error('Profile: checks.performance, scale, pivot, walkability, connectors, and aiScaleWarning must be boolean values.');
   }
 
   const assetTypes = ['generic', 'prop', 'building', 'outdoor'] as const;
@@ -470,12 +491,21 @@ export function parsePolicyProfile(value: unknown): PolicyProfile {
   if (textureCompressionRatio < 1) {
     throw new Error('Profile: budgets.textureCompressionRatio must be at least 1.');
   }
+  const maxTriangles = readPositiveNumber(budgets, 'maxTriangles', 'budgets');
+  const maxTrianglesWarn = budgets.maxTrianglesWarn === undefined
+    ? undefined
+    : readPositiveNumber(budgets, 'maxTrianglesWarn', 'budgets');
+  if (maxTrianglesWarn !== undefined && maxTrianglesWarn > maxTriangles) {
+    throw new Error('Profile: budgets.maxTrianglesWarn cannot exceed budgets.maxTriangles.');
+  }
   const primaryAgent = agents[0] ?? DISABLED_AGENT;
   const profile: PolicyProfile = {
     id: value.id,
-    name: value.name,
+    name: value.name.trim(),
+    scope,
+    useCase: useCase.trim(),
     assetType: assetType as PolicyProfile['assetType'],
-    checks: { performance, scale, pivot, walkability, connectors: connectorChecks },
+    checks: { performance, scale, pivot, walkability, connectors: connectorChecks, ...(aiScaleWarning ? { aiScaleWarning: true } : {}) },
     requiredNodes,
     walkabilityConfig,
     boundsMeters: {
@@ -491,7 +521,8 @@ export function parsePolicyProfile(value: unknown): PolicyProfile {
         : readNonNegativeNumber(bounds, 'minLargestDimensionMeters', 'boundsMeters'),
     },
     budgets: {
-      maxTriangles: readPositiveNumber(budgets, 'maxTriangles', 'budgets'),
+      maxTriangles,
+      ...(maxTrianglesWarn !== undefined ? { maxTrianglesWarn } : {}),
       maxDrawCalls: readPositiveNumber(budgets, 'maxDrawCalls', 'budgets'),
       maxVramMB: readPositiveNumber(budgets, 'maxVramMB', 'budgets'),
       maxTextureSize: readPositiveNumber(budgets, 'maxTextureSize', 'budgets'),
@@ -517,6 +548,12 @@ export function parsePolicyProfile(value: unknown): PolicyProfile {
 export interface ProfileSummary {
   id: string;
   name: string;
+  scope: PolicyProfile['scope'];
+  useCase: string;
+  enabledLayers: Array<'L0' | 'L1' | 'L2' | 'L3' | 'L4'>;
+  boundsRangeMeters: { min: number; max: number };
+  requiredNodePrefixes: string[];
+  vramMode: NonNullable<PolicyProfile['budgets']['vramMode']>;
   assetType: PolicyProfile['assetType'];
   checks: PolicyProfile['checks'];
   boundsMeters: PolicyProfile['boundsMeters'];
@@ -537,12 +574,27 @@ export function builtinProfileNames(): string[] {
   return [...BUILTIN_PROFILES];
 }
 
+function enabledLayers(profile: PolicyProfile): ProfileSummary['enabledLayers'] {
+  const layers: ProfileSummary['enabledLayers'] = ['L0'];
+  if (profile.checks.performance) layers.push('L1');
+  if (profile.checks.scale || profile.checks.pivot) layers.push('L2');
+  if (profile.checks.walkability) layers.push('L3', 'L4');
+  return layers;
+}
+
 export async function listBuiltinProfileSummaries(): Promise<ProfileSummary[]> {
   return Promise.all(builtinProfileNames().map(async (name) => {
     const { profile } = await loadProfile(name);
+    const maxBound = Math.max(profile.boundsMeters.maxX, profile.boundsMeters.maxY, profile.boundsMeters.maxZ);
     return {
       id: profile.id,
       name: profile.name,
+      scope: profile.scope,
+      useCase: profile.useCase,
+      enabledLayers: enabledLayers(profile),
+      boundsRangeMeters: { min: profile.boundsMeters.minLargestDimensionMeters, max: maxBound },
+      requiredNodePrefixes: [...new Set(profile.requiredNodes.map((rule) => rule.prefix))],
+      vramMode: profile.budgets.vramMode ?? 'raw-rgba8',
       assetType: profile.assetType,
       checks: profile.checks,
       boundsMeters: profile.boundsMeters,
@@ -571,10 +623,11 @@ export async function listBuiltinProfileSummaries(): Promise<ProfileSummary[]> {
   }));
 }
 
-export async function loadProfile(input = 'smogport-slot-50x50'): Promise<LoadedProfile> {
-  const path = BUILTIN_PROFILES.has(input)
-    ? resolve(PROFILE_DIRECTORY, `${input}.json`)
-    : resolve(process.cwd(), input);
+export async function loadProfile(input = DEFAULT_PROFILE): Promise<LoadedProfile> {
+  const resolvedInput = LEGACY_PROFILE_ALIASES[input] ?? input;
+  const path = BUILTIN_PROFILES.has(resolvedInput)
+    ? resolve(PROFILE_DIRECTORY, `${resolvedInput}.json`)
+    : resolve(process.cwd(), resolvedInput);
   let bytes: Buffer;
   try {
     bytes = await readFile(path);

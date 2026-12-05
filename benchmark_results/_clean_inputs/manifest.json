@@ -15,13 +15,13 @@
     "expected": "PASS"
   },
   {
-    "file": "05_textured_tiled_room.glb",
-    "profile": "indie-interior",
+    "file": "05_textured-prop-pass.glb",
+    "profile": "game-prop",
     "expected": "PASS"
   },
   {
-    "file": "06_textured_tiled_prop.glb",
-    "profile": "prop-asset",
+    "file": "06_textured-room-pass.glb",
+    "profile": "playable-interior",
     "expected": "PASS"
   }
 ]

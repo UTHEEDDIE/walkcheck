@@ -1,5 +1,5 @@
 {
-  "extends": "smogport-slot-50x50",
+  "extends": "playable-interior",
   "layers": ["L0", "L1", "L2", "L3", "L4"],
   "rules": {
     "L4_REQUIRED_NODES_MISSING": "error",

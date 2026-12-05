@@ -1,6 +1,8 @@
 {
   "id": "smogport-slot-50x50",
   "name": "Smogport city slot 50 x 50 m",
+  "scope": "example-game",
+  "useCase": "Griftport/Smogport game slot contract: 50 x 50 m city block with SPAWN_ and reachable ZONE_ markers.",
   "assetType": "generic",
   "checks": { "performance": true, "scale": true, "pivot": true, "walkability": true, "connectors": false },
   "requiredNodes": [

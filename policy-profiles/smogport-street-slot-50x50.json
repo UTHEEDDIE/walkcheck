@@ -1,6 +1,8 @@
 {
   "id": "smogport-street-slot-50x50",
   "name": "Smogport street slot 50 x 50 m (template)",
+  "scope": "example-game",
+  "useCase": "Griftport/Smogport street template with pedestrian and vehicle routes between named CONNECTOR_ nodes.",
   "assetType": "outdoor",
   "checks": { "performance": true, "scale": true, "pivot": true, "walkability": true, "connectors": true },
   "requiredNodes": [
