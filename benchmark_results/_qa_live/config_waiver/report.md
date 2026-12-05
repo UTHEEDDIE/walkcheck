@@ -5,7 +5,7 @@
 - Source SHA-256: `33275e6385775d44bb991983a7c921ae747d3981c1bc48bf07a5b0d1146328ad`
 - Analysis input limit (MiB): 256
 - Asset type: `building`
-- Policy profile: Indie interior 25 x 25 x 12 m (`indie-interior`)
+- Policy profile: Playable interior (`playable-interior`)
 - Checks performed: `L0, L1, L2, L3, L4`
 
 ## Metrics
@@ -21,11 +21,11 @@
 
 ## Profile limits
 
-- Triangle budget: `200000`
-- Draw-call budget: `120`
-- VRAM budget (MiB): `64`
+- Triangle budget: `150000`
+- Draw-call budget: `80`
+- VRAM budget (MiB): `48`
 - Maximum texture size (px): `2048`
-- Maximum dimensions (m): `[25,12,25]`
+- Maximum dimensions (m): `[50,30,50]`
 
 ## Navigation agents
 

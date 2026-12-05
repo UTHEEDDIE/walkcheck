@@ -5,9 +5,9 @@
   "sourceSha256": "01bb3ab06357b40ce848b8609bd5c303f6b5e81c17f33691368fcb84d0030853",
   "inputLimitMiB": 256,
   "sourceResources": [],
-  "profile": "indie-interior",
-  "profileName": "Indie interior 25 x 25 x 12 m",
-  "profileSha256": "065ae9d4e9b33ecec73a5ec359a378f534495364576d6591bc3e0d09e6686c4e",
+  "profile": "playable-interior",
+  "profileName": "Playable interior",
+  "profileSha256": "90ea233b25fb5dc93ad173ad4a13364ae689dcb58cbc0cb519293533a8097ea1",
   "assetType": "building",
   "checksPerformed": [
     "L0",
@@ -15,17 +15,17 @@
     "L2"
   ],
   "profileBounds": {
-    "maxX": 25,
-    "maxY": 12,
-    "maxZ": 25,
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
     "maxPivotOffsetMeters": 0.25,
     "maxGroundOffsetMeters": 0.25,
-    "minLargestDimensionMeters": 0.5
+    "minLargestDimensionMeters": 4
   },
   "profileBudgets": {
-    "maxTriangles": 200000,
-    "maxDrawCalls": 120,
-    "maxVramMB": 64,
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
     "maxTextureSize": 2048,
     "vramMode": "compressed-engine",
     "textureCompressionRatio": 4

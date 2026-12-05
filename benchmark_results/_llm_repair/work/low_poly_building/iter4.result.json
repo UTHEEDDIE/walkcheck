@@ -1,0 +1,321 @@
+{
+  "version": "0.1.0",
+  "verdict": "PASS",
+  "source": "low_poly_building.glb",
+  "sourceSha256": "aff45311cd6e8e4091eede7a8f3188866e31c15c01408e5d08fc9ed7585d2fa5",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "playable-interior",
+  "profileName": "Playable interior",
+  "profileSha256": "90ea233b25fb5dc93ad173ad4a13364ae689dcb58cbc0cb519293533a8097ea1",
+  "assetType": "building",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 7724,
+    "drawCalls": 17,
+    "uniqueMaterials": 14,
+    "uniqueTextures": 14,
+    "maxTextureSize": 512,
+    "textureVramMB": 2.88,
+    "textureVramRawMB": 11.51,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 1,
+        "name": "Texture 2",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 3,
+        "name": "Texture 4",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 5,
+        "name": "Texture 6",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 10,
+        "name": "Texture 11",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Air_condi",
+        "materialNames": [
+          "Air_condi"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "DECOR_Roof1",
+        "materialNames": [
+          "Roof1"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "DECOR_Trim",
+        "materialNames": [
+          "Trim"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Door_texture",
+        "materialNames": [
+          "Door_texture"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Flower_Box_1",
+        "materialNames": [
+          "Flower_Box_1"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Flower_Box_2",
+        "materialNames": [
+          "Flower_Box_2"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Foundation",
+        "materialNames": [
+          "Foundation"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "lambert1",
+        "materialNames": [
+          "lambert1"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "PARAPET_roof_guard",
+        "materialNames": [
+          "Walls"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Roof1",
+        "materialNames": [
+          "Roof1"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "Roof1",
+        "primitives": 2
+      },
+      {
+        "materialName": "Trim",
+        "primitives": 2
+      },
+      {
+        "materialName": "Walls",
+        "primitives": 2
+      },
+      {
+        "materialName": "Air_condi",
+        "primitives": 1
+      },
+      {
+        "materialName": "Door_texture",
+        "primitives": 1
+      },
+      {
+        "materialName": "Flower_Box_1",
+        "primitives": 1
+      },
+      {
+        "materialName": "Flower_Box_2",
+        "primitives": 1
+      },
+      {
+        "materialName": "Foundation",
+        "primitives": 1
+      },
+      {
+        "materialName": "lambert1",
+        "primitives": 1
+      },
+      {
+        "materialName": "Stair",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Trim_detail",
+        "triangles": 3864,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Window_B",
+        "triangles": 1372,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Flower_Box_1",
+        "triangles": 768,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Window_N",
+        "triangles": 624,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Flower_Box_2",
+        "triangles": 384,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Window_onning",
+        "triangles": 260,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Stair",
+        "triangles": 92,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Door_texture",
+        "triangles": 82,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Air_condi",
+        "triangles": 62,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Trim",
+        "triangles": 58,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0.6,
+    "estimatedVramMB": 3.47,
+    "boundsMeters": {
+      "min": [
+        -2.61,
+        -0.01,
+        -3.58
+      ],
+      "max": [
+        2.83,
+        6.97,
+        3.37
+      ],
+      "size": [
+        5.44,
+        6.98,
+        6.95
+      ]
+    },
+    "activeNodes": 19,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 100,
+    "rawHorizontalAreaM2": 76.8,
+    "navmeshAreaM2": 9.52,
+    "mainConnectedAreaM2": 9.52,
+    "navmeshPolygons": 3,
+    "stackedVoxelColumns": 16,
+    "maxLayersPerColumn": 2,
+    "navInputTriangles": 7674,
+    "excludedGeometryNodes": 2,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0.15,
+    "surfaceSampleCells": 1739
+  },
+  "findings": [],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 100,
+        "rawHorizontalAreaM2": 76.8,
+        "navmeshAreaM2": 9.52,
+        "mainConnectedAreaM2": 9.52,
+        "navmeshPolygons": 3,
+        "stackedVoxelColumns": 16,
+        "maxLayersPerColumn": 2,
+        "navInputTriangles": 7674,
+        "excludedGeometryNodes": 2,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.15,
+        "surfaceSampleCells": 1739
+      }
+    }
+  ],
+  "totalFindings": 0,
+  "findingsTruncated": false
+}
+Saved report.json and report.md to C:\Users\magno\OneDrive\Desktop\╨Ш╨│╤А╨░\Smogport\walkcheck\benchmark_results\_llm_repair\work\low_poly_building\report-iter4

@@ -1,171 +1,328 @@
 # Walkcheck repair report
 
 - Verdict: REJECT
-- Source: `pack_-_low_poly_-_15_building.glb`
-- Source SHA-256: `9c369adbd8d227dd606126fd54cc676253a8eb2f73ad28df4cd9bfad34bcd183`
+- Source: `asia_building.glb`
+- Source SHA-256: `43805d60cb619b8144c8b3073e28747ef6ab2dd77ff9d5471b48dd7ded746694`
 - Analysis input limit (MiB): 256
-- Asset type: `generic`
-- Policy profile: Smogport city slot 50 x 50 m (`smogport-slot-50x50`)
+- Asset type: `outdoor`
+- Policy profile: Playable level (`playable-level`)
 - Checks performed: `L0, L1, L2, L3, L4`
 
 ## Metrics
 
-- Triangles: 85313
-- Draw calls: 12
-- Estimated VRAM (MiB): 21.83
-- Walkable area (%): 7.89
-- Floor openings: 0
-- Navigation mesh polygons: 1856
-- Largest texture (px): 2048
-- Scene bounds size (m): `[99,20.5,112]`
+- Triangles: 14336
+- Draw calls: 53
+- Estimated VRAM (MiB): 7.37
+- Walkable area (%): 30.28
+- Floor openings: 10
+- Navigation mesh polygons: 2038
+- Largest texture (px): 1024
+- Scene bounds size (m): `[168.83,175.07,159.63]`
 
 ## Profile limits
 
-- Triangle budget: `150000`
-- Draw-call budget: `80`
-- VRAM budget (MiB): `48`
+- Triangle budget: `350000`
+- Draw-call budget: `150`
+- VRAM budget (MiB): `128`
 - Maximum texture size (px): `2048`
-- Maximum dimensions (m): `[50,30,50]`
+- Maximum dimensions (m): `[120,80,120]`
 
 ## Navigation agents
 
 ### Pedestrian (`pedestrian`)
 
 - Type: `pedestrian`
-- Walkable area (%): 7.89
-- Navigation mesh polygons: 1856
-- Input triangles: 85313
+- Walkable area (%): 30.28
+- Navigation mesh polygons: 2038
+- Input triangles: 14336
 
-## Findings (10)
+## Findings (21)
 
 ### [ERROR] `L2_BOUNDS_X`
 
 - Layer: `L2`
 - Agent: `—`
-- Measured: `99`
-- Limit: `50`
+- Measured: `168.8288`
+- Limit: `120`
+- Targets: `{"nodeNames":["apartment_02_fine_concrete_fine_0","polySurface3488_concrete_02.1_0","polySurface3488_concrete_fine.1_0"]}`
 - Finding:
 > The asset dimensions exceed the profile bounds.
 - Suggested fix:
 > Reduce the asset size or choose a profile with matching bounds.
 - Original finding index: 0
 
-### [ERROR] `L2_BOUNDS_Z`
+### [ERROR] `L2_BOUNDS_Y`
 
 - Layer: `L2`
 - Agent: `—`
-- Measured: `112`
-- Limit: `50`
+- Measured: `175.0736`
+- Limit: `80`
+- Targets: `{"nodeNames":["apartment_02_fine_concrete_fine_0","apartment_02_fine_build_01_0","apartment_02_fine_concrete_02_0"]}`
 - Finding:
 > The asset dimensions exceed the profile bounds.
 - Suggested fix:
 > Reduce the asset size or choose a profile with matching bounds.
 - Original finding index: 1
 
-### [ERROR] `L3_SINGLE_SIDED_WALLS`
+### [ERROR] `L2_BOUNDS_Z`
 
-- Layer: `L3`
+- Layer: `L2`
 - Agent: `—`
-- Measured: `6 node(s); 12324.77 / 13490.14 m² sampled open`
-- Limit: `< 10% reverse-side rays entering open space for each node`
-- Position (meters): `[10.77,10.25,-9.73]`
-- Targets: `{"nodeNames":["Object_13","Object_11","Object_3","Object_4","Object_5","Object_7"],"materialNames":["SU_WALL_03","SU_WALL_01","SU_COLOR","SU_GROUND_02"]}`
+- Measured: `159.6343`
+- Limit: `120`
+- Targets: `{"nodeNames":["polySurface3488_concrete_fine.1_0","apartment_02_fine_concrete_02_0","apartment_02_fine_concrete_fine_0"]}`
 - Finding:
-> Found 6 large vertical single-sided mesh node\(s\) with open space behind their reverse faces.
+> The asset dimensions exceed the profile bounds.
 - Suggested fix:
-> Add thickness or a back face, enable double-sided rendering where appropriate, or confirm that the surface should be visible from only one side.
->
-> Affected nodes \(up to 5\): Object\_13: 96.5% exposed \(6471.98 / 6706.44 m²\), node center \[10.77, 10.25, -9.73\], sample points \[57, 2.67, -28.67\], \[1, 5.33, -52\], \[57, 6.67, -15.33\], \[57, 5.33, -12.67\], \[28, 13, -64\]; Object\_11: 97.89% exposed \(3777.88 / 3859.23 m²\), node center \[-3.5, 6.57, 1\], sample points \[24.95, 6.67, 23.99\], \[11, 1.33, 24.67\], \[-13, 5.33, -3\], \[-25, 9.33, 12\], \[-13, 9.33, 12\]; Object\_3: 72.93% exposed \(974.36 / 1335.96 m²\), node center \[10.94, 10.13, -9.98\], sample points \[3.16, 0.79, -7.15\], \[7.26, 1.6, -2.17\], \[12.74, 1.6, -9.83\], \[10.17, 2.25, -0.26\], \[-34.07, 6.84, -3.66\]; Object\_4: 69.53% exposed \(900.04 / 1294.52 m²\), node center \[9.5, 9.63, -10\], sample points \[-17.48, 1.82, -48.37\], \[19.42, 6.38, -48.26\], \[17.21, 6.25, 22.16\], \[29.82, 5.53, -44.26\], \[50.82, 9.53, 23.74\]; Object\_5: 69.36% exposed \(199.74 / 287.96 m²\), node center \[-3.53, 6.99, -0.55\], sample points \[-23.17, 2.34, -23.26\], \[-22.41, 7.97, -38.18\], \[-8.81, 7.97, -32.74\], \[-15.17, 6.25, -36.74\], \[-15.17, 2.25, -36.74\].
+> Reduce the asset size or choose a profile with matching bounds.
 - Original finding index: 2
 
-### [ERROR] `L3_GRID_LIMIT`
+### [ERROR] `L3_FLOOR_HOLE`
 
 - Layer: `L3`
 - Agent: `pedestrian`
-- Measured: `770550`
-- Limit: `400000`
+- Measured: `13.86`
+- Limit: `0`
+- Position (meters): `[-76.06,32.31,-65.58]`
+- Targets: `{"nodeNames":["apartment_02_fine_concrete_fine_0"]}`
 - Finding:
-> Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed.
+> A support gap was found inside a horizontal walkable surface.
 - Suggested fix:
-> Use a larger voxel step or split the scene into sections; do not treat a skipped L3 check as a pass.
+> Close the floor opening or mark it as an intentional stair or drop area.
 - Original finding index: 3
 
-### [ERROR] `L4_REQUIRED_NODES_MISSING`
+### [ERROR] `L3_FLOOR_HOLE`
 
-- Layer: `L4`
-- Agent: `—`
-- Measured: `0`
-- Limit: `1`
-- Position (meters): `[-2.8400000000000034,4.833333214811343,-32.56]`
+- Layer: `L3`
+- Agent: `pedestrian`
+- Measured: `13.77`
+- Limit: `0`
+- Position (meters): `[-75.9,32.31,65.72]`
+- Targets: `{"nodeNames":["apartment_02_fine_concrete_fine_0"]}`
 - Finding:
-> The scene has 0 node\(s\) with prefix SPAWN\_; the profile requires at least 1.
+> A support gap was found inside a horizontal walkable surface.
 - Suggested fix:
-> Add at least 1 node\(s\) whose names start with SPAWN\_.
+> Close the floor opening or mark it as an intentional stair or drop area.
 - Original finding index: 4
 
-### [ERROR] `L4_REQUIRED_NODES_MISSING`
+### [ERROR] `L3_FLOOR_HOLE`
 
-- Layer: `L4`
-- Agent: `—`
-- Measured: `0`
-- Limit: `1`
-- Position (meters): `[-2.8400000000000034,4.833333214811343,-32.56]`
+- Layer: `L3`
+- Agent: `pedestrian`
+- Measured: `13.86`
+- Limit: `0`
+- Position (meters): `[-76.06,56.43,-65.58]`
+- Targets: `{"nodeNames":["apartment_02_fine_concrete_fine_0"]}`
 - Finding:
-> The scene has 0 node\(s\) with prefix ZONE\_; the profile requires at least 1.
+> A support gap was found inside a horizontal walkable surface.
 - Suggested fix:
-> Add at least 1 node\(s\) whose names start with ZONE\_.
+> Close the floor opening or mark it as an intentional stair or drop area.
 - Original finding index: 5
 
-### [ERROR] `L4_BOTTLENECK`
+### [ERROR] `L3_FLOOR_HOLE`
 
-- Layer: `L4`
+- Layer: `L3`
 - Agent: `pedestrian`
-- Measured: `0.24`
-- Limit: `0.9`
-- Position (meters): `[-9.880000000000003,4.399999881478008,-22.92]`
+- Measured: `13.77`
+- Limit: `0`
+- Position (meters): `[-75.9,56.43,65.72]`
+- Targets: `{"nodeNames":["apartment_02_fine_concrete_fine_0"]}`
 - Finding:
-> A route bottleneck is narrower than the configured agent clearance.
+> A support gap was found inside a horizontal walkable surface.
 - Suggested fix:
-> Widen the passage or refine voxel resolution for a more precise estimate.
+> Close the floor opening or mark it as an intentional stair or drop area.
 - Original finding index: 6
 
-### [WARN] `L1_DOUBLE_SIDED_LARGE`
+### [ERROR] `L3_FLOOR_HOLE`
+
+- Layer: `L3`
+- Agent: `pedestrian`
+- Measured: `13.86`
+- Limit: `0`
+- Position (meters): `[-76.06,80.37,-65.58]`
+- Targets: `{"nodeNames":["apartment_02_fine_concrete_fine_0"]}`
+- Finding:
+> A support gap was found inside a horizontal walkable surface.
+- Suggested fix:
+> Close the floor opening or mark it as an intentional stair or drop area.
+- Original finding index: 7
+
+### [ERROR] `L3_FLOOR_HOLE`
+
+- Layer: `L3`
+- Agent: `pedestrian`
+- Measured: `13.77`
+- Limit: `0`
+- Position (meters): `[-75.9,80.37,65.72]`
+- Targets: `{"nodeNames":["apartment_02_fine_build_01_0"]}`
+- Finding:
+> A support gap was found inside a horizontal walkable surface.
+- Suggested fix:
+> Close the floor opening or mark it as an intentional stair or drop area.
+- Original finding index: 8
+
+### [ERROR] `L3_FLOOR_HOLE`
+
+- Layer: `L3`
+- Agent: `pedestrian`
+- Measured: `13.86`
+- Limit: `0`
+- Position (meters): `[-76.06,104.3,-65.58]`
+- Targets: `{"nodeNames":["polySurface3489_concrete_02.2_0"]}`
+- Finding:
+> A support gap was found inside a horizontal walkable surface.
+- Suggested fix:
+> Close the floor opening or mark it as an intentional stair or drop area.
+- Original finding index: 9
+
+### [ERROR] `L3_FLOOR_HOLE`
+
+- Layer: `L3`
+- Agent: `pedestrian`
+- Measured: `13.77`
+- Limit: `0`
+- Position (meters): `[-75.9,104.3,65.72]`
+- Targets: `{"nodeNames":["group26_rooftop_01.8_0"]}`
+- Finding:
+> A support gap was found inside a horizontal walkable surface.
+- Suggested fix:
+> Close the floor opening or mark it as an intentional stair or drop area.
+- Original finding index: 10
+
+### [ERROR] `L3_FLOOR_HOLE`
+
+- Layer: `L3`
+- Agent: `pedestrian`
+- Measured: `13.86`
+- Limit: `0`
+- Position (meters): `[-76.06,128.42,-65.58]`
+- Targets: `{"nodeNames":["polySurface3489_concrete_02.2_0"]}`
+- Finding:
+> A support gap was found inside a horizontal walkable surface.
+- Suggested fix:
+> Close the floor opening or mark it as an intentional stair or drop area.
+- Original finding index: 11
+
+### [ERROR] `L3_FLOOR_HOLE`
+
+- Layer: `L3`
+- Agent: `pedestrian`
+- Measured: `13.77`
+- Limit: `0`
+- Position (meters): `[-75.9,128.42,65.72]`
+- Targets: `{"nodeNames":["group26_rooftop_01.8_0"]}`
+- Finding:
+> A support gap was found inside a horizontal walkable surface.
+- Suggested fix:
+> Close the floor opening or mark it as an intentional stair or drop area.
+- Original finding index: 12
+
+### [WARN] `L1_DOUBLE_SIDED_HEAVY`
 
 - Layer: `L1`
 - Agent: `—`
-- Measured: `1`
-- Limit: `material/UV contract`
-- Targets: `{"nodeNames":["Object_10"],"materialNames":["SU_ROOF_05"]}`
+- Measured: `232018.8237`
+- Limit: `10`
+- Targets: `{"nodeNames":["apartment_02_fine_concrete_fine_0","apartment_02_fine_build_01_0","apartment_02_fine_concrete_02_0","apartment_02_fine_concrete_0","polySurface3488_concrete_02.1_0","polySurface3488_concrete_fine.1_0","polySurface3489_concrete_02.2_0","polySurface3489_rooftop_01_0","polySurface3490_concrete_02.3_0","polySurface3490_rooftop_01.1_0"],"materialNames":["concrete_fine","build_01","concrete_02","concrete","concrete_02.1","concrete_fine.1","concrete_02.2","rooftop_01","concrete_02.3","rooftop_01.1"]}`
 - Finding:
-> Large primitives use doubleSided=true, which doubles fragment work and can hide inverted normals.
+> Double-sided surfaces total 232018.8237 m² of world-space area; doubled fragment work can hide inverted normals.
 - Suggested fix:
-> Disable doubleSided after fixing winding; keep it only for intentional thin cards.
-- Original finding index: 7
+> Disable doubleSided after fixing winding; keep it only for intentional thin cards or foliage.
+- Original finding index: 13
+
+### [WARN] `L3_FLOOR_EDGE`
+
+- Layer: `L3`
+- Agent: `pedestrian`
+- Measured: `3 edge(s); 132.3 m total`
+- Limit: `continuous edge with a protective barrier`
+- Position (meters): `[76.25,42.43,35.93]`
+- Targets: `{"nodeNames":["pPlane201_2_rooftop_01.27_0"]}`
+- Finding:
+> Found 3 unguarded edge segment\(s\) on an elevated walkable surface, 132.3 m total.
+- Suggested fix:
+> Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.
+- Original finding index: 14
+
+### [WARN] `L3_FLOOR_EDGE`
+
+- Layer: `L3`
+- Agent: `pedestrian`
+- Measured: `2 edge(s); 117.9 m total`
+- Limit: `continuous edge with a protective barrier`
+- Position (meters): `[79.18,101.92,-38.05]`
+- Targets: `{"nodeNames":["pPlane197_3_rooftop_01.37_0"]}`
+- Finding:
+> Found 2 unguarded edge segment\(s\) on an elevated walkable surface, 117.9 m total.
+- Suggested fix:
+> Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.
+- Original finding index: 15
+
+### [WARN] `L3_FLOOR_EDGE`
+
+- Layer: `L3`
+- Agent: `pedestrian`
+- Measured: `1 edge(s); 86.4 m total`
+- Limit: `continuous edge with a protective barrier`
+- Position (meters): `[69.85,28.66,0.07]`
+- Targets: `{"nodeNames":["pPlane201_rooftop_01.12_0"]}`
+- Finding:
+> Found 1 unguarded edge segment\(s\) on an elevated walkable surface, 86.4 m total.
+- Suggested fix:
+> Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.
+- Original finding index: 16
+
+### [WARN] `L3_FLOOR_EDGE`
+
+- Layer: `L3`
+- Agent: `pedestrian`
+- Measured: `2 edge(s); 77.4 m total`
+- Limit: `continuous edge with a protective barrier`
+- Position (meters): `[79.75,65.22,27.39]`
+- Targets: `{"nodeNames":["pPlane201_2_rooftop_01.27_0"]}`
+- Finding:
+> Found 2 unguarded edge segment\(s\) on an elevated walkable surface, 77.4 m total.
+- Suggested fix:
+> Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.
+- Original finding index: 17
+
+### [WARN] `L3_FLOOR_EDGE`
+
+- Layer: `L3`
+- Agent: `pedestrian`
+- Measured: `2 edge(s); 69.3 m total`
+- Limit: `continuous edge with a protective barrier`
+- Position (meters): `[-13.77,49.78,-68.59]`
+- Targets: `{"nodeNames":["apartment_02_fine_concrete_fine_0"]}`
+- Finding:
+> Found 2 unguarded edge segment\(s\) on an elevated walkable surface, 69.3 m total.
+- Suggested fix:
+> Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.
+- Original finding index: 18
 
 ### [WARN] `L4_DISCONNECTED_ISLANDS`
 
 - Layer: `L4`
 - Agent: `pedestrian`
-- Measured: `54`
+- Measured: `103`
 - Limit: `1 connected walkable component`
-- Position (meters): `[4.2747287844430675,6.065849992566218,26.267066309352025]`
+- Position (meters): `[-46.396679687500004,152.69999237060546,73.12037353515622]`
 - Finding:
 > The agent-valid navigation mesh contains multiple disconnected walkable islands.
 - Suggested fix:
 > Check door openings, floor continuity, and whether separate areas should be connected.
 >
-> Nearest component centers: \[4.27, 6.07, 26.27\] \(104.78 m²\) and \[1.63, 4.6, 29.76\] \(0.89 m²\), approximately 4.62 m apart
-- Original finding index: 8
+> Nearest component centers: \[-46.4, 152.7, 73.12\] \(18.63 m²\) and \[-46.4, 150.7, 72.67\] \(10.26 m²\), approximately 2.05 m apart
+- Original finding index: 19
 
-### [WARN] `L4_WALKABLE_AREA_LOW`
+### [INFO] `GLTF_NODE_EMPTY`
 
-- Layer: `L4`
-- Agent: `pedestrian`
-- Measured: `7.89`
-- Limit: `20`
-- Position (meters): `[-16.886771910617583,8.797776236453151,-29.32584700201364]`
+- Layer: `L0`
+- Agent: `—`
+- Measured: `NODE_EMPTY`
+- Limit: `valid glTF 2.0 structure`
 - Finding:
-> The main connected component is less than 20% of the agent-valid navigation-mesh area.
+> Empty node encountered.
 - Suggested fix:
-> The percentage is connected navmesh area divided by total agent-valid navmesh area. Compare rawHorizontalAreaM2 and navmeshAreaM2 separately; check slope, clearance, voxel resolution, and disconnected floor sections.
-- Original finding index: 9
+> Open /nodes/4 in the glTF JSON and review this validator finding.
+- Original finding index: 20

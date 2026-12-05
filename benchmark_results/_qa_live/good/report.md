@@ -5,7 +5,7 @@
 - Source SHA-256: `f4e1efa7c21c6de318bfcafe4c7958893676ef6aebde48017cf28432f6e5f0d5`
 - Analysis input limit (MiB): 256
 - Asset type: `prop`
-- Policy profile: Single prop asset (`prop-asset`)
+- Policy profile: Game prop (`game-prop`)
 - Checks performed: `L0, L1, L2`
 
 ## Metrics
@@ -21,11 +21,11 @@
 
 ## Profile limits
 
-- Triangle budget: `100000`
-- Draw-call budget: `40`
+- Triangle budget: `50000`
+- Draw-call budget: `16`
 - VRAM budget (MiB): `32`
 - Maximum texture size (px): `2048`
-- Maximum dimensions (m): `[10,10,10]`
+- Maximum dimensions (m): `[20,20,20]`
 
 ## Findings (0)
 

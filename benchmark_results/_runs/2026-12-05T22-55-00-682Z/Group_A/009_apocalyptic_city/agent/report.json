@@ -1,0 +1,505 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "apocalyptic_city.glb",
+  "sourceSha256": "b08daa17d2e4ea9e153adf496b63f2f7ffb94a97036799393d9eddb3f68fe6f1",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "playable-level",
+  "profileName": "Playable level",
+  "profileSha256": "23c0743e682035f3318bb3a74b68c019049eb9350d5c41eb0b83fbc069953457",
+  "assetType": "outdoor",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 120,
+    "maxY": 80,
+    "maxZ": 120,
+    "maxPivotOffsetMeters": 1,
+    "maxGroundOffsetMeters": 0.5,
+    "minLargestDimensionMeters": 10
+  },
+  "profileBudgets": {
+    "maxTriangles": 350000,
+    "maxDrawCalls": 150,
+    "maxVramMB": 128,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 23115,
+    "drawCalls": 27,
+    "uniqueMaterials": 24,
+    "uniqueTextures": 31,
+    "maxTextureSize": 4096,
+    "textureVramMB": 84.12,
+    "textureVramRawMB": 336.49,
+    "textureBreakdown": [
+      {
+        "index": 1,
+        "name": "Texture 2",
+        "width": 4096,
+        "height": 4096,
+        "rgba8MB": 85.12,
+        "compressedApproxMB": 21.28
+      },
+      {
+        "index": 10,
+        "name": "Texture 11",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 11,
+        "name": "Texture 12",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 17,
+        "name": "Texture 18",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 18,
+        "name": "Texture 19",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Object_10",
+        "materialNames": [
+          "19___Defaultdffeegggg"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_11",
+        "materialNames": [
+          "Material__1276"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_12",
+        "materialNames": [
+          "Material__1277"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_13",
+        "materialNames": [
+          "Material__1278"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_14",
+        "materialNames": [
+          "01___Defaultgggggggg"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_15",
+        "materialNames": [
+          "01___Defaultyyyy"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_16",
+        "materialNames": [
+          "13___Default"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_17",
+        "materialNames": [
+          "14___Default"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_18",
+        "materialNames": [
+          "19___Default"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_19",
+        "materialNames": [
+          "19___Defaultd"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "19___Defaultdffeegg",
+        "primitives": 2
+      },
+      {
+        "materialName": "19___Defaultdffeegggg",
+        "primitives": 2
+      },
+      {
+        "materialName": "wire_225088199",
+        "primitives": 2
+      },
+      {
+        "materialName": "01___Defaultgggggggg",
+        "primitives": 1
+      },
+      {
+        "materialName": "01___Defaultyyyy",
+        "primitives": 1
+      },
+      {
+        "materialName": "02___Default",
+        "primitives": 1
+      },
+      {
+        "materialName": "02___Defaultff",
+        "primitives": 1
+      },
+      {
+        "materialName": "02___Defaultffff",
+        "primitives": 1
+      },
+      {
+        "materialName": "02___Defaultffffff",
+        "primitives": 1
+      },
+      {
+        "materialName": "13___Default",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Object_27",
+        "triangles": 3644,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_25",
+        "triangles": 3306,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_18",
+        "triangles": 3036,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_19",
+        "triangles": 2578,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_15",
+        "triangles": 2050,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_8",
+        "triangles": 1799,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_9",
+        "triangles": 1464,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_10",
+        "triangles": 1392,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_17",
+        "triangles": 997,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_21",
+        "triangles": 960,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 1.41,
+    "estimatedVramMB": 85.53,
+    "boundsMeters": {
+      "min": [
+        -3405.84,
+        -68.2,
+        -4230.37
+      ],
+      "max": [
+        4102.69,
+        3699.01,
+        562.27
+      ],
+      "size": [
+        7508.53,
+        3767.2,
+        4792.65
+      ]
+    },
+    "activeNodes": 29,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 0,
+    "rawHorizontalAreaM2": 2123855.3,
+    "navmeshAreaM2": 0,
+    "mainConnectedAreaM2": 0,
+    "navmeshPolygons": 0,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 0,
+    "navInputTriangles": 23115,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0,
+    "surfaceSampleCells": 0
+  },
+  "findings": [
+    {
+      "ruleId": "L1_TEXTURE_SIZE",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 4096,
+      "limit": 2048,
+      "message": "A texture exceeds the maximum size allowed by the profile.",
+      "hint": "Resize or re-export the texture within the profile limit.\n\nTexture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation):\n- Texture 2 [texture 1], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective\n- Texture 11 [texture 10], 2048×2048: 21.28 MiB raw RGBA8; about 5.32 MiB effective\n- Texture 12 [texture 11], 2048×2048: 21.28 MiB raw RGBA8; about 5.32 MiB effective\n- Texture 18 [texture 17], 2048×2048: 21.28 MiB raw RGBA8; about 5.32 MiB effective\n- Texture 19 [texture 18], 2048×2048: 21.28 MiB raw RGBA8; about 5.32 MiB effective",
+      "targets": {
+        "textureNames": [
+          "Texture 2 [texture 1] 4096x4096 85.12 MiB",
+          "Texture 11 [texture 10] 2048x2048 21.28 MiB",
+          "Texture 12 [texture 11] 2048x2048 21.28 MiB",
+          "Texture 18 [texture 17] 2048x2048 21.28 MiB",
+          "Texture 19 [texture 18] 2048x2048 21.28 MiB"
+        ]
+      },
+      "remediation": {
+        "action": "resize_texture",
+        "targets": [
+          "Texture 2 [texture 1] 4096x4096 85.12 MiB",
+          "Texture 11 [texture 10] 2048x2048 21.28 MiB",
+          "Texture 12 [texture 11] 2048x2048 21.28 MiB",
+          "Texture 18 [texture 17] 2048x2048 21.28 MiB",
+          "Texture 19 [texture 18] 2048x2048 21.28 MiB"
+        ],
+        "maxDim": 2048
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_X",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 7508.53,
+      "limit": 120,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "targets": {
+        "nodeNames": [
+          "Object_13",
+          "Object_20",
+          "Object_5"
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "x",
+        "current": 7508.53,
+        "limit": 120
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_Y",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 3767.2028,
+      "limit": 80,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "targets": {
+        "nodeNames": [
+          "Object_13",
+          "Object_16",
+          "Object_27"
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "y",
+        "current": 3767.2028,
+        "limit": 80
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_Z",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 4792.6465,
+      "limit": 120,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "targets": {
+        "nodeNames": [
+          "Object_13",
+          "Object_20",
+          "Object_19"
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "z",
+        "current": 4792.6465,
+        "limit": 120
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": -68.1972,
+      "limit": 0.5,
+      "message": "The scene bottom is 68.1972 m below Y = 0.",
+      "hint": "Suggested root offset: translate root by +68.1972 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": 68.1972
+      }
+    },
+    {
+      "ruleId": "L3_GRID_LIMIT",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": 399863304,
+      "limit": 400000,
+      "message": "Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed.",
+      "hint": "Use a larger voxel step or split the scene into sections; do not treat a skipped L3 check as a pass.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L4_GRID_LIMIT",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 399863304,
+      "limit": 800000,
+      "message": "Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
+      "hint": "Increase cellSize or split the scene into sections; do not treat a skipped L4 check as a pass.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L1_DOUBLE_SIDED_HEAVY",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 52211290.9915,
+      "limit": 10,
+      "message": "Double-sided surfaces total 52211290.9915 m² of world-space area; doubled fragment work can hide inverted normals.",
+      "hint": "Disable doubleSided after fixing winding; keep it only for intentional thin cards or foliage.",
+      "targets": {
+        "nodeNames": [
+          "Object_2",
+          "Object_3",
+          "Object_4",
+          "Object_5",
+          "Object_6",
+          "Object_7",
+          "Object_8",
+          "Object_9",
+          "Object_10",
+          "Object_11"
+        ],
+        "materialNames": [
+          "02___Default",
+          "02___Defaultff",
+          "02___Defaultffff",
+          "02___Defaultffffff",
+          "15___Defaultddd",
+          "16___Default",
+          "19___Defaultdffee",
+          "19___Defaultdffeegg",
+          "19___Defaultdffeegggg",
+          "Material__1276"
+        ]
+      },
+      "remediation": {
+        "action": "disable_double_sided",
+        "targetMaterials": [
+          "02___Default",
+          "02___Defaultff",
+          "02___Defaultffff",
+          "02___Defaultffffff",
+          "15___Defaultddd",
+          "16___Default",
+          "19___Defaultdffee",
+          "19___Defaultdffeegg",
+          "19___Defaultdffeegggg",
+          "Material__1276"
+        ]
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 0,
+        "rawHorizontalAreaM2": 2123855.3,
+        "navmeshAreaM2": 0,
+        "mainConnectedAreaM2": 0,
+        "navmeshPolygons": 0,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 0,
+        "navInputTriangles": 23115,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0,
+        "surfaceSampleCells": 0
+      }
+    }
+  ],
+  "totalFindings": 8,
+  "findingsTruncated": false
+}

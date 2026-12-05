@@ -1,0 +1,665 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "neon_alley_3d.glb",
+  "sourceSha256": "8f0a91b401ecbd7a2a88f3b3fa0820e63ad2d306ab43cb2a098096fa871ad517",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "466085fe069d2bfcd8536554e1e4800671e4d2663003c725470e93977c8f4d5c",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 2702,
+    "drawCalls": 126,
+    "uniqueMaterials": 9,
+    "uniqueTextures": 1,
+    "maxTextureSize": 1672,
+    "textureVramMB": 2,
+    "textureVramRawMB": 7.98,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 1672,
+        "height": 941,
+        "rgba8MB": 7.98,
+        "compressedApproxMB": 2
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Dumpster body -1",
+        "materialNames": [
+          "material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Dumpster body 1",
+        "materialNames": [
+          "material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Dumpster lid -1",
+        "materialNames": [
+          "material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Dumpster lid 1",
+        "materialNames": [
+          "material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Dumpster wheel -1 -0.9",
+        "materialNames": [
+          "material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Dumpster wheel -1 0.9",
+        "materialNames": [
+          "material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Dumpster wheel 1 -0.9",
+        "materialNames": [
+          "material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Dumpster wheel 1 0.9",
+        "materialNames": [
+          "material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Electrical cabinet -1",
+        "materialNames": [
+          "material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Electrical cabinet 1",
+        "materialNames": [
+          "material"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "material",
+        "primitives": 125
+      },
+      {
+        "materialName": "Original alley image",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Trash bag",
+        "triangles": 320,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Manhole center",
+        "triangles": 192,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Manhole rim",
+        "triangles": 192,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Massive brick arch",
+        "triangles": 192,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Wall lamp arm -1",
+        "triangles": 64,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Wall lamp arm 1",
+        "triangles": 64,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Wall lamp shade -1",
+        "triangles": 64,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Wall lamp shade 1",
+        "triangles": 64,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Dumpster wheel -1 -0.9",
+        "triangles": 48,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Dumpster wheel -1 0.9",
+        "triangles": 48,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0.03,
+    "estimatedVramMB": 2.02,
+    "boundsMeters": {
+      "min": [
+        -8.25,
+        -5,
+        -4.56
+      ],
+      "max": [
+        8.25,
+        7,
+        6.55
+      ],
+      "size": [
+        16.5,
+        12,
+        11.11
+      ]
+    },
+    "activeNodes": 127,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 19.57,
+    "rawHorizontalAreaM2": 48.24,
+    "navmeshAreaM2": 11.33,
+    "mainConnectedAreaM2": 2.22,
+    "navmeshPolygons": 14,
+    "stackedVoxelColumns": 648,
+    "maxLayersPerColumn": 2,
+    "navInputTriangles": 2438,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 22,
+    "surfaceSampleStepMeters": 0.12,
+    "surfaceSampleCells": 12834
+  },
+  "findings": [
+    {
+      "ruleId": "L1_DRAW_CALL_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 126,
+      "limit": 80,
+      "message": "Draw calls exceed the profile budget.",
+      "hint": "Merge primitives on the listed nodes and materials. Top nodes: Dumpster body -1 (1 primitives), Dumpster body 1 (1 primitives), Dumpster lid -1 (1 primitives), Dumpster lid 1 (1 primitives), Dumpster wheel -1 -0.9 (1 primitives). Top materials by primitive count: material (125), Original alley image (1). Merge enough groups to save at least 46 draw calls.",
+      "targets": {
+        "nodeNames": [
+          "Dumpster body -1",
+          "Dumpster body 1",
+          "Dumpster lid -1",
+          "Dumpster lid 1",
+          "Dumpster wheel -1 -0.9"
+        ],
+        "materialNames": [
+          "material",
+          "Original alley image"
+        ]
+      },
+      "remediation": {
+        "action": "merge_primitives",
+        "targetNodes": [
+          "Dumpster body -1",
+          "Dumpster body 1",
+          "Dumpster lid -1",
+          "Dumpster lid 1",
+          "Dumpster wheel -1 -0.9"
+        ],
+        "targetMaterials": [
+          "material",
+          "Original alley image"
+        ],
+        "current": 126,
+        "limit": 80,
+        "mergeAtLeast": 46
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": -5,
+      "limit": 0.25,
+      "message": "The scene bottom is 5 m below Y = 0.",
+      "hint": "Suggested root offset: translate root by +5 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "world"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": 5
+      }
+    },
+    {
+      "ruleId": "L3_SINGLE_SIDED_WALLS",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": "2 node(s); 156.8 / 156.8 m² sampled open",
+      "limit": "< 10% reverse-side rays entering open space for each node",
+      "message": "Found 2 large vertical single-sided mesh node(s) with open space behind their reverse faces.",
+      "hint": "Add thickness or a back face, enable double-sided rendering where appropriate, or confirm that the surface should be visible from only one side.\n\nAffected nodes (up to 5): Left brick wall mass: 100% exposed (78.4 / 78.4 m²), node center [-7.45, 1.1, 1.65], sample points [-8.25, -0.23, 2.2], [-8.25, 2.43, 1.1], [-6.65, -0.23, 1.1], [-6.65, 2.43, 2.2], [-7.72, -0.23, 0]; Right brick wall mass: 100% exposed (78.4 / 78.4 m²), node center [7.45, 1.1, 1.65], sample points [6.65, -0.23, 2.2], [6.65, 2.43, 1.1], [8.25, -0.23, 1.1], [8.25, 2.43, 2.2], [7.18, -0.23, 0].",
+      "position": [
+        -7.45,
+        1.1,
+        1.65
+      ],
+      "targets": {
+        "nodeNames": [
+          "Left brick wall mass",
+          "Right brick wall mass"
+        ],
+        "materialNames": [
+          "material"
+        ]
+      },
+      "remediation": {
+        "action": "add_thickness_or_backfaces",
+        "targetNodes": [
+          "Left brick wall mass",
+          "Right brick wall mass"
+        ],
+        "targetMaterials": [
+          "material"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_TAGS_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": "0 SPAWN, 0 ZONE",
+      "limit": "at least one SPAWN_ and one ZONE_ node",
+      "position": [
+        -7.35,
+        5.100000000000001,
+        2.340000057220459
+      ],
+      "message": "The scene does not contain the full set of explicit spawn and zone markers.",
+      "hint": "Add SPAWN_ and ZONE_ nodes at gameplay locations to check reachability.",
+      "targets": {
+        "nodeNames": [
+          "world",
+          "Original image backdrop",
+          "Wet asphalt base"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_REQUIRED_NODES_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": 1,
+      "message": "The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1.",
+      "hint": "Add at least 1 node(s) whose names start with SPAWN_.",
+      "remediation": {
+        "action": "add_required_node",
+        "prefix": "SPAWN_",
+        "min": 1,
+        "suggestedPosition": [
+          -7.35,
+          5.100000000000001,
+          2.340000057220459
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_REQUIRED_NODES_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": 1,
+      "message": "The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
+      "hint": "Add at least 1 node(s) whose names start with ZONE_.",
+      "remediation": {
+        "action": "add_required_node",
+        "prefix": "ZONE_",
+        "min": 1,
+        "suggestedPosition": [
+          -7.35,
+          5.100000000000001,
+          2.340000057220459
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_WALKABLE_AREA_LOW",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 11.33,
+      "limit": 12,
+      "position": [
+        -7.35,
+        5.100000000000001,
+        1.6800000572204596
+      ],
+      "message": "The total agent-valid navmesh area is only 11.33 m², below the profile minimum of 12 m².",
+      "hint": "A high connected percentage on a tiny surface (a car roof, shelf or 1–2 m AI building) is not a playable slot. Add real floor area or use a prop/interior profile with explicit small-area limits.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "increase_walkable_area",
+        "current": 11.33,
+        "limit": 12,
+        "position": [
+          -7.35,
+          5.100000000000001,
+          1.6800000572204596
+        ]
+      }
+    },
+    {
+      "ruleId": "L1_TEXTURE_NPOT",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 1,
+      "limit": "power-of-two texture dimensions",
+      "message": "Some textures are not power-of-two; compressed GPU formats and mipmaps may be limited or padded.",
+      "hint": "Resize to the next power of two when the engine/compression pipeline requires it.",
+      "targets": {
+        "textureNames": [
+          "Texture 1 1672x941"
+        ]
+      },
+      "remediation": {
+        "action": "resize_texture",
+        "targets": [
+          "Texture 1 1672x941"
+        ],
+        "maxDim": 2048,
+        "note": "power-of-two dimensions"
+      }
+    },
+    {
+      "ruleId": "L1_ORPHAN_RESOURCE",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 1,
+      "limit": 0,
+      "message": "Found 1 unused mesh(es), 0 unused material(s) and 0 unused texture(s) outside the active scene graph.",
+      "hint": "Run a prune pass before shipping; orphan resources inflate download size and GPU upload.",
+      "targets": {
+        "nodeNames": [
+          "mesh[125] Trash bag"
+        ],
+        "materialNames": [],
+        "textureNames": []
+      },
+      "remediation": {
+        "action": "prune_resources",
+        "targetTextures": [],
+        "targetNodes": [
+          "mesh[125] Trash bag"
+        ],
+        "targetMaterials": []
+      }
+    },
+    {
+      "ruleId": "L4_SMALL_GEOMETRY_CULLED",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 22,
+      "limit": "unculled small geometry instances",
+      "message": "Some small meshes were excluded from the navigation mesh by profile size thresholds.",
+      "hint": "Review the filtered-instance metric; include important blockers or lower the geometry thresholds.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "1 edge(s); 7.92 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        7.47,
+        5.1,
+        1.9
+      ],
+      "targets": {
+        "nodeNames": [
+          "Trash bag"
+        ]
+      },
+      "message": "Found 1 unguarded edge segment(s) on an elevated walkable surface, 7.92 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          7.47,
+          5.1,
+          1.9
+        ],
+        "targetNodes": [
+          "Trash bag"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "1 edge(s); 7.8 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        -7.47,
+        5.1,
+        1.88
+      ],
+      "targets": {
+        "nodeNames": [
+          "Platform support -1 3.25 -1.35"
+        ]
+      },
+      "message": "Found 1 unguarded edge segment(s) on an elevated walkable surface, 7.8 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          -7.47,
+          5.1,
+          1.88
+        ],
+        "targetNodes": [
+          "Platform support -1 3.25 -1.35"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "2 edge(s); 6 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        4.94,
+        0.5,
+        0.99
+      ],
+      "targets": {
+        "nodeNames": [
+          "Manhole center"
+        ]
+      },
+      "message": "Found 2 unguarded edge segment(s) on an elevated walkable surface, 6 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          4.94,
+          0.5,
+          0.99
+        ],
+        "targetNodes": [
+          "Manhole center"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "1 edge(s); 4.44 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        -5.99,
+        0.67,
+        1.24
+      ],
+      "targets": {
+        "nodeNames": [
+          "Massive brick arch"
+        ]
+      },
+      "message": "Found 1 unguarded edge segment(s) on an elevated walkable surface, 4.44 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          -5.99,
+          0.67,
+          1.24
+        ],
+        "targetNodes": [
+          "Massive brick arch"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "1 edge(s); 1.8 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        -3.87,
+        0.32,
+        0.78
+      ],
+      "targets": {
+        "nodeNames": [
+          "Railing baluster -1 3.25 -1.30"
+        ]
+      },
+      "message": "Found 1 unguarded edge segment(s) on an elevated walkable surface, 1.8 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          -3.87,
+          0.32,
+          0.78
+        ],
+        "targetNodes": [
+          "Railing baluster -1 3.25 -1.30"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_DISCONNECTED_ISLANDS",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 6,
+      "limit": "1 connected walkable component",
+      "position": [
+        -7.409999999999999,
+        0.4000000000000005,
+        1.6200000572204591
+      ],
+      "message": "The agent-valid navigation mesh contains multiple disconnected walkable islands.",
+      "hint": "Check door openings, floor continuity, and whether separate areas should be connected.\n\nNearest component centers: [-7.41, 0.4, 1.62] (1.81 m²) and [-5.25, 0.67, 0.75] (1.58 m²), approximately 2.35 m apart",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "world",
+          "Original image backdrop",
+          "Wet asphalt base"
+        ]
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 19.57,
+        "rawHorizontalAreaM2": 48.24,
+        "navmeshAreaM2": 11.33,
+        "mainConnectedAreaM2": 2.22,
+        "navmeshPolygons": 14,
+        "stackedVoxelColumns": 648,
+        "maxLayersPerColumn": 2,
+        "navInputTriangles": 2438,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 22,
+        "surfaceSampleStepMeters": 0.12,
+        "surfaceSampleCells": 12834
+      }
+    }
+  ],
+  "totalFindings": 16,
+  "findingsTruncated": false
+}

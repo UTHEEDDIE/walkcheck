@@ -79,6 +79,7 @@ const duplicateInfo = classification.excludeFromStats?.[0];
 const fairSummary = verdictCounts(fairRows);
 const strictSummary = verdictCounts(strictRows);
 const validatorPass = count(fairRows, (row) => row.l0GlTFValidatorPassed);
+const validatorCleanRejects = fairRows.filter((row) => row.l0GlTFValidatorPassed && row.gatekeeperVerdict === 'REJECT').length;
 const fairConclusive = fairRows.filter((row) => row.gatekeeperVerdict === 'PASS' || row.gatekeeperVerdict === 'WARN');
 const strictConclusive = strictRows.filter((row) => row.gatekeeperVerdict === 'PASS' || row.gatekeeperVerdict === 'WARN');
 const fairGroups = ['Group_A', 'Group_B'].map((group) => {
@@ -113,6 +114,8 @@ add('1. **Fair Class Benchmark** - is a scene ready for the kind of asset it act
 add('2. **Strict Custom Contract** - the same files under `smogport-slot-50x50`. That profile is an example-game contract with `SPAWN_`, reachable `ZONE_`, 50 x 50 m bounds and a 12 m2 walkable floor. It shows how a project-specific contract rejects unlabelled marketplace scenes; it is not a general quality score.');
 add('');
 add(`Under the fair class benchmark, the independent Khronos glTF Validator passes ${validatorPass}/${fairRows.length} files (${pct(validatorPass, fairRows.length)}%), while Gatekeeper returns PASS or WARN for ${fairConclusive.length}/${fairRows.length} (${pct(fairConclusive.length, fairRows.length)}%) and REJECT for ${fairSummary.REJECT}/${fairRows.length} (${pct(fairSummary.REJECT, fairRows.length)}%).`);
+add('');
+add(`Of those rejects, ${validatorCleanRejects} pass the independent Khronos validator and still fail target-class production checks: budgets, dimensions, ground contact, floor geometry or walkability. The fair benchmark changes the reason for rejection, not the count by lowering thresholds.`);
 add('');
 add('No threshold was tuned to reach 100% REJECT. A lower pass rate would be easy to manufacture; the assignment file and the raw reports are published so the number can be reproduced and challenged.');
 add('');
@@ -207,11 +210,15 @@ if (!llm) {
 } else {
   add(`Agent: ${esc(llm.agent ?? 'OpenCode general subagent')}. Inputs were copies; the source dataset was never edited.`);
   add('');
-  add('| File | Profile | Steps | Commands | Final verdict | Exit | Stuck | Notes |');
+  add('| File | Profile | Steps | First commands | Final verdict | Exit | Stuck | Notes |');
   add('|---|---|---:|---|---|---:|---|---|');
   for (const run of llm.runs ?? []) {
-    add(`| ${esc(run.file)} | \`${run.profile}\` | ${run.steps ?? '-'} | ${esc((run.commands ?? []).slice(0, 4).join('; '))} | ${run.finalVerdict ?? '-'} | ${run.exitCode ?? '-'} | ${run.stuck ? 'yes' : 'no'} | ${esc(run.notes ?? '')} |`);
+    const commands = run.commands ?? [];
+    const shown = commands.slice(0, 2).join('; ') + (commands.length > 2 ? '; …' : '');
+    add(`| ${esc(run.file)} | \`${run.profile}\` | ${run.steps ?? '-'} | ${esc(shown)} | ${run.finalVerdict ?? '-'} | ${run.exitCode ?? '-'} | ${run.stuck ? 'yes' : 'no'} | ${esc(run.notes ?? '')} |`);
   }
+  add('');
+  add('Full command transcripts: `benchmark_results/_llm_repair/work/<file>/commands.log` and `result.json`. Independent post-run verification: `benchmark_results/_llm_repair/verification.json`.');
   if (llm.summary) add('');
   if (llm.summary) add(llm.summary);
 }

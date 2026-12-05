@@ -1,0 +1,166 @@
+{
+  "version": "0.1.0",
+  "verdict": "PASS",
+  "source": "step1.glb",
+  "sourceSha256": "d08ad5dd34df87a7d41d037707d310376ac2f21187488c72acaaa9f1444b1ebf",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "game-prop",
+  "profileName": "Game prop",
+  "profileSha256": "28f481d3ddf236754d23efc7437b7eef4cf41e5cc2cb29db82c5f2f7999513c3",
+  "assetType": "prop",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2"
+  ],
+  "profileBounds": {
+    "maxX": 20,
+    "maxY": 20,
+    "maxZ": 20,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0.1
+  },
+  "profileBudgets": {
+    "maxTriangles": 50000,
+    "maxTrianglesWarn": 30000,
+    "maxDrawCalls": 16,
+    "maxVramMB": 32,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 5220,
+    "drawCalls": 3,
+    "uniqueMaterials": 3,
+    "uniqueTextures": 9,
+    "maxTextureSize": 1024,
+    "textureVramMB": 11.97,
+    "textureVramRawMB": 47.88,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 1,
+        "name": "Texture 2",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 2,
+        "name": "Texture 3",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 3,
+        "name": "Texture 4",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 4,
+        "name": "Texture 5",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "concret_Material.002_0",
+        "materialNames": [
+          "Material.002"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "wood_Material_0",
+        "materialNames": [
+          "Material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "wood2_Material.001_0",
+        "materialNames": [
+          "Material.001"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "Material",
+        "primitives": 1
+      },
+      {
+        "materialName": "Material.001",
+        "primitives": 1
+      },
+      {
+        "materialName": "Material.002",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "concret_Material.002_0",
+        "triangles": 4596,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "wood_Material_0",
+        "triangles": 588,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "wood2_Material.001_0",
+        "triangles": 36,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0.22,
+    "estimatedVramMB": 12.19,
+    "boundsMeters": {
+      "min": [
+        -0.94,
+        0,
+        -0.33
+      ],
+      "max": [
+        0.94,
+        0.44,
+        0.33
+      ],
+      "size": [
+        1.88,
+        0.44,
+        0.66
+      ]
+    },
+    "activeNodes": 9
+  },
+  "findings": [],
+  "agentResults": [],
+  "totalFindings": 0,
+  "findingsTruncated": false
+}

@@ -9,3 +9,6 @@ coverage/
 .vite/
 .vitest-cache/
 *.log
+benchmark_results/_llm_repair/input/
+benchmark_results/_llm_repair/work/**/*.glb
+benchmark_results/_llm_repair/work/**/*.png

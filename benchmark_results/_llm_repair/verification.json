@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-05T23:43:32.756Z",
+  "checkedWith": "node dist/cli.js check <copy> --profile <profile> --json --no-html --max-findings 100",
+  "sourceDatasetEdited": false,
+  "runs": [
+    {
+      "file": "low_poly_building.glb",
+      "profile": "playable-interior",
+      "inputPath": "benchmark_results/_llm_repair/input/low_poly_building.glb",
+      "inputSha256": "aff45311cd6e8e4091eede7a8f3188866e31c15c01408e5d08fc9ed7585d2fa5",
+      "verdict": "PASS",
+      "exitCode": 0,
+      "findings": 0,
+      "metrics": {
+        "triangles": 7724,
+        "drawCalls": 17,
+        "estimatedVramMB": 3.47,
+        "minY": -0.01
+      },
+      "steps": 4,
+      "agentResult": "benchmark_results/_llm_repair/work/low_poly_building/result.json",
+      "agentLog": "benchmark_results/_llm_repair/work/low_poly_building/commands.log"
+    },
+    {
+      "file": "tipoca_city_interior.glb",
+      "profile": "playable-interior",
+      "inputPath": "benchmark_results/_llm_repair/input/tipoca_city_interior.glb",
+      "inputSha256": "fa3a72bb3c6cdd0b17ec616d8faad656237cfeee63378c17908e2f66d1d47dfb",
+      "verdict": "PASS",
+      "exitCode": 0,
+      "findings": 0,
+      "metrics": {
+        "triangles": 121448,
+        "drawCalls": 18,
+        "estimatedVramMB": 6.33,
+        "minY": 0
+      },
+      "steps": 2,
+      "agentResult": "benchmark_results/_llm_repair/work/tipoca_city_interior/result.json",
+      "agentLog": "benchmark_results/_llm_repair/work/tipoca_city_interior/commands.log"
+    },
+    {
+      "file": "bench_-__street_furniture.glb",
+      "profile": "game-prop",
+      "inputPath": "benchmark_results/_llm_repair/input/bench_-__street_furniture.glb",
+      "inputSha256": "d08ad5dd34df87a7d41d037707d310376ac2f21187488c72acaaa9f1444b1ebf",
+      "verdict": "PASS",
+      "exitCode": 0,
+      "findings": 0,
+      "metrics": {
+        "triangles": 5220,
+        "drawCalls": 3,
+        "estimatedVramMB": 12.19,
+        "minY": 0
+      },
+      "steps": 1,
+      "agentResult": "benchmark_results/_llm_repair/work/bench_-__street_furniture/result.json",
+      "agentLog": "benchmark_results/_llm_repair/work/bench_-__street_furniture/commands.log"
+    }
+  ]
+}

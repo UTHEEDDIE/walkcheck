@@ -1,0 +1,12 @@
+MATERIALS:
+- standardSurface2 alphaMode=OPAQUE alphaCutoff=0.5 doubleSided=true baseColor=1,1,1,1 metal=0 rough=0.24228645268252244 textures=0
+- standardSurface5 alphaMode=BLEND alphaCutoff=0.5 doubleSided=true baseColor=0,0,0,0.291 metal=0 rough=0.30933427606636515 textures=0
+- standardSurface14 alphaMode=OPAQUE alphaCutoff=0.5 doubleSided=true baseColor=0,0,0,1 metal=0 rough=0.6 textures=0
+- standardSurface7 alphaMode=OPAQUE alphaCutoff=0.5 doubleSided=true baseColor=0,0,0,1 metal=0 rough=0.21790542599748874 textures=0
+- standardSurface6 alphaMode=OPAQUE alphaCutoff=0.5 doubleSided=true baseColor=0,0,0,1 metal=0 rough=0.18133388596993819 textures=0
+- standardSurface13 alphaMode=OPAQUE alphaCutoff=0.5 doubleSided=true baseColor=0,0,0,1 metal=0 rough=0.6 textures=0
+- standardSurface3 alphaMode=OPAQUE alphaCutoff=0.5 doubleSided=true baseColor=1,1,1,1 metal=0 rough=0.18133388596993819 textures=0
+- standardSurface4 alphaMode=OPAQUE alphaCutoff=0.5 doubleSided=true baseColor=1,1,1,1 metal=0 rough=0.19352439931245502 textures=0
+- standardSurface18 alphaMode=OPAQUE alphaCutoff=0.5 doubleSided=true baseColor=0,0,0,1 metal=0 rough=0.6 textures=0
+- standardSurface17 alphaMode=OPAQUE alphaCutoff=0.5 doubleSided=true baseColor=1,0,0,1 metal=0 rough=0.2971437627238483 textures=0
+- standardSurface19 alphaMode=OPAQUE alphaCutoff=0.5 doubleSided=true baseColor=0.033,0.003,0.003,1 metal=0 rough=0.6 textures=0

@@ -1,0 +1,504 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "modern_apartment_interior.glb",
+  "sourceSha256": "56bb3c5bd59fa521fb220cd215259988ed29cbdc80932d59c75165991b0f45d3",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "466085fe069d2bfcd8536554e1e4800671e4d2663003c725470e93977c8f4d5c",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 59920,
+    "drawCalls": 45,
+    "uniqueMaterials": 43,
+    "uniqueTextures": 46,
+    "maxTextureSize": 1024,
+    "textureVramMB": 5.29,
+    "textureVramRawMB": 21.16,
+    "textureBreakdown": [
+      {
+        "index": 34,
+        "name": "Texture 35",
+        "width": 512,
+        "height": 1024,
+        "rgba8MB": 2.66,
+        "compressedApproxMB": 0.67
+      },
+      {
+        "index": 25,
+        "name": "Texture 26",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 32,
+        "name": "Texture 33",
+        "width": 256,
+        "height": 1024,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 35,
+        "name": "Texture 36",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 43,
+        "name": "Texture 44",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Material3",
+        "materialNames": [
+          "auto_1",
+          "auto_10",
+          "auto_11",
+          "auto_12",
+          "auto_14",
+          "auto_16",
+          "auto_18",
+          "auto_2",
+          "auto_20",
+          "auto_22",
+          "auto_23",
+          "auto_24",
+          "auto_25",
+          "auto_27",
+          "auto_28",
+          "auto_29",
+          "auto_3",
+          "auto_30",
+          "auto_33",
+          "auto_34",
+          "auto_35",
+          "auto_37",
+          "auto_38",
+          "auto_39",
+          "auto_4",
+          "auto_40",
+          "auto_41",
+          "auto_43",
+          "auto_45",
+          "auto_47",
+          "auto_48",
+          "auto_49",
+          "auto_5",
+          "auto_51",
+          "auto_54",
+          "auto_55",
+          "auto_6",
+          "auto_7",
+          "auto_8",
+          "auto_9"
+        ],
+        "primitives": 40
+      },
+      {
+        "nodeName": "Material2",
+        "materialNames": [
+          "auto",
+          "edge_color646464255",
+          "material_1"
+        ],
+        "primitives": 4
+      },
+      {
+        "nodeName": "Material4",
+        "materialNames": [
+          "edge_color646464255"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "edge_color646464255",
+        "primitives": 2
+      },
+      {
+        "materialName": "material_1",
+        "primitives": 2
+      },
+      {
+        "materialName": "auto",
+        "primitives": 1
+      },
+      {
+        "materialName": "auto_1",
+        "primitives": 1
+      },
+      {
+        "materialName": "auto_10",
+        "primitives": 1
+      },
+      {
+        "materialName": "auto_11",
+        "primitives": 1
+      },
+      {
+        "materialName": "auto_12",
+        "primitives": 1
+      },
+      {
+        "materialName": "auto_14",
+        "primitives": 1
+      },
+      {
+        "materialName": "auto_16",
+        "primitives": 1
+      },
+      {
+        "materialName": "auto_18",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Material2",
+        "triangles": 34314,
+        "primitives": 4,
+        "instances": 1
+      },
+      {
+        "nodeName": "Material3",
+        "triangles": 25606,
+        "primitives": 40,
+        "instances": 1
+      },
+      {
+        "nodeName": "Material4",
+        "triangles": 0,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 5.77,
+    "estimatedVramMB": 11.06,
+    "boundsMeters": {
+      "min": [
+        -11734.53,
+        23.41,
+        -7343.73
+      ],
+      "max": [
+        -4385.45,
+        1897.36,
+        -1603.79
+      ],
+      "size": [
+        7349.09,
+        1873.95,
+        5739.93
+      ]
+    },
+    "activeNodes": 50,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 0,
+    "rawHorizontalAreaM2": 64660420.95,
+    "navmeshAreaM2": 0,
+    "mainConnectedAreaM2": 0,
+    "navmeshPolygons": 0,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 0,
+    "navInputTriangles": 59920,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0,
+    "surfaceSampleCells": 0
+  },
+  "findings": [
+    {
+      "ruleId": "L2_BOUNDS_X",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 7349.0889,
+      "limit": 50,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "targets": {
+        "nodeNames": [
+          "Material2",
+          "Material2",
+          "Material3"
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "x",
+        "current": 7349.0889,
+        "limit": 50
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_Y",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 1873.9525,
+      "limit": 30,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "targets": {
+        "nodeNames": [
+          "Material4",
+          "Material2",
+          "Material3"
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "y",
+        "current": 1873.9525,
+        "limit": 30
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_Z",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 5739.932,
+      "limit": 50,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "targets": {
+        "nodeNames": [
+          "Material4",
+          "Material2",
+          "Material2"
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "z",
+        "current": 5739.932,
+        "limit": 50
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 23.4055,
+      "limit": 0.25,
+      "message": "The scene bottom is 23.4055 m above Y = 0.",
+      "hint": "Suggested root offset: translate root by -23.4055 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": -23.4055
+      }
+    },
+    {
+      "ruleId": "L3_SINGLE_SIDED_WALLS",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": "39 node(s); 117849497.35 / 118055367.72 m² sampled open",
+      "limit": "< 10% reverse-side rays entering open space for each node",
+      "message": "Found 39 large vertical single-sided mesh node(s) with open space behind their reverse faces.",
+      "hint": "Add thickness or a back face, enable double-sided rendering where appropriate, or confirm that the surface should be visible from only one side.\n\nAffected nodes (up to 5): Material2: 99.81% exposed (47738522.87 / 47830300.44 m²), node center [-8059.99, 800.42, -4474.88], sample points [-7117.14, 575.03, -6557.52], [-6865.61, 575.03, -5815.94], [-8734.5, 1079.57, -5817.94], [-7455.74, 1297.48, -5771.32], [-9527.56, 518.26, -2891.83]; Material3: 100% exposed (22703159.73 / 22703159.73 m²), node center [-7574.06, 832.08, -5030.53], sample points [-9910.28, 1099.31, -4071.55], [-9910.28, 575.03, -4921.44], [-5237.83, 1099.31, -3527.72], [-5237.83, 621.19, -4128.35], [-6449.77, 555.82, -2990.89]; Material2: 99.51% exposed (11142006.9 / 11197383.42 m²), node center [-8059.99, 960.4, -4473.76], sample points [-11734.53, 1272.98, -1982.33], [-11734.53, 648.59, -2334.28], [-6396.31, 892.92, -5941.99], [-6616.88, 393.49, -5647.99], [-5705.58, 1188.92, -5624.29]; Material3: 99.48% exposed (5913353.42 / 5944041.17 m²), node center [-9726.11, 739.68, -4300.79], sample points [-9803.01, 774.47, -4435.36], [-9562.08, 1107.32, -4163.59], [-9562.08, 740.22, -5127.04], [-9562.08, 740.22, -3474.54], [-9562.08, 854.77, -3671.66]; Material3: 100% exposed (4506436.73 / 4506436.73 m²), node center [-8059.99, 378.5, -1617.07], sample points [-11428.32, 276.3, -1617.07], [-11122.11, 480.7, -1617.07], [-8366.2, 480.7, -1617.07], [-6835.14, 276.3, -1617.07], [-7753.78, 276.3, -1617.07].",
+      "position": [
+        -8059.99,
+        800.42,
+        -4474.88
+      ],
+      "targets": {
+        "nodeNames": [
+          "Material2",
+          "Material3",
+          "Material2",
+          "Material3",
+          "Material3",
+          "Material3",
+          "Material3",
+          "Material3",
+          "Material3",
+          "Material3"
+        ],
+        "materialNames": [
+          "material_1",
+          "auto_16",
+          "auto_25",
+          "auto_24",
+          "auto_5",
+          "auto_23",
+          "auto_39",
+          "auto_28",
+          "auto_43",
+          "auto_33"
+        ]
+      },
+      "remediation": {
+        "action": "add_thickness_or_backfaces",
+        "targetNodes": [
+          "Material2",
+          "Material3",
+          "Material2",
+          "Material3",
+          "Material3",
+          "Material3",
+          "Material3",
+          "Material3",
+          "Material3",
+          "Material3"
+        ],
+        "targetMaterials": [
+          "material_1",
+          "auto_16",
+          "auto_25",
+          "auto_24",
+          "auto_5",
+          "auto_23",
+          "auto_39",
+          "auto_28",
+          "auto_43",
+          "auto_33"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_GRID_LIMIT",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": 2929436419,
+      "limit": 400000,
+      "message": "Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed.",
+      "hint": "Use a larger voxel step or split the scene into sections; do not treat a skipped L3 check as a pass.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L4_GRID_LIMIT",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 2929436419,
+      "limit": 800000,
+      "message": "Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
+      "hint": "Increase cellSize or split the scene into sections; do not treat a skipped L4 check as a pass.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L1_UV_OUT_OF_RANGE",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 2,
+      "limit": "material/UV contract",
+      "message": "UV coordinates leave [0,1] on a texture using CLAMP_TO_EDGE, so the texture will stretch or clamp at the seam.",
+      "hint": "Set wrapS/wrapT to REPEAT for tiling materials, or keep UVs inside [0,1] for CLAMP_TO_EDGE textures.",
+      "targets": {
+        "nodeNames": [
+          "Material2",
+          "Material3"
+        ],
+        "materialNames": [
+          "material_1",
+          "auto",
+          "auto_5",
+          "auto_9",
+          "auto_10",
+          "auto_12",
+          "auto_25",
+          "auto_30",
+          "auto_37",
+          "auto_41"
+        ]
+      }
+    },
+    {
+      "ruleId": "L1_ALPHA_BLEND_MATERIAL",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 1,
+      "limit": "material/UV contract",
+      "message": "Large primitives use ALPHA_MODE_BLEND, which can break depth sorting and mobile compatibility.",
+      "hint": "Use OPAQUE or MASK for opaque architecture; keep BLEND for glass and foliage only.",
+      "targets": {
+        "nodeNames": [
+          "Material3"
+        ],
+        "materialNames": [
+          "auto_10",
+          "auto_40"
+        ]
+      },
+      "remediation": {
+        "action": "set_material_opaque",
+        "targetMaterials": [
+          "auto_10",
+          "auto_40"
+        ]
+      }
+    },
+    {
+      "ruleId": "L2_SCALE_ANOMALY",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": 7349.0889,
+      "limit": "expected dimensions around 4-5000 m",
+      "message": "The asset scale is outside the expected range.",
+      "hint": "Check the source units and export scale."
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 0,
+        "rawHorizontalAreaM2": 64660420.95,
+        "navmeshAreaM2": 0,
+        "mainConnectedAreaM2": 0,
+        "navmeshPolygons": 0,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 0,
+        "navInputTriangles": 59920,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0,
+        "surfaceSampleCells": 0
+      }
+    }
+  ],
+  "totalFindings": 10,
+  "findingsTruncated": false
+}

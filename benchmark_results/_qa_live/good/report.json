@@ -5,9 +5,9 @@
   "sourceSha256": "f4e1efa7c21c6de318bfcafe4c7958893676ef6aebde48017cf28432f6e5f0d5",
   "inputLimitMiB": 256,
   "sourceResources": [],
-  "profile": "prop-asset",
-  "profileName": "Single prop asset",
-  "profileSha256": "0248a7fa9c2d6dcc0740abf51bc3c8815819caa9a520c90362dcd3b5a4843b4d",
+  "profile": "game-prop",
+  "profileName": "Game prop",
+  "profileSha256": "28f481d3ddf236754d23efc7437b7eef4cf41e5cc2cb29db82c5f2f7999513c3",
   "assetType": "prop",
   "checksPerformed": [
     "L0",
@@ -15,16 +15,17 @@
     "L2"
   ],
   "profileBounds": {
-    "maxX": 10,
-    "maxY": 10,
-    "maxZ": 10,
+    "maxX": 20,
+    "maxY": 20,
+    "maxZ": 20,
     "maxPivotOffsetMeters": 0.05,
     "maxGroundOffsetMeters": 0.05,
-    "minLargestDimensionMeters": 0.005
+    "minLargestDimensionMeters": 0.1
   },
   "profileBudgets": {
-    "maxTriangles": 100000,
-    "maxDrawCalls": 40,
+    "maxTriangles": 50000,
+    "maxTrianglesWarn": 30000,
+    "maxDrawCalls": 16,
     "maxVramMB": 32,
     "maxTextureSize": 2048,
     "vramMode": "compressed-engine",

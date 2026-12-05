@@ -4,10 +4,10 @@
   "source": "00_empty_0byte.glb",
   "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "inputLimitMiB": 256,
-  "profile": "smogport-slot-50x50",
-  "profileName": "Smogport city slot 50 x 50 m",
-  "profileSha256": "40e3a829e8bf5f682930740b7161952f204f534da567e5298d1f897b60cd90ae",
-  "assetType": "generic",
+  "profile": "playable-interior",
+  "profileName": "Playable interior",
+  "profileSha256": "90ea233b25fb5dc93ad173ad4a13364ae689dcb58cbc0cb519293533a8097ea1",
+  "assetType": "building",
   "checksPerformed": [
     "L0"
   ],

@@ -1,0 +1,48 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "livingroom_furniture_set_-_ai_slop.glb",
+  "sourceSha256": "edf9b5d22c9ba7035696f5ace37094beb5054f217cd6c1e947eeb9fe444e031e",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "game-prop",
+  "profileName": "Game prop",
+  "profileSha256": "28f481d3ddf236754d23efc7437b7eef4cf41e5cc2cb29db82c5f2f7999513c3",
+  "assetType": "prop",
+  "checksPerformed": [
+    "L0"
+  ],
+  "profileBounds": {
+    "maxX": 20,
+    "maxY": 20,
+    "maxZ": 20,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0.1
+  },
+  "profileBudgets": {
+    "maxTriangles": 50000,
+    "maxTrianglesWarn": 30000,
+    "maxDrawCalls": 16,
+    "maxVramMB": 32,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": null,
+  "findings": [
+    {
+      "ruleId": "GLTF_MESH_PRIMITIVE_NO_TANGENT_SPACE",
+      "layer": "L0",
+      "severity": "ERROR",
+      "measured": "MESH_PRIMITIVE_NO_TANGENT_SPACE",
+      "limit": "valid glTF 2.0 structure",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it and the material does not contain a normal map to generate it.",
+      "hint": "Open /meshes/0/primitives/0/material in the glTF JSON and review this validator finding."
+    }
+  ],
+  "stoppedAt": "L0",
+  "agentResults": [],
+  "totalFindings": 1,
+  "findingsTruncated": false
+}

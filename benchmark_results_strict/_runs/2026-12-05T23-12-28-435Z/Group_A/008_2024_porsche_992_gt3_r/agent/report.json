@@ -1,0 +1,611 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "2024_porsche_992_gt3_r.glb",
+  "sourceSha256": "087f4440f8f36e25f1059878ca022c7daa41fbf375b39e8db615232d5d0822bd",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "466085fe069d2bfcd8536554e1e4800671e4d2663003c725470e93977c8f4d5c",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 489304,
+    "drawCalls": 151,
+    "uniqueMaterials": 89,
+    "uniqueTextures": 35,
+    "maxTextureSize": 4096,
+    "textureVramMB": 40.78,
+    "textureVramRawMB": 163.13,
+    "textureBreakdown": [
+      {
+        "index": 12,
+        "name": "Texture 13",
+        "width": 4096,
+        "height": 4096,
+        "rgba8MB": 85.12,
+        "compressedApproxMB": 21.28
+      },
+      {
+        "index": 3,
+        "name": "Texture 4",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 4,
+        "name": "Texture 5",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 5,
+        "name": "Texture 6",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 6,
+        "name": "Texture 7",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Object_10",
+        "materialNames": [
+          "EXT_RIM_BLUR"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_102",
+        "materialNames": [
+          "AUX_LIGHT_Porsche992"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_105",
+        "materialNames": [
+          "AUX_LIGHT_Porsche992"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_108",
+        "materialNames": [
+          "EXT_Emissive_Light_Rear_0"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_111",
+        "materialNames": [
+          "EXT_Emissive_Light_Rear_0"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_114",
+        "materialNames": [
+          "EXT_Emissive_Light_Rear_0"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_117",
+        "materialNames": [
+          "AUX_LIGHT_Porsche992"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_120",
+        "materialNames": [
+          "AUX_LIGHT_Porsche992"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_123",
+        "materialNames": [
+          "AUX_LIGHT_Porsche992"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_126",
+        "materialNames": [
+          "AUX_LIGHT_Porsche992"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "INT_LED",
+        "primitives": 16
+      },
+      {
+        "materialName": "PHISICS_DASH_1",
+        "primitives": 15
+      },
+      {
+        "materialName": "AUX_LIGHT_Porsche992",
+        "primitives": 8
+      },
+      {
+        "materialName": "EXT_Details_1",
+        "primitives": 5
+      },
+      {
+        "materialName": "EXT_Emissive_Light_Rear_0",
+        "primitives": 5
+      },
+      {
+        "materialName": "INT_DECALS",
+        "primitives": 4
+      },
+      {
+        "materialName": "EXT_Carpaint_Inst",
+        "primitives": 3
+      },
+      {
+        "materialName": "INT_Occlusion_Inst",
+        "primitives": 3
+      },
+      {
+        "materialName": "INT_Windows",
+        "primitives": 3
+      },
+      {
+        "materialName": "MIRROR",
+        "primitives": 3
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Object_324",
+        "triangles": 76343,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_96",
+        "triangles": 72673,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_314",
+        "triangles": 52256,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_321",
+        "triangles": 30729,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_93",
+        "triangles": 15457,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_287",
+        "triangles": 14354,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_336",
+        "triangles": 12195,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_273",
+        "triangles": 10508,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_141",
+        "triangles": 8618,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_345",
+        "triangles": 8118,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 29.75,
+    "estimatedVramMB": 70.53,
+    "boundsMeters": {
+      "min": [
+        -0.01,
+        0,
+        -0.02
+      ],
+      "max": [
+        0.01,
+        0.01,
+        0.02
+      ],
+      "size": [
+        0.02,
+        0.01,
+        0.05
+      ]
+    },
+    "activeNodes": 490,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 0,
+    "rawHorizontalAreaM2": 0,
+    "navmeshAreaM2": 0,
+    "mainConnectedAreaM2": 0,
+    "navmeshPolygons": 0,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 0,
+    "navInputTriangles": 482770,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 80,
+    "surfaceSampleStepMeters": 0.12,
+    "surfaceSampleCells": 1
+  },
+  "findings": [
+    {
+      "ruleId": "L1_TRIANGLE_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 489304,
+      "limit": 150000,
+      "message": "Triangle count exceeds the profile budget.",
+      "hint": "Decimate the heaviest mesh nodes listed in targets. Top nodes: Object_324 (76,343 tris), Object_96 (72,673 tris), Object_314 (52,256 tris), Object_321 (30,729 tris), Object_93 (15,457 tris).",
+      "targets": {
+        "nodeNames": [
+          "Object_324",
+          "Object_96",
+          "Object_314",
+          "Object_321",
+          "Object_93"
+        ]
+      },
+      "remediation": {
+        "action": "decimate",
+        "targetNodes": [
+          "Object_324",
+          "Object_96",
+          "Object_314",
+          "Object_321",
+          "Object_93",
+          "Object_287",
+          "Object_336",
+          "Object_273",
+          "Object_141",
+          "Object_345"
+        ],
+        "current": 489304,
+        "limit": 150000,
+        "targetRatio": 0.31
+      }
+    },
+    {
+      "ruleId": "L1_DRAW_CALL_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 151,
+      "limit": 80,
+      "message": "Draw calls exceed the profile budget.",
+      "hint": "Merge primitives on the listed nodes and materials. Top nodes: Object_10 (1 primitives), Object_102 (1 primitives), Object_105 (1 primitives), Object_108 (1 primitives), Object_111 (1 primitives). Top materials by primitive count: INT_LED (16), PHISICS_DASH_1 (15), AUX_LIGHT_Porsche992 (8), EXT_Details_1 (5), EXT_Emissive_Light_Rear_0 (5). Merge enough groups to save at least 71 draw calls.",
+      "targets": {
+        "nodeNames": [
+          "Object_10",
+          "Object_102",
+          "Object_105",
+          "Object_108",
+          "Object_111"
+        ],
+        "materialNames": [
+          "INT_LED",
+          "PHISICS_DASH_1",
+          "AUX_LIGHT_Porsche992",
+          "EXT_Details_1",
+          "EXT_Emissive_Light_Rear_0",
+          "INT_DECALS",
+          "EXT_Carpaint_Inst",
+          "INT_Occlusion_Inst",
+          "INT_Windows",
+          "MIRROR"
+        ]
+      },
+      "remediation": {
+        "action": "merge_primitives",
+        "targetNodes": [
+          "Object_10",
+          "Object_102",
+          "Object_105",
+          "Object_108",
+          "Object_111"
+        ],
+        "targetMaterials": [
+          "INT_LED",
+          "PHISICS_DASH_1",
+          "AUX_LIGHT_Porsche992",
+          "EXT_Details_1",
+          "EXT_Emissive_Light_Rear_0",
+          "INT_DECALS",
+          "EXT_Carpaint_Inst",
+          "INT_Occlusion_Inst",
+          "INT_Windows",
+          "MIRROR"
+        ],
+        "current": 151,
+        "limit": 80,
+        "mergeAtLeast": 71
+      }
+    },
+    {
+      "ruleId": "L1_VRAM_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 70.5312,
+      "limit": 48,
+      "message": "Estimated runtime VRAM exceeds the profile budget.",
+      "hint": "Reduce texture sizes, texture count, or vertex and index data.\n\nTexture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation):\n- Texture 13 [texture 12], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective\n- Texture 4 [texture 3], 1024×1024: 5.32 MiB raw RGBA8; about 1.33 MiB effective\n- Texture 5 [texture 4], 1024×1024: 5.32 MiB raw RGBA8; about 1.33 MiB effective\n- Texture 6 [texture 5], 1024×1024: 5.32 MiB raw RGBA8; about 1.33 MiB effective\n- Texture 7 [texture 6], 1024×1024: 5.32 MiB raw RGBA8; about 1.33 MiB effective",
+      "targets": {
+        "textureNames": [
+          "Texture 13 [texture 12] 4096x4096 85.12 MiB",
+          "Texture 4 [texture 3] 1024x1024 5.32 MiB",
+          "Texture 5 [texture 4] 1024x1024 5.32 MiB",
+          "Texture 6 [texture 5] 1024x1024 5.32 MiB",
+          "Texture 7 [texture 6] 1024x1024 5.32 MiB"
+        ],
+        "nodeNames": [
+          "Object_324",
+          "Object_96",
+          "Object_314",
+          "Object_321",
+          "Object_93"
+        ]
+      },
+      "remediation": {
+        "action": "reduce_vram",
+        "targetTextures": [
+          "Texture 13 [texture 12] 4096x4096 85.12 MiB",
+          "Texture 4 [texture 3] 1024x1024 5.32 MiB",
+          "Texture 5 [texture 4] 1024x1024 5.32 MiB",
+          "Texture 6 [texture 5] 1024x1024 5.32 MiB",
+          "Texture 7 [texture 6] 1024x1024 5.32 MiB"
+        ],
+        "targetNodes": [
+          "Object_324",
+          "Object_96",
+          "Object_314",
+          "Object_321",
+          "Object_93"
+        ],
+        "current": 70.5312,
+        "limit": 48,
+        "mode": "compressed-engine"
+      }
+    },
+    {
+      "ruleId": "L1_TEXTURE_SIZE",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 4096,
+      "limit": 2048,
+      "message": "A texture exceeds the maximum size allowed by the profile.",
+      "hint": "Resize or re-export the texture within the profile limit.\n\nTexture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation):\n- Texture 13 [texture 12], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective\n- Texture 4 [texture 3], 1024×1024: 5.32 MiB raw RGBA8; about 1.33 MiB effective\n- Texture 5 [texture 4], 1024×1024: 5.32 MiB raw RGBA8; about 1.33 MiB effective\n- Texture 6 [texture 5], 1024×1024: 5.32 MiB raw RGBA8; about 1.33 MiB effective\n- Texture 7 [texture 6], 1024×1024: 5.32 MiB raw RGBA8; about 1.33 MiB effective",
+      "targets": {
+        "textureNames": [
+          "Texture 13 [texture 12] 4096x4096 85.12 MiB",
+          "Texture 4 [texture 3] 1024x1024 5.32 MiB",
+          "Texture 5 [texture 4] 1024x1024 5.32 MiB",
+          "Texture 6 [texture 5] 1024x1024 5.32 MiB",
+          "Texture 7 [texture 6] 1024x1024 5.32 MiB"
+        ]
+      },
+      "remediation": {
+        "action": "resize_texture",
+        "targets": [
+          "Texture 13 [texture 12] 4096x4096 85.12 MiB",
+          "Texture 4 [texture 3] 1024x1024 5.32 MiB",
+          "Texture 5 [texture 4] 1024x1024 5.32 MiB",
+          "Texture 6 [texture 5] 1024x1024 5.32 MiB",
+          "Texture 7 [texture 6] 1024x1024 5.32 MiB"
+        ],
+        "maxDim": 2048
+      }
+    },
+    {
+      "ruleId": "L2_SCALE_ANOMALY",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 0.0477,
+      "limit": "expected dimensions around 4-5000 m",
+      "message": "The asset scale is outside the expected range.",
+      "hint": "Check the source units and export scale."
+    },
+    {
+      "ruleId": "L4_NAVMESH_EMPTY",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": "> 0 connected polygons",
+      "message": "No connected navigation mesh remains for the configured agent.",
+      "hint": "Widen passages, raise low ceilings, and check floor orientation.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L1_TEXEL_DENSITY",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 85909.0727,
+      "limit": "px per meter",
+      "message": "A 4096px texture is used on a 0.05m object; texel density is likely wasted.",
+      "hint": "Use a smaller texture for small props, or split the texture budget toward the actual gameplay footprint.",
+      "targets": {
+        "textureNames": [
+          "Texture 1 512x512",
+          "Texture 2 512x512",
+          "Texture 3 1024x256",
+          "Texture 4 1024x1024",
+          "Texture 5 1024x1024"
+        ]
+      },
+      "remediation": {
+        "action": "resize_texture",
+        "targets": [
+          "Texture 1 512x512",
+          "Texture 2 512x512",
+          "Texture 3 1024x256",
+          "Texture 4 1024x1024",
+          "Texture 5 1024x1024"
+        ],
+        "maxDim": 1024,
+        "note": "reduce texel density for small object"
+      }
+    },
+    {
+      "ruleId": "L1_UV_OUT_OF_RANGE",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 4,
+      "limit": "material/UV contract",
+      "message": "UV coordinates leave [0,1] on a texture using CLAMP_TO_EDGE, so the texture will stretch or clamp at the seam.",
+      "hint": "Set wrapS/wrapT to REPEAT for tiling materials, or keep UVs inside [0,1] for CLAMP_TO_EDGE textures.",
+      "targets": {
+        "nodeNames": [
+          "Object_129",
+          "Object_132",
+          "Object_183",
+          "Object_201"
+        ],
+        "materialNames": [
+          "AUX_LIGHT_Porsche992",
+          "EXT_CALIPER",
+          "EXT_CALIPER_1"
+        ]
+      }
+    },
+    {
+      "ruleId": "L1_ALPHA_BLEND_MATERIAL",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 8,
+      "limit": "material/UV contract",
+      "message": "Large primitives use ALPHA_MODE_BLEND, which can break depth sorting and mobile compatibility.",
+      "hint": "Use OPAQUE or MASK for opaque architecture; keep BLEND for glass and foliage only.",
+      "targets": {
+        "nodeNames": [
+          "Object_13",
+          "Object_28",
+          "Object_40",
+          "Object_58",
+          "Object_69",
+          "Object_72",
+          "Object_81",
+          "Object_327"
+        ],
+        "materialNames": [
+          "EXT_RIM",
+          "EXT_RIM_1",
+          "EXT_RIM_3",
+          "EXT_RIM_5",
+          "EXT_Glass_Emissive_Rear",
+          "EXT_Glass_Emissive_Front",
+          "EXT_Windows",
+          "INT_Windows"
+        ]
+      },
+      "remediation": {
+        "action": "set_material_opaque",
+        "targetMaterials": [
+          "EXT_RIM",
+          "EXT_RIM_1",
+          "EXT_RIM_3",
+          "EXT_RIM_5",
+          "EXT_Glass_Emissive_Rear",
+          "EXT_Glass_Emissive_Front",
+          "EXT_Windows",
+          "INT_Windows"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_SMALL_GEOMETRY_CULLED",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 80,
+      "limit": "unculled small geometry instances",
+      "message": "Some small meshes were excluded from the navigation mesh by profile size thresholds.",
+      "hint": "Review the filtered-instance metric; include important blockers or lower the geometry thresholds.",
+      "agentId": "pedestrian"
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 0,
+        "rawHorizontalAreaM2": 0,
+        "navmeshAreaM2": 0,
+        "mainConnectedAreaM2": 0,
+        "navmeshPolygons": 0,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 0,
+        "navInputTriangles": 482770,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 80,
+        "surfaceSampleStepMeters": 0.12,
+        "surfaceSampleCells": 1
+      }
+    }
+  ],
+  "totalFindings": 10,
+  "findingsTruncated": false
+}

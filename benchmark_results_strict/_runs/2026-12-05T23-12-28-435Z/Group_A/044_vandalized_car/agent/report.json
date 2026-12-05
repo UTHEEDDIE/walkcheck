@@ -1,0 +1,46 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "vandalized_car.glb",
+  "sourceSha256": "f22a81fb2d3c33b7624749c9dc4cab83689dea49fcfaf05ce17d5f5887469116",
+  "inputLimitMiB": 256,
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "466085fe069d2bfcd8536554e1e4800671e4d2663003c725470e93977c8f4d5c",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": null,
+  "findings": [
+    {
+      "ruleId": "L0_TEXTURE_BYTES_LIMIT",
+      "layer": "L0",
+      "severity": "ERROR",
+      "measured": 44978611,
+      "limit": 33554432,
+      "message": "A texture exceeds the 33554432-byte safety limit.",
+      "hint": "Downscale or recompress the listed texture; the measured field contains the actual byte size when the resource was read."
+    }
+  ],
+  "stoppedAt": "L0",
+  "agentResults": [],
+  "totalFindings": 1,
+  "findingsTruncated": false
+}

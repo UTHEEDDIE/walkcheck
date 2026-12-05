@@ -1,0 +1,146 @@
+{
+  "version": "0.1.0",
+  "verdict": "PASS",
+  "source": "04_street-clear.glb",
+  "sourceSha256": "ecde336e372a26457a7f3dab108ba0c53a3c12e36efb141ab4d98246dc1ecce9",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-street-slot-50x50",
+  "profileName": "Smogport street slot 50 x 50 m (template)",
+  "profileSha256": "69a87cc1ecf754d0dfdafee7975917740bc016629789de56f843ff3934f2ed84",
+  "assetType": "outdoor",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 2,
+    "drawCalls": 1,
+    "uniqueMaterials": 0,
+    "uniqueTextures": 0,
+    "maxTextureSize": 0,
+    "textureVramMB": 0,
+    "textureVramRawMB": 0,
+    "textureBreakdown": [],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "STRUCTURE_demo",
+        "materialNames": [
+          "(default material)"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "(default material)",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "STRUCTURE_demo",
+        "triangles": 2,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0,
+    "estimatedVramMB": 0,
+    "boundsMeters": {
+      "min": [
+        -25,
+        0,
+        -25
+      ],
+      "max": [
+        25,
+        0,
+        25
+      ],
+      "size": [
+        50,
+        0,
+        50
+      ]
+    },
+    "activeNodes": 7,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 100,
+    "rawHorizontalAreaM2": 2500,
+    "navmeshAreaM2": 2408.85,
+    "mainConnectedAreaM2": 2408.85,
+    "navmeshPolygons": 65,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 1,
+    "navInputTriangles": 2,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0.12,
+    "surfaceSampleCells": 173889
+  },
+  "findings": [],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 100,
+        "rawHorizontalAreaM2": 2500,
+        "navmeshAreaM2": 2408.85,
+        "mainConnectedAreaM2": 2408.85,
+        "navmeshPolygons": 65,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 1,
+        "navInputTriangles": 2,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.12,
+        "surfaceSampleCells": 173889
+      }
+    },
+    {
+      "id": "vehicle",
+      "name": "Vehicle",
+      "type": "vehicle",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 100,
+        "rawHorizontalAreaM2": 2500,
+        "navmeshAreaM2": 2227.84,
+        "mainConnectedAreaM2": 2227.84,
+        "navmeshPolygons": 33,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 1,
+        "navInputTriangles": 2,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.12,
+        "surfaceSampleCells": 173889
+      }
+    }
+  ],
+  "totalFindings": 0,
+  "findingsTruncated": false
+}

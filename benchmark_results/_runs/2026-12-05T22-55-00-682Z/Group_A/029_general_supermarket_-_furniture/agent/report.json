@@ -1,0 +1,353 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "general_supermarket_-_furniture.glb",
+  "sourceSha256": "3dc65eb163f8e234ea04aaf84cacf9ba0b246588be756c96f3943b702feac09b",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "game-prop",
+  "profileName": "Game prop",
+  "profileSha256": "28f481d3ddf236754d23efc7437b7eef4cf41e5cc2cb29db82c5f2f7999513c3",
+  "assetType": "prop",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2"
+  ],
+  "profileBounds": {
+    "maxX": 20,
+    "maxY": 20,
+    "maxZ": 20,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0.1
+  },
+  "profileBudgets": {
+    "maxTriangles": 50000,
+    "maxTrianglesWarn": 30000,
+    "maxDrawCalls": 16,
+    "maxVramMB": 32,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 19377,
+    "drawCalls": 98,
+    "uniqueMaterials": 1,
+    "uniqueTextures": 3,
+    "maxTextureSize": 2048,
+    "textureVramMB": 15.96,
+    "textureVramRawMB": 63.84,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 1,
+        "name": "Texture 2",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 2,
+        "name": "Texture 3",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "0",
+        "materialNames": [
+          "general_store_furniture"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "1",
+        "materialNames": [
+          "general_store_furniture"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "general_store_furniture_big_shelve_general_store_furniture_0",
+        "materialNames": [
+          "general_store_furniture"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "general_store_furniture_big_shelve.001_general_store_furniture_0",
+        "materialNames": [
+          "general_store_furniture"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "general_store_furniture_big_shelve.002_general_store_furniture_0",
+        "materialNames": [
+          "general_store_furniture"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "general_store_furniture_big_shelve.003_general_store_furniture_0",
+        "materialNames": [
+          "general_store_furniture"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "general_store_furniture_bin_body_general_store_furniture_0",
+        "materialNames": [
+          "general_store_furniture"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "general_store_furniture_bin_top_general_store_furniture_0",
+        "materialNames": [
+          "general_store_furniture"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "general_store_furniture_caddy_general_store_furniture_0",
+        "materialNames": [
+          "general_store_furniture"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "general_store_furniture_cart_general_store_furniture_0",
+        "materialNames": [
+          "general_store_furniture"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "general_store_furniture",
+        "primitives": 98
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "general_store_furniture_caddy_general_store_furniture_0",
+        "triangles": 2030,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "general_store_furniture_cart_general_store_furniture_0",
+        "triangles": 1390,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "general_store_furniture_big_shelve.001_general_store_furniture_0",
+        "triangles": 1088,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "general_store_furniture_big_shelve.002_general_store_furniture_0",
+        "triangles": 900,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "general_store_market_container.010_general_store_furniture_0",
+        "triangles": 533,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "general_store_market_container.006_general_store_furniture_0",
+        "triangles": 527,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "general_store_small_stool_general_store_furniture_0",
+        "triangles": 492,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "genral_store_furniture_fence.001_general_store_furniture_0",
+        "triangles": 452,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "general_store_furniture_big_shelve.003_general_store_furniture_0",
+        "triangles": 444,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "general_store_furniture_big_shelve_general_store_furniture_0",
+        "triangles": 412,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 1.41,
+    "estimatedVramMB": 17.37,
+    "boundsMeters": {
+      "min": [
+        -24.56,
+        -0.02,
+        -5.8
+      ],
+      "max": [
+        15.01,
+        4,
+        10.17
+      ],
+      "size": [
+        39.57,
+        4.02,
+        15.97
+      ]
+    },
+    "activeNodes": 199
+  },
+  "findings": [
+    {
+      "ruleId": "L1_DRAW_CALL_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 98,
+      "limit": 16,
+      "message": "Draw calls exceed the profile budget.",
+      "hint": "Merge primitives on the listed nodes and materials. Top nodes: 0 (1 primitives), 1 (1 primitives), general_store_furniture_big_shelve_general_store_furniture_0 (1 primitives), general_store_furniture_big_shelve.001_general_store_furniture_0 (1 primitives), general_store_furniture_big_shelve.002_general_store_furniture_0 (1 primitives). Top materials by primitive count: general_store_furniture (98). Merge enough groups to save at least 82 draw calls.",
+      "targets": {
+        "nodeNames": [
+          "0",
+          "1",
+          "general_store_furniture_big_shelve_general_store_furniture_0",
+          "general_store_furniture_big_shelve.001_general_store_furniture_0",
+          "general_store_furniture_big_shelve.002_general_store_furniture_0"
+        ],
+        "materialNames": [
+          "general_store_furniture"
+        ]
+      },
+      "remediation": {
+        "action": "merge_primitives",
+        "targetNodes": [
+          "0",
+          "1",
+          "general_store_furniture_big_shelve_general_store_furniture_0",
+          "general_store_furniture_big_shelve.001_general_store_furniture_0",
+          "general_store_furniture_big_shelve.002_general_store_furniture_0"
+        ],
+        "targetMaterials": [
+          "general_store_furniture"
+        ],
+        "current": 98,
+        "limit": 16,
+        "mergeAtLeast": 82
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_X",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 39.5666,
+      "limit": 20,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "targets": {
+        "nodeNames": [
+          "general_store_furniture_show_display.002_general_store_furniture_0",
+          "general_store_furniture_fence_grid.002_general_store_furniture_0",
+          "general_store_furniture_fence_grid.003_general_store_furniture_0"
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "x",
+        "current": 39.5666,
+        "limit": 20
+      }
+    },
+    {
+      "ruleId": "L1_ALPHA_BLEND_MATERIAL",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 6,
+      "limit": "material/UV contract",
+      "message": "Large primitives use ALPHA_MODE_BLEND, which can break depth sorting and mobile compatibility.",
+      "hint": "Use OPAQUE or MASK for opaque architecture; keep BLEND for glass and foliage only.",
+      "targets": {
+        "nodeNames": [
+          "general_store_furniture_big_shelve.001_general_store_furniture_0",
+          "general_store_furniture_big_shelve.002_general_store_furniture_0",
+          "general_store_furniture_cart_general_store_furniture_0",
+          "general_store_furniture_caddy_general_store_furniture_0",
+          "general_store_market_container.006_general_store_furniture_0",
+          "general_store_market_container.010_general_store_furniture_0"
+        ],
+        "materialNames": [
+          "general_store_furniture"
+        ]
+      },
+      "remediation": {
+        "action": "set_material_opaque",
+        "targetMaterials": [
+          "general_store_furniture"
+        ]
+      }
+    },
+    {
+      "ruleId": "L1_DOUBLE_SIDED_HEAVY",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 732.2666,
+      "limit": 10,
+      "message": "Double-sided surfaces total 732.2666 m² of world-space area; doubled fragment work can hide inverted normals.",
+      "hint": "Disable doubleSided after fixing winding; keep it only for intentional thin cards or foliage.",
+      "targets": {
+        "nodeNames": [
+          "general_store_furniture_freezer.001_general_store_furniture_0",
+          "general_store_furniture_display.001_general_store_furniture_0",
+          "0",
+          "general_store_furniture_big_shelve.001_general_store_furniture_0",
+          "general_store_furniture_freezer_empty_general_store_furniture_0",
+          "general_store_furniture_display.002_general_store_furniture_0",
+          "general_store_furniture_big_shelve.002_general_store_furniture_0",
+          "general_store_furniture_fence_grid.002_general_store_furniture_0",
+          "general_store_furniture_fence_grid.003_general_store_furniture_0",
+          "general_store_furniture_freezer.002_general_store_furniture_0"
+        ],
+        "materialNames": [
+          "general_store_furniture"
+        ]
+      },
+      "remediation": {
+        "action": "disable_double_sided",
+        "targetMaterials": [
+          "general_store_furniture"
+        ]
+      }
+    }
+  ],
+  "agentResults": [],
+  "totalFindings": 4,
+  "findingsTruncated": false
+}

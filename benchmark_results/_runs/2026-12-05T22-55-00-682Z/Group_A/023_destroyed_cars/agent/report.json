@@ -1,0 +1,47 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "destroyed_cars.glb",
+  "sourceSha256": "dd5a11f7a83960e550426e13c7113b29c8ccc0b171f1c24eb7fa5059d2f23239",
+  "inputLimitMiB": 256,
+  "profile": "game-prop",
+  "profileName": "Game prop",
+  "profileSha256": "28f481d3ddf236754d23efc7437b7eef4cf41e5cc2cb29db82c5f2f7999513c3",
+  "assetType": "prop",
+  "checksPerformed": [
+    "L0"
+  ],
+  "profileBounds": {
+    "maxX": 20,
+    "maxY": 20,
+    "maxZ": 20,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0.1
+  },
+  "profileBudgets": {
+    "maxTriangles": 50000,
+    "maxTrianglesWarn": 30000,
+    "maxDrawCalls": 16,
+    "maxVramMB": 32,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": null,
+  "findings": [
+    {
+      "ruleId": "L0_TEXTURE_BYTES_LIMIT",
+      "layer": "L0",
+      "severity": "ERROR",
+      "measured": 42513789,
+      "limit": 33554432,
+      "message": "A texture exceeds the 33554432-byte safety limit.",
+      "hint": "Downscale or recompress the listed texture; the measured field contains the actual byte size when the resource was read."
+    }
+  ],
+  "stoppedAt": "L0",
+  "agentResults": [],
+  "totalFindings": 1,
+  "findingsTruncated": false
+}

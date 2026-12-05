@@ -1,0 +1,396 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "low_poly_classical_new_york_city_homes.glb",
+  "sourceSha256": "c60035768a399e43eaf8387b04af9cfee904cc96ff920605d0227d1ff88e0f90",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "466085fe069d2bfcd8536554e1e4800671e4d2663003c725470e93977c8f4d5c",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 8146,
+    "drawCalls": 6,
+    "uniqueMaterials": 6,
+    "uniqueTextures": 10,
+    "maxTextureSize": 2048,
+    "textureVramMB": 33.92,
+    "textureVramRawMB": 135.66,
+    "textureBreakdown": [
+      {
+        "index": 2,
+        "name": "Texture 3",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 3,
+        "name": "Texture 4",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 6,
+        "name": "Texture 7",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 7,
+        "name": "Texture 8",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 8,
+        "name": "Texture 9",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "jg.001_Building3_0",
+        "materialNames": [
+          "Building3"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "jg.002_Construction_0",
+        "materialNames": [
+          "Construction"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "jg.003_Walls_0",
+        "materialNames": [
+          "Walls"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "jg.004_Building1_0",
+        "materialNames": [
+          "Building1"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "jg.005_Fence Trimsheet_0",
+        "materialNames": [
+          "Fence_Trimsheet"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "jg.006_Building2_0",
+        "materialNames": [
+          "Building2"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "Building1",
+        "primitives": 1
+      },
+      {
+        "materialName": "Building2",
+        "primitives": 1
+      },
+      {
+        "materialName": "Building3",
+        "primitives": 1
+      },
+      {
+        "materialName": "Construction",
+        "primitives": 1
+      },
+      {
+        "materialName": "Fence_Trimsheet",
+        "primitives": 1
+      },
+      {
+        "materialName": "Walls",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "jg.004_Building1_0",
+        "triangles": 5192,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "jg.006_Building2_0",
+        "triangles": 1532,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "jg.001_Building3_0",
+        "triangles": 1196,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "jg.003_Walls_0",
+        "triangles": 118,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "jg.002_Construction_0",
+        "triangles": 72,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "jg.005_Fence Trimsheet_0",
+        "triangles": 36,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0.51,
+    "estimatedVramMB": 34.43,
+    "boundsMeters": {
+      "min": [
+        -69.02,
+        1,
+        -163.92
+      ],
+      "max": [
+        118.75,
+        104.79,
+        -51.34
+      ],
+      "size": [
+        187.77,
+        103.79,
+        112.58
+      ]
+    },
+    "activeNodes": 15,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 0,
+    "rawHorizontalAreaM2": 14416.05,
+    "navmeshAreaM2": 0,
+    "mainConnectedAreaM2": 0,
+    "navmeshPolygons": 0,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 0,
+    "navInputTriangles": 8146,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0,
+    "surfaceSampleCells": 0
+  },
+  "findings": [
+    {
+      "ruleId": "L2_BOUNDS_X",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 187.769,
+      "limit": 50,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "targets": {
+        "nodeNames": [
+          "jg.004_Building1_0",
+          "jg.002_Construction_0",
+          "jg.003_Walls_0"
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "x",
+        "current": 187.769,
+        "limit": 50
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_Y",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 103.7931,
+      "limit": 30,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "targets": {
+        "nodeNames": [
+          "jg.004_Building1_0",
+          "jg.001_Building3_0",
+          "jg.003_Walls_0"
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "y",
+        "current": 103.7931,
+        "limit": 30
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_Z",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 112.5815,
+      "limit": 50,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "targets": {
+        "nodeNames": [
+          "jg.004_Building1_0",
+          "jg.003_Walls_0",
+          "jg.001_Building3_0"
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "z",
+        "current": 112.5815,
+        "limit": 50
+      }
+    },
+    {
+      "ruleId": "L3_GRID_LIMIT",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": 1469535,
+      "limit": 400000,
+      "message": "Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed.",
+      "hint": "Use a larger voxel step or split the scene into sections; do not treat a skipped L3 check as a pass.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L4_GRID_LIMIT",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 1469535,
+      "limit": 800000,
+      "message": "Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
+      "hint": "Increase cellSize or split the scene into sections; do not treat a skipped L4 check as a pass.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L1_DOUBLE_SIDED_HEAVY",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 114720.766,
+      "limit": 10,
+      "message": "Double-sided surfaces total 114720.766 m² of world-space area; doubled fragment work can hide inverted normals.",
+      "hint": "Disable doubleSided after fixing winding; keep it only for intentional thin cards or foliage.",
+      "targets": {
+        "nodeNames": [
+          "jg.005_Fence Trimsheet_0",
+          "jg.001_Building3_0",
+          "jg.002_Construction_0",
+          "jg.003_Walls_0",
+          "jg.004_Building1_0",
+          "jg.006_Building2_0"
+        ],
+        "materialNames": [
+          "Fence_Trimsheet",
+          "Building3",
+          "Construction",
+          "Walls",
+          "Building1",
+          "Building2"
+        ]
+      },
+      "remediation": {
+        "action": "disable_double_sided",
+        "targetMaterials": [
+          "Fence_Trimsheet",
+          "Building3",
+          "Construction",
+          "Walls",
+          "Building1",
+          "Building2"
+        ]
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": 0.999,
+      "limit": 0.25,
+      "message": "The scene bottom is 0.999 m above Y = 0.",
+      "hint": "Suggested root offset: translate root by -0.999 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": -0.999
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 0,
+        "rawHorizontalAreaM2": 14416.05,
+        "navmeshAreaM2": 0,
+        "mainConnectedAreaM2": 0,
+        "navmeshPolygons": 0,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 0,
+        "navInputTriangles": 8146,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0,
+        "surfaceSampleCells": 0
+      }
+    }
+  ],
+  "totalFindings": 7,
+  "findingsTruncated": false
+}

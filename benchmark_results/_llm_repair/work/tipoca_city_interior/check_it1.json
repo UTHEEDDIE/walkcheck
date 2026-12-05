@@ -1,0 +1,321 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "tipoca_city_interior.glb",
+  "sourceSha256": "aa7d9bbff4fda085be125931936a91d9daf617660dd99c666dce5003343d5b07",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "playable-interior",
+  "profileName": "Playable interior",
+  "profileSha256": "90ea233b25fb5dc93ad173ad4a13364ae689dcb58cbc0cb519293533a8097ea1",
+  "assetType": "building",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 87058,
+    "drawCalls": 14,
+    "uniqueMaterials": 11,
+    "uniqueTextures": 0,
+    "maxTextureSize": 0,
+    "textureVramMB": 0,
+    "textureVramRawMB": 0,
+    "textureBreakdown": [],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "interior_standardSurface2_0",
+        "materialNames": [
+          "standardSurface2"
+        ],
+        "primitives": 2
+      },
+      {
+        "nodeName": "Cable:group1post_simulationvellumobject1_standardSurface19_0",
+        "materialNames": [
+          "standardSurface19"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Cable:group1pre_subcablevellumobject1_standardSurface17_0",
+        "materialNames": [
+          "standardSurface17"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Cable:Main_Cablesvellumobject1_standardSurface18_0",
+        "materialNames": [
+          "standardSurface18"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "door_left_standardSurface4_0",
+        "materialNames": [
+          "standardSurface4"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "door_rigth_standardSurface3_0",
+        "materialNames": [
+          "standardSurface3"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "group1post_simulationvellumobject1_standardSurface19_0",
+        "materialNames": [
+          "standardSurface19"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "group1pre_subcablevellumobject1_standardSurface17_0",
+        "materialNames": [
+          "standardSurface17"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "interior_standardSurface13_0",
+        "materialNames": [
+          "standardSurface13"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "interior_standardSurface14_0",
+        "materialNames": [
+          "standardSurface14"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "standardSurface17",
+        "primitives": 2
+      },
+      {
+        "materialName": "standardSurface19",
+        "primitives": 2
+      },
+      {
+        "materialName": "standardSurface2",
+        "primitives": 2
+      },
+      {
+        "materialName": "standardSurface13",
+        "primitives": 1
+      },
+      {
+        "materialName": "standardSurface14",
+        "primitives": 1
+      },
+      {
+        "materialName": "standardSurface18",
+        "primitives": 1
+      },
+      {
+        "materialName": "standardSurface3",
+        "primitives": 1
+      },
+      {
+        "materialName": "standardSurface4",
+        "primitives": 1
+      },
+      {
+        "materialName": "standardSurface5",
+        "primitives": 1
+      },
+      {
+        "materialName": "standardSurface6",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "interior_standardSurface2_0",
+        "triangles": 41418,
+        "primitives": 2,
+        "instances": 1
+      },
+      {
+        "nodeName": "Cable:Main_Cablesvellumobject1_standardSurface18_0",
+        "triangles": 14200,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "interior_standardSurface5_0",
+        "triangles": 9832,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Cable:group1pre_subcablevellumobject1_standardSurface17_0",
+        "triangles": 5520,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "group1pre_subcablevellumobject1_standardSurface17_0",
+        "triangles": 5520,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Cable:group1post_simulationvellumobject1_standardSurface19_0",
+        "triangles": 5104,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "group1post_simulationvellumobject1_standardSurface19_0",
+        "triangles": 5104,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "interior_standardSurface14_0",
+        "triangles": 144,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "interior_standardSurface6_0",
+        "triangles": 144,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "interior_standardSurface13_0",
+        "triangles": 28,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 3.97,
+    "estimatedVramMB": 3.97,
+    "boundsMeters": {
+      "min": [
+        -2.62,
+        0,
+        -17.69
+      ],
+      "max": [
+        2.62,
+        3.15,
+        3.81
+      ],
+      "size": [
+        5.24,
+        3.15,
+        21.5
+      ]
+    },
+    "activeNodes": 28,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 100,
+    "rawHorizontalAreaM2": 108.09,
+    "navmeshAreaM2": 70.02,
+    "mainConnectedAreaM2": 70.02,
+    "navmeshPolygons": 22,
+    "stackedVoxelColumns": 198,
+    "maxLayersPerColumn": 2,
+    "navInputTriangles": 87058,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0.15,
+    "surfaceSampleCells": 5040
+  },
+  "findings": [
+    {
+      "ruleId": "L3_SINGLE_SIDED_WALLS",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": "4 node(s); 135.58 / 200.58 m² sampled open",
+      "limit": "< 10% reverse-side rays entering open space for each node",
+      "message": "Found 4 large vertical single-sided mesh node(s) with open space behind their reverse faces.",
+      "hint": "Add thickness or a back face, enable double-sided rendering where appropriate, or confirm that the surface should be visible from only one side.\n\nAffected nodes (up to 5): interior_standardSurface2_0: 61.06% exposed (101.93 / 166.93 m²), node center [0, 1.39, -6.94], sample points [-2.34, 1.72, -15.14], [2.34, 2.29, -16.62], [-2.34, 2.7, -2.14], [2.34, 1.45, 0.55], [2.34, 2.39, -3.68]; interior_standardSurface5_0: 100% exposed (18.78 / 18.78 m²), node center [0, 1.33, -7.32], sample points [2.36, 0.69, -4.59], [2.36, 1, -0.17], [-2.36, 1.97, -17.22], [-2.36, 1.66, -2.88], [-2.36, 1, -10.06]; interior_standardSurface6_0: 100% exposed (12.49 / 12.49 m²), node center [0, 1.09, -8.74], sample points [2.62, 0.73, -1.45], [-2.62, 0.73, -1.45], [2.62, 1.45, -1.71], [-2.62, 1.45, -1.71], [2.62, 0.73, -16.03]; interior_standardSurface2_0: 100% exposed (2.38 / 2.38 m²), node center [0, 1.33, -3.72], sample points [-2.34, 2.06, 0.55], [-2.34, 2.29, -0.82], [-2.34, 2.24, 0.35], [-2.34, 1.96, -0.65], [-2.34, 0.18, -0.76].",
+      "position": [
+        0,
+        1.39,
+        -6.94
+      ],
+      "targets": {
+        "nodeNames": [
+          "interior_standardSurface2_0",
+          "interior_standardSurface5_0",
+          "interior_standardSurface6_0",
+          "interior_standardSurface2_0"
+        ],
+        "materialNames": [
+          "standardSurface2",
+          "standardSurface5",
+          "standardSurface6"
+        ]
+      },
+      "remediation": {
+        "action": "add_thickness_or_backfaces",
+        "targetNodes": [
+          "interior_standardSurface2_0",
+          "interior_standardSurface5_0",
+          "interior_standardSurface6_0",
+          "interior_standardSurface2_0"
+        ],
+        "targetMaterials": [
+          "standardSurface2",
+          "standardSurface5",
+          "standardSurface6"
+        ]
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 100,
+        "rawHorizontalAreaM2": 108.09,
+        "navmeshAreaM2": 70.02,
+        "mainConnectedAreaM2": 70.02,
+        "navmeshPolygons": 22,
+        "stackedVoxelColumns": 198,
+        "maxLayersPerColumn": 2,
+        "navInputTriangles": 87058,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.15,
+        "surfaceSampleCells": 5040
+      }
+    }
+  ],
+  "totalFindings": 1,
+  "findingsTruncated": false
+}

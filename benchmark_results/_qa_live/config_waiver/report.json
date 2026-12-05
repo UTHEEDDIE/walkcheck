@@ -5,9 +5,9 @@
   "sourceSha256": "33275e6385775d44bb991983a7c921ae747d3981c1bc48bf07a5b0d1146328ad",
   "inputLimitMiB": 256,
   "sourceResources": [],
-  "profile": "indie-interior",
-  "profileName": "Indie interior 25 x 25 x 12 m",
-  "profileSha256": "065ae9d4e9b33ecec73a5ec359a378f534495364576d6591bc3e0d09e6686c4e",
+  "profile": "playable-interior",
+  "profileName": "Playable interior",
+  "profileSha256": "90ea233b25fb5dc93ad173ad4a13364ae689dcb58cbc0cb519293533a8097ea1",
   "assetType": "building",
   "checksPerformed": [
     "L0",
@@ -17,17 +17,17 @@
     "L4"
   ],
   "profileBounds": {
-    "maxX": 25,
-    "maxY": 12,
-    "maxZ": 25,
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
     "maxPivotOffsetMeters": 0.25,
     "maxGroundOffsetMeters": 0.25,
-    "minLargestDimensionMeters": 0.5
+    "minLargestDimensionMeters": 4
   },
   "profileBudgets": {
-    "maxTriangles": 200000,
-    "maxDrawCalls": 120,
-    "maxVramMB": 64,
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
     "maxTextureSize": 2048,
     "vramMode": "compressed-engine",
     "textureCompressionRatio": 4
@@ -100,16 +100,16 @@
     "floorHoleCount": 0,
     "walkableAreaPercent": 100,
     "rawHorizontalAreaM2": 35.33,
-    "navmeshAreaM2": 16.84,
-    "mainConnectedAreaM2": 16.84,
+    "navmeshAreaM2": 15.52,
+    "mainConnectedAreaM2": 15.52,
     "navmeshPolygons": 10,
     "stackedVoxelColumns": 0,
     "maxLayersPerColumn": 1,
     "navInputTriangles": 86,
     "excludedGeometryNodes": 0,
     "culledSmallGeometryInstances": 1,
-    "surfaceSampleStepMeters": 0.1,
-    "surfaceSampleCells": 3200
+    "surfaceSampleStepMeters": 0.15,
+    "surfaceSampleCells": 1458
   },
   "findings": [],
   "waiversApplied": 1,
@@ -122,16 +122,16 @@
         "floorHoleCount": 0,
         "walkableAreaPercent": 100,
         "rawHorizontalAreaM2": 35.33,
-        "navmeshAreaM2": 16.84,
-        "mainConnectedAreaM2": 16.84,
+        "navmeshAreaM2": 15.52,
+        "mainConnectedAreaM2": 15.52,
         "navmeshPolygons": 10,
         "stackedVoxelColumns": 0,
         "maxLayersPerColumn": 1,
         "navInputTriangles": 86,
         "excludedGeometryNodes": 0,
         "culledSmallGeometryInstances": 1,
-        "surfaceSampleStepMeters": 0.1,
-        "surfaceSampleCells": 3200
+        "surfaceSampleStepMeters": 0.15,
+        "surfaceSampleCells": 1458
       }
     }
   ],
