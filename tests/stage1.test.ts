@@ -246,6 +246,14 @@ describe('Walkcheck Stage 1', () => {
       expect(report.stoppedAt).toBe('L0');
       expect(report.checksPerformed).toEqual(['L0']);
       expect(report.findings.some((finding) => finding.layer !== 'L0')).toBe(false);
+      const finding = report.findings[0];
+      expect(finding?.ruleId).toMatch(/^L0_(GLB_INVALID_HEADER|GLTF_INVALID_JSON)$/);
+      expect(finding?.message).toMatch(/header is invalid|JSON could not be parsed/i);
+      if (name === 'empty.glb') {
+        expect(finding?.ruleId).toBe('L0_GLB_INVALID_HEADER');
+        expect(finding?.measured).toBe(0);
+        expect(finding?.message).toContain('0 bytes');
+      }
     }
   });
 
@@ -365,17 +373,22 @@ describe('Walkcheck Stage 1', () => {
     expect(report.findings.some((finding) => finding.ruleId === 'L2_BOUNDS_X')).toBe(true);
   });
 
-  it('reports a synthetic GLB that exceeds the texture and VRAM budgets', async () => {
-    const profile = await loadProfile('smogport-slot-50x50');
+  it('reports a synthetic GLB that exceeds the texture and compressed VRAM budgets', async () => {
+    const loaded = await loadProfile('smogport-slot-50x50');
+    // smogport now estimates engine-compressed VRAM (4:1). Tighten the budget
+    // so this fixture still proves the VRAM rule fires.
+    loaded.profile.budgets.maxVramMB = 10;
     const scene = await makeScene({ textureSize: 4096 });
-    const report = await analyzeSceneBytes(scene, 'high-vram.glb', profile);
+    const report = await analyzeSceneBytes(scene, 'high-vram.glb', loaded);
 
     expect(report.verdict).toBe('REJECT');
     expect(report.metrics?.maxTextureSize).toBe(4096);
+    expect(report.metrics?.textureVramRawMB).toBeGreaterThan(80);
+    expect(report.metrics?.textureVramMB).toBeLessThan(25);
     expect(report.findings.some((finding) => finding.ruleId === 'L1_TEXTURE_SIZE')).toBe(true);
     expect(report.findings.some((finding) => finding.ruleId === 'L1_VRAM_BUDGET')).toBe(true);
     expect(report.metrics?.textureBreakdown?.[0]).toMatchObject({ width: 4096, height: 4096 });
-    expect(report.findings.find((finding) => finding.ruleId === 'L1_VRAM_BUDGET')?.hint).toContain('rough 4:1 planning estimate, not measured');
+    expect(report.findings.find((finding) => finding.ruleId === 'L1_VRAM_BUDGET')?.hint).toContain('compressed-engine');
   });
 
   it('counts every GPU instance in triangle count, world bounds and navmesh', async () => {

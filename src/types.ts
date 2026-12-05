@@ -40,6 +40,10 @@ export interface WalkabilityGeometryProfile {
 export interface WalkabilityConfigProfile {
   geometry: WalkabilityGeometryProfile;
   minimumHoleAreaM2: number;
+  /** Minimum total agent-valid navmesh area for a playable slot. 0 disables the check. */
+  minWalkableAreaM2?: number;
+  /** Node-name prefixes that explicitly mark floor decks (for L3 floor-hole semantics). */
+  floorTagPrefixes?: string[];
   surfaceSampleStepMeters?: number;
 }
 
@@ -95,6 +99,10 @@ export interface PolicyProfile {
     maxDrawCalls: number;
     maxVramMB: number;
     maxTextureSize: number;
+    /** How texture memory is estimated. */
+    vramMode?: 'raw-rgba8' | 'compressed-engine';
+    /** Compression ratio used by compressed-engine mode (default 4). */
+    textureCompressionRatio?: number;
   };
   agents: NavigationAgentProfile[];
   connectors?: ConnectorProfile;
@@ -126,6 +134,32 @@ export interface FindingTargets {
   textureNames?: string[];
 }
 
+export type RemediationAction =
+  | 'decimate'
+  | 'merge_primitives'
+  | 'reduce_vram'
+  | 'resize_texture'
+  | 'translate_root'
+  | 'apply_scale'
+  | 'add_required_node'
+  | 'close_opening'
+  | 'add_guardrail'
+  | 'add_thickness_or_backfaces'
+  | 'widen_passage'
+  | 'add_uv'
+  | 'set_material_opaque'
+  | 'disable_double_sided'
+  | 'remove_degenerate_triangles'
+  | 'repair_geometry'
+  | 'prune_resources'
+  | 'fix_bounds'
+  | 'increase_walkable_area';
+
+export interface FindingRemediation {
+  action: RemediationAction;
+  [key: string]: unknown;
+}
+
 export interface Finding {
   ruleId: string;
   layer: 'L0' | 'L1' | 'L2' | 'L3' | 'L4';
@@ -135,6 +169,7 @@ export interface Finding {
   position?: [number, number, number];
   agentId?: string;
   targets?: FindingTargets;
+  remediation?: FindingRemediation;
   message: string;
   hint: string;
 }
@@ -146,6 +181,8 @@ export interface SceneMetrics {
   uniqueTextures: number;
   maxTextureSize: number;
   textureVramMB: number;
+  /** Raw RGBA8 + mip estimate before the profile's VRAM mode. */
+  textureVramRawMB?: number;
   /** Largest textures by estimated RGBA8 runtime memory, including mip overhead. */
   textureBreakdown?: Array<{
     index: number;
@@ -160,6 +197,18 @@ export interface SceneMetrics {
     nodeName: string;
     materialNames: string[];
     primitives: number;
+  }>;
+  /** Materials with the most primitives, for draw-call merge targets. */
+  drawCallMaterialBreakdown?: Array<{
+    materialName: string;
+    primitives: number;
+  }>;
+  /** Largest mesh nodes by triangle count, for decimation targets. */
+  triangleBreakdown?: Array<{
+    nodeName: string;
+    triangles: number;
+    primitives: number;
+    instances: number;
   }>;
   geometryVramMB: number;
   estimatedVramMB: number;
@@ -209,6 +258,7 @@ export interface CompactAnalysisReport extends Omit<AnalysisReport, 'agentResult
   agentResults?: CompactAgentAnalysisSummary[];
   totalFindings?: number;
   findingsTruncated?: boolean;
+  waiversApplied?: number;
 }
 
 export interface AnalysisReport {
@@ -236,4 +286,5 @@ export interface AnalysisReport {
   /** Present only in compact agent reports. */
   totalFindings?: number;
   findingsTruncated?: boolean;
+  waiversApplied?: number;
 }

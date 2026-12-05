@@ -1,0 +1,21 @@
+{
+  "extends": "smogport-slot-50x50",
+  "layers": ["L0", "L1", "L2", "L3", "L4"],
+  "rules": {
+    "L4_REQUIRED_NODES_MISSING": "error",
+    "L3_SINGLE_SIDED_WALLS": "error",
+    "L3_GRID_LIMIT": "error",
+    "L4_GRID_LIMIT": "error",
+    "L1_VRAM_BUDGET": {
+      "mode": "compressed-bptc",
+      "maxMB": 64
+    }
+  },
+  "waivers": [
+    {
+      "rule": "L3_SINGLE_SIDED_WALLS",
+      "node": "Flag_Banner_01",
+      "reason": "Intentional double-sided banner; verified in-engine."
+    }
+  ]
+}

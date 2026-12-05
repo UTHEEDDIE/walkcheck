@@ -46,6 +46,36 @@ The same compact document is written to `report.json` in `--json` mode. `report.
 
 Invalid file paths and unsupported extensions are launch errors (`2`). Malformed glTF content is a scene finding (`1`).
 
+## CI and agent utilities
+
+```bash
+gatekeeper check scene.glb --format sarif --out ./reports
+gatekeeper check scene.glb --map ./reports/xray.svg --out ./reports
+gatekeeper diff before.json after.json
+gatekeeper fix scene.glb --out fixed.glb --safe
+gatekeeper skill
+```
+
+`--format sarif` writes SARIF 2.1.0 and `report.sarif`. `--map` writes a small top-down SVG from the L4 walkable mesh. `fix` is deliberately limited to safe, non-destructive changes (ground alignment, negative scale, orphan textures) and never touches the input file.
+
+## Project config
+
+Place `gatekeeper.config.json` in the project root (or pass `--config`). It can extend a built-in profile, select layers, override budgets/severity and waive intentional exceptions:
+
+```json
+{
+  "extends": "smogport-slot-50x50",
+  "layers": ["L0", "L1", "L2"],
+  "rules": {
+    "L1_VRAM_BUDGET": { "mode": "compressed-bptc", "maxMB": 64 },
+    "L4_REQUIRED_NODES_MISSING": "error"
+  },
+  "waivers": [{ "rule": "L3_SINGLE_SIDED_WALLS", "node": "Flag_Banner_01" }]
+}
+```
+
+`off` removes a rule from the verdict, `warn` demotes it, `error` promotes it. Waivers only suppress the matching rule/target, never the whole layer.
+
 ## Finding targets
 
 Every actionable finding has a compact `targets` object:
@@ -55,7 +85,7 @@ Every actionable finding has a compact `targets` object:
 - `textureNames`: texture labels with index, `WxH`, and estimated MiB;
 - `position`: world-space `[x, y, z]` for geometry and walkability problems.
 
-Use `targets` before falling back to searching by name. Names are limited to 10 entries to protect the context window.
+Actionable findings also carry a structured `remediation` object, for example `{ "action": "decimate", "targetNodes": ["Object_35"], "current": 3543337, "limit": 150000 }` or `{ "action": "translate_root", "axis": "y", "deltaMeters": 4.8 }`. Use these parameters directly instead of parsing prose. Names are limited to 10 entries to protect the context window.
 
 ## Typical repairs
 

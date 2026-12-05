@@ -4,6 +4,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { analyzeSceneFile } from './analysis.js';
+import { applyConfigToReport, loadProjectConfig } from './config.js';
 import {
   agentErrorPayload,
   classifyLaunchError,
@@ -34,8 +35,9 @@ export interface CheckSceneResult {
 
 export async function runCheckSceneTool(params: CheckSceneParams): Promise<CheckSceneResult> {
   try {
-    const profileInput = params.customProfilePath ?? params.profile ?? 'smogport-slot-50x50';
-    const report = await analyzeSceneFile(params.filePath, profileInput);
+    const config = await loadProjectConfig();
+    const profileInput = params.customProfilePath ?? params.profile ?? config?.extends ?? 'smogport-slot-50x50';
+    const report = applyConfigToReport(await analyzeSceneFile(params.filePath, profileInput, { config }), config);
     const launchError = launchErrorFromReport(report);
     if (launchError) return { exitCode: 2, error: agentErrorPayload(launchError).error };
     const exitCode = exitCodeForReport(report);

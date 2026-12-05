@@ -1,0 +1,2 @@
+export const DEFAULT_MAX_INPUT_MIB = 256;
+export const MAX_CONFIGURED_INPUT_MIB = 8192;

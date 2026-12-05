@@ -11,17 +11,26 @@ import { ALL_EXTENSIONS, type MappingList } from '@gltf-transform/extensions';
 import { MeshBVH } from 'three-mesh-bvh';
 import validator from 'gltf-validator';
 import type { ValidationOptions, ValidationResult } from 'gltf-validator';
-import type { AgentAnalysisSummary, AnalysisReport, Finding, FindingTargets, LoadedProfile, PolicyProfile, SceneMetrics, WalkableMeshData } from './types.js';
+import type { AgentAnalysisSummary, AnalysisReport, Finding, FindingRemediation, FindingTargets, LoadedProfile, PolicyProfile, SceneMetrics, WalkableMeshData } from './types.js';
 import { analyzeWalkability } from './walkability.js';
 import { decodedAccessorArray } from './accessors.js';
 import { instanceCount, worldInstanceMatrices } from './instances.js';
 import { canonicalAgentName, canonicalFinding } from './report-copy.js';
+import { applyConfigToProfile } from './config.js';
 
-export const DEFAULT_MAX_INPUT_MIB = 256;
-export const MAX_CONFIGURED_INPUT_MIB = 8192;
+import { DEFAULT_MAX_INPUT_MIB, MAX_CONFIGURED_INPUT_MIB } from './limits.js';
+export { DEFAULT_MAX_INPUT_MIB, MAX_CONFIGURED_INPUT_MIB } from './limits.js';
 const MIB = 1024 * 1024;
-const MEMORY_HEADROOM_BYTES = 384 * MIB;
-const WORKING_SET_MULTIPLIER = 3;
+function positiveEnvNumber(name: string, fallback: number): number {
+  const raw = process.env[name];
+  if (raw === undefined || raw.trim() === '') return fallback;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+}
+// Defaults stay conservative. CI/benchmark hosts with a noisy free-RAM signal
+// can lower the safety margin explicitly; this never disables the guard.
+const MEMORY_HEADROOM_BYTES = positiveEnvNumber('WALKCHECK_MEMORY_HEADROOM_MB', 384) * MIB;
+const WORKING_SET_MULTIPLIER = positiveEnvNumber('WALKCHECK_WORKING_SET_MULTIPLIER', 3);
 const JSON_HEAP_HEADROOM_BYTES = 128 * MIB;
 const JSON_HEAP_MULTIPLIER = 8;
 const MAX_TEXTURE_BYTES = 32 * 1024 * 1024;
@@ -65,6 +74,8 @@ interface PreflightResult {
 export interface AnalysisOptions {
   /** Maximum combined size of the scene and its unique referenced resources. */
   maxInputMiB?: number;
+  /** Project-level profile/layer/budget overrides. */
+  config?: import('./config.js').ProjectConfig | null;
 }
 
 function configuredLimitBytes(options: AnalysisOptions): number {
@@ -159,6 +170,7 @@ function roundedMetrics(metrics: SceneMetrics): SceneMetrics {
   return {
     ...metrics,
     textureVramMB: round(metrics.textureVramMB),
+    ...(metrics.textureVramRawMB === undefined ? {} : { textureVramRawMB: round(metrics.textureVramRawMB) }),
     geometryVramMB: round(metrics.geometryVramMB),
     estimatedVramMB: round(metrics.estimatedVramMB),
     boundsMeters: {
@@ -337,6 +349,53 @@ async function inspectExternalResource(
   return { path, realPath, size: info.size };
 }
 
+function preflightFinding(error: unknown, format: 'glb' | 'gltf', byteLength: number, maxInputBytes: number): Finding {
+  const message = error instanceof Error ? error.message : String(error);
+  const make = (ruleId: string, measured: number | string, limit: number | string, label: string, hint: string): Finding =>
+    makeFinding(ruleId, 'L0', 'ERROR', measured, limit, label, hint);
+  if (/Invalid GLB header/i.test(message)) {
+    return make(
+      'L0_GLB_INVALID_HEADER', byteLength, '>= 20 bytes and magic "glTF" version 2',
+      `The GLB header is invalid (${byteLength} bytes). An empty, truncated or non-GLB file has no parseable glTF JSON chunk.`,
+      'Export the file again as GLB 2.0. For a malformed input, the independent Khronos validator reports GLB_UNEXPECTED_END_OF_HEADER or GLB_INVALID_MAGIC.',
+    );
+  }
+  if (/Only glTF 2\.0/i.test(message)) {
+    return make('L0_GLB_VERSION', 'glTF version in header', 2, 'Only glTF 2.0 GLB files are supported.', 'Re-export as glTF 2.0.');
+  }
+  if (/GLB length does not match/i.test(message)) {
+    return make('L0_GLB_LENGTH_MISMATCH', byteLength, 'header length field', 'The GLB header length does not match the actual file size.', 'Truncated download or bad exporter; re-export and verify the file size.');
+  }
+  if (/incomplete chunk|No JSON chunk/i.test(message)) {
+    return make('L0_GLB_CHUNK', byteLength, 'complete JSON and BIN chunks', `The GLB chunk structure is incomplete: ${message}`, 'Re-export the GLB; do not truncate the file.');
+  }
+  if (/JSON/i.test(message) && format === 'gltf') {
+    return make('L0_GLTF_INVALID_JSON', byteLength, 'valid JSON object', `The .gltf JSON could not be parsed: ${message}`, 'Open the .gltf in a JSON editor and fix the syntax before re-exporting.');
+  }
+  if (/Texture .*exceeds the \d+-byte limit/i.test(message)) {
+    const actual = message.match(/actual (\d+) bytes/i)?.[1];
+    return make('L0_TEXTURE_BYTES_LIMIT', Number(actual ?? byteLength), MAX_TEXTURE_BYTES, `A texture exceeds the ${MAX_TEXTURE_BYTES}-byte safety limit.`, 'Downscale or recompress the listed texture; the measured field contains the actual byte size when the resource was read.');
+  }
+  if (/Too many texture images/i.test(message)) {
+    return make('L0_TEXTURE_COUNT_LIMIT', Number(message.match(/(\d+)/)?.[1] ?? 0), 512, 'The scene declares too many texture images.', 'Pack textures into an atlas or split the scene.');
+  }
+  if (/Combined scene and resources exceed/i.test(message)) {
+    return make('L0_COMBINED_BYTES_LIMIT', byteLength, maxInputBytes, 'The scene plus external resources exceed the configured combined size limit.', 'Reduce resource size or raise --max-input-mib only when the machine has enough memory.');
+  }
+  if (/JSON chunk is too large|Not enough JavaScript heap/i.test(message)) {
+    return make('L0_JSON_HEAP_LIMIT', byteLength, 'available V8 heap', `The glTF JSON cannot fit the available JavaScript heap: ${message}`, 'Move geometry/textures to external binary resources, split the scene, or run on a machine with more memory.');
+  }
+  if (/External resource|Resource URI|Resource escapes|Resource link escapes|Resource is not a file/i.test(message)) {
+    return make('L0_RESOURCE_PATH', message, 'local resource inside the scene directory', `A referenced resource is not safe or readable: ${message}`, 'Keep all .bin and texture files beside the .gltf and use relative paths.');
+  }
+  return make(
+    'L0_RESOURCE_PREFLIGHT', message,
+    `scene and resources <= ${maxInputBytes} bytes, texture <= ${MAX_TEXTURE_BYTES} bytes, local resources inside the scene directory`,
+    `The safety preflight stopped scene reading: ${message}`,
+    'Keep resources beside the scene, within limits, and inside the scene directory.',
+  );
+}
+
 async function preflight(
   bytes: Buffer,
   format: 'glb' | 'gltf',
@@ -371,7 +430,7 @@ async function preflight(
   const loadUri = async (uri: string, isImage: boolean): Promise<number> => {
     if (/^data:/i.test(uri)) {
       const size = dataUriByteLength(uri);
-      if (isImage && size > MAX_TEXTURE_BYTES) throw new Error(`Texture in data URI exceeds ${MAX_TEXTURE_BYTES} bytes.`);
+      if (isImage && size > MAX_TEXTURE_BYTES) throw new Error(`Texture in data URI exceeds the ${MAX_TEXTURE_BYTES}-byte limit (actual ${size} bytes).`);
       decodedInlineResourceBytes += size;
       assertMemoryBudget(totalResourceBytes + decodedInlineResourceBytes, totalResourceBytes);
       return 0;
@@ -380,14 +439,14 @@ async function preflight(
     const alreadyLoaded = externalResources.get(uri);
     if (alreadyLoaded) {
       if (isImage && alreadyLoaded.byteLength > MAX_TEXTURE_BYTES) {
-        throw new Error(`Texture ${uri} exceeds the ${MAX_TEXTURE_BYTES}-byte limit.`);
+        throw new Error(`Texture ${uri} exceeds the ${MAX_TEXTURE_BYTES}-byte limit (actual ${alreadyLoaded.byteLength} bytes).`);
       }
       return 0;
     }
 
     const inspected = await inspectExternalResource(uri, sourceDirectory, sourceDirectoryReal);
     if (isImage && inspected.size > MAX_TEXTURE_BYTES) {
-      throw new Error(`Texture ${uri} exceeds the ${MAX_TEXTURE_BYTES}-byte limit.`);
+      throw new Error(`Texture ${uri} exceeds the ${MAX_TEXTURE_BYTES}-byte limit (actual ${inspected.size} bytes).`);
     }
     const existing = externalRealPaths.get(inspected.realPath);
     if (existing !== undefined) {
@@ -425,7 +484,7 @@ async function preflight(
       const bufferView = bufferViews[bufferViewIndex];
       const byteLength = bufferView?.byteLength;
       if (typeof byteLength === 'number' && byteLength > MAX_TEXTURE_BYTES) {
-        throw new Error(`Texture in bufferView exceeds the ${MAX_TEXTURE_BYTES}-byte limit.`);
+        throw new Error(`Texture in bufferView exceeds the ${MAX_TEXTURE_BYTES}-byte limit (actual ${byteLength} bytes).`);
       }
     }
   }
@@ -488,10 +547,6 @@ function validatorFindings(result: ValidationResult, json: Record<string, unknow
       issue.message,
       issue.pointer ? `Open ${issue.pointer} in the glTF JSON and review this validator finding.` : 'Review this finding with the glTF validator.',
     );
-    if (severity === 'ERROR') {
-      ordered.push({ index, finding });
-      continue;
-    }
     const key = JSON.stringify([issue.code, severity, issue.message]);
     const group = repeatGroups.get(key);
     if (group) {
@@ -540,6 +595,7 @@ export async function analyzeSceneFile(
   const maxInputBytes = configuredLimitBytes(options);
   const { loadProfile } = await import('./profile.js');
   const loaded = await loadProfile(profileInput);
+  applyConfigToProfile(loaded.profile, options.config ?? null);
   const absolutePath = resolve(scenePath);
   const sourceName = absolutePath.split(/[\\/]/).at(-1) ?? scenePath;
   const extension = extname(absolutePath).toLowerCase();
@@ -673,12 +729,7 @@ export async function analyzeSceneBytes(
   try {
     checked = await preflight(sourceBuffer, format, maxInputBytes, sourceDirectory);
   } catch (error) {
-    return stop(sourceHash, makeFinding(
-      'L0_RESOURCE_PREFLIGHT', 'L0', 'ERROR', error instanceof Error ? error.message : String(error),
-      `scene and resources <= ${maxInputBytes} bytes, texture <= ${MAX_TEXTURE_BYTES} bytes, local resources inside the scene directory`,
-      'The safety preflight stopped scene reading before resources were decoded.',
-      'Keep resources beside the scene, within limits, and inside the scene directory.',
-    ));
+    return stop(sourceHash, preflightFinding(error, format, sourceBuffer.byteLength, maxInputBytes));
   }
 
   let validation: ValidationResult;
@@ -758,11 +809,19 @@ export async function analyzeSceneBytes(
     return makeReport(sourceName, loaded, sourceHash, findings, null, 'L0', undefined, [], sourceResources, maxInputMiB);
   }
 
-  const metrics = collectMetrics(document, findings, loaded.profile.checks.performance);
-  if (loaded.profile.checks.performance) checkBudgets(metrics, loaded.profile, findings);
-  checkDeformedGeometry(document, findings);
-  checkBounds(document, metrics, loaded.profile, findings);
-  checkConnectorPositions(document, loaded.profile, findings);
+  const metrics = collectMetrics(document, findings, loaded.profile.checks.performance, loaded.profile);
+  if (loaded.profile.checks.performance) {
+    checkBudgets(metrics, loaded.profile, findings);
+    checkMaterialHealth(document, findings);
+  }
+  if (loaded.profile.checks.performance || loaded.profile.checks.scale) checkDegenerateAndOrphans(document, findings);
+  if (loaded.profile.checks.scale) {
+    checkDeformedGeometry(document, findings);
+    checkBounds(document, metrics, loaded.profile, findings);
+    checkNegativeScale(document, findings);
+    checkGodotSuffixes(document, findings);
+  }
+  if (loaded.profile.checks.connectors) checkConnectorPositions(document, loaded.profile, findings);
 
   const agentResults: AgentAnalysisSummary[] = [];
   if (loaded.profile.checks.walkability) {
@@ -817,6 +876,7 @@ export async function analyzeSceneBytes(
     if (primary) Object.assign(metrics, primary.metrics);
   }
   enrichFindingTargets(document, findings);
+  attachRemediations(findings, metrics, loaded.profile);
   return makeReport(
     sourceName,
     loaded,
@@ -831,7 +891,7 @@ export async function analyzeSceneBytes(
   );
 }
 
-function collectMetrics(document: Document, findings: Finding[], reportPerformanceFindings = true): SceneMetrics {
+function collectMetrics(document: Document, findings: Finding[], reportPerformanceFindings = true, profile?: PolicyProfile): SceneMetrics {
   const root = document.getRoot();
   const scene = root.getDefaultScene() ?? root.listScenes()[0] ?? null;
   const roots = scene
@@ -844,23 +904,36 @@ function collectMetrics(document: Document, findings: Finding[], reportPerforman
   let drawCalls = 0;
   const materials = new Set<object>();
   const drawCallByNode = new Map<string, { nodeName: string; materials: Set<string>; primitives: number }>();
+  const triangleByNode = new Map<string, { nodeName: string; triangles: number; primitives: number; instances: number }>();
+  const materialPrimitiveCounts = new Map<string, number>();
   const textures = new Set<Texture>();
   const accessors = new Set<Accessor>();
   const min: [number, number, number] = [Infinity, Infinity, Infinity];
   const max: [number, number, number] = [-Infinity, -Infinity, -Infinity];
   let hasPositions = false;
+  let invalidPositionCount = 0;
+  const invalidPositionNodes = new Set<string>();
 
   for (const node of nodes) {
     const mesh = node.getMesh();
     if (!mesh) continue;
+    const instances = instanceCount(node);
     for (const primitive of mesh.listPrimitives()) {
+      const primitiveTriangles = countTriangles(primitive);
       drawCalls += 1;
-      triangles += countTriangles(primitive) * instanceCount(node);
+      triangles += primitiveTriangles * instances;
       const nodeName = node.getName() || '(unnamed mesh node)';
+      const materialName = primitive.getMaterial()?.getName() || '(default material)';
       const nodeDrawCalls = drawCallByNode.get(nodeName) ?? { nodeName, materials: new Set<string>(), primitives: 0 };
       nodeDrawCalls.primitives += 1;
-      nodeDrawCalls.materials.add(primitive.getMaterial()?.getName() || '(default material)');
+      nodeDrawCalls.materials.add(materialName);
       drawCallByNode.set(nodeName, nodeDrawCalls);
+      const nodeTriangles = triangleByNode.get(nodeName) ?? { nodeName, triangles: 0, primitives: 0, instances };
+      nodeTriangles.triangles += primitiveTriangles * instances;
+      nodeTriangles.primitives += 1;
+      nodeTriangles.instances = Math.max(nodeTriangles.instances, instances);
+      triangleByNode.set(nodeName, nodeTriangles);
+      materialPrimitiveCounts.set(materialName, (materialPrimitiveCounts.get(materialName) ?? 0) + 1);
       const collectMaterial = (material: Material | null): void => {
         if (!material) return;
         materials.add(material);
@@ -899,6 +972,11 @@ function collectMetrics(document: Document, findings: Finding[], reportPerforman
       hasPositions = true;
       for (const instanceMatrix of worldInstanceMatrices(node)) {
         for (let index = 0; index + 2 < positions.length; index += 3) {
+          if (!Number.isFinite(positions[index]) || !Number.isFinite(positions[index + 1]) || !Number.isFinite(positions[index + 2])) {
+            invalidPositionCount += 1;
+            invalidPositionNodes.add(nodeName);
+            continue;
+          }
           const point = new Vector3(positions[index], positions[index + 1], positions[index + 2]).applyMatrix4(instanceMatrix);
           min[0] = Math.min(min[0], point.x);
           min[1] = Math.min(min[1], point.y);
@@ -916,9 +994,13 @@ function collectMetrics(document: Document, findings: Finding[], reportPerforman
     max.splice(0, 3, 0, 0, 0);
   }
 
-  let textureVramBytes = 0;
+  let textureVramRawBytes = 0;
   let maxTextureSize = 0;
+  const vramMode = profile?.budgets.vramMode ?? 'raw-rgba8';
+  const compressionRatio = Math.max(1, profile?.budgets.textureCompressionRatio ?? (vramMode === 'compressed-engine' ? 4 : 1));
+  const effectiveTextureDivisor = vramMode === 'compressed-engine' ? compressionRatio : 1;
   const textureBreakdown: NonNullable<SceneMetrics['textureBreakdown']> = [];
+  const npotTextures: string[] = [];
   for (const texture of textures) {
     const size = texture.getSize();
     if (!size) {
@@ -933,20 +1015,51 @@ function collectMetrics(document: Document, findings: Finding[], reportPerforman
     const height = Math.max(0, size[1]);
     maxTextureSize = Math.max(maxTextureSize, width, height);
     const rgba8Bytes = width * height * 4 * TEXTURE_MIP_FACTOR;
-    textureVramBytes += rgba8Bytes;
+    textureVramRawBytes += rgba8Bytes;
     const index = root.listTextures().indexOf(texture);
+    const pow2 = (value: number): boolean => value > 0 && (value & (value - 1)) === 0;
+    if (!pow2(width) || !pow2(height)) {
+      npotTextures.push(`${texture.getName().trim() || texture.getURI() || `Texture ${index + 1}`} ${width}x${height}`);
+    }
     textureBreakdown.push({
       index,
       name: texture.getName().trim() || texture.getURI() || `Texture ${index + 1}`,
       width,
       height,
       rgba8MB: megabytes(rgba8Bytes),
-      compressedApproxMB: round(rgba8Bytes / 4 / (1024 * 1024)),
+      compressedApproxMB: round(rgba8Bytes / compressionRatio / (1024 * 1024)),
     });
   }
 
+  if (reportPerformanceFindings && npotTextures.length > 0) {
+    findings.push(makeFinding(
+      'L1_TEXTURE_NPOT', 'L1', 'WARN', npotTextures.length, 'power-of-two texture dimensions',
+      'Some textures are not power-of-two; compressed GPU formats and mipmaps may be limited or padded.',
+      'Resize to the next power of two when the engine/compression pipeline requires it.',
+      { textureNames: npotTextures.slice(0, 10) },
+    ));
+  }
+  const sceneMaxDimension = Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2]);
+  if (reportPerformanceFindings && maxTextureSize >= 2048 && Number.isFinite(sceneMaxDimension) && sceneMaxDimension > 0 && sceneMaxDimension < 2) {
+    findings.push(makeFinding(
+      'L1_TEXEL_DENSITY', 'L1', 'WARN', roundEvidence(maxTextureSize / sceneMaxDimension), 'px per meter',
+      `A ${maxTextureSize}px texture is used on a ${round(sceneMaxDimension)}m object; texel density is likely wasted.`,
+      'Use a smaller texture for small props, or split the texture budget toward the actual gameplay footprint.',
+      textureBreakdown.length > 0 ? { textureNames: textureBreakdown.slice(0, 5).map((texture) => `${texture.name} ${texture.width}x${texture.height}`) } : undefined,
+    ));
+  }
+
+  if (invalidPositionCount > 0) {
+    findings.push(makeFinding(
+      'L0_INVALID_GEOMETRY', 'L0', 'ERROR', invalidPositionCount, 'finite position components',
+      `Found ${invalidPositionCount} non-finite position component(s) in ${invalidPositionNodes.size} mesh node(s).`,
+      'Repair NaN/Infinity vertices in Blender or regenerate the mesh before export.',
+      { nodeNames: [...invalidPositionNodes].slice(0, 10) },
+    ));
+  }
   let geometryVramBytes = 0;
   for (const accessor of accessors) geometryVramBytes += accessor.getArray()?.byteLength ?? 0;
+  const textureVramBytes = textureVramRawBytes / effectiveTextureDivisor;
   const textureVramMB = megabytes(textureVramBytes);
   const geometryVramMB = megabytes(geometryVramBytes);
 
@@ -957,11 +1070,19 @@ function collectMetrics(document: Document, findings: Finding[], reportPerforman
     uniqueTextures: textures.size,
     maxTextureSize,
     textureVramMB,
+    textureVramRawMB: megabytes(textureVramRawBytes),
     textureBreakdown: textureBreakdown.sort((a, b) => b.rgba8MB - a.rgba8MB || a.index - b.index).slice(0, 5),
     drawCallBreakdown: [...drawCallByNode.values()]
       .sort((a, b) => b.primitives - a.primitives || a.nodeName.localeCompare(b.nodeName))
-      .slice(0, 5)
+      .slice(0, 10)
       .map((entry) => ({ nodeName: entry.nodeName, materialNames: [...entry.materials].sort(), primitives: entry.primitives })),
+    drawCallMaterialBreakdown: [...materialPrimitiveCounts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 10)
+      .map(([materialName, primitives]) => ({ materialName, primitives })),
+    triangleBreakdown: [...triangleByNode.values()]
+      .sort((a, b) => b.triangles - a.triangles || a.nodeName.localeCompare(b.nodeName))
+      .slice(0, 10),
     geometryVramMB,
     estimatedVramMB: textureVramBytes / (1024 * 1024) + geometryVramBytes / (1024 * 1024),
     boundsMeters: {
@@ -1015,6 +1136,204 @@ function roundEvidence(value: number): number {
   return Number.isFinite(value) ? Math.round(value * 10000) / 10000 : 0;
 }
 
+function checkNegativeScale(document: Document, findings: Finding[]): void {
+  const negative: string[] = [];
+  for (const node of activeSceneNodes(document)) {
+    if (!node.getMesh()) continue;
+    const determinant = new Matrix4().fromArray(node.getWorldMatrix()).determinant();
+    if (Number.isFinite(determinant) && determinant < 0) negative.push(node.getName() || '(unnamed mesh node)');
+  }
+  if (negative.length === 0) return;
+  findings.push(makeFinding(
+    'L2_NEGATIVE_SCALE', 'L2', 'ERROR', negative.length, 'positive-determinant world matrix',
+    `Found ${negative.length} mesh node(s) with a negative world-matrix determinant. Mirrored transforms invert normals and backface winding.`,
+    'Apply the scale in Blender (Object > Apply > Scale), or remove the negative axis scale, then re-export.',
+    { nodeNames: negative.slice(0, 10) },
+  ));
+}
+
+function checkMaterialHealth(document: Document, findings: Finding[]): void {
+  const missingUv = new Map<string, Set<string>>();
+  const uvOutOfRange = new Map<string, Set<string>>();
+  const alphaBlend = new Map<string, Set<string>>();
+  const doubleSided = new Map<string, Set<string>>();
+  const add = (map: Map<string, Set<string>>, node: string, material: string): void => {
+    const set = map.get(node) ?? new Set<string>();
+    set.add(material);
+    map.set(node, set);
+  };
+  for (const node of activeSceneNodes(document)) {
+    const mesh = node.getMesh();
+    if (!mesh) continue;
+    const nodeName = node.getName() || '(unnamed mesh node)';
+    for (const primitive of mesh.listPrimitives()) {
+      const material = primitive.getMaterial();
+      if (!material) continue;
+      const materialName = material.getName() || '(default material)';
+      const textured = [material.getBaseColorTexture(), material.getMetallicRoughnessTexture(), material.getNormalTexture(),
+        material.getOcclusionTexture(), material.getEmissiveTexture(), ...materialExtensionTextures(material)].some(Boolean);
+      const uv = primitive.getAttribute('TEXCOORD_0');
+      if (textured && !uv) add(missingUv, nodeName, materialName);
+      if (uv) {
+        const textureInfos = [
+          material.getBaseColorTextureInfo(),
+          material.getMetallicRoughnessTextureInfo(),
+          material.getNormalTextureInfo(),
+          material.getOcclusionTextureInfo(),
+          material.getEmissiveTextureInfo(),
+        ].filter((info): info is NonNullable<typeof info> => Boolean(info));
+        const clampToEdge = textureInfos.some((info) => info.getWrapS() === 33071 || info.getWrapT() === 33071);
+        const values = decodedAccessorArray(uv);
+        if (clampToEdge && values && Array.from(values).some((value) => !Number.isFinite(value) || value < -0.0001 || value > 1.0001)) {
+          add(uvOutOfRange, nodeName, materialName);
+        }
+      }
+      const triangles = countTriangles(primitive) * instanceCount(node);
+      if (material.getAlphaMode() === 'BLEND' && triangles >= 500) add(alphaBlend, nodeName, materialName);
+      if (material.getDoubleSided()) {
+        const positions = decodedAccessorArray(primitive.getAttribute('POSITION'));
+        const indices = primitive.getIndices()?.getArray();
+        let worldArea = 0;
+        if (positions) {
+          for (let triangle = 0; triangle < countTriangles(primitive); triangle += 1) {
+            const local = primitiveTriangleIndices(primitive, triangle, indices ?? undefined);
+            if (!local) continue;
+            const ia = local[0] * 3;
+            const ib = local[1] * 3;
+            const ic = local[2] * 3;
+            const abx = Number(positions[ib]) - Number(positions[ia]);
+            const aby = Number(positions[ib + 1]) - Number(positions[ia + 1]);
+            const abz = Number(positions[ib + 2]) - Number(positions[ia + 2]);
+            const acx = Number(positions[ic]) - Number(positions[ia]);
+            const acy = Number(positions[ic + 1]) - Number(positions[ia + 1]);
+            const acz = Number(positions[ic + 2]) - Number(positions[ia + 2]);
+            const cx = aby * acz - abz * acy;
+            const cy = abz * acx - abx * acz;
+            const cz = abx * acy - aby * acx;
+            worldArea += Math.hypot(cx, cy, cz) * 0.5;
+          }
+        }
+        worldArea *= instanceCount(node);
+        if (worldArea >= 10) add(doubleSided, nodeName, materialName);
+      }
+    }
+  }
+  const push = (map: Map<string, Set<string>>, ruleId: string, severity: Finding['severity'], message: string, hint: string): void => {
+    if (map.size === 0) return;
+    const nodes = [...map.keys()].slice(0, 10);
+    const materials = [...new Set([...map.values()].flatMap((set) => [...set]))].slice(0, 10);
+    findings.push(makeFinding(ruleId, 'L1', severity, map.size, 'material/UV contract', message, hint, {
+      nodeNames: nodes,
+      materialNames: materials,
+    }));
+  };
+  push(missingUv, 'L1_MISSING_UV', 'ERROR',
+    'A textured material is used on a primitive without TEXCOORD_0. The texture cannot be sampled correctly.',
+    'Add a UV map in Blender or remove the texture from the material.');
+  push(uvOutOfRange, 'L1_UV_OUT_OF_RANGE', 'WARN',
+    'UV coordinates leave [0,1] on a texture using CLAMP_TO_EDGE, so the texture will stretch or clamp at the seam.',
+    'Set wrapS/wrapT to REPEAT for tiling materials, or keep UVs inside [0,1] for CLAMP_TO_EDGE textures.');
+  push(alphaBlend, 'L1_ALPHA_BLEND_MATERIAL', 'WARN',
+    'Large primitives use ALPHA_MODE_BLEND, which can break depth sorting and mobile compatibility.',
+    'Use OPAQUE or MASK for opaque architecture; keep BLEND for glass and foliage only.');
+  push(doubleSided, 'L1_DOUBLE_SIDED_LARGE', 'WARN',
+    'Large primitives use doubleSided=true, which doubles fragment work and can hide inverted normals.',
+    'Disable doubleSided after fixing winding; keep it only for intentional thin cards.');
+}
+
+function checkDegenerateAndOrphans(document: Document, findings: Finding[]): void {
+  const degenerateByNode = new Map<string, number>();
+  for (const node of activeSceneNodes(document)) {
+    const mesh = node.getMesh();
+    if (!mesh) continue;
+    const nodeName = node.getName() || '(unnamed mesh node)';
+    for (const primitive of mesh.listPrimitives()) {
+      const positions = decodedAccessorArray(primitive.getAttribute('POSITION'));
+      if (!positions) continue;
+      const indices = primitive.getIndices()?.getArray();
+      const triangleCount = countTriangles(primitive);
+      const scanLimit = Math.min(triangleCount, 1_000_000);
+      let degenerate = 0;
+      for (let triangle = 0; triangle < scanLimit; triangle += 1) {
+        const local = primitiveTriangleIndices(primitive, triangle, indices ?? undefined);
+        if (!local) continue;
+        const ia = local[0] * 3;
+        const ib = local[1] * 3;
+        const ic = local[2] * 3;
+        const ax = Number(positions[ia]);
+        const ay = Number(positions[ia + 1]);
+        const az = Number(positions[ia + 2]);
+        const bx = Number(positions[ib]);
+        const by = Number(positions[ib + 1]);
+        const bz = Number(positions[ib + 2]);
+        const cx = Number(positions[ic]);
+        const cy = Number(positions[ic + 1]);
+        const cz = Number(positions[ic + 2]);
+        const crossX = (by - ay) * (cz - az) - (bz - az) * (cy - ay);
+        const crossY = (bz - az) * (cx - ax) - (bx - ax) * (cz - az);
+        const crossZ = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+        if (!Number.isFinite(ax) || !Number.isFinite(ay) || !Number.isFinite(az)
+          || !Number.isFinite(bx) || !Number.isFinite(by) || !Number.isFinite(bz)
+          || !Number.isFinite(cx) || !Number.isFinite(cy) || !Number.isFinite(cz)
+          || crossX * crossX + crossY * crossY + crossZ * crossZ <= 1e-24) degenerate += 1;
+      }
+      if (degenerate > 0) degenerateByNode.set(nodeName, (degenerateByNode.get(nodeName) ?? 0) + degenerate);
+    }
+  }
+  if (degenerateByNode.size > 0) {
+    const total = [...degenerateByNode.values()].reduce((sum, value) => sum + value, 0);
+    findings.push(makeFinding(
+      'L2_DEGENERATE_TRIANGLES', 'L2', 'WARN', total, 0,
+      `Found ${total} zero-area or non-finite triangle(s) across ${degenerateByNode.size} mesh node(s).`,
+      'Remove degenerate faces and duplicate vertices before export; they waste triangles and can break normals/tangents.',
+      { nodeNames: [...degenerateByNode.keys()].slice(0, 10) },
+    ));
+  }
+
+  const activeMeshes = new Set(activeSceneNodes(document).map((node) => node.getMesh()).filter((mesh): mesh is NonNullable<typeof mesh> => Boolean(mesh)));
+  const unusedMeshes = document.getRoot().listMeshes().filter((mesh) => !activeMeshes.has(mesh));
+  const usedMaterials = new Set(document.getRoot().listMeshes().flatMap((mesh) => mesh.listPrimitives().map((primitive) => primitive.getMaterial()).filter((material): material is NonNullable<typeof material> => Boolean(material))));
+  const unusedMaterials = document.getRoot().listMaterials().filter((material) => !usedMaterials.has(material));
+  const usedTextures = new Set<Texture>();
+  for (const material of document.getRoot().listMaterials()) {
+    for (const texture of [material.getBaseColorTexture(), material.getMetallicRoughnessTexture(), material.getNormalTexture(), material.getOcclusionTexture(), material.getEmissiveTexture(), ...materialExtensionTextures(material)]) {
+      if (texture) usedTextures.add(texture);
+    }
+  }
+  const unusedTextures = document.getRoot().listTextures().filter((texture) => !usedTextures.has(texture));
+  if (unusedMeshes.length + unusedMaterials.length + unusedTextures.length > 0) {
+    findings.push(makeFinding(
+      'L1_ORPHAN_RESOURCE', 'L1', 'WARN', unusedMeshes.length + unusedMaterials.length + unusedTextures.length, 0,
+      `Found ${unusedMeshes.length} unused mesh(es), ${unusedMaterials.length} unused material(s) and ${unusedTextures.length} unused texture(s) outside the active scene graph.`,
+      'Run a prune pass before shipping; orphan resources inflate download size and GPU upload.',
+      {
+        nodeNames: unusedMeshes.map((mesh) => mesh.getName() || '(unnamed mesh)').slice(0, 10),
+        materialNames: unusedMaterials.map((material) => material.getName() || '(unnamed material)').slice(0, 10),
+        textureNames: unusedTextures.map((texture) => texture.getName() || texture.getURI() || '(unnamed texture)').slice(0, 10),
+      },
+    ));
+  }
+}
+
+function checkGodotSuffixes(document: Document, findings: Finding[]): void {
+  const suffixes = ['-colonly', '-convcol', '-col', '-navmesh'];
+  for (const node of activeSceneNodes(document)) {
+    const name = node.getName();
+    if (!suffixes.some((suffix) => name.endsWith(suffix))) continue;
+    const mesh = node.getMesh();
+    if (!mesh) continue;
+    const triangles = mesh.listPrimitives().reduce((sum, primitive) => sum + countTriangles(primitive), 0) * instanceCount(node);
+    if (triangles > 2000) {
+      findings.push(makeFinding(
+        'L2_GODOT_COLLISION_BUDGET', 'L2', 'WARN', triangles, 2000,
+        `Godot collision suffix ${name} carries ${triangles} triangles. A collision proxy should stay under 2000 triangles.`,
+        'Simplify the collision mesh or use a box/capsule proxy; keep the suffix on the node name, not only the mesh name.',
+        { nodeNames: [name] },
+      ));
+    }
+  }
+}
+
 function checkDeformedGeometry(document: Document, findings: Finding[]): void {
   let skinnedNodes = 0;
   let morphedNodes = 0;
@@ -1046,6 +1365,11 @@ function enrichFindingTargets(document: Document, findings: Finding[]): void {
     .map((node) => ({ name: node.getName(), position: node.getWorldTranslation() }));
   for (const finding of findings) {
     if (!finding.position || finding.targets?.nodeNames?.length) continue;
+    // These rules need a new marker or a level/scale decision, not a random
+    // nearest mesh. Pointing at Cube_75 for a missing SPAWN_ is actively wrong.
+    if (finding.ruleId === 'L4_REQUIRED_NODES_MISSING'
+      || finding.ruleId === 'L4_WALKABLE_AREA_LOW'
+      || finding.ruleId.startsWith('L2_BOUNDS_')) continue;
     const nearest = nodes
       .map((node) => ({
         name: node.name,
@@ -1063,34 +1387,161 @@ function enrichFindingTargets(document: Document, findings: Finding[]): void {
   }
 }
 
+function attachRemediations(findings: Finding[], metrics: SceneMetrics, profile: PolicyProfile): void {
+  const numeric = (value: number | string): number | null => {
+    const parsed = typeof value === 'number' ? value : Number(String(value).replace(/,/g, '').match(/-?\d+(\.\d+)?/)?.[0]);
+    return Number.isFinite(parsed) ? parsed : null;
+  };
+  for (const finding of findings) {
+    const nodeNames = finding.targets?.nodeNames;
+    const materialNames = finding.targets?.materialNames;
+    const textureNames = finding.targets?.textureNames;
+    let remediation: FindingRemediation | undefined;
+    switch (finding.ruleId) {
+      case 'L1_TRIANGLE_BUDGET': {
+        const current = numeric(finding.measured);
+        const limit = numeric(finding.limit);
+        if (current && limit && current > limit) {
+          const excess = current - limit;
+          const selected: string[] = [];
+          let removed = 0;
+          for (const entry of metrics.triangleBreakdown ?? []) {
+            if (removed >= excess) break;
+            selected.push(entry.nodeName);
+            removed += entry.triangles;
+          }
+          remediation = {
+            action: 'decimate',
+            targetNodes: selected.length > 0 ? selected : (nodeNames ?? []),
+            current,
+            limit,
+            targetRatio: Math.round(limit / current * 100) / 100,
+          };
+        }
+        break;
+      }
+      case 'L1_DRAW_CALL_BUDGET': {
+        const current = numeric(finding.measured);
+        const limit = numeric(finding.limit);
+        if (current && limit) remediation = { action: 'merge_primitives', targetNodes: nodeNames ?? [], targetMaterials: materialNames ?? [], current, limit, mergeAtLeast: Math.ceil(current - limit) };
+        break;
+      }
+      case 'L1_VRAM_BUDGET': {
+        const current = numeric(finding.measured);
+        const limit = numeric(finding.limit);
+        if (current && limit) remediation = { action: 'reduce_vram', targetTextures: textureNames ?? [], targetNodes: nodeNames ?? [], current, limit, mode: profile.budgets.vramMode ?? 'raw-rgba8' };
+        break;
+      }
+      case 'L1_TEXTURE_SIZE':
+        if (textureNames?.length) remediation = { action: 'resize_texture', targets: textureNames, maxDim: numeric(finding.limit) };
+        break;
+      case 'L1_TEXTURE_NPOT':
+        if (textureNames?.length) remediation = { action: 'resize_texture', targets: textureNames, maxDim: 2048, note: 'power-of-two dimensions' };
+        break;
+      case 'L1_TEXEL_DENSITY':
+        if (textureNames?.length) remediation = { action: 'resize_texture', targets: textureNames, maxDim: 1024, note: 'reduce texel density for small object' };
+        break;
+      case 'L1_MISSING_UV':
+        if (nodeNames?.length) remediation = { action: 'add_uv', targetNodes: nodeNames };
+        break;
+      case 'L1_ALPHA_BLEND_MATERIAL':
+        if (materialNames?.length) remediation = { action: 'set_material_opaque', targetMaterials: materialNames };
+        break;
+      case 'L1_DOUBLE_SIDED_LARGE':
+        if (materialNames?.length) remediation = { action: 'disable_double_sided', targetMaterials: materialNames };
+        break;
+      case 'L2_GROUND_ALIGNMENT': {
+        const delta = numeric(finding.measured);
+        if (delta !== null) remediation = { action: 'translate_root', axis: 'y', deltaMeters: -delta };
+        break;
+      }
+      case 'L2_BOUNDS_X':
+      case 'L2_BOUNDS_Y':
+      case 'L2_BOUNDS_Z':
+        remediation = { action: 'fix_bounds', axis: finding.ruleId.slice(-1).toLowerCase(), current: numeric(finding.measured), limit: numeric(finding.limit) };
+        break;
+      case 'L2_NEGATIVE_SCALE':
+        if (nodeNames?.length) remediation = { action: 'apply_scale', targetNodes: nodeNames };
+        break;
+      case 'L2_DEGENERATE_TRIANGLES':
+        if (nodeNames?.length) remediation = { action: 'remove_degenerate_triangles', targetNodes: nodeNames };
+        break;
+      case 'L0_INVALID_GEOMETRY':
+        if (nodeNames?.length) remediation = { action: 'repair_geometry', targetNodes: nodeNames };
+        break;
+      case 'L1_ORPHAN_RESOURCE':
+        remediation = { action: 'prune_resources', targetTextures: textureNames ?? [], targetNodes: nodeNames ?? [], targetMaterials: materialNames ?? [] };
+        break;
+      case 'L3_FLOOR_HOLE':
+        remediation = { action: 'close_opening', position: finding.position ?? null, areaM2: numeric(finding.measured) };
+        break;
+      case 'L3_FLOOR_EDGE':
+        remediation = { action: 'add_guardrail', position: finding.position ?? null, targetNodes: nodeNames ?? [] };
+        break;
+      case 'L3_SINGLE_SIDED_WALLS':
+        remediation = { action: 'add_thickness_or_backfaces', targetNodes: nodeNames ?? [], targetMaterials: materialNames ?? [] };
+        break;
+      case 'L4_REQUIRED_NODES_MISSING': {
+        const prefix = String(finding.message).match(/prefix\s+(\S+?);/i)?.[1] ?? String(finding.message).match(/(SPAWN_|ZONE_|CONNECTOR_)/)?.[1];
+        if (prefix) remediation = { action: 'add_required_node', prefix, min: numeric(finding.limit), suggestedPosition: finding.position ?? null };
+        break;
+      }
+      case 'L4_WALKABLE_AREA_LOW':
+        remediation = { action: 'increase_walkable_area', current: numeric(finding.measured), limit: numeric(finding.limit), position: finding.position ?? null };
+        break;
+      case 'L4_BOTTLENECK':
+        remediation = { action: 'widen_passage', position: finding.position ?? null, requiredWidth: numeric(finding.limit) };
+        break;
+      default:
+        break;
+    }
+    if (remediation) finding.remediation = remediation;
+  }
+}
+
 function checkBudgets(metrics: SceneMetrics, profile: PolicyProfile, findings: Finding[]): void {
+  const vramMode = profile.budgets.vramMode ?? 'raw-rgba8';
+  const compressionRatio = profile.budgets.textureCompressionRatio ?? (vramMode === 'compressed-engine' ? 4 : 1);
   const textureDetails = metrics.textureBreakdown?.length
-    ? `\n\nTexture breakdown (estimated RGBA8 plus mip levels; compressed figure is a rough 4:1 planning estimate, not measured; BC7/KTX2 results vary):\n${metrics.textureBreakdown.map((texture) =>
-      `- ${texture.name} [texture ${texture.index}], ${texture.width}×${texture.height}: ${texture.rgba8MB} MiB RGBA8; about ${texture.compressedApproxMB} MiB compressed`,
+    ? `\n\nTexture breakdown (RGBA8 plus mip levels; effective VRAM mode: ${vramMode}${vramMode === 'compressed-engine' ? `, ${compressionRatio}:1 approximation` : ''}):\n${metrics.textureBreakdown.map((texture) =>
+      `- ${texture.name} [texture ${texture.index}], ${texture.width}×${texture.height}: ${texture.rgba8MB} MiB raw RGBA8; about ${texture.compressedApproxMB} MiB effective`,
     ).join('\n')}`
     : '';
-  const rules: Array<{ id: string; measured: number; limit: number; label: string; unit: string; hint: string }> = [
-    { id: 'L1_TRIANGLE_BUDGET', measured: metrics.triangles, limit: profile.budgets.maxTriangles, label: 'Triangle count exceeds the profile budget.', unit: 'triangles', hint: 'Simplify geometry or reduce the number of visible mesh variants.' },
-    { id: 'L1_DRAW_CALL_BUDGET', measured: metrics.drawCalls, limit: profile.budgets.maxDrawCalls, label: 'Draw calls exceed the profile budget.', unit: 'draw calls', hint: 'Reduce primitives and materials in the active scene graph.' },
-    { id: 'L1_VRAM_BUDGET', measured: metrics.estimatedVramMB, limit: profile.budgets.maxVramMB, label: 'Estimated runtime VRAM exceeds the profile budget.', unit: 'MB', hint: `Reduce texture sizes/count or geometry memory.${textureDetails}` },
-    { id: 'L1_TEXTURE_SIZE', measured: metrics.maxTextureSize, limit: profile.budgets.maxTextureSize, label: 'Maximum texture size exceeds the profile limit.', unit: 'pixels per side', hint: `Resize textures to the profile limit.${textureDetails}` },
+  const rules: Array<{ id: string; measured: number; limit: number; label: string; hint: string }> = [
+    { id: 'L1_TRIANGLE_BUDGET', measured: metrics.triangles, limit: profile.budgets.maxTriangles, label: 'Triangle count exceeds the profile budget.', hint: 'Decimate the heaviest mesh nodes listed in targets.' },
+    { id: 'L1_DRAW_CALL_BUDGET', measured: metrics.drawCalls, limit: profile.budgets.maxDrawCalls, label: 'Draw calls exceed the profile budget.', hint: 'Merge primitives on the listed nodes and materials.' },
+    { id: 'L1_VRAM_BUDGET', measured: metrics.estimatedVramMB, limit: profile.budgets.maxVramMB, label: 'Estimated runtime VRAM exceeds the profile budget.', hint: `Reduce texture sizes/count or geometry memory.${textureDetails}` },
+    { id: 'L1_TEXTURE_SIZE', measured: metrics.maxTextureSize, limit: profile.budgets.maxTextureSize, label: 'Maximum texture size exceeds the profile limit.', hint: `Resize textures to the profile limit.${textureDetails}` },
   ];
   const textureTargets = metrics.textureBreakdown?.map((texture) =>
     `${texture.name} [texture ${texture.index}] ${texture.width}x${texture.height} ${texture.rgba8MB} MiB`,
   ).slice(0, 5);
-  const drawCallTargets = metrics.drawCallBreakdown
-    ? {
-      nodeNames: metrics.drawCallBreakdown.map((entry) => `${entry.nodeName} (${entry.primitives} primitives)`).slice(0, 5),
-      materialNames: [...new Set(metrics.drawCallBreakdown.flatMap((entry) => entry.materialNames))].slice(0, 5),
-    }
+  const triangleNodes = metrics.triangleBreakdown ?? [];
+  const heavyNodeTargets = triangleNodes.map((entry) => entry.nodeName).slice(0, 5);
+  const drawCallNodes = metrics.drawCallBreakdown ?? [];
+  const drawCallMaterialCounts = metrics.drawCallMaterialBreakdown ?? [];
+  const drawCallNodeTargets = drawCallNodes.map((entry) => entry.nodeName).slice(0, 5);
+  const drawCallMaterialTargets = drawCallMaterialCounts.map((entry) => entry.materialName).slice(0, 10);
+  const drawCallTargets = drawCallNodeTargets.length > 0 || drawCallMaterialTargets.length > 0
+    ? { nodeNames: drawCallNodeTargets, materialNames: drawCallMaterialTargets }
     : undefined;
+  const vramTargets: FindingTargets = {
+    ...(textureTargets && textureTargets.length > 0 ? { textureNames: textureTargets } : {}),
+    ...(heavyNodeTargets.length > 0 ? { nodeNames: heavyNodeTargets } : {}),
+  };
   for (const rule of rules) {
-    if (rule.measured > rule.limit) {
-      const targets = rule.id === 'L1_DRAW_CALL_BUDGET'
-        ? drawCallTargets
-        : textureTargets && textureTargets.length > 0 ? { textureNames: textureTargets } : undefined;
-      findings.push(makeFinding(rule.id, 'L1', 'ERROR', roundEvidence(rule.measured), rule.limit, rule.label, rule.hint, targets));
-    }
+    if (rule.measured <= rule.limit) continue;
+    let targets: FindingTargets | undefined;
+    if (rule.id === 'L1_DRAW_CALL_BUDGET') targets = drawCallTargets;
+    else if (rule.id === 'L1_TRIANGLE_BUDGET') targets = heavyNodeTargets.length > 0 ? { nodeNames: heavyNodeTargets } : undefined;
+    else if (rule.id === 'L1_VRAM_BUDGET') targets = vramTargets.nodeNames?.length || vramTargets.textureNames?.length ? vramTargets : undefined;
+    else targets = textureTargets && textureTargets.length > 0 ? { textureNames: textureTargets } : undefined;
+    const hint = rule.id === 'L1_DRAW_CALL_BUDGET' && drawCallMaterialCounts.length > 0
+      ? `${rule.hint} Top nodes: ${drawCallNodes.slice(0, 5).map((entry) => `${entry.nodeName} (${entry.primitives} primitives)`).join(', ')}. Top materials by primitive count: ${drawCallMaterialCounts.slice(0, 5).map((entry) => `${entry.materialName} (${entry.primitives})`).join(', ')}. Merge enough groups to save at least ${Math.ceil(rule.measured - rule.limit)} draw calls.`
+      : rule.id === 'L1_TRIANGLE_BUDGET' && triangleNodes.length > 0
+        ? `${rule.hint} Top nodes: ${triangleNodes.slice(0, 5).map((entry) => `${entry.nodeName} (${entry.triangles.toLocaleString('en-US')} tris)`).join(', ')}.`
+        : rule.hint;
+    findings.push(makeFinding(rule.id, 'L1', 'ERROR', roundEvidence(rule.measured), rule.limit, rule.label, hint, targets));
   }
 }
 
@@ -1553,12 +2004,13 @@ function checkSingleSidedWalls(document: Document, findings: Finding[]): void {
     const samples = item.exposedFaces.map((face) => `[${[face.center.x, face.center.y, face.center.z].map(round).join(', ')}]`).join(', ');
     return `${item.name}: ${round(item.exposedPercent)}% exposed (${round(item.exposedArea)} / ${round(item.wallArea)} m²), node center [${center.join(', ')}]${samples ? `, sample points ${samples}` : ''}`;
   }).join('; ');
+  const significantExposure = exposedArea >= 5 || suspicious.some((item) => item.exposedPercent >= 50);
   const finding = makeFinding(
-    'L3_SINGLE_SIDED_WALLS', 'L3', 'WARN',
+    'L3_SINGLE_SIDED_WALLS', 'L3', significantExposure ? 'ERROR' : 'WARN',
     `${suspicious.length} node(s); ${round(exposedArea)} / ${round(totalWallArea)} m² sampled open`,
     '< 10% reverse-side rays entering open space for each node',
-    `Found ${suspicious.length} large vertical single-sided mesh node(s) with open space behind their reverse faces.`,
-    `Affected nodes (up to 5): ${details}. Reverse rays were checked against the complete mesh node; backed surfaces within 0.05–0.6 m are excluded.`,
+    `Found ${suspicious.length} large vertical single-sided mesh node(s) with open space behind their reverse faces.${significantExposure ? ' The exposed area is large enough to make walls invisible from gameplay space.' : ''}`,
+    `Affected nodes (up to 5): ${details}. Reverse rays were checked against the complete mesh node; backed surfaces within 0.05–0.6 m are excluded. Add thickness/backfaces or enable double-sided on these materials.`,
   );
   const first = suspicious[0]!;
   finding.position = [
@@ -1608,14 +2060,21 @@ function checkBounds(document: Document, metrics: SceneMetrics, profile: PolicyP
     }
   }
 
-  const pivotOffset = Math.abs(metrics.boundsMeters.min[1]);
+  const currentMinY = metrics.boundsMeters.min[1];
   const groundLimit = profile.boundsMeters.maxGroundOffsetMeters;
-  if (profile.checks.pivot && pivotOffset > groundLimit) {
-    const severity: Finding['severity'] = pivotOffset > groundLimit * 4 ? 'ERROR' : 'WARN';
+  if (profile.checks.pivot && Math.abs(currentMinY) > groundLimit) {
+    const severity: Finding['severity'] = Math.abs(currentMinY) > groundLimit * 4 ? 'ERROR' : 'WARN';
+    const direction = currentMinY > 0 ? 'above' : 'below';
+    const suggestedOffsetY = roundEvidence(-currentMinY);
+    const rootNodes = activeSceneNodes(document)
+      .filter((node) => node.getParentNode() === null && node.getName())
+      .map((node) => node.getName())
+      .slice(0, 5);
     findings.push(makeFinding(
-      'L2_GROUND_ALIGNMENT', 'L2', severity, roundEvidence(pivotOffset), groundLimit,
-      'The scene bottom is significantly offset from Y = 0.',
-      'Place the support surface near Y = 0 or adjust the allowed profile offset.',
+      'L2_GROUND_ALIGNMENT', 'L2', severity, roundEvidence(currentMinY), groundLimit,
+      `The scene bottom is ${Math.abs(roundEvidence(currentMinY))} m ${direction} Y = 0.`,
+      `Suggested root offset: translate root by ${suggestedOffsetY >= 0 ? '+' : ''}${suggestedOffsetY} m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.`,
+      rootNodes.length > 0 ? { nodeNames: rootNodes } : undefined,
     ));
   }
 
@@ -1649,9 +2108,14 @@ function checkBounds(document: Document, metrics: SceneMetrics, profile: PolicyP
 
   const largestAllowed = Math.max(profile.boundsMeters.maxX, profile.boundsMeters.maxY, profile.boundsMeters.maxZ);
   if (profile.checks.scale && (largestDimension > largestAllowed * 100 || (largestDimension > 0 && largestDimension < profile.boundsMeters.minLargestDimensionMeters))) {
+    const tooSmall = largestDimension > 0 && largestDimension < profile.boundsMeters.minLargestDimensionMeters;
     findings.push(makeFinding(
-      'L2_SCALE_ANOMALY', 'L2', 'WARN', roundEvidence(largestDimension), `expected dimensions around ${profile.boundsMeters.minLargestDimensionMeters}-${largestAllowed * 100} m`,
-      'Scene dimensions look like an incorrect export scale.', 'Check glTF units (meters), root node scale and the profile threshold.',
+      'L2_SCALE_ANOMALY', 'L2', tooSmall ? 'ERROR' : 'WARN', roundEvidence(largestDimension),
+      `expected dimensions around ${profile.boundsMeters.minLargestDimensionMeters}-${largestAllowed * 100} m`,
+      tooSmall
+        ? `Scene is ${roundEvidence(largestDimension)} m on its largest axis, below the profile minimum of ${profile.boundsMeters.minLargestDimensionMeters} m. AI generators often normalize models to ±1 m; scale them to meters before import.`
+        : 'Scene dimensions look like an incorrect export scale.',
+      'Check glTF units (meters), root node scale and the profile threshold.',
     ));
   }
   if (profile.checks.scale) checkBoundsOutliers(document, metrics, findings);

@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 import { mkdir, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { Command } from 'commander';
-import { analyzeSceneFile, DEFAULT_MAX_INPUT_MIB, MAX_CONFIGURED_INPUT_MIB } from './analysis.js';
 import {
   AgentLaunchError,
   agentErrorPayload,
@@ -12,10 +11,9 @@ import {
   exitCodeForReport,
   launchErrorFromReport,
 } from './agent-report.js';
+import { applyConfigToReport, loadProjectConfig } from './config.js';
+import { DEFAULT_MAX_INPUT_MIB, MAX_CONFIGURED_INPUT_MIB } from './limits.js';
 import { listBuiltinProfileSummaries } from './profile.js';
-import { makeMarkdownRepairReport } from './report-package.js';
-import { generateReportHtml } from './report-html.js';
-import { serveOutput } from './serve.js';
 
 const program = new Command();
 const VERSION = '0.1.0';
@@ -55,19 +53,25 @@ program
 program
   .command('check <scene>')
   .description('Check a scene and optionally emit compact JSON for an agent')
-  .option('-p, --profile <profile>', 'Built-in profile or a JSON profile path', 'smogport-slot-50x50')
+  .option('-p, --profile <profile>', 'Built-in profile or a JSON profile path')
+  .option('--config <file>', 'Project config (default: ./gatekeeper.config.json when present)')
   .option('--out <directory>', 'Directory for report.json, report.md and report.html', './output')
   .option('--max-input-mib <MiB>', `Maximum combined scene and resource size (1-${MAX_CONFIGURED_INPUT_MIB} MiB)`, String(DEFAULT_MAX_INPUT_MIB))
   .option('--json', 'Print only one valid JSON document to stdout; logs go to stderr')
+  .option('--format <format>', 'Output format: json (default) or sarif')
+  .option('--map <file>', 'Write a 2D top-down SVG map of walkable/navmesh findings')
   .option('--no-html', 'Do not generate report.html')
   .option('--max-findings <N>', 'Maximum findings in the JSON report (default 25 with --json)')
   .option('--strict', 'Exit 1 on WARN as well as REJECT')
   .option('--fail-on-warn', 'Same as --strict')
   .action(async (scene: string, options: {
-    profile: string;
+    profile?: string;
+    config?: string;
     out?: string;
     maxInputMib: string;
     json?: boolean;
+    format?: string;
+    map?: string;
     html?: boolean;
     maxFindings?: string;
     strict?: boolean;
@@ -78,26 +82,95 @@ program
       const maxInputMiB = validMaxInputMiB(options.maxInputMib);
       const maxFindings = validMaxFindings(options.maxFindings, json);
       const failOnWarn = options.strict === true || options.failOnWarn === true;
-      const report = await analyzeSceneFile(scene, options.profile, { maxInputMiB });
+      const config = await loadProjectConfig(options.config);
+      const profileInput = options.profile ?? config?.extends ?? 'smogport-slot-50x50';
+      const { analyzeSceneFile } = await import('./analysis.js');
+      const report = applyConfigToReport(await analyzeSceneFile(scene, profileInput, { maxInputMiB, config }), config);
       const launchError = launchErrorFromReport(report);
       if (launchError) throw launchError;
 
       const exitCode = exitCodeForReport(report, failOnWarn);
+      const format = options.format ?? 'json';
+      if (format !== 'json' && format !== 'sarif') throw new AgentLaunchError('INVALID_ARGUMENT', '--format must be json or sarif.');
       const outputReport = maxFindings !== undefined
         ? compactAgentReport(report, maxFindings)
         : report;
-      const output = `${JSON.stringify(outputReport, null, 2)}\n`;
+      const output = format === 'sarif'
+        ? `${JSON.stringify((await import('./sarif.js')).reportToSarif(report), null, 2)}\n`
+        : `${JSON.stringify(outputReport, null, 2)}\n`;
       const outputDirectory = resolve(options.out ?? './output');
       await mkdir(outputDirectory, { recursive: true });
-      await writeFile(resolve(outputDirectory, 'report.json'), output, 'utf8');
-      await writeFile(resolve(outputDirectory, 'report.md'), makeMarkdownRepairReport(outputReport as unknown as Record<string, unknown>), 'utf8');
+      await writeFile(resolve(outputDirectory, format === 'sarif' ? 'report.sarif' : 'report.json'), output, 'utf8');
+      if (format === 'json') {
+        const { makeMarkdownRepairReport } = await import('./report-package.js');
+        await writeFile(resolve(outputDirectory, 'report.md'), makeMarkdownRepairReport(outputReport as unknown as Record<string, unknown>), 'utf8');
+      }
       if (options.html !== false) {
+        const { generateReportHtml } = await import('./report-html.js');
         const html = await generateReportHtml(report);
         await writeFile(resolve(outputDirectory, 'report.html'), html, 'utf8');
       }
+      if (options.map) {
+        const { renderWalkableSvg } = await import('./svg-map.js');
+        await writeFile(resolve(options.map), renderWalkableSvg(report), 'utf8');
+      }
       process.stdout.write(output);
-      process.stderr.write(`Saved report.json${options.html !== false ? ', report.md, and report.html' : ' and report.md'} to ${outputDirectory}\n`);
+      process.stderr.write(`Saved ${format === 'sarif' ? 'report.sarif' : 'report.json'}${format === 'json' && options.html !== false ? ', report.md, and report.html' : format === 'json' ? ' and report.md' : ''} to ${outputDirectory}\n`);
       process.exitCode = exitCode;
+    } catch (error) {
+      reportLaunchError(error, options.json === true);
+    }
+  });
+
+program
+  .command('fix <scene>')
+  .description('Apply safe, non-destructive fixes (ground alignment, negative scale, orphan textures) to a COPY')
+  .option('-p, --profile <profile>', 'Built-in profile or a JSON profile path')
+  .option('--config <file>', 'Project config (default: ./gatekeeper.config.json when present)')
+  .option('--out <file>', 'Output .glb path (required; the input is never modified)')
+  .option('--json', 'Print the post-fix report JSON')
+  .action(async (scene: string, options: { profile?: string; config?: string; out?: string; json?: boolean }) => {
+    try {
+      if (!options.out || !options.out.toLowerCase().endsWith('.glb')) throw new AgentLaunchError('INVALID_ARGUMENT', 'gatekeeper fix requires --out <file.glb>.');
+      const [{ NodeIO }, { ALL_EXTENSIONS }] = await Promise.all([import('@gltf-transform/core'), import('@gltf-transform/extensions')]);
+      const { applySafeFixes } = await import('./safe-fix.js');
+      const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
+      const document = await io.read(scene);
+      const actions = await applySafeFixes(document);
+      await mkdir(dirname(resolve(options.out)), { recursive: true });
+      await writeFile(resolve(options.out), await io.writeBinary(document));
+      const config = await loadProjectConfig(options.config);
+      const { analyzeSceneFile } = await import('./analysis.js');
+      const report = applyConfigToReport(await analyzeSceneFile(options.out, options.profile ?? config?.extends ?? 'smogport-slot-50x50', { config }), config);
+      const payload = { output: resolve(options.out), actions, report };
+      if (options.json) process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+      else process.stdout.write(`Fixed ${actions.length} item(s) into ${resolve(options.out)}: ${report.verdict}\n`);
+      process.exitCode = report.verdict === 'REJECT' ? 1 : 0;
+    } catch (error) {
+      reportLaunchError(error, options.json === true);
+    }
+  });
+
+program
+  .command('diff <before> <after>')
+  .description('Compare two Gatekeeper JSON reports: FIXED, REMAINING and NEW regressions')
+  .option('--json', 'Print a machine-readable diff')
+  .action(async (beforePath: string, afterPath: string, options: { json?: boolean }) => {
+    try {
+      const { readFile } = await import('node:fs/promises');
+      const before = JSON.parse(await readFile(resolve(beforePath), 'utf8')) as { findings?: Array<{ ruleId: string; severity?: string; position?: unknown; targets?: unknown }> };
+      const after = JSON.parse(await readFile(resolve(afterPath), 'utf8')) as { findings?: Array<{ ruleId: string; severity?: string; position?: unknown; targets?: unknown }> };
+      const key = (finding: { ruleId: string; position?: unknown; targets?: unknown }): string => JSON.stringify([finding.ruleId, finding.position ?? null, finding.targets ?? null]);
+      const beforeFindings = (before.findings ?? []).filter((finding) => finding.severity !== 'INFO');
+      const afterFindings = (after.findings ?? []).filter((finding) => finding.severity !== 'INFO');
+      const beforeKeys = new Set(beforeFindings.map(key));
+      const afterKeys = new Set(afterFindings.map(key));
+      const fixed = beforeFindings.filter((finding) => !afterKeys.has(key(finding)));
+      const remaining = afterFindings.filter((finding) => beforeKeys.has(key(finding)));
+      const regressions = afterFindings.filter((finding) => !beforeKeys.has(key(finding)));
+      const payload = { fixed: fixed.map((finding) => finding.ruleId), remaining: remaining.map((finding) => finding.ruleId), regressions: regressions.map((finding) => finding.ruleId), counts: { fixed: fixed.length, remaining: remaining.length, regressions: regressions.length } };
+      process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+      process.exitCode = regressions.length > 0 ? 1 : 0;
     } catch (error) {
       reportLaunchError(error, options.json === true);
     }
@@ -125,6 +198,19 @@ program
   });
 
 program
+  .command('skill')
+  .description('Print the agent SKILL.md contract and repair vocabulary')
+  .action(async () => {
+    try {
+      const [{ readFile }, { fileURLToPath }] = await Promise.all([import('node:fs/promises'), import('node:url')]);
+      process.stdout.write(await readFile(fileURLToPath(new URL('../SKILL.md', import.meta.url)), 'utf8'));
+    } catch (error) {
+      process.stderr.write(`gatekeeper skill: ${error instanceof Error ? error.message : String(error)}\n`);
+      process.exitCode = 2;
+    }
+  });
+
+program
   .command('mcp')
   .description('Start the local Gatekeeper MCP server over stdio')
   .action(async () => {
@@ -146,6 +232,7 @@ program
   .action(async (directory: string, options: { scene?: string; open?: boolean; maxInputMib: string }) => {
     try {
       const maxInputMiB = validMaxInputMiB(options.maxInputMib);
+      const { serveOutput } = await import('./serve.js');
       await serveOutput(directory, options.scene, { openBrowser: options.open !== false, maxInputMiB });
     } catch (error) {
       process.stderr.write(`gatekeeper serve: ${error instanceof Error ? error.message : String(error)}\n`);

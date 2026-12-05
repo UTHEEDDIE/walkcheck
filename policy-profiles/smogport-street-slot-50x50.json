@@ -1,6 +1,6 @@
 {
   "id": "smogport-street-slot-50x50",
-  "name": "Smogport street slot 50 × 50 m (template)",
+  "name": "Smogport street slot 50 x 50 m (template)",
   "assetType": "outdoor",
   "checks": { "performance": true, "scale": true, "pivot": true, "walkability": true, "connectors": true },
   "requiredNodes": [
@@ -15,13 +15,14 @@
       "minimumApproxVolumeM3": 0.003,
       "minimumTriangles": 500
     },
-    "minimumHoleAreaM2": 0.1
+    "minimumHoleAreaM2": 0.1,
+    "minWalkableAreaM2": 12
   },
   "boundsMeters": {
     "maxX": 50,
     "maxY": 30,
     "maxZ": 50,
-    "minLargestDimensionMeters": 0.5,
+    "minLargestDimensionMeters": 4,
     "maxPivotOffsetMeters": 0.25,
     "maxGroundOffsetMeters": 0.25
   },
@@ -29,7 +30,9 @@
     "maxTriangles": 150000,
     "maxDrawCalls": 80,
     "maxVramMB": 48,
-    "maxTextureSize": 2048
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
   },
   "agents": [
     {

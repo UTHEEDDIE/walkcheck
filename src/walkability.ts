@@ -29,6 +29,8 @@ const MAX_NAV_CELLS = 800_000;
 interface SceneGeometry {
   positions: number[];
   indices: number[];
+  /** Node name for each BVH triangle, parallel to indices / 3. */
+  faceNodes: string[];
   bounds: { min: Vec3; max: Vec3 };
   triangleCount: number;
   horizontalArea: number;
@@ -43,6 +45,7 @@ interface TagNode {
 
 interface RayHit {
   y: number;
+  nodeName: string | null;
 }
 
 interface HoleProbe {
@@ -50,11 +53,12 @@ interface HoleProbe {
   area: number;
   searchRadius: number;
   lowerY: number | null;
+  nodeNames: string[];
 }
 
 export interface FloorCheckResult {
   holes: HoleProbe[];
-  edges: Array<{ position: Vec3; length: number }>;
+  edges: Array<{ position: Vec3; length: number; nodeName?: string | null }>;
   sampledCells: number;
   sampleStepMeters: number;
 }
@@ -189,6 +193,7 @@ function triangulate(primitive: Primitive, vertexCount: number): number[] {
 function extractSceneGeometry(document: Document, profile: PolicyProfile): SceneGeometry {
   const positions: number[] = [];
   const indices: number[] = [];
+  const faceNodes: string[] = [];
   const min: Vec3 = [Infinity, Infinity, Infinity];
   const max: Vec3 = [-Infinity, -Infinity, -Infinity];
   let triangleCount = 0;
@@ -201,6 +206,7 @@ function extractSceneGeometry(document: Document, profile: PolicyProfile): Scene
   for (const node of activeNodes(document)) {
     const mesh = node.getMesh();
     if (!mesh) continue;
+    const nodeName = node.getName() || '(unnamed mesh node)';
     if (hasExcludedAncestor(node, profile)) {
       excludedNodes += 1;
       continue;
@@ -262,6 +268,7 @@ function extractSceneGeometry(document: Document, profile: PolicyProfile): Scene
         const vertexBase = positions.length / 3;
         for (const value of worldPositions) positions.push(value);
         for (const index of localIndices) indices.push(vertexBase + index);
+        for (let index = 0; index + 2 < localIndices.length; index += 3) faceNodes.push(nodeName);
       }
 
       for (let index = 0; index + 2 < localIndices.length; index += 3) {
@@ -289,9 +296,9 @@ function extractSceneGeometry(document: Document, profile: PolicyProfile): Scene
   }
 
   if (!Number.isFinite(min[0])) return {
-    positions, indices, bounds: { min: [0, 0, 0], max: [0, 0, 0] }, triangleCount, horizontalArea, excludedNodes, culledSmallNodes,
+    positions, indices, faceNodes, bounds: { min: [0, 0, 0], max: [0, 0, 0] }, triangleCount, horizontalArea, excludedNodes, culledSmallNodes,
   };
-  return { positions, indices, bounds: { min, max }, triangleCount, horizontalArea, excludedNodes, culledSmallNodes };
+  return { positions, indices, faceNodes, bounds: { min, max }, triangleCount, horizontalArea, excludedNodes, culledSmallNodes };
 }
 
 function makeBvh(data: SceneGeometry): { geometry: BufferGeometry; bvh: MeshBVH } {
@@ -302,14 +309,19 @@ function makeBvh(data: SceneGeometry): { geometry: BufferGeometry; bvh: MeshBVH 
   return { geometry, bvh };
 }
 
-function findFloorHoles(data: SceneGeometry, profile: PolicyProfile, findings: Finding[]): FloorCheckResult {
+function findFloorHoles(document: Document, data: SceneGeometry, profile: PolicyProfile, findings: Finding[]): FloorCheckResult {
   const noHoles: FloorCheckResult = { holes: [], edges: [], sampledCells: 0, sampleStepMeters: 0 };
   if (data.triangleCount === 0 || data.positions.length < 9) return noHoles;
+  const floorTagPrefixes = profile.walkabilityConfig.floorTagPrefixes ?? ['FLOOR_'];
+  const floorLevels = activeNodes(document)
+    .filter((node) => node.getName() && floorTagPrefixes.some((prefix) => node.getName().startsWith(prefix)))
+    .map((node) => node.getWorldTranslation()[1])
+    .sort((a, b) => a - b);
   if (data.triangleCount > MAX_GEOMETRY_TRIANGLES) {
     findings.push(finding(
-      'L3_SAMPLE_LIMIT', 'L3', 'WARN', data.triangleCount, MAX_GEOMETRY_TRIANGLES, undefined,
-      'Floor sampling skipped: geometry exceeds the raycast sampling limit.',
-      'Reduce the scene size or use smaller sections.',
+      'L3_SAMPLE_LIMIT', 'L3', 'ERROR', data.triangleCount, MAX_GEOMETRY_TRIANGLES, undefined,
+      'Floor sampling skipped: geometry exceeds the raycast sampling limit. L3 is therefore unverified, not passed.',
+      'Reduce the scene size or use smaller sections; do not treat a skipped L3 check as a pass.',
     ));
     return noHoles;
   }
@@ -320,9 +332,9 @@ function findFloorHoles(data: SceneGeometry, profile: PolicyProfile, findings: F
   const depth = Math.max(1, Math.ceil((data.bounds.max[2] - data.bounds.min[2]) / step));
   if (width * depth > MAX_GRID_CELLS) {
     findings.push(finding(
-      'L3_GRID_LIMIT', 'L3', 'WARN', width * depth, MAX_GRID_CELLS, undefined,
-      'Floor sampling skipped: the raycast grid exceeds the safe size.',
-      'Use a larger voxel step or split the scene into sections.',
+      'L3_GRID_LIMIT', 'L3', 'ERROR', width * depth, MAX_GRID_CELLS, undefined,
+      'Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed.',
+      'Use a larger voxel step or split the scene into sections; do not treat a skipped L3 check as a pass.',
     ));
     return noHoles;
   }
@@ -345,7 +357,10 @@ function findFloorHoles(data: SceneGeometry, profile: PolicyProfile, findings: F
       const ray = new Ray(new Vector3(x, topY, z), direction);
       const hits = bvh.raycast(ray, DoubleSide, 0, topY - bottomY)
         .filter((hit) => hit.face && hit.face.normal.y >= upNormalThreshold)
-        .map((hit) => ({ y: hit.point.y }));
+        .map((hit) => ({
+          y: hit.point.y,
+          nodeName: typeof hit.faceIndex === 'number' ? data.faceNodes[hit.faceIndex] ?? null : null,
+        }));
       rayHits.set(cell, hits);
       for (const hit of hits) {
         const layer = Math.round(hit.y / layerStep);
@@ -362,7 +377,7 @@ function findFloorHoles(data: SceneGeometry, profile: PolicyProfile, findings: F
   }
 
   const holes: HoleProbe[] = [];
-  const edges: Array<{ position: Vec3; length: number }> = [];
+  const edges: Array<{ position: Vec3; length: number; nodeName: string | null }> = [];
   const minCellsForHole = Math.max(1, Math.ceil(profile.walkabilityConfig.minimumHoleAreaM2 / (step * step)));
   for (const [layer, occupied] of occupancy) {
     if (occupied.size < minCellsForHole * 2) continue;
@@ -421,11 +436,13 @@ function findFloorHoles(data: SceneGeometry, profile: PolicyProfile, findings: F
         if (touchesBounds || component.length < minCellsForHole) continue;
 
         const candidateCells: Array<{ cell: number; expectedY: number }> = [];
+        const supportingNodeVotes = new Map<string, number>();
         for (const localIndex of component) {
           const cx = localIndex % localWidth;
           const cz = Math.floor(localIndex / localWidth);
           const globalCell = (cz + minZ) * width + cx + minX;
           const nearbyHeights: number[] = [];
+          const nearbyCells = new Set<number>();
           for (let radius = 1; radius <= 3 && nearbyHeights.length < 4; radius += 1) {
             for (let dz = -radius; dz <= radius; dz += 1) {
               for (let dx = -radius; dx <= radius; dx += 1) {
@@ -435,6 +452,7 @@ function findFloorHoles(data: SceneGeometry, profile: PolicyProfile, findings: F
                 if (neighborX < 0 || neighborZ < 0 || neighborX >= localWidth || neighborZ >= localDepth) continue;
                 const neighborCell = (neighborZ + minZ) * width + neighborX + minX;
                 if (!occupied.has(neighborCell)) continue;
+                nearbyCells.add(neighborCell);
                 nearbyHeights.push(...(layerHeights.get(neighborCell) ?? []));
               }
             }
@@ -443,8 +461,18 @@ function findFloorHoles(data: SceneGeometry, profile: PolicyProfile, findings: F
           const expectedY = nearbyHeights.length > 0
             ? nearbyHeights.reduce((sum, value) => sum + value, 0) / nearbyHeights.length
             : layerDefaultY!;
-          const supportingHit = (rayHits.get(globalCell) ?? []).some((hit) => Math.abs(hit.y - expectedY) <= profile.agent.maxStepHeight + profile.voxel.cellHeight * 0.25);
-          if (!supportingHit) candidateCells.push({ cell: globalCell, expectedY });
+          const tolerance = profile.agent.maxStepHeight + profile.voxel.cellHeight * 0.25;
+          const supportingHit = (rayHits.get(globalCell) ?? []).some((hit) => Math.abs(hit.y - expectedY) <= tolerance);
+          if (!supportingHit) {
+            candidateCells.push({ cell: globalCell, expectedY });
+            for (const neighborCell of nearbyCells) {
+              for (const hit of rayHits.get(neighborCell) ?? []) {
+                if (hit.nodeName && Math.abs(hit.y - expectedY) <= tolerance) {
+                  supportingNodeVotes.set(hit.nodeName, (supportingNodeVotes.get(hit.nodeName) ?? 0) + 1);
+                }
+              }
+            }
+          }
         }
 
         if (candidateCells.length < minCellsForHole) continue;
@@ -472,8 +500,24 @@ function findFloorHoles(data: SceneGeometry, profile: PolicyProfile, findings: F
             if (hit.y < item.expectedY - profile.agent.maxStepHeight) lowerY = lowerY === null ? hit.y : Math.max(lowerY, hit.y);
           }
         }
+        const taggedFloor = floorLevels.length === 0
+          || floorLevels.some((level) => Math.abs(level - y) <= Math.max(profile.agent.maxStepHeight * 2, 0.5));
+        if (!taggedFloor) continue;
+        // Exclude shelving and ceilings: if the agent cannot stand up inside
+        // the opening's headroom, this is not a gameplay floor.
+        const headroomRay = new Ray(new Vector3(x, y + 0.05, z), new Vector3(0, 1, 0));
+        const blockedAbove = bvh.raycast(headroomRay, DoubleSide, 0, profile.agent.height).some((hit) =>
+          hit.face && hit.face.normal.y <= -upNormalThreshold,
+        );
+        if (blockedAbove) continue;
         const position: Vec3 = [round(x), round(y), round(z)];
-        holes.push({ position, area: round(area), searchRadius, lowerY: lowerY === null ? null : round(lowerY) });
+        holes.push({
+          position,
+          area: round(area),
+          searchRadius,
+          lowerY: lowerY === null ? null : round(lowerY),
+          nodeNames: [...supportingNodeVotes.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name).slice(0, 10),
+        });
       }
     }
     }
@@ -482,6 +526,7 @@ function findFloorHoles(data: SceneGeometry, profile: PolicyProfile, findings: F
     // guard check, not an open-edge/topology test, so loose AI meshes remain valid input.
     if (layerHeights.size > 0) {
       const edgeCells = new Set<number>();
+      const edgeNodeByCell = new Map<number, string | null>();
       const edgeRayLength = Math.max(profile.agent.radius * 1.5, step * 1.5);
       const guardHeights = [
         Math.min(0.65, profile.agent.height * 0.45),
@@ -518,7 +563,13 @@ function findFloorHoles(data: SceneGeometry, profile: PolicyProfile, findings: F
               hit.face && Math.abs(hit.face.normal.dot(edge.vector)) >= 0.65,
             );
           });
-          if (!guarded) edgeCells.add(cell);
+          if (!guarded) {
+            edgeCells.add(cell);
+            const floorHit = (rayHits.get(cell) ?? [])
+              .filter((hit) => Math.abs(hit.y - floorY) <= stepTolerance && hit.nodeName)
+              .sort((a, b) => Math.abs(a.y - floorY) - Math.abs(b.y - floorY))[0];
+            edgeNodeByCell.set(cell, floorHit?.nodeName ?? null);
+          }
         }
       }
       const remainingEdges = new Set(edgeCells);
@@ -556,8 +607,14 @@ function findFloorHoles(data: SceneGeometry, profile: PolicyProfile, findings: F
           const cellHeights = layerHeights.get(cell) ?? [];
           y += cellHeights.reduce((sum, height) => sum + height, 0) / Math.max(1, cellHeights.length);
         }
+        const nodeVotes = new Map<string, number>();
+        for (const cell of component) {
+          const nodeName = edgeNodeByCell.get(cell);
+          if (nodeName) nodeVotes.set(nodeName, (nodeVotes.get(nodeName) ?? 0) + 1);
+        }
+        const nodeName = [...nodeVotes.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
         const position: Vec3 = [round(x / component.length), round(y / component.length), round(z / component.length)];
-        edges.push({ position, length: round(edgeLength) });
+        edges.push({ position, length: round(edgeLength), nodeName });
       }
     }
   }
@@ -565,15 +622,37 @@ function findFloorHoles(data: SceneGeometry, profile: PolicyProfile, findings: F
   return { holes, edges, sampledCells: width * depth, sampleStepMeters: step };
 }
 
-function reportUnguardedEdges(navMesh: NavMesh, edges: Array<{ position: Vec3; length: number }>, profile: PolicyProfile, findings: Finding[]): void {
+function reportUnguardedEdges(navMesh: NavMesh, edges: Array<{ position: Vec3; length: number; nodeName?: string | null }>, profile: PolicyProfile, findings: Finding[]): void {
   const verticalTolerance = Math.max(profile.agent.maxStepHeight, profile.voxel.cellHeight * 2);
+  const groups = new Map<string, { length: number; positions: Vec3[]; nodeNames: Set<string>; count: number }>();
   for (const edge of edges) {
     const snapped = snapPoint(navMesh, edge.position, profile);
     if (!snapped.success || Math.abs(snapped.position[1] - edge.position[1]) > verticalTolerance) continue;
+    // Cluster by surface node and a 10 m XZ bucket. A 376-edge perimeter then
+    // becomes a handful of actionable repair targets instead of 60k tokens.
+    const bucketX = Math.floor(edge.position[0] / 10);
+    const bucketZ = Math.floor(edge.position[2] / 10);
+    const key = `${edge.nodeName ?? '(unknown)'}|${bucketX}|${bucketZ}`;
+    const group = groups.get(key) ?? { length: 0, positions: [], nodeNames: new Set<string>(), count: 0 };
+    group.length += edge.length;
+    group.positions.push(edge.position);
+    group.count += 1;
+    if (edge.nodeName) group.nodeNames.add(edge.nodeName);
+    groups.set(key, group);
+  }
+  const ranked = [...groups.values()].sort((a, b) => b.length - a.length);
+  for (const group of ranked.slice(0, 5)) {
+    const position: Vec3 = [
+      round(group.positions.reduce((sum, point) => sum + point[0], 0) / group.positions.length),
+      round(group.positions.reduce((sum, point) => sum + point[1], 0) / group.positions.length),
+      round(group.positions.reduce((sum, point) => sum + point[2], 0) / group.positions.length),
+    ];
     findings.push(finding(
-      'L3_FLOOR_EDGE', 'L3', 'WARN', edge.length, 'continuous edge with a protective barrier', edge.position,
-      'A long edge without a geometric barrier was found on an elevated walkable surface.',
-      'Add a wall or railing along the edge, or confirm that the open edge is an intentional gameplay area.',
+      'L3_FLOOR_EDGE', 'L3', 'WARN', `${group.count} edge(s); ${round(group.length)} m total`,
+      'continuous edge with a protective barrier', position,
+      `Found ${group.count} unguarded edge segment(s) on an elevated walkable surface, ${round(group.length)} m total.`,
+      'Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.',
+      group.nodeNames.size > 0 ? { nodeNames: [...group.nodeNames].slice(0, 10) } : undefined,
     ));
   }
 }
@@ -582,6 +661,9 @@ function reportFloorHoles(navMesh: NavMesh, holes: HoleProbe[], profile: PolicyP
   const confirmed: HoleProbe[] = [];
   const verticalTolerance = Math.max(profile.agent.maxStepHeight, profile.voxel.cellHeight * 2);
   for (const hole of holes) {
+    // A shallow shelf/ledge with less than agent height below it is not a
+    // gameplay floor opening; it is furniture trim or a bathtub rim.
+    if (hole.lowerY !== null && hole.position[1] - hole.lowerY < profile.agent.height) continue;
     const result = createFindNearestPolyResult();
     const extents: Vec3 = [hole.searchRadius, Math.max(profile.agent.height, 1), hole.searchRadius];
     if (!findNearestPoly(result, navMesh, hole.position, extents, DEFAULT_QUERY_FILTER).success) continue;
@@ -590,7 +672,8 @@ function reportFloorHoles(navMesh: NavMesh, holes: HoleProbe[], profile: PolicyP
     if (emitFindings) findings.push(finding(
       'L3_FLOOR_HOLE', 'L3', 'ERROR', hole.area, 0, hole.position,
       'A support gap was found inside a horizontal surface connected to the walkable navmesh.',
-      'Close the opening with floor geometry or mark it as an intentional stair/drop area.',
+      `Close the opening with floor geometry or mark it as an intentional stair/drop area. The targets are the mesh nodes that form the floor rim around the opening. lowerY=${hole.lowerY ?? 'open-void'}; clearance=${hole.lowerY === null ? 'open' : round(hole.position[1] - hole.lowerY)}m.`,
+      hole.nodeNames.length > 0 ? { nodeNames: hole.nodeNames.slice(0, 10) } : undefined,
     ));
   }
   return confirmed;
@@ -955,7 +1038,7 @@ function analyzeReachability(
       ? `Using explicit start marker ${explicitSpawn.name}.`
       : 'Start was chosen automatically on the largest walkable surface near the scene base.';
     findings.push(finding(
-      'L4_TAGS_MISSING', 'L4', 'WARN', `${spawnTags.length} SPAWN, ${zoneTags.length} ZONE`, 'at least one SPAWN_ and one ZONE_ node',
+      'L4_TAGS_MISSING', 'L4', 'ERROR', `${spawnTags.length} SPAWN, ${zoneTags.length} ZONE`, 'at least one SPAWN_ and one ZONE_ node',
       start,
       `The scene does not contain the full set of explicit SPAWN_/ZONE_ markers. ${startNote}`,
       'Add SPAWN_ and ZONE_ nodes near gameplay locations to validate target reachability.',
@@ -970,7 +1053,7 @@ function analyzeReachability(
     configuredNodes.set(rule.prefix, matches);
     if (matches.length < rule.min) {
       findings.push(finding(
-        'L4_REQUIRED_NODES_MISSING', 'L4', 'WARN', matches.length, rule.min, matches[0]?.position ?? start,
+        'L4_REQUIRED_NODES_MISSING', 'L4', 'ERROR', matches.length, rule.min, matches[0]?.position ?? start,
         `The scene has ${matches.length} node(s) with prefix ${rule.prefix}; the profile requires at least ${rule.min}.`,
         `Add at least ${rule.min} gameplay node(s) whose names start with ${rule.prefix}.`,
       ));
@@ -994,7 +1077,7 @@ function analyzeReachability(
     if (targets.length === 0) continue;
     if (!explicitSpawn) {
       findings.push(finding(
-        'L4_REQUIRED_NODE_START_MISSING', 'L4', 'WARN', targets.length, 'explicit SPAWN_ node', targets[0].position,
+        'L4_REQUIRED_NODE_START_MISSING', 'L4', 'ERROR', targets.length, 'explicit SPAWN_ node', targets[0].position,
         `Cannot check reachability for nodes with prefix ${rule.prefix}: no explicit SPAWN_ start node is present.`,
         'Add a SPAWN_ node at the agent start point to validate targets from the gameplay start.',
       ));
@@ -1133,11 +1216,20 @@ function analyzeReachability(
 
   const totalNavmeshArea = actual.components.reduce((sum, component) => sum + component.area, 0);
   const coverage = totalNavmeshArea > 0 ? main.area / totalNavmeshArea * 100 : 0;
+  const minWalkableAreaM2 = profile.walkabilityConfig.minWalkableAreaM2 ?? 0;
+  const areaTooSmall = totalNavmeshArea > 0 && minWalkableAreaM2 > 0 && totalNavmeshArea < minWalkableAreaM2;
   if (totalNavmeshArea <= 0) {
     findings.push(finding(
       'L4_NO_WALKABLE_SURFACE', 'L4', 'ERROR', 0, '> 0 m²', undefined,
       'No horizontal surfaces suitable for walking were found.',
       'Add floors or check vertex winding and surface slope.',
+    ));
+  } else if (areaTooSmall) {
+    findings.push(finding(
+      'L4_WALKABLE_AREA_LOW', 'L4', 'ERROR', round(totalNavmeshArea), minWalkableAreaM2,
+      main.center,
+      `The total agent-valid navmesh area is only ${round(totalNavmeshArea)} m², below the profile minimum of ${minWalkableAreaM2} m².`,
+      'A high connected percentage on a tiny surface (a car roof, shelf or 1–2 m AI building) is not a playable slot. Add real floor area or use a prop/interior profile with explicit small-area limits.',
     ));
   } else if (coverage < 20) {
     findings.push(finding(
@@ -1240,7 +1332,7 @@ export function analyzeWalkability(
     return emptyResult();
   }
 
-  const floorResult = options.surfaceResult ?? findFloorHoles(geometry, profile, findings);
+  const floorResult = options.surfaceResult ?? findFloorHoles(document, geometry, profile, findings);
   const heightVoxels = Math.ceil(profile.agent.height / profile.voxel.cellHeight);
   const climbVoxels = Math.ceil(profile.agent.maxStepHeight / profile.voxel.cellHeight);
   if (heightVoxels > 255 || climbVoxels > 255) {
@@ -1259,9 +1351,9 @@ export function analyzeWalkability(
   const voxelGridCells = Math.ceil(dimensions[0] / profile.voxel.cellSize) * Math.ceil(dimensions[2] / profile.voxel.cellSize);
   if (!Number.isFinite(voxelGridCells) || voxelGridCells > MAX_NAV_CELLS) {
     findings.push(finding(
-      'L4_GRID_LIMIT', 'L4', 'WARN', voxelGridCells, MAX_NAV_CELLS, undefined,
-      'Layered heightfield build skipped: XZ grid exceeds the safe limit.',
-      'Increase cellSize or split the scene into sections.',
+      'L4_GRID_LIMIT', 'L4', 'ERROR', voxelGridCells, MAX_NAV_CELLS, undefined,
+      'Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.',
+      'Increase cellSize or split the scene into sections; do not treat a skipped L4 check as a pass.',
     ));
     return emptyResult(floorResult);
   }

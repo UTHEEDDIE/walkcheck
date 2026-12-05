@@ -38,6 +38,8 @@ const DEFAULT_WALKABILITY_CONFIG: WalkabilityConfigProfile = {
     minimumTriangles: 500,
   },
   minimumHoleAreaM2: 0.1,
+  minWalkableAreaM2: 0,
+  floorTagPrefixes: ['FLOOR_'],
 };
 const DISABLED_AGENT: NavigationAgentProfile = {
   id: 'disabled',
@@ -168,7 +170,7 @@ function parsePrefixList(value: unknown, label: string, fallback: string[]): str
 function parseWalkabilityConfig(value: unknown): WalkabilityConfigProfile {
   if (value !== undefined && !isRecord(value)) throw new Error('Profile: walkabilityConfig must be an object.');
   const config = isRecord(value) ? value : {};
-  assertOnlyKeys(config, ['geometry', 'minimumHoleAreaM2', 'surfaceSampleStepMeters'], 'walkabilityConfig');
+  assertOnlyKeys(config, ['geometry', 'minimumHoleAreaM2', 'minWalkableAreaM2', 'floorTagPrefixes', 'surfaceSampleStepMeters'], 'walkabilityConfig');
   if (config.geometry !== undefined && !isRecord(config.geometry)) {
     throw new Error('Profile: walkabilityConfig.geometry must be an object.');
   }
@@ -198,6 +200,12 @@ function parseWalkabilityConfig(value: unknown): WalkabilityConfigProfile {
     minimumHoleAreaM2: config.minimumHoleAreaM2 === undefined
       ? DEFAULT_WALKABILITY_CONFIG.minimumHoleAreaM2
       : readNonNegativeNumber(config, 'minimumHoleAreaM2', 'walkabilityConfig'),
+    ...(config.minWalkableAreaM2 === undefined
+      ? {}
+      : { minWalkableAreaM2: readNonNegativeNumber(config, 'minWalkableAreaM2', 'walkabilityConfig') }),
+    ...(config.floorTagPrefixes === undefined
+      ? {}
+      : { floorTagPrefixes: parsePrefixList(config.floorTagPrefixes, 'walkabilityConfig.floorTagPrefixes', DEFAULT_WALKABILITY_CONFIG.floorTagPrefixes ?? ['FLOOR_']) }),
     ...(config.surfaceSampleStepMeters === undefined
       ? {}
       : { surfaceSampleStepMeters: readPositiveNumber(config, 'surfaceSampleStepMeters', 'walkabilityConfig') }),
@@ -213,6 +221,8 @@ function hasNonDefaultWalkabilityConfig(config: WalkabilityConfigProfile): boole
     || config.geometry.minimumApproxVolumeM3 !== DEFAULT_WALKABILITY_CONFIG.geometry.minimumApproxVolumeM3
     || config.geometry.minimumTriangles !== DEFAULT_WALKABILITY_CONFIG.geometry.minimumTriangles
     || config.minimumHoleAreaM2 !== DEFAULT_WALKABILITY_CONFIG.minimumHoleAreaM2
+    || (config.minWalkableAreaM2 ?? 0) !== (DEFAULT_WALKABILITY_CONFIG.minWalkableAreaM2 ?? 0)
+    || !sameList(config.floorTagPrefixes ?? DEFAULT_WALKABILITY_CONFIG.floorTagPrefixes ?? ['FLOOR_'], DEFAULT_WALKABILITY_CONFIG.floorTagPrefixes ?? ['FLOOR_'])
     || config.surfaceSampleStepMeters !== undefined;
 }
 
@@ -364,7 +374,7 @@ export function parsePolicyProfile(value: unknown): PolicyProfile {
   if (value.boundsMeters !== undefined && !isRecord(value.boundsMeters)) throw new Error('Profile: boundsMeters must be an object.');
   if (value.budgets !== undefined && !isRecord(value.budgets)) throw new Error('Profile: budgets must be an object.');
   assertOnlyKeys(bounds, ['maxX', 'maxY', 'maxZ', 'maxPivotOffsetMeters', 'maxGroundOffsetMeters', 'minLargestDimensionMeters'], 'boundsMeters');
-  assertOnlyKeys(budgets, ['maxTriangles', 'maxDrawCalls', 'maxVramMB', 'maxTextureSize'], 'budgets');
+  assertOnlyKeys(budgets, ['maxTriangles', 'maxDrawCalls', 'maxVramMB', 'maxTextureSize', 'vramMode', 'textureCompressionRatio'], 'budgets');
   if (value.agent !== undefined && !isRecord(value.agent)) throw new Error('Profile: agent must be an object.');
   if (value.voxel !== undefined && !isRecord(value.voxel)) throw new Error('Profile: voxel must be an object.');
   const legacyAgent = isRecord(value.agent) ? value.agent : null;
@@ -450,6 +460,16 @@ export function parsePolicyProfile(value: unknown): PolicyProfile {
     throw new Error('Profile: pivotNodeName must be a non-empty string.');
   }
 
+  const vramMode = budgets.vramMode === undefined ? 'raw-rgba8' : budgets.vramMode;
+  if (vramMode !== 'raw-rgba8' && vramMode !== 'compressed-engine') {
+    throw new Error('Profile: budgets.vramMode must be raw-rgba8 or compressed-engine.');
+  }
+  const textureCompressionRatio = budgets.textureCompressionRatio === undefined
+    ? (vramMode === 'compressed-engine' ? 4 : 1)
+    : readPositiveNumber(budgets, 'textureCompressionRatio', 'budgets');
+  if (textureCompressionRatio < 1) {
+    throw new Error('Profile: budgets.textureCompressionRatio must be at least 1.');
+  }
   const primaryAgent = agents[0] ?? DISABLED_AGENT;
   const profile: PolicyProfile = {
     id: value.id,
@@ -475,6 +495,8 @@ export function parsePolicyProfile(value: unknown): PolicyProfile {
       maxDrawCalls: readPositiveNumber(budgets, 'maxDrawCalls', 'budgets'),
       maxVramMB: readPositiveNumber(budgets, 'maxVramMB', 'budgets'),
       maxTextureSize: readPositiveNumber(budgets, 'maxTextureSize', 'budgets'),
+      vramMode,
+      textureCompressionRatio,
     },
     agents,
     ...(connectors ? { connectors } : {}),

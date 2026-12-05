@@ -391,6 +391,15 @@ export function findingCopy(finding: Finding, language: ReportLanguage): Copy {
       ? { message: COPY.L2_SCALE_ANOMALY.ru.message, hint: COPY.L2_SCALE_ANOMALY.ru.hint, limit: range ? `ожидаемый размер около ${range[1]}–${range[2]} м` : 'ожидаемый масштаб по профилю' }
       : { message: COPY.L2_SCALE_ANOMALY.en.message, hint: COPY.L2_SCALE_ANOMALY.en.hint, limit };
   }
+  if (finding.ruleId === 'L1_TRIANGLE_BUDGET' || finding.ruleId === 'L1_DRAW_CALL_BUDGET') {
+    const base = COPY[finding.ruleId][copyLanguage];
+    return { message: base.message, hint: finding.hint };
+  }
+  if (finding.ruleId === 'L2_GROUND_ALIGNMENT' || finding.ruleId === 'L3_GRID_LIMIT'
+    || finding.ruleId === 'L4_GRID_LIMIT' || finding.ruleId === 'L3_SAMPLE_LIMIT'
+    || finding.ruleId === 'L4_WALKABLE_AREA_LOW' || finding.ruleId === 'L3_FLOOR_EDGE') {
+    return { message: finding.message, hint: finding.hint };
+  }
   const entry = COPY[finding.ruleId];
   const exact = entry?.[copyLanguage];
   if (exact) return { ...exact, ...(language !== 'ru' && entry.limit ? { limit: entry.limit } : {}) };

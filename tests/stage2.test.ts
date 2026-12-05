@@ -327,7 +327,7 @@ describe('Walkcheck Stage 2', () => {
     const missingZone = report.findings.find((item) => item.ruleId === 'L4_REQUIRED_NODES_MISSING' && item.message.includes('ZONE_'));
 
     expect(missingZone?.measured).toBe(0);
-    expect(missingZone?.severity).toBe('WARN');
+    expect(missingZone?.severity).toBe('ERROR');
   }, 30_000);
 
   it('checks arbitrary profile node prefixes for minimum count and reachability from spawn', async () => {
@@ -377,6 +377,58 @@ describe('Walkcheck Stage 2', () => {
     expect(report.findings.some((item) => item.ruleId === 'L4_ZONE_UNREACHABLE')).toBe(false);
     expect(report.findings.filter((item) => item.ruleId === 'L4_BOTTLENECK')).toEqual([]);
     expect(missingSpawn?.position?.[1]).toBeLessThan(1);
+  }, 30_000);
+
+  it('uses mesh nodes, not textures, as L1_TRIANGLE_BUDGET targets', async () => {
+    const positions: number[] = [];
+    const indices: number[] = [];
+    addQuad(positions, indices, [0, 0, 0], [0, 0, 1], [1, 0, 1], [1, 0, 0]);
+    addQuad(positions, indices, [0, 0, 1], [0, 0, 2], [1, 0, 2], [1, 0, 1]);
+    const loaded = await loadProfile('prop-asset');
+    loaded.profile.budgets.maxTriangles = 1;
+    const report = await analyzeSceneBytes(await makeGlb(positions, indices), 'triangle-target.glb', loaded);
+    const finding = report.findings.find((item) => item.ruleId === 'L1_TRIANGLE_BUDGET');
+
+    expect(finding?.targets?.nodeNames?.[0]).toBe('STRUCTURE_main');
+    expect(finding?.targets?.textureNames).toBeUndefined();
+  }, 30_000);
+
+  it('uses geometry nodes for VRAM targets when a scene has no textures', async () => {
+    const positions: number[] = [];
+    const indices: number[] = [];
+    addQuad(positions, indices, [0, 0, 0], [0, 0, 1], [1, 0, 1], [1, 0, 0]);
+    const loaded = await loadProfile('prop-asset');
+    loaded.profile.budgets.maxVramMB = 0.000001;
+    const report = await analyzeSceneBytes(await makeGlb(positions, indices), 'geometry-vram-target.glb', loaded);
+    const finding = report.findings.find((item) => item.ruleId === 'L1_VRAM_BUDGET');
+
+    expect(finding?.targets?.nodeNames?.[0]).toBe('STRUCTURE_main');
+    expect(finding?.targets?.textureNames).toBeUndefined();
+  }, 30_000);
+
+  it('reports a signed ground offset and the suggested root translation', async () => {
+    const positions: number[] = [];
+    const indices: number[] = [];
+    addQuad(positions, indices, [0, 2, 0], [0, 2, 4], [4, 2, 4], [4, 2, 0]);
+    const report = await analyzeSceneBytes(await makeGlb(positions, indices), 'floating-room.glb', await loadProfile());
+    const finding = report.findings.find((item) => item.ruleId === 'L2_GROUND_ALIGNMENT');
+
+    expect(finding?.measured).toBe(2);
+    expect(finding?.hint).toContain('-2');
+  }, 30_000);
+
+  it('rejects a tiny walkable surface even when connected navmesh is 100%', async () => {
+    const positions: number[] = [];
+    const indices: number[] = [];
+    addQuad(positions, indices, [0, 0, 0], [0, 0, 2], [2, 0, 2], [2, 0, 0]);
+    const report = await analyzeSceneBytes(await makeGlb(positions, indices, [
+      { name: 'SPAWN_tiny', position: [0.5, 0, 0.5] },
+      { name: 'ZONE_tiny', position: [1.5, 0, 1.5] },
+    ]), 'tiny-walkable.glb', await loadProfile());
+    const finding = report.findings.find((item) => item.ruleId === 'L4_WALKABLE_AREA_LOW');
+
+    expect(finding?.severity).toBe('ERROR');
+    expect(Number(finding?.measured)).toBeLessThan(12);
   }, 30_000);
 
   it('keeps stacked floors and a roof in the compact heightfield and connects stairs', async () => {
