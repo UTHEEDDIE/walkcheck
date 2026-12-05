@@ -124,6 +124,32 @@ async function applyRemediations(path, report) {
         node.dispose();
         applied += 1;
       }
+    } else if (remediation.action === 'prune_resources') {
+      const activeMeshes = new Set();
+      const activeMaterials = new Set();
+      for (const child of scene(document).listChildren()) {
+        child.traverse((node) => {
+          const mesh = node.getMesh();
+          if (!mesh) return;
+          activeMeshes.add(mesh);
+          for (const primitive of mesh.listPrimitives()) if (primitive.getMaterial()) activeMaterials.add(primitive.getMaterial());
+        });
+      }
+      for (const mesh of document.getRoot().listMeshes()) {
+        if (!activeMeshes.has(mesh)) { mesh.dispose(); applied += 1; }
+      }
+      for (const material of document.getRoot().listMaterials()) {
+        if (!activeMaterials.has(material)) { material.dispose(); applied += 1; }
+      }
+      const usedTextures = new Set();
+      for (const material of document.getRoot().listMaterials()) {
+        for (const texture of [material.getBaseColorTexture(), material.getMetallicRoughnessTexture(), material.getNormalTexture(), material.getOcclusionTexture(), material.getEmissiveTexture()]) {
+          if (texture) usedTextures.add(texture);
+        }
+      }
+      for (const texture of document.getRoot().listTextures()) {
+        if (!usedTextures.has(texture)) { texture.dispose(); applied += 1; }
+      }
     }
   }
   if (applied > 0) await writeFile(path, await io.writeBinary(document));

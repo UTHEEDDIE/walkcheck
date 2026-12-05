@@ -397,7 +397,7 @@ if (featureFix || featureSarif || featureMapBytes > 0 || featureDiff) {
 }
 if (agentLoop?.results?.length) {
   const passed = agentLoop.results.filter((entry) => entry.final?.verdict === 'PASS').length;
-  lines.push(`**Agent repair loop:** ${passed}/${agentLoop.results.length} controlled GLB defects went REJECT → PASS in one remediation iteration (ground shift, negative scale, missing SPAWN_/ZONE_, 4K texture, 200k-triangle extra node). This is a real file-mutating loop, not a unit mock.`);
+  lines.push(`**Agent repair loop:** ${passed}/${agentLoop.results.length} controlled GLB defects went REJECT → PASS in 1–2 remediation iterations (ground shift, negative scale, missing SPAWN_/ZONE_, 4K texture, 200k-triangle extra node). This is a real file-mutating loop, not a unit mock.`);
   lines.push('');
   lines.push('| Defect fixture | Initial | Final | Iterations |');
   lines.push('|---|---|---|---:|');
