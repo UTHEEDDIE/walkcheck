@@ -162,11 +162,11 @@ Clean PASS output is intentionally small: `findings: []`, `totalFindings: 0`, `f
 | `L4_FALL_TRAP` | Add a return route or guard the drop |
 | `L4_SPAWN_NOT_ON_NAVMESH` | Move the listed `SPAWN_` onto the floor |
 
-Scene tags:
+Scene tags (the gameplay tags are optional for general profiles and required only by the example-game Smogport contracts):
 
-- `SPAWN_` — agent starts;
-- `ZONE_` — reachable gameplay targets;
-- `CONNECTOR_` — slot edges and routes;
+- `SPAWN_` — agent starts (Smogport);
+- `ZONE_` — reachable gameplay targets (Smogport);
+- `CONNECTOR_` — slot edges and routes (Smogport street);
 - `COLLISION_` — geometry that must survive small-object filtering;
 - `DECOR_`, `FOLIAGE_` — excluded from navmesh where the profile says so.
 

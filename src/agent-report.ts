@@ -34,6 +34,30 @@ export function launchErrorFromReport(report: AnalysisReport): AgentLaunchError 
   return null;
 }
 
+/**
+ * L0 stops do not need the full repair-report renderer. Keeping this path
+ * local avoids importing report-package.js (and its large copy tables) just to
+ * describe an empty or malformed file.
+ */
+export function makeMinimalMarkdownReport(report: AnalysisReport): string {
+  const lines = [
+    `# Gatekeeper report: ${report.source}`,
+    '',
+    `- Verdict: **${report.verdict}**`,
+    `- Profile: \`${report.profile}\` (${report.profileName})`,
+    `- Layers: ${report.checksPerformed.join(', ')}`,
+    `- Source SHA-256: ${report.sourceSha256 ?? '-'}`,
+    '',
+    '## Findings',
+    '',
+  ];
+  if (report.findings.length === 0) lines.push('No findings.');
+  for (const finding of report.findings) {
+    lines.push(`### ${finding.severity} ${finding.ruleId}`, '', finding.message, '', `Fix: ${finding.hint}`, '');
+  }
+  return `${lines.join('\n')}\n`;
+}
+
 export function exitCodeForReport(report: AnalysisReport, failOnWarn = false): 0 | 1 {
   if (report.verdict === 'REJECT') return 1;
   if (failOnWarn && report.findings.some((finding) => finding.severity === 'WARN')) return 1;

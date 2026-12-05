@@ -102,6 +102,9 @@ Actionable findings also carry a structured `remediation` object, for example `{
 | `L1_TEXTURE_SIZE`, `L1_VRAM_BUDGET` | resize or remove the listed `textureNames`; check variant materials too |
 | `L1_DRAW_CALL_BUDGET` | join primitives or reduce material splits on the listed nodes/materials |
 | `L1_TRIANGLE_BUDGET` | decimate the largest meshes |
+| `L1_UV_OUT_OF_RANGE` | set the sampler to REPEAT for tiling, or keep UVs in [0,1] for CLAMP_TO_EDGE |
+| `L1_DOUBLE_SIDED_HEAVY` | disable doubleSided on the listed materials after fixing winding |
+| `L1_ORPHAN_RESOURCE` | run the prune pass; targets include mesh/material/texture indices |
 | `L2_DETACHED_CLUSTERS` | delete or move the listed stray node instances |
 | `L2_BOUNDS_*`, `L2_SCALE_ANOMALY` | fix export scale or dimensions; inspect the listed largest nodes |
 | `L2_NORMALIZED_AI_SCALE` | confirm units; rescale an AI asset from its normalized envelope to real meters |

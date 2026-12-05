@@ -10,6 +10,7 @@ import {
   DEFAULT_AGENT_MAX_FINDINGS,
   exitCodeForReport,
   launchErrorFromReport,
+  makeMinimalMarkdownReport,
 } from './agent-report.js';
 import { applyConfigToReport, loadProjectConfig } from './config.js';
 import { DEFAULT_MAX_INPUT_MIB, MAX_CONFIGURED_INPUT_MIB } from './limits.js';
@@ -108,8 +109,11 @@ program
       await mkdir(outputDirectory, { recursive: true });
       await writeFile(resolve(outputDirectory, format === 'sarif' ? 'report.sarif' : 'report.json'), output, 'utf8');
       if (format === 'json') {
-        const { makeMarkdownRepairReport } = await import('./report-package.js');
-        await writeFile(resolve(outputDirectory, 'report.md'), makeMarkdownRepairReport(outputReport as unknown as Record<string, unknown>), 'utf8');
+        const markdown = report.stoppedAt === 'L0'
+          ? makeMinimalMarkdownReport(report)
+          : await import('./report-package.js').then(({ makeMarkdownRepairReport }) =>
+            makeMarkdownRepairReport(outputReport as unknown as Record<string, unknown>));
+        await writeFile(resolve(outputDirectory, 'report.md'), markdown, 'utf8');
       }
       if (options.html !== false) {
         const { generateReportHtml } = await import('./report-html.js');

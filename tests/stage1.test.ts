@@ -276,12 +276,12 @@ describe('Walkcheck Stage 1', () => {
     expect(report.findings.some((finding) => finding.layer === 'L3' || finding.layer === 'L4')).toBe(false);
   }, 30_000);
 
-  it('keeps the mandatory geometry layer visible when optional thresholds are disabled', async () => {
-    const loaded = await loadProfile('prop-asset');
+  it('reports only L0 when every optional layer is disabled', async () => {
+    const loaded = await loadProfile('game-prop');
     loaded.profile.checks = { performance: false, scale: false, pivot: false, walkability: false, connectors: false };
     const report = await analyzeSceneBytes(await makePropScene(), 'checks-disabled.glb', loaded);
 
-    expect(report.checksPerformed).toEqual(['L0', 'L2']);
+    expect(report.checksPerformed).toEqual(['L0']);
   }, 30_000);
 
   it('stops cleanly on empty, null-root, and malformed glTF payloads', async () => {
@@ -430,6 +430,9 @@ describe('Walkcheck Stage 1', () => {
 
     const clamp = await analyzeSceneBytes(await makeTexturedPlaneScene({ uvMax: 4, wrap: 33071 }), 'clamp-tiled.glb', await loadProfile('game-prop'));
     expect(clamp.findings.some((finding) => finding.ruleId === 'L1_UV_OUT_OF_RANGE')).toBe(true);
+
+    const anomaly = await analyzeSceneBytes(await makeTexturedPlaneScene({ uvMax: 101, wrap: 10497 }), 'anomalous-tiled.glb', await loadProfile('game-prop'));
+    expect(anomaly.findings.some((finding) => finding.ruleId === 'L1_UV_OUT_OF_RANGE')).toBe(true);
   });
 
   it('measures double-sided world area instead of flagging small scans', async () => {

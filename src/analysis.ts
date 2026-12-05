@@ -218,7 +218,9 @@ function makeReport(
     assetType: loaded.profile.assetType,
     checksPerformed: stoppedAt
       ? ['L0']
-      : ['L0', ...(loaded.profile.checks.performance ? ['L1' as const] : []), 'L2',
+      : ['L0',
+        ...(loaded.profile.checks.performance ? ['L1' as const] : []),
+        ...(loaded.profile.checks.scale || loaded.profile.checks.pivot ? ['L2' as const] : []),
         ...(loaded.profile.checks.walkability ? ['L3' as const, 'L4' as const] : [])],
     profileBounds: loaded.profile.boundsMeters,
     profileBudgets: loaded.profile.budgets,
@@ -1197,21 +1199,26 @@ function checkMaterialAndGeometryHealth(document: Document, findings: Finding[],
             material.getEmissiveTextureInfo(),
           ].filter((info): info is NonNullable<typeof info> => Boolean(info));
           // Tiled floors, walls and roofs legitimately leave [0,1] when the
-          // sampler is REPEAT. Only CLAMP_TO_EDGE textures are a contract trap.
-          const clampToEdge = textureInfos.some((info) => info.getWrapS() === 33071 || info.getWrapT() === 33071);
-          if (clampToEdge) {
-            const values = decodedAccessorArray(uv);
-            if (values) {
-              let outside = false;
-              for (let index = 0; index < values.length; index += 1) {
-                const value = Number(values[index]);
-                if (!Number.isFinite(value) || value < -0.0001 || value > 1.0001) {
-                  outside = true;
-                  break;
-                }
+          // sampler is REPEAT. Only CLAMP_TO_EDGE is a contract trap; a huge
+          // |u| or |v| value is treated as an exporter anomaly regardless.
+          const clampS = textureInfos.some((info) => info.getWrapS() === 33071);
+          const clampT = textureInfos.some((info) => info.getWrapT() === 33071);
+          const values = decodedAccessorArray(uv);
+          if (values) {
+            const elementSize = Math.max(2, uv.getElementSize());
+            let outside = false;
+            for (let index = 0; index + 1 < values.length; index += elementSize) {
+              const u = Number(values[index]);
+              const v = Number(values[index + 1]);
+              if (!Number.isFinite(u) || !Number.isFinite(v)
+                || (clampS && (u < -0.0001 || u > 1.0001))
+                || (clampT && (v < -0.0001 || v > 1.0001))
+                || Math.abs(u) > 100 || Math.abs(v) > 100) {
+                outside = true;
+                break;
               }
-              if (outside) add(uvOutOfRange, nodeName, materialName);
             }
+            if (outside) add(uvOutOfRange, nodeName, materialName);
           }
         }
         if (reportMaterialRules && material.getAlphaMode() === 'BLEND' && triangles * instanceCount(node) >= 500) {
@@ -1314,10 +1321,26 @@ function checkMaterialAndGeometryHealth(document: Document, findings: Finding[],
 function checkOrphans(document: Document, findings: Finding[]): void {
   const activeMeshes = new Set(activeSceneNodes(document).map((node) => node.getMesh()).filter((mesh): mesh is NonNullable<typeof mesh> => Boolean(mesh)));
   const unusedMeshes = document.getRoot().listMeshes().filter((mesh) => !activeMeshes.has(mesh));
-  const usedMaterials = new Set(document.getRoot().listMeshes().flatMap((mesh) => mesh.listPrimitives().map((primitive) => primitive.getMaterial()).filter((material): material is NonNullable<typeof material> => Boolean(material))));
+  // Only materials and textures reachable from the active scene are "used".
+  // A material on an orphaned mesh is itself prunable, and its textures are
+  // reported as orphan textures rather than silently counted as used.
+  const usedMaterials = new Set<Material>();
+  for (const mesh of activeMeshes) {
+    for (const primitive of mesh.listPrimitives()) {
+      const material = primitive.getMaterial();
+      if (material) usedMaterials.add(material);
+      const variants = primitive.getExtension<MappingList>('KHR_materials_variants');
+      if (variants && 'listMappings' in variants) {
+        for (const mapping of variants.listMappings()) {
+          const variantMaterial = mapping.getMaterial();
+          if (variantMaterial) usedMaterials.add(variantMaterial);
+        }
+      }
+    }
+  }
   const unusedMaterials = document.getRoot().listMaterials().filter((material) => !usedMaterials.has(material));
   const usedTextures = new Set<Texture>();
-  for (const material of document.getRoot().listMaterials()) {
+  for (const material of usedMaterials) {
     for (const texture of [material.getBaseColorTexture(), material.getMetallicRoughnessTexture(), material.getNormalTexture(), material.getOcclusionTexture(), material.getEmissiveTexture(), ...materialExtensionTextures(material)]) {
       if (texture) usedTextures.add(texture);
     }

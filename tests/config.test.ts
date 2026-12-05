@@ -33,7 +33,7 @@ describe('project config overrides', () => {
     });
     const report = await analyzeSceneBytes(await triangleScene(), 'triangle.glb', loaded);
     expect(report.findings.some((finding) => finding.ruleId === 'L1_TRIANGLE_BUDGET')).toBe(true);
-    expect(report.checksPerformed).not.toContain('L3');
+    expect(report.checksPerformed).toEqual(['L0', 'L1']);
     expect(report.verdict).toBe('REJECT');
 
     const waived = applyConfigToReport(report, { waivers: [{ rule: 'L1_TRIANGLE_BUDGET', reason: 'test' }] });

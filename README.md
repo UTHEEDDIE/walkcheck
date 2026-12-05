@@ -196,7 +196,7 @@ For a source checkout use:
 }
 ```
 
-Targets are capped to protect context: up to 10 node/material names and 5 texture labels. `L2_BOUNDS_X/Y/Z` list the largest contributing mesh nodes. `L4_REQUIRED_NODES_MISSING` intentionally has no nearest-mesh target because the required node does not exist yet; its coordinate is in `remediation.suggestedPosition`.
+Targets are capped to protect context: up to 10 node/material names and 5 texture labels. `L1_ORPHAN_RESOURCE` is the exception: it lists every prunable mesh/material/texture with its index. `L2_BOUNDS_X/Y/Z` list the largest contributing mesh nodes. `L4_REQUIRED_NODES_MISSING` intentionally has no nearest-mesh target because the required node does not exist yet; its coordinate is in `remediation.suggestedPosition`.
 
 ## Built-in Profiles
 
