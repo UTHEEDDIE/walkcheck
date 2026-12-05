@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { createReadStream } from 'node:fs';
 import { open, stat } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import type { AnalysisReport, Finding, LoadedProfile } from './types.js';
@@ -8,6 +9,12 @@ import { canonicalFinding } from './report-copy.js';
 
 function sha256(bytes: Uint8Array): string {
   return createHash('sha256').update(bytes).digest('hex');
+}
+
+async function hashFile(path: string): Promise<string> {
+  const hash = createHash('sha256');
+  for await (const chunk of createReadStream(path)) hash.update(chunk as Buffer);
+  return hash.digest('hex');
 }
 
 function finding(ruleId: string, measured: number | string, limit: number | string, message: string, hint: string): Finding {
@@ -22,7 +29,7 @@ function report(profile: LoadedProfile, source: string, sourceSha256: string | n
     sourceSha256,
     inputLimitMiB,
     profile: profile.profile.id,
-    profileName: profile.profile.id,
+    profileName: /[\u0400-\u04ff]/.test(profile.profile.name) ? profile.profile.id : profile.profile.name,
     profileSha256: profile.sha256,
     assetType: profile.profile.assetType,
     checksPerformed: ['L0'],
@@ -94,13 +101,13 @@ export async function preflightL0(
     const read = await handle.read(header, 0, 12, 0);
     const bytes = header.subarray(0, read.bytesRead);
     if (bytes.length < 12 || bytes.readUInt32LE(0) !== 0x46546c67) {
-      return report(loaded, sourceName, sha256(bytes), finding('L0_GLB_INVALID_HEADER', info.size, '>= 20 bytes and magic "glTF" version 2', `The GLB header is invalid (${info.size} bytes). An empty, truncated or non-GLB file has no parseable glTF JSON chunk.`, 'Export the file again as GLB 2.0.'), maxInputMiB);
+      return report(loaded, sourceName, await hashFile(absolute), finding('L0_GLB_INVALID_HEADER', info.size, '>= 20 bytes and magic "glTF" version 2', `The GLB header is invalid (${info.size} bytes). An empty, truncated or non-GLB file has no parseable glTF JSON chunk.`, 'Export the file again as GLB 2.0.'), maxInputMiB);
     }
     if (bytes.readUInt32LE(4) !== 2) {
-      return report(loaded, sourceName, sha256(bytes), finding('L0_GLB_VERSION', bytes.readUInt32LE(4), 2, 'Only glTF 2.0 GLB files are supported.', 'Re-export as glTF 2.0.'), maxInputMiB);
+      return report(loaded, sourceName, await hashFile(absolute), finding('L0_GLB_VERSION', bytes.readUInt32LE(4), 2, 'Only glTF 2.0 GLB files are supported.', 'Re-export as glTF 2.0.'), maxInputMiB);
     }
     if (bytes.readUInt32LE(8) !== info.size) {
-      return report(loaded, sourceName, sha256(bytes), finding('L0_GLB_LENGTH_MISMATCH', info.size, bytes.readUInt32LE(8), 'The GLB header length does not match the actual file size.', 'Truncated download or bad exporter; re-export and verify the file size.'), maxInputMiB);
+      return report(loaded, sourceName, await hashFile(absolute), finding('L0_GLB_LENGTH_MISMATCH', info.size, bytes.readUInt32LE(8), 'The GLB header length does not match the actual file size.', 'Truncated download or bad exporter; re-export and verify the file size.'), maxInputMiB);
     }
   } finally {
     await handle.close();

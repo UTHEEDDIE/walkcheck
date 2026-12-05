@@ -164,8 +164,10 @@ program
   .action(async (beforePath: string, afterPath: string, options: { json?: boolean }) => {
     try {
       const { readFile } = await import('node:fs/promises');
-      const before = JSON.parse(await readFile(resolve(beforePath), 'utf8')) as { findings?: Array<{ ruleId: string; severity?: string; position?: unknown; targets?: unknown }> };
-      const after = JSON.parse(await readFile(resolve(afterPath), 'utf8')) as { findings?: Array<{ ruleId: string; severity?: string; position?: unknown; targets?: unknown }> };
+      const before = JSON.parse(await readFile(resolve(beforePath), 'utf8')) as { findings?: Array<{ ruleId: string; severity?: string; position?: unknown; targets?: unknown }>; findingsTruncated?: boolean };
+      const after = JSON.parse(await readFile(resolve(afterPath), 'utf8')) as { findings?: Array<{ ruleId: string; severity?: string; position?: unknown; targets?: unknown }>; findingsTruncated?: boolean };
+      const truncated = { before: before.findingsTruncated === true, after: after.findingsTruncated === true };
+      if (truncated.before || truncated.after) process.stderr.write('gatekeeper diff: warning: one or both reports are truncated; use a full report.json for a complete diff.\n');
       const key = (finding: { ruleId: string; position?: unknown; targets?: unknown }): string => JSON.stringify([finding.ruleId, finding.position ?? null, finding.targets ?? null]);
       const beforeFindings = (before.findings ?? []).filter((finding) => finding.severity !== 'INFO');
       const afterFindings = (after.findings ?? []).filter((finding) => finding.severity !== 'INFO');
@@ -174,7 +176,7 @@ program
       const fixed = beforeFindings.filter((finding) => !afterKeys.has(key(finding)));
       const remaining = afterFindings.filter((finding) => beforeKeys.has(key(finding)));
       const regressions = afterFindings.filter((finding) => !beforeKeys.has(key(finding)));
-      const payload = { fixed: fixed.map((finding) => finding.ruleId), remaining: remaining.map((finding) => finding.ruleId), regressions: regressions.map((finding) => finding.ruleId), counts: { fixed: fixed.length, remaining: remaining.length, regressions: regressions.length } };
+      const payload = { fixed: fixed.map((finding) => finding.ruleId), remaining: remaining.map((finding) => finding.ruleId), regressions: regressions.map((finding) => finding.ruleId), counts: { fixed: fixed.length, remaining: remaining.length, regressions: regressions.length }, truncated };
       process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
       process.exitCode = regressions.length > 0 ? 1 : 0;
     } catch (error) {
