@@ -1,1 +1,0 @@
-{"ok":true,"format":"glb","numErrors":1,"numWarnings":0,"numInfos":0,"numHints":0,"messages":[{"code":"GLB_INVALID_MAGIC","severity":0,"pointer":null,"message":"Invalid GLB magic value (1936287860)."}],"externalResourceError":null}

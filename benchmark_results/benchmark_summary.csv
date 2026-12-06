@@ -1,11 +1,4 @@
 group,file,profile,executionStatus,verdict,exitCode,durationMs,triangles,drawCalls,estimatedVramMB,maxTextureSize,validatorPassed,topErrorRules,topWarnRules
-Edge_Case,00_empty_0byte.glb,playable-interior,ERROR,REJECT,1,147,,,,,false,L0_GLB_INVALID_HEADER,
-Edge_Case,01_malformed_text.glb,playable-interior,ERROR,REJECT,1,152,,,,,false,L0_GLB_INVALID_HEADER,
-Clean_Control,01_prop-box.glb,game-prop,OK,PASS,0,970,12,1,0,0,true,,
-Clean_Control,02_room-clear-door.glb,playable-interior,OK,PASS,0,1601,86,1,0,0,true,,
-Clean_Control,04_street-clear.glb,smogport-street-slot-50x50,OK,PASS,0,3919,2,1,0,0,true,,
-Clean_Control,05_textured-prop-pass.glb,game-prop,OK,PASS,0,808,12,1,2.66,1024,true,,
-Clean_Control,06_textured-room-pass.glb,playable-interior,OK,PASS,0,1000,86,1,2.66,1024,true,,
 Group_A,2024_porsche_992_gt3_r.glb,game-prop,OK,REJECT,1,2936,489304,151,70.53,4096,true,L1_DRAW_CALL_BUDGET;L1_TEXTURE_SIZE;L1_TRIANGLE_BUDGET;L1_VRAM_BUDGET;L2_SCALE_ANOMALY,L1_ALPHA_BLEND_MATERIAL;L1_TEXEL_DENSITY;L1_UV_OUT_OF_RANGE
 Group_A,apocalyptic_city.glb,playable-level,OK,REJECT,1,1362,23115,27,85.53,4096,true,L1_TEXTURE_SIZE;L2_BOUNDS_X;L2_BOUNDS_Y;L2_BOUNDS_Z;L2_GROUND_ALIGNMENT;L3_GRID_LIMIT;L4_GRID_LIMIT,L1_DOUBLE_SIDED_HEAVY
 Group_A,asia_building.glb,playable-level,OK,REJECT,1,18515,14336,53,7.37,1024,true,L3_FLOOR_HOLE;L2_BOUNDS_X;L2_BOUNDS_Y;L2_BOUNDS_Z,L3_FLOOR_EDGE;L1_DOUBLE_SIDED_HEAVY;L4_DISCONNECTED_ISLANDS

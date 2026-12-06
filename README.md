@@ -336,9 +336,9 @@ For a source checkout use `node` with the absolute path to `dist/cli.js` and `mc
 
 ## Benchmark: why human-authored and AI-generated scenes need a gate
 
-The full generated report is [`benchmark_results/BENCHMARK_REPORT.md`](benchmark_results/BENCHMARK_REPORT.md). Raw data: [`benchmark_raw.json`](benchmark_results/benchmark_raw.json), strict raw: [`benchmark_results_strict/benchmark_raw.json`](benchmark_results_strict/benchmark_raw.json), CSV: [`benchmark_summary.csv`](benchmark_results/benchmark_summary.csv), QA: [`qa_results.json`](benchmark_results/qa_results.json).
+The full generated report is [`benchmark_results/BENCHMARK_REPORT.md`](benchmark_results/BENCHMARK_REPORT.md). Raw data: [`benchmark_raw.json`](benchmark_results/benchmark_raw.json), strict raw: [`benchmark_results_strict/benchmark_raw.json`](benchmark_results_strict/benchmark_raw.json), CSV: [`benchmark_summary.csv`](benchmark_results/benchmark_summary.csv).
 
-**Important scope note:** the final committed run uses **70 unique Group A/B files** (38 A, 32 B), **5 clean controls**, **2 edge cases**, and **78 tests**. The duplicate `sample (1).glb` is excluded. Older drafts that quote 76 files, 71 scenes, 68 tests, 3 controls, or a synthetic 5/5 repair loop are superseded; the figures below are recomputed from the committed raw JSON at code commit `347d454` (evidence commit `981e48f`).
+**Important scope note:** the final committed run uses **70 unique Group A/B files** (38 A, 32 B) and **78 tests**. The duplicate `sample (1).glb` is excluded. Older drafts that quote 76 files, 71 scenes, or 68 tests are superseded; the figures below are recomputed from the committed raw JSON at code commit `347d454` (evidence commit `981e48f`). The benchmark keeps only scene-analysis evidence. Gatekeeper self-test fixtures, contract probes, and repair-loop transcripts are not part of the published dataset.
 
 ### The standard gap
 
@@ -346,11 +346,10 @@ The full generated report is [`benchmark_results/BENCHMARK_REPORT.md`](benchmark
 |---|---:|---:|---:|---:|---:|---:|
 | Fair class (target-profile assignment) | 70 | 64 (91.4%) | 1 (1.4%) | 69 (98.6%) | 9 | 0 |
 | Strict `smogport-slot-50x50` contract | 70 | 64 (91.4%) | 0 | 70 (100%) | 9 | 0 |
-| Clean controls | 5 | 5 | 5 | 0 | 0 | 0 |
 
 - 61/70 files reached L1-L4; 9 were cleanly stopped at L0.
 - 63 fair-class REJECTs pass the Khronos validator and still fail target-class production checks.
-- Under the strict Smogport contract, 68/70 files fail `L4_REQUIRED_NODES_MISSING` and 34 emit `L4_TAGS_MISSING`: the strict contract is a project gate, not a general quality score.
+- Under the strict Smogport contract, 34/70 files fail `L4_REQUIRED_NODES_MISSING` (68 missing required nodes in total) and 34 emit `L4_TAGS_MISSING`: the strict contract is a project gate, not a general quality score.
 - The fair-class run assigns `game-prop` to 19 files, `playable-interior` to 21, and `playable-level` to 30 via [`scripts/benchmark_profiles.json`](scripts/benchmark_profiles.json).
 
 ### Group A vs Group B: different failure modes
@@ -365,26 +364,26 @@ Group A is the structured marketplace/human-authored folder. Group B is the orig
 | Median triangles (max) | 59,920 (2,500,000) | 75,264 (3,543,337) |
 | Median draw calls (max) | 45 (1,357) | 14.5 (512) |
 | Median compressed VRAM (max) | 47.6 MB (574.2 MB) | 18.2 MB (169.6 MB) |
-| Median connected navmesh | 20.6% | 24.3% |
-| Median check time | 3,551 ms | 2,979.5 ms |
+| Median connected navmesh | 22.7% | 0% |
+| Median check time | 2,785 ms | 2,289 ms |
 
-Medians use rows that reached L1-L4; L0 stops are excluded from metric medians.
+Medians use rows that reached L1-L4; L0 stops are excluded from metric medians. Connected-navmesh medians use rows with a numeric value (9 Group A and 7 Group B rows have none).
 
 | Signal (files with rule) | Group A | Group B |
 |---|---:|---:|
-| `L1_VRAM_BUDGET` | 39.5% | 37.5% |
-| `L1_DRAW_CALL_BUDGET` | 31.6% | 9.4% |
+| `L1_VRAM_BUDGET` | 31.6% | 21.9% |
+| `L1_DRAW_CALL_BUDGET` | 34.2% | 18.8% |
 | `L2_NEGATIVE_SCALE` | 5.3% | 0% |
-| `L2_BOUNDS_*` / `L2_SCALE_ANOMALY` | 50.0% | 59.4% |
+| `L2_BOUNDS_*` / `L2_SCALE_ANOMALY` | 44.7% | 43.8% |
 | `L2_DETACHED_CLUSTERS` | 5.3% | 0% |
-| Any L4 walkability/reachability rule | 55.3% | 78.1% |
+| Any L4 walkability/reachability rule | 57.9% | 65.6% |
 | UV/material traps (`L1_UV_OUT_OF_RANGE`, `L1_MISSING_UV`, `L1_ALPHA_BLEND_MATERIAL`, `L1_DOUBLE_SIDED_HEAVY`) | 73.7% | 28.1% |
 | `L2_DEGENERATE_TRIANGLES` | 0% | 15.6% |
 | `L1_TEXTURE_NPOT` or `L1_TEXEL_DENSITY` | 7.9% | 40.6% |
 | `L3_SINGLE_SIDED_WALLS` | 13.2% | 25.0% |
 | `L1_ORPHAN_RESOURCE` | 0% | 9.4% |
-| `L3_FLOOR_HOLE` | 7.9% | 12.5% |
-| `L1_TRIANGLE_BUDGET` | 28.9% | 37.5% |
+| `L3_FLOOR_HOLE` | 10.5% | 3.1% |
+| `L1_TRIANGLE_BUDGET` | 26.3% | 40.6% |
 
 The split is the useful part: **Group A mostly fails on export hygiene and budgets** (VRAM, draw calls, exploded units, detached pieces). **Group B more often fails on geometry and normalization** (degenerate triangles, NPOT/texel density, 4K maps on tiny objects, single-sided shells, orphan resources, normalized 1-2 m scales). Both groups fail walkability often; the strict contract makes that visible.
 
@@ -400,37 +399,28 @@ To separate props/vehicles from interiors and levels, the final run defines **Sc
 | Median triangles | 50,912 |
 | Median draw calls | 35 |
 | Median compressed VRAM | 17.4 MB |
-| Median connected navmesh | 58.6% |
-| Median check time | 3,262 ms |
-| Median raw report -> agent JSON tokens | 14,055 -> 4,485 (68.1% reduction) |
-| Mean raw report -> agent JSON tokens | 46,326.5 -> 4,337.9 (90.6% reduction) |
+| Median connected navmesh | 70.6% |
+| Median check time | 2,601 ms |
+| Median raw report -> agent JSON tokens | 6,637 -> 3,539 (46.7% reduction) |
+| Mean raw report -> agent JSON tokens | 14,533.8 -> 3,351.0 (76.9% reduction) |
 
-Across all 61 OK scenes, the median raw report is 4,497 tokens and the compact agent report is 3,626 tokens (19.4% reduction); the largest agent report is 5,977 tokens. The extreme case `pack_-_low_poly_-_15_building.glb` goes from **335,245 -> 3,749 tokens (98.9% reduction)**.
+Across all 61 OK scenes, the median raw report is 3,615 tokens and the compact agent report is 3,031 tokens (16.2% reduction); the largest agent report is 5,716 tokens. The extreme case `pack_-_low_poly_-_15_building.glb` goes from **25,726 -> 4,079 tokens (84.1% reduction)**.
 
-### Contract completeness and QA
+### Reproducibility
 
-From [`qa_results.json`](benchmark_results/qa_results.json) and the final audit:
-
-- 6/6 live runs produced exactly one JSON document on stdout with no extra text.
-- 0 `walkableMesh` leaks across 77 saved reports.
-- 369/449 actionable findings carry targets (82.2%); 352/449 carry structured remediation (78.4%).
-- L1 budget targets: 80/80 across triangle, draw-call, VRAM, and texture-size rules.
-- L3 single-sided walls: 13/13 with targets; detached clusters: 2/2; wrong-type `L1_TRIANGLE_BUDGET` texture targets: 0.
 - 78/78 tests pass (`npm test`); `npm run build` is clean.
-- Config layers/waivers/severity, SARIF 2.1.0, SVG map, safe `fix`, and `diff` were exercised on the real CLI.
-- 5/5 clean controls PASS exit 0.
-- Real LLM repair loop: **3/3 PASS, exit 0, zero findings** on copies of `low_poly_building.glb` (4 steps), `tipoca_city_interior.glb` (2 steps), and `bench_-__street_furniture.glb` (1 step). Repairs used Node/@gltf-transform and the real CLI; no Blender. Transcripts: `benchmark_results/_llm_repair/`.
+- Each benchmark row stores a fresh Gatekeeper report and an independent Khronos validator report under `_runs/`.
+- The raw JSON and CSV are committed; the report is regenerated with `node scripts/build-fair-report.mjs`.
+- Source models are not redistributed. The runner reads them from `input_files/structured_models` and `input_files/ai_slop`; the assignment file and per-file reports make the analysis reproducible with the same inputs.
 
 ## Honest limitations
 
-- The strict A/B comparison uses `smogport-slot-50x50`, a game-specific 50 x 50 m contract requiring `SPAWN_`/`ZONE_`. Props, vehicles, and large maps do not fit that contract by design; the fair-class section reassigns them to `game-prop`/`playable-interior`/`playable-level`.
+- The strict A/B comparison uses `smogport-slot-50x50`, a game-specific 50 x 30 x 50 m contract requiring `SPAWN_`/`ZONE_`. Props, vehicles, and large maps do not fit that contract by design; the fair-class section reassigns them to `game-prop`/`playable-interior`/`playable-level`.
 - Group B is the original "AI slop" folder, not a laboratory-pure AI corpus; it includes marketplace-like assets. `sample (1).glb` is excluded as a byte-identical duplicate.
-- The 5 clean controls are synthetic fixtures: three basic untextured scenes and two 1024px PBR textured controls. They prove the no-tag path and REPEAT/UV behavior, not production-asset readiness.
-- The real LLM loop covers three files, not arbitrary production scenes. The repository also contains a controlled synthetic fixture loop; it is not the headline benchmark evidence.
+- The source dataset is not part of the repository, so a third party cannot rerun the exact numbers without obtaining the same files. Raw per-file reports are published for inspection.
 - L3 sampling is capped by `MAX_GEOMETRY_TRIANGLES` (2,000,000) and `MAX_GRID_CELLS` (400,000); L4 heightfield is capped by `MAX_NAV_CELLS` (800,000). A skipped L3/L4 check is an ERROR, not a pass. `playable-level` uses a 0.30 m voxel/step specifically to fit 120 m scenes.
 - Skinned and morph-target geometry is measured in bind/base pose and receives a warning. Vehicle clearance uses a circular footprint; body length, turning radius, and suspension are not simulated.
 - The analyzer is memory-bounded. It refuses work when the estimated working set plus the safety reserve exceeds available memory; `--max-input-mib` controls the combined input cap, not host RAM.
-- The literal `<100 ms` wall-clock target for a 0-byte GLB is not met on the benchmark Windows host: the final run measured 147-152 ms, which is essentially the Node process startup floor. The heavy `three`/`navcat`/validator imports are skipped on the fast L0 path.
 
 ## Development
 

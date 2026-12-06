@@ -112,8 +112,8 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 function parseArgs(argv: string[]): Options {
   const defaults: Options = {
-    groupA: resolve(REPO_ROOT, 'файлы на обработку', 'более струтурированные'),
-    groupB: resolve(REPO_ROOT, 'файлы на обработку', 'чистый AI slop'),
+    groupA: resolve(REPO_ROOT, 'input_files', 'structured_models'),
+    groupB: resolve(REPO_ROOT, 'input_files', 'ai_slop'),
     edgeDir: null,
     cleanDir: null,
     profile: 'playable-interior',
@@ -148,8 +148,8 @@ function parseArgs(argv: string[]): Options {
       case '--resume': defaults.resume = true; break;
       case '--help':
         process.stdout.write(`Usage: npx tsx scripts/run-benchmark.ts [options]\n\n` +
-          `  --a <dir>                 Group A directory\n` +
-          `  --b <dir>                 Group B directory\n` +
+          `  --a <dir>                 Group A directory (default input_files/structured_models)\n` +
+          `  --b <dir>                 Group B directory (default input_files/ai_slop)\n` +
           `  --edge-dir <dir>          Optional edge-case directory, run first\n` +
           `  --clean-dir <dir>         Optional PASS-control directory with manifest.json\n` +
           `  --profile <id>            Fallback Gatekeeper profile (default playable-interior)\n` +
