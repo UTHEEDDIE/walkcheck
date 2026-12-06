@@ -110,7 +110,19 @@ export async function loadProjectConfig(path?: string): Promise<ProjectConfig | 
   }
   if (value.waivers !== undefined && !Array.isArray(value.waivers)) throw new Error('config.waivers must be an array.');
   for (const [index, waiver] of (value.waivers ?? []).entries()) {
-    if (!isRecord(waiver) || typeof waiver.rule !== 'string' || !waiver.rule) throw new Error(`config.waivers[${index}].rule must be a non-empty string.`);
+    if (!isRecord(waiver) || typeof waiver.rule !== 'string' || !waiver.rule) {
+      throw new Error(`config.waivers[${index}].rule must be a non-empty string.`);
+    }
+    for (const key of Object.keys(waiver)) {
+      if (!['rule', 'node', 'material', 'reason'].includes(key)) {
+        throw new Error(`Unknown config field config.waivers[${index}].${key}.`);
+      }
+    }
+    for (const key of ['node', 'material', 'reason'] as const) {
+      if (waiver[key] !== undefined && (typeof waiver[key] !== 'string' || !waiver[key].trim())) {
+        throw new Error(`config.waivers[${index}].${key} must be a non-empty string when provided.`);
+      }
+    }
   }
   return value as ProjectConfig;
 }

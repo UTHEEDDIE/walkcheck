@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { Command } from 'commander';
+import { Command, CommanderError } from 'commander';
 import {
   AgentLaunchError,
   agentErrorPayload,
@@ -50,6 +50,10 @@ program
   .name('gatekeeper')
   .description('Local validator for game-ready glTF scenes, with a compact agent mode')
   .version(VERSION);
+// Subcommands inherit the override callback at creation time; set it before
+// registering them so missing-argument and unknown-option errors are handled
+// by the launch-error contract instead of Commander's default exit(1).
+program.exitOverride();
 
 program
   .command('check <scene>')
@@ -253,4 +257,16 @@ program
     }
   });
 
-await program.parseAsync(process.argv);
+try {
+  await program.parseAsync(process.argv);
+} catch (error) {
+  if (!(error instanceof CommanderError)) throw error;
+  if (error.code === 'commander.helpDisplayed' || error.code === 'commander.version') {
+    process.exitCode = 0;
+  } else {
+    if (process.argv.includes('--json')) {
+      process.stdout.write(`${JSON.stringify({ error: { code: 'INVALID_ARGUMENT', message: error.message } })}\n`);
+    }
+    process.exitCode = 2;
+  }
+}

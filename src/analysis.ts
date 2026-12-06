@@ -1306,8 +1306,8 @@ function checkMaterialAndGeometryHealth(document: Document, findings: Finding[],
     'A textured material is used on a primitive without TEXCOORD_0. The texture cannot be sampled correctly.',
     'Add a UV map in Blender or remove the texture from the material.');
   push(uvOutOfRange, 'L1_UV_OUT_OF_RANGE', 'WARN',
-    'UV coordinates leave [0,1] on a texture using CLAMP_TO_EDGE, so the texture will stretch or clamp at the seam.',
-    'Set wrapS/wrapT to REPEAT for tiling materials, or keep UVs inside [0,1] for CLAMP_TO_EDGE textures.');
+    'UV coordinates leave [0,1] on a CLAMP_TO_EDGE texture, or contain an exporter anomaly (|u| or |v| > 100).',
+    'Set wrapS/wrapT to REPEAT for tiling materials, keep UVs inside [0,1] for CLAMP_TO_EDGE textures, and repair corrupted UV exports.');
   push(alphaBlend, 'L1_ALPHA_BLEND_MATERIAL', 'WARN',
     'Large primitives use ALPHA_MODE_BLEND, which can break depth sorting and mobile compatibility.',
     'Use OPAQUE or MASK for opaque architecture; keep BLEND for glass and foliage only.');

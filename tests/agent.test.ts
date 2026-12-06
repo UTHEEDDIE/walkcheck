@@ -99,6 +99,16 @@ describe('agent-facing Gatekeeper contract', () => {
     }
   }, 120_000);
 
+  it('returns exit 2 and a JSON launch error for a missing required argument', () => {
+    const result = runCli(['check', '--json']);
+    expect(result.status).toBe(2);
+    expect(result.stdout.trim()).not.toBe('');
+    const payload = JSON.parse(result.stdout) as { error?: { code?: string; message?: string } };
+    expect(payload.error?.code).toBe('INVALID_ARGUMENT');
+    expect(payload.error?.message).toContain('missing required argument');
+    expect(result.stderr).toContain('missing required argument');
+  }, 120_000);
+
   it('returns exit 1, truncates findings and keeps actionable targets on REJECT', () => {
     const directory = mkdtempSync(join(tmpdir(), 'gatekeeper-reject-'));
     try {

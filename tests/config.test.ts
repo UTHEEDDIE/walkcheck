@@ -136,6 +136,11 @@ describe('project config overrides', () => {
 
       writeFileSync(path, JSON.stringify({ rules: { L1_VRAM_BUDGET: { mode: 'compressed-bptc', maxMB: 64 } } }));
       expect((await loadProjectConfig(path))?.rules?.L1_VRAM_BUDGET).toEqual({ mode: 'compressed-bptc', maxMB: 64 });
+
+      writeFileSync(path, JSON.stringify({ waivers: [{ rule: 'L3_SINGLE_SIDED_WALLS', node: 42 }] }));
+      await expect(loadProjectConfig(path)).rejects.toThrow('node must be a non-empty string');
+      writeFileSync(path, JSON.stringify({ waivers: [{ rule: 'L3_SINGLE_SIDED_WALLS', typo: true }] }));
+      await expect(loadProjectConfig(path)).rejects.toThrow('Unknown config field');
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
