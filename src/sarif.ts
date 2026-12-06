@@ -37,7 +37,7 @@ export function reportToSarif(report: AnalysisReport): Record<string, unknown> {
     runs: [{
       tool: {
         driver: {
-          name: 'Gatekeeper',
+          name: 'Walkcheck',
           version: report.version,
           informationUri: 'https://github.com/UTHEEDDIE/walkcheck',
           rules: [...rules.values()],

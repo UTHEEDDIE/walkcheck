@@ -1035,7 +1035,7 @@ document.querySelector<HTMLButtonElement>('#export-png')!.addEventListener('clic
   const metadataX = margin + verdictWidth + gap;
   const metadataWidth = Math.max(1, output.width - margin - metadataX);
   drawFittedText(`Verdict ${report.verdict}`, margin, secondRowY, verdictWidth, report.verdict === 'REJECT' ? '#ff6479' : report.verdict === 'WARN' ? '#ffcb5c' : '#42dfa3');
-  drawFittedText(`Verified locally by Gatekeeper v0.1 · Profile: ${report.profileName} · 0 bytes uploaded`, metadataX, secondRowY, metadataWidth, '#aab7c4', 400);
+  drawFittedText(`Verified locally by Walkcheck v0.1 · Profile: ${report.profileName} · 0 bytes uploaded`, metadataX, secondRowY, metadataWidth, '#aab7c4', 400);
   output.toBlob((blob) => {
     if (!blob) return;
     const url = URL.createObjectURL(blob);

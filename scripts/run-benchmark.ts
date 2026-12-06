@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Adversarial benchmark runner for Gatekeeper.
+ * Adversarial benchmark runner for Walkcheck.
  *
  * Design goals:
  * - one fresh Node process per check, so a crash or OOM cannot kill the batch;
@@ -68,7 +68,7 @@ interface BenchmarkRow {
   l0GlTFValidatorWarnings: number | null;
   l0GlTFValidatorCodes: string;
   l0GlTFValidatorError: string;
-  gatekeeperVerdict: 'PASS' | 'WARN' | 'REJECT' | 'ERROR' | 'CRASH' | 'TIMEOUT';
+  walkcheckVerdict: 'PASS' | 'WARN' | 'REJECT' | 'ERROR' | 'CRASH' | 'TIMEOUT';
   exitCode: number | null;
   stoppedAt: string | null;
   profile: string;
@@ -152,7 +152,7 @@ function parseArgs(argv: string[]): Options {
           `  --b <dir>                 Group B directory (default input_files/ai_slop)\n` +
           `  --edge-dir <dir>          Optional edge-case directory, run first\n` +
           `  --clean-dir <dir>         Optional PASS-control directory with manifest.json\n` +
-          `  --profile <id>            Fallback Gatekeeper profile (default playable-interior)\n` +
+          `  --profile <id>            Fallback Walkcheck profile (default playable-interior)\n` +
           `  --classification <file>   Per-file fair-class profile map (scripts/benchmark_profiles.json)\n` +
           `  --out <dir>               Output directory (default ./benchmark_results)\n` +
           `  --timeout-ms <n>          Per-check timeout (default 1200000)\n` +
@@ -504,10 +504,10 @@ async function main(): Promise<void> {
         suspect.push('SCALE_ANOMALY_ERROR');
       }
       if (report?.stoppedAt === 'L0' && findings.some((finding) => finding.ruleId === 'L0_RESOURCE_PREFLIGHT')) {
-        suspect.push('GATEKEEPER_PREFLIGHT_LIMIT');
+        suspect.push('WALKCHECK_PREFLIGHT_LIMIT');
       }
       if (report?.stoppedAt === 'L0' && findings.some((finding) => /^L0_(TEXTURE_BYTES_LIMIT|TEXTURE_COUNT_LIMIT|COMBINED_BYTES_LIMIT|MEMORY_BUDGET|JSON_HEAP_LIMIT)$/.test(finding.ruleId))) {
-        suspect.push('GATEKEEPER_INPUT_LIMIT');
+        suspect.push('WALKCHECK_INPUT_LIMIT');
       }
       const profileBounds = report?.profileBounds;
       const outOfProfileBounds = Boolean(profileBounds && bounds
@@ -635,7 +635,7 @@ async function main(): Promise<void> {
         l0GlTFValidatorWarnings: validator?.ok ? validator.numWarnings : null,
         l0GlTFValidatorCodes: validatorCodes,
         l0GlTFValidatorError: validator?.ok ? '' : (validator?.error ?? (validatorRun.timedOut ? 'timeout' : 'no result')),
-        gatekeeperVerdict: report?.verdict ?? (executionStatus === 'TIMEOUT' ? 'TIMEOUT' : executionStatus === 'CRASH' ? 'CRASH' : 'ERROR'),
+        walkcheckVerdict: report?.verdict ?? (executionStatus === 'TIMEOUT' ? 'TIMEOUT' : executionStatus === 'CRASH' ? 'CRASH' : 'ERROR'),
         exitCode: agentRun.code,
         stoppedAt: report?.stoppedAt ?? null,
         profile: report?.profile ?? sceneProfile,
@@ -671,7 +671,7 @@ async function main(): Promise<void> {
       metadata.results = results;
       metadata.edgeCases = results.filter((entry) => entry.group === 'Edge_Case').map((entry) => entry.fileName);
       await writeFile(jsonPath, `${JSON.stringify(metadata, null, 2)}\n`, 'utf8');
-      process.stdout.write(`${executionStatus}/${row.gatekeeperVerdict} exit=${row.exitCode} ${row.durationMs}ms raw=${row.rawReportTokensEst ?? '-'}tok agent=${row.agentJsonTokensEst}tok\n`);
+      process.stdout.write(`${executionStatus}/${row.walkcheckVerdict} exit=${row.exitCode} ${row.durationMs}ms raw=${row.rawReportTokensEst ?? '-'}tok agent=${row.agentJsonTokensEst}tok\n`);
 
       if (!options.keepRaw) {
         await safeRemove(rawStdout, { force: true });

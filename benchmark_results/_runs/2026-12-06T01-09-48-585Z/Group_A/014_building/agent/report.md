@@ -1,4 +1,4 @@
-# Gatekeeper report: building.glb
+# Walkcheck report: building.glb
 
 - Verdict: **REJECT**
 - Profile: `playable-interior` (Playable interior)

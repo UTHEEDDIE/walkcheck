@@ -1,4 +1,4 @@
-# Gatekeeper report: destroyed_cars.glb
+# Walkcheck report: destroyed_cars.glb
 
 - Verdict: **REJECT**
 - Profile: `game-prop` (Game prop)

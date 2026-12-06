@@ -1,11 +1,11 @@
 ---
-name: gatekeeper
+name: walkcheck
 description: Validate game-ready glTF 2.0 scenes locally, get exact node/material/texture repair targets, and rerun after every Blender or Three.js export. Use for .glb/.gltf budgets, scale, pivot, floor holes, navmesh reachability, connector routes, fall traps, or an agent-driven repair loop.
 ---
 
-# Gatekeeper — Agent Skill
+# Walkcheck — Agent Skill
 
-Gatekeeper is a local glTF 2.0 validator. Use it as the verification step in a scene-generation loop. It never uploads files.
+Walkcheck is a local glTF 2.0 validator. Use it as the verification step in a scene-generation loop. It never uploads files.
 
 Related references: [`AGENTS.md`](AGENTS.md) for the detailed integration runbook, [`llms.txt`](llms.txt) for a machine-readable index, [`docs/agent-setup.md`](docs/agent-setup.md) for setup.
 
@@ -20,10 +20,10 @@ Related references: [`AGENTS.md`](AGENTS.md) for the detailed integration runboo
 ## CLI
 
 ```bash
-npx gatekeeper profiles --json
-npx gatekeeper check ./scene.glb --json --no-html --max-findings 25
-npx gatekeeper check ./chair.glb --profile game-prop --json --no-html
-npx gatekeeper check ./street.glb --profile playable-level --json --no-html
+npx walkcheck profiles --json
+npx walkcheck check ./scene.glb --json --no-html --max-findings 25
+npx walkcheck check ./chair.glb --profile game-prop --json --no-html
+npx walkcheck check ./street.glb --profile playable-level --json --no-html
 ```
 
 Default profile is `playable-interior`; it has no required `SPAWN_`/`ZONE_` tags.
@@ -57,18 +57,18 @@ Invalid file paths and unsupported extensions are launch errors (`2`). Malformed
 ## CI and agent utilities
 
 ```bash
-gatekeeper check scene.glb --format sarif --out ./reports
-gatekeeper check scene.glb --map ./reports/xray.svg --out ./reports
-gatekeeper diff before.json after.json
-gatekeeper fix scene.glb --out fixed.glb --safe
-gatekeeper skill
+walkcheck check scene.glb --format sarif --out ./reports
+walkcheck check scene.glb --map ./reports/xray.svg --out ./reports
+walkcheck diff before.json after.json
+walkcheck fix scene.glb --out fixed.glb --safe
+walkcheck skill
 ```
 
 `--format sarif` writes SARIF 2.1.0 and `report.sarif`. `--map` writes a small top-down SVG from the L4 walkable mesh. `fix` is deliberately limited to safe, non-destructive changes (ground alignment, negative scale, orphan textures) and never touches the input file.
 
 ## Project config
 
-Place `gatekeeper.config.json` in the project root (or pass `--config`). It can extend a built-in profile, select layers, override budgets/severity and waive intentional exceptions:
+Place `walkcheck.config.json` in the project root (or pass `--config`). It can extend a built-in profile, select layers, override budgets/severity and waive intentional exceptions:
 
 ```json
 {
@@ -129,7 +129,7 @@ do not.
 - `COLLISION_` keep-through-filter geometry;
 - `DECOR_`, `FOLIAGE_` excluded from navmesh where the profile says so.
 
-Run `npx gatekeeper profiles --json` for exact bounds, budgets and tag requirements.
+Run `npx walkcheck profiles --json` for exact bounds, budgets and tag requirements.
 
 ## MCP (local stdio, no network server)
 
@@ -138,9 +138,9 @@ Three compact tools; a clean check adds no INFO or render-mesh payload.
 ```json
 {
   "mcpServers": {
-    "gatekeeper": {
+    "walkcheck": {
       "command": "npx",
-      "args": ["gatekeeper", "mcp"]
+      "args": ["walkcheck", "mcp"]
     }
   }
 }

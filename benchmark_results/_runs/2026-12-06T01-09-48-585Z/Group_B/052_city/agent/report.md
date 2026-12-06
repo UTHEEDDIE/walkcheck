@@ -1,4 +1,4 @@
-# Gatekeeper report: city.glb
+# Walkcheck report: city.glb
 
 - Verdict: **REJECT**
 - Profile: `playable-level` (Playable level)

@@ -41,7 +41,7 @@ export function launchErrorFromReport(report: AnalysisReport): AgentLaunchError 
  */
 export function makeMinimalMarkdownReport(report: AnalysisReport): string {
   const lines = [
-    `# Gatekeeper report: ${report.source}`,
+    `# Walkcheck report: ${report.source}`,
     '',
     `- Verdict: **${report.verdict}**`,
     `- Profile: \`${report.profile}\` (${report.profileName})`,

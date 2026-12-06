@@ -1,4 +1,4 @@
-# Gatekeeper report: sellers_mansion.glb
+# Walkcheck report: sellers_mansion.glb
 
 - Verdict: **REJECT**
 - Profile: `playable-interior` (Playable interior)

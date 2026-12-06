@@ -1,14 +1,14 @@
-# Gatekeeper
+# Walkcheck
 
 > Agent-friendly local validation for game-ready glTF 2.0 scenes: CLI, compact JSON, repair targets and a minimal stdio MCP server. No upload, no database, no network MCP. Apache-2.0.
 
 ## Repository Map
 
-- [SKILL.md](SKILL.md): Ready-to-use Agent Skill (`name: gatekeeper`) with the repair loop, CLI/MCP commands, exit codes and common fixes
+- [SKILL.md](SKILL.md): Ready-to-use Agent Skill (`name: walkcheck`) with the repair loop, CLI/MCP commands, exit codes and common fixes
 - [AGENTS.md](AGENTS.md): Detailed integration guide for Claude Code, Codex, Cursor, Blender MCP and shell agents
 - [docs/agent-setup.md](docs/agent-setup.md): Setup runbook and smoke test
 - [README.md](README.md): Overview, quickstart, CLI/MCP reference, profiles, validation layers and limits
-- [GUIDE.md](GUIDE.md): Human operator guide for the CLI, local server, Windows client and report package
+- [GUIDE.md](GUIDE.md): Human operator guide for the CLI, local server and report package
 - [src/cli.ts](src/cli.ts): `check`, `profiles`, `serve`, `mcp`
 - [src/mcp.ts](src/mcp.ts): stdio MCP server and direct tool handlers
 - [src/analysis.ts](src/analysis.ts): glTF validation, metrics and report assembly
@@ -30,7 +30,7 @@ node ./dist/cli.js mcp
 node ./dist/cli.js serve ./output --scene ./scene.glb
 ```
 
-After linking/installing, replace `node ./dist/cli.js` with `gatekeeper`.
+After linking/installing, replace `node ./dist/cli.js` with `walkcheck`.
 
 ## CLI JSON Contract
 
@@ -87,7 +87,7 @@ L1 texture/VRAM findings list the heaviest textures. L1 draw-call findings list 
 
 General profiles have `requiredNodePrefixes: []`. Tags: `SPAWN_`, `ZONE_`, `CONNECTOR_`, `COLLISION_`, `DECOR_`, `FOLIAGE_`; the gameplay tags are required only by the example-game Smogport contracts.
 
-## MCP Server (`gatekeeper mcp`)
+## MCP Server (`walkcheck mcp`)
 
 Local stdio JSON-RPC 2.0, 3 tools:
 
@@ -100,7 +100,7 @@ MCP config:
 ```json
 {
   "mcpServers": {
-    "gatekeeper": {
+    "walkcheck": {
       "command": "node",
       "args": ["C:/path/to/walkcheck/dist/cli.js", "mcp"]
     }

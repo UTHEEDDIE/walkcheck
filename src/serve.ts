@@ -448,6 +448,6 @@ export async function serveOutput(directory: string, scenePath?: string, options
   });
 
   const url = `http://localhost:${PORT}/report.html${sceneRealPath && sceneAndResourcesSize <= MAX_BROWSER_PREVIEW_BYTES ? '?scene=served' : ''}`;
-  process.stdout.write(`Gatekeeper report: ${url}\nPress Ctrl+C to stop the local server.\n`);
+  process.stdout.write(`Walkcheck report: ${url}\nPress Ctrl+C to stop the local server.\n`);
   if (options.openBrowser !== false) openBrowser(url);
 }

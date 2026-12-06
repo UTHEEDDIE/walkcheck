@@ -1,4 +1,4 @@
-# Gatekeeper report: destroyed_cars.glb
+# Walkcheck report: destroyed_cars.glb
 
 - Verdict: **REJECT**
 - Profile: `smogport-slot-50x50` (Smogport city slot 50 x 50 m)

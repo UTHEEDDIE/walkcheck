@@ -90,7 +90,7 @@ export async function generateReportHtml(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Gatekeeper report · ${escapeHtml(report.source)}</title>
+  <title>Walkcheck report · ${escapeHtml(report.source)}</title>
   <style>
     :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#edf3f8;background:#0d1217;font-synthesis:none;font-weight:400;--muted:#9aa8b5;--line:#27313b;--panel:#141b22;--green:#35d99c;--red:#ff566b;--yellow:#ffc14d}
     *{box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden}body{margin:0;height:100vh;height:100dvh;min-height:0;background:radial-gradient(1000px 550px at 28% -15%,#21303a 0%,#0d1217 72%);display:flex;flex-direction:column}
@@ -120,7 +120,7 @@ export async function generateReportHtml(
 </head>
 <body>
   <header>
-    <div class="brand"><span class="mark"></span><span>3D Game-Ready Gatekeeper</span></div>
+    <div class="brand"><span class="mark"></span><span>3D Game-Ready Walkcheck</span></div>
     <div class="head-right"><span id="profile"></span><label class="language-control"><span class="visually-hidden" data-copy="language">Interface language</span><select id="language-select" class="language-select" aria-label="Interface language">${UI_LANGUAGES.map(({ code, label }) => `<option value="${code}">${escapeHtml(label)}</option>`).join('')}</select></label><span class="verdict ${report.verdict.toLowerCase()}" id="verdict">${report.verdict}</span></div>
   </header>
   <main>
@@ -163,7 +163,7 @@ export async function generateReportHtml(
     </aside>
   </main>
   <div id="telemetry"></div>
-  <footer><span data-copy="verifiedBy">Verified locally by Gatekeeper v0.1</span> · <span data-copy="profileLabel">Profile</span>: ${escapeHtml(report.profileName)} · <span data-copy="noUpload">0 bytes uploaded</span></footer>
+  <footer><span data-copy="verifiedBy">Verified locally by Walkcheck v0.1</span> · <span data-copy="profileLabel">Profile</span>: ${escapeHtml(report.profileName)} · <span data-copy="noUpload">0 bytes uploaded</span></footer>
   <script id="walkcheck-report-data">window.walkcheckReport=${jsonReport};window.walkcheckScene=${jsonScene};window.walkcheckEmbeddedScene=null;</script>
   <script>${bundle}</script>
 </body>

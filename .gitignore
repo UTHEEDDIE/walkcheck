@@ -5,9 +5,10 @@ example/
 input_files/
 .walkcheck-settings.json
 # Internal local UI launchers: kept on disk, never published.
-walkcheck-client.bat
-walkcheck-client.ps1
-walkcheck-launch.vbs
+*.bat
+*.cmd
+*.ps1
+*.vbs
 audit-temp/
 coverage/
 .vite/

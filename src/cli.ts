@@ -24,7 +24,7 @@ function reportLaunchError(error: unknown, json: boolean): void {
   if (json) {
     process.stdout.write(`${JSON.stringify(agentErrorPayload(launch))}\n`);
   } else {
-    process.stderr.write(`gatekeeper: ${launch.message}\n`);
+    process.stderr.write(`walkcheck: ${launch.message}\n`);
   }
   process.exitCode = 2;
 }
@@ -47,7 +47,7 @@ function validMaxFindings(value: string | undefined, json: boolean): number | un
 }
 
 program
-  .name('gatekeeper')
+  .name('walkcheck')
   .description('Local validator for game-ready glTF scenes, with a compact agent mode')
   .version(VERSION);
 // Subcommands inherit the override callback at creation time; set it before
@@ -59,7 +59,7 @@ program
   .command('check <scene>')
   .description('Check a scene and optionally emit compact JSON for an agent')
   .option('-p, --profile <profile>', `Built-in profile or a JSON profile path (default: ${DEFAULT_PROFILE})`)
-  .option('--config <file>', 'Project config (default: ./gatekeeper.config.json when present)')
+  .option('--config <file>', 'Project config (default: ./walkcheck.config.json when present)')
   .option('--out <directory>', 'Directory for report.json, report.md and report.html', './output')
   .option('--max-input-mib <MiB>', `Maximum combined scene and resource size (1-${MAX_CONFIGURED_INPUT_MIB} MiB)`, String(DEFAULT_MAX_INPUT_MIB))
   .option('--json', 'Print only one valid JSON document to stdout; logs go to stderr')
@@ -140,12 +140,12 @@ program
   .command('fix <scene>')
   .description('Apply safe, non-destructive fixes (ground alignment, negative scale, orphan textures) to a COPY')
   .option('-p, --profile <profile>', `Built-in profile or a JSON profile path (default: ${DEFAULT_PROFILE})`)
-  .option('--config <file>', 'Project config (default: ./gatekeeper.config.json when present)')
+  .option('--config <file>', 'Project config (default: ./walkcheck.config.json when present)')
   .option('--out <file>', 'Output .glb path (required; the input is never modified)')
   .option('--json', 'Print the post-fix report JSON')
   .action(async (scene: string, options: { profile?: string; config?: string; out?: string; json?: boolean }) => {
     try {
-      if (!options.out || !options.out.toLowerCase().endsWith('.glb')) throw new AgentLaunchError('INVALID_ARGUMENT', 'gatekeeper fix requires --out <file.glb>.');
+      if (!options.out || !options.out.toLowerCase().endsWith('.glb')) throw new AgentLaunchError('INVALID_ARGUMENT', 'walkcheck fix requires --out <file.glb>.');
       const [{ NodeIO }, { ALL_EXTENSIONS }] = await Promise.all([import('@gltf-transform/core'), import('@gltf-transform/extensions')]);
       const { applySafeFixes } = await import('./safe-fix.js');
       const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
@@ -167,7 +167,7 @@ program
 
 program
   .command('diff <before> <after>')
-  .description('Compare two Gatekeeper JSON reports: FIXED, REMAINING and NEW regressions')
+  .description('Compare two Walkcheck JSON reports: FIXED, REMAINING and NEW regressions')
   .option('--json', 'Print a machine-readable diff')
   .action(async (beforePath: string, afterPath: string, options: { json?: boolean }) => {
     try {
@@ -175,7 +175,7 @@ program
       const before = JSON.parse(await readFile(resolve(beforePath), 'utf8')) as { findings?: Array<{ ruleId: string; severity?: string; position?: unknown; targets?: unknown }>; findingsTruncated?: boolean };
       const after = JSON.parse(await readFile(resolve(afterPath), 'utf8')) as { findings?: Array<{ ruleId: string; severity?: string; position?: unknown; targets?: unknown }>; findingsTruncated?: boolean };
       const truncated = { before: before.findingsTruncated === true, after: after.findingsTruncated === true };
-      if (truncated.before || truncated.after) process.stderr.write('gatekeeper diff: warning: one or both reports are truncated; use a full report.json for a complete diff.\n');
+      if (truncated.before || truncated.after) process.stderr.write('walkcheck diff: warning: one or both reports are truncated; use a full report.json for a complete diff.\n');
       const key = (finding: { ruleId: string; position?: unknown; targets?: unknown }): string => JSON.stringify([finding.ruleId, finding.position ?? null, finding.targets ?? null]);
       const beforeFindings = (before.findings ?? []).filter((finding) => finding.severity !== 'INFO');
       const afterFindings = (after.findings ?? []).filter((finding) => finding.severity !== 'INFO');
@@ -222,20 +222,20 @@ program
       const [{ readFile }, { fileURLToPath }] = await Promise.all([import('node:fs/promises'), import('node:url')]);
       process.stdout.write(await readFile(fileURLToPath(new URL('../SKILL.md', import.meta.url)), 'utf8'));
     } catch (error) {
-      process.stderr.write(`gatekeeper skill: ${error instanceof Error ? error.message : String(error)}\n`);
+      process.stderr.write(`walkcheck skill: ${error instanceof Error ? error.message : String(error)}\n`);
       process.exitCode = 2;
     }
   });
 
 program
   .command('mcp')
-  .description('Start the local Gatekeeper MCP server over stdio')
+  .description('Start the local Walkcheck MCP server over stdio')
   .action(async () => {
     try {
       const { startMcpServer } = await import('./mcp.js');
       await startMcpServer();
     } catch (error) {
-      process.stderr.write(`gatekeeper mcp: ${error instanceof Error ? error.message : String(error)}\n`);
+      process.stderr.write(`walkcheck mcp: ${error instanceof Error ? error.message : String(error)}\n`);
       process.exitCode = 2;
     }
   });
@@ -252,7 +252,7 @@ program
       const { serveOutput } = await import('./serve.js');
       await serveOutput(directory, options.scene, { openBrowser: options.open !== false, maxInputMiB });
     } catch (error) {
-      process.stderr.write(`gatekeeper serve: ${error instanceof Error ? error.message : String(error)}\n`);
+      process.stderr.write(`walkcheck serve: ${error instanceof Error ? error.message : String(error)}\n`);
       process.exitCode = 2;
     }
   });

@@ -84,21 +84,21 @@ function validateRuleOverride(rule: string, raw: unknown): void {
 }
 
 export async function loadProjectConfig(path?: string): Promise<ProjectConfig | null> {
-  const target = path ? resolve(path) : resolve(process.cwd(), 'gatekeeper.config.json');
+  const target = path ? resolve(path) : resolve(process.cwd(), 'walkcheck.config.json');
   let text: string;
   try {
     text = await readFile(target, 'utf8');
   } catch (error) {
     if (!path && (error as NodeJS.ErrnoException).code === 'ENOENT') return null;
-    throw new Error(`Cannot read Gatekeeper config ${target}: ${error instanceof Error ? error.message : String(error)}`);
+    throw new Error(`Cannot read Walkcheck config ${target}: ${error instanceof Error ? error.message : String(error)}`);
   }
   let value: unknown;
   try {
     value = JSON.parse(text);
   } catch (error) {
-    throw new Error(`Gatekeeper config is not valid JSON: ${error instanceof Error ? error.message : String(error)}`);
+    throw new Error(`Walkcheck config is not valid JSON: ${error instanceof Error ? error.message : String(error)}`);
   }
-  if (!isRecord(value)) throw new Error('Gatekeeper config root must be an object.');
+  if (!isRecord(value)) throw new Error('Walkcheck config root must be an object.');
   const allowed = new Set(['extends', 'layers', 'rules', 'waivers']);
   for (const key of Object.keys(value)) if (!allowed.has(key)) throw new Error(`Unknown config key: ${key}`);
   if (value.layers !== undefined && (!Array.isArray(value.layers) || value.layers.some((layer) => !['L0', 'L1', 'L2', 'L3', 'L4'].includes(String(layer))))) {

@@ -47,7 +47,7 @@ export async function runCheckSceneTool(params: CheckSceneParams): Promise<Check
     if (params.writeHtmlReport) {
       const absolute = resolve(params.filePath);
       const extension = extname(absolute);
-      htmlReportPath = resolve(dirname(absolute), `${basename(absolute, extension)}.gatekeeper.html`);
+      htmlReportPath = resolve(dirname(absolute), `${basename(absolute, extension)}.walkcheck.html`);
       await writeFile(htmlReportPath, await generateReportHtml(report), 'utf8');
     }
     return { exitCode, report: compact, ...(htmlReportPath ? { htmlReportPath } : {}) };
@@ -72,10 +72,10 @@ function toolResult(value: unknown, isError = false) {
 }
 
 export function createMcpServer(): McpServer {
-  const server = new McpServer({ name: 'gatekeeper', version: '0.1.0' });
+  const server = new McpServer({ name: 'walkcheck', version: '0.1.0' });
 
   server.registerTool('list_profiles', {
-    title: 'List Gatekeeper profiles',
+    title: 'List Walkcheck profiles',
     description: 'List built-in policy profiles with exact IDs, bounds, budgets, agent settings, required node tags and walkability naming prefixes.',
     annotations: { readOnlyHint: true },
   }, async () => {
@@ -125,5 +125,5 @@ export async function startMcpServer(): Promise<void> {
   const server = createMcpServer();
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  process.stderr.write('gatekeeper MCP server listening on stdio\n');
+  process.stderr.write('walkcheck MCP server listening on stdio\n');
 }

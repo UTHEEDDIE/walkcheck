@@ -114,9 +114,9 @@ describe('project config overrides', () => {
   });
 
   it('loads a config file and rejects unknown keys', async () => {
-    const directory = mkdtempSync(join(tmpdir(), 'gatekeeper-config-'));
+    const directory = mkdtempSync(join(tmpdir(), 'walkcheck-config-'));
     try {
-      const path = join(directory, 'gatekeeper.config.json');
+      const path = join(directory, 'walkcheck.config.json');
       writeFileSync(path, JSON.stringify({ extends: 'prop-asset', layers: ['L0', 'L1'], rules: { L1_TRIANGLE_BUDGET: 'error' } }));
       const config = await loadProjectConfig(path);
       expect(config?.extends).toBe('prop-asset');

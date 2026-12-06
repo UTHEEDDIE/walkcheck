@@ -1,18 +1,18 @@
-# Using Gatekeeper with AI Agents
+# Using Walkcheck with AI Agents
 
-Gatekeeper is a local glTF 2.0 validator for game-ready scenes. It is designed so Claude Code, Codex, Cursor, Blender MCP and shell-based agents can run a deterministic repair loop with minimal context:
+Walkcheck is a local glTF 2.0 validator for game-ready scenes. It is designed so Claude Code, Codex, Cursor, Blender MCP and shell-based agents can run a deterministic repair loop with minimal context:
 
 ```text
 inspect -> check -> read targets -> fix -> check again
 ```
 
-All analysis is local. Gatekeeper has no upload, no database and no network MCP server.
+All analysis is local. Walkcheck has no upload, no database and no network MCP server.
 
 ---
 
-## 1. Connect via MCP (`gatekeeper mcp`) — Recommended
+## 1. Connect via MCP (`walkcheck mcp`) — Recommended
 
-Gatekeeper exposes a small stdio JSON-RPC server with **3 tools**. The schema is deliberately compact; a clean pass contains no INFO findings and no render meshes.
+Walkcheck exposes a small stdio JSON-RPC server with **3 tools**. The schema is deliberately compact; a clean pass contains no INFO findings and no render meshes.
 
 Build once:
 
@@ -26,7 +26,7 @@ MCP client config for a checkout:
 ```json
 {
   "mcpServers": {
-    "gatekeeper": {
+    "walkcheck": {
       "command": "node",
       "args": ["C:/path/to/walkcheck/dist/cli.js", "mcp"]
     }
@@ -34,14 +34,14 @@ MCP client config for a checkout:
 }
 ```
 
-If `gatekeeper` is linked or installed globally:
+If `walkcheck` is linked or installed globally:
 
 ```json
 {
   "mcpServers": {
-    "gatekeeper": {
+    "walkcheck": {
       "command": "npx",
-      "args": ["gatekeeper", "mcp"]
+      "args": ["walkcheck", "mcp"]
     }
   }
 }
@@ -67,7 +67,7 @@ If `gatekeeper` is linked or installed globally:
 }
 ```
 
-`customProfilePath` takes precedence over `profile`. `writeHtmlReport: true` writes a full report next to the scene as `<name>.gatekeeper.html`.
+`customProfilePath` takes precedence over `profile`. `writeHtmlReport: true` writes a full report next to the scene as `<name>.walkcheck.html`.
 
 The tool result contains `exitCode` and `report`:
 
@@ -106,7 +106,7 @@ node ./dist/cli.js check ./scene.glb --profile playable-interior --json --no-htm
 After linking/installing:
 
 ```bash
-gatekeeper check ./scene.glb --profile playable-interior --json --no-html
+walkcheck check ./scene.glb --profile playable-interior --json --no-html
 ```
 
 `--json` contract:
@@ -186,7 +186,7 @@ For a human-viewable result, pass `writeHtmlReport: true`, but do not feed the H
 
 ## 6. Profiles and Rules
 
-Run `list_profiles` or `gatekeeper profiles --json` before generating a scene. The profile defines:
+Run `list_profiles` or `walkcheck profiles --json` before generating a scene. The profile defines:
 
 - `scope` (`general` or `example-game`) and `useCase`;
 - enabled layers (`L0`–`L4`), bounds and budgets;
@@ -195,7 +195,7 @@ Run `list_profiles` or `gatekeeper profiles --json` before generating a scene. T
 - voxel size, floor-sample step and navmesh build settings;
 - geometry include/exclude prefixes.
 
-The default is `playable-interior`. Use `game-prop` for props, `playable-level` for 10–120 m locations, `web-commerce` for web viewers and `ai-raw-gate` for fresh AI assets. The Smogport profiles are example-game contracts and are never selected implicitly. Unknown profile keys are rejected. Do not guess a profile shape; copy a built-in JSON profile or inherit one through `extends` in `gatekeeper.config.json`.
+The default is `playable-interior`. Use `game-prop` for props, `playable-level` for 10–120 m locations, `web-commerce` for web viewers and `ai-raw-gate` for fresh AI assets. The Smogport profiles are example-game contracts and are never selected implicitly. Unknown profile keys are rejected. Do not guess a profile shape; copy a built-in JSON profile or inherit one through `extends` in `walkcheck.config.json`.
 
 ---
 

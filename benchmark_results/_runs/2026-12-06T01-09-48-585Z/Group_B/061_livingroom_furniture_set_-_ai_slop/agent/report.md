@@ -1,4 +1,4 @@
-# Gatekeeper report: livingroom_furniture_set_-_ai_slop.glb
+# Walkcheck report: livingroom_furniture_set_-_ai_slop.glb
 
 - Verdict: **REJECT**
 - Profile: `game-prop` (Game prop)

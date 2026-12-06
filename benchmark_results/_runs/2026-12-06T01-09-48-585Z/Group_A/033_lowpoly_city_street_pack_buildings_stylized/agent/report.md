@@ -1,4 +1,4 @@
-# Gatekeeper report: lowpoly_city_street_pack_buildings_stylized.glb
+# Walkcheck report: lowpoly_city_street_pack_buildings_stylized.glb
 
 - Verdict: **REJECT**
 - Profile: `playable-level` (Playable level)

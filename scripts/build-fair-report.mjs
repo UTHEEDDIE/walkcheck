@@ -5,7 +5,7 @@
  *   B. strict custom contract - the same files under smogport-slot-50x50
  *
  * Every number in the report comes from the JSON files written by the runner.
- * Internal Gatekeeper self-tests (controls, edge fixtures, QA contract probes,
+ * Internal Walkcheck self-tests (controls, edge fixtures, QA contract probes,
  * repair-loop transcripts) are deliberately not part of this report.
  */
 import { existsSync } from 'node:fs';
@@ -45,9 +45,9 @@ const p95 = (values) => {
   return cleanValues[Math.min(cleanValues.length - 1, Math.ceil(cleanValues.length * 0.95) - 1)];
 };
 const verdictCounts = (rows) => ({
-  PASS: count(rows, (row) => row.gatekeeperVerdict === 'PASS'),
-  WARN: count(rows, (row) => row.gatekeeperVerdict === 'WARN'),
-  REJECT: count(rows, (row) => row.gatekeeperVerdict === 'REJECT'),
+  PASS: count(rows, (row) => row.walkcheckVerdict === 'PASS'),
+  WARN: count(rows, (row) => row.walkcheckVerdict === 'WARN'),
+  REJECT: count(rows, (row) => row.walkcheckVerdict === 'REJECT'),
   // `executionStatus: ERROR` means the real CLI stopped at L0 (bad file or
   // resource limit), not a crash. Keep it separate from CRASH/TIMEOUT.
   L0Stops: count(rows, (row) => row.executionStatus === 'ERROR'),
@@ -76,8 +76,8 @@ const duplicateInfo = classification.excludeFromStats?.[0];
 const fairSummary = verdictCounts(fairRows);
 const strictSummary = verdictCounts(strictRows);
 const validatorPass = count(fairRows, (row) => row.l0GlTFValidatorPassed);
-const validatorCleanRejects = fairRows.filter((row) => row.l0GlTFValidatorPassed && row.gatekeeperVerdict === 'REJECT').length;
-const fairConclusive = fairRows.filter((row) => row.gatekeeperVerdict === 'PASS' || row.gatekeeperVerdict === 'WARN');
+const validatorCleanRejects = fairRows.filter((row) => row.l0GlTFValidatorPassed && row.walkcheckVerdict === 'REJECT').length;
+const fairConclusive = fairRows.filter((row) => row.walkcheckVerdict === 'PASS' || row.walkcheckVerdict === 'WARN');
 const fairGroups = ['Group_A', 'Group_B'].map((group) => {
   const rows = fairRows.filter((row) => row.group === group);
   return { group, rows, ...verdictCounts(rows) };
@@ -90,7 +90,7 @@ const fairClasses = ['game-prop', 'playable-interior', 'playable-level'].map((pr
 const lines = [];
 const add = (...items) => lines.push(...items);
 
-add('# Gatekeeper Benchmark Report');
+add('# Walkcheck Benchmark Report');
 add('');
 add(`Generated: ${new Date().toISOString()}`);
 add('');
@@ -108,7 +108,7 @@ add('');
 add('1. **Fair Class Benchmark** - is a scene ready for the kind of asset it actually is? Each file is checked with `game-prop`, `playable-interior` or `playable-level` from `scripts/benchmark_profiles.json`. General profiles have `requiredNodePrefixes: []`, so a normal room is never punished for lacking Smogport tags.');
 add('2. **Strict Custom Contract** - the same files under `smogport-slot-50x50`. That profile is an example-game contract with `SPAWN_`, reachable `ZONE_`, 50 x 30 x 50 m bounds and a 12 m2 walkable floor. It shows how a project-specific contract rejects unlabelled marketplace scenes; it is not a general quality score.');
 add('');
-add(`Under the fair class benchmark, the independent Khronos glTF Validator passes ${validatorPass}/${fairRows.length} files (${pct(validatorPass, fairRows.length)}%), while Gatekeeper returns PASS or WARN for ${fairConclusive.length}/${fairRows.length} (${pct(fairConclusive.length, fairRows.length)}%) and REJECT for ${fairSummary.REJECT}/${fairRows.length} (${pct(fairSummary.REJECT, fairRows.length)}%).`);
+add(`Under the fair class benchmark, the independent Khronos glTF Validator passes ${validatorPass}/${fairRows.length} files (${pct(validatorPass, fairRows.length)}%), while Walkcheck returns PASS or WARN for ${fairConclusive.length}/${fairRows.length} (${pct(fairConclusive.length, fairRows.length)}%) and REJECT for ${fairSummary.REJECT}/${fairRows.length} (${pct(fairSummary.REJECT, fairRows.length)}%).`);
 add('');
 add(`${fairSummary.L0Stops}/${fairRows.length} files stop at L0 (invalid file or resource safety limit); ${fairSummary.CrashTimeout} crashed or timed out. The PASS/WARN/REJECT totals include those L0 rejects.`);
 add('');
@@ -119,7 +119,7 @@ add('');
 add('## 2. Method');
 add('');
 add('- A fresh `node dist/cli.js check` process per file. One crash or OOM cannot poison the batch.');
-add('- The independent `gltf-validator` runs in a separate process and is stored next to the Gatekeeper report.');
+add('- The independent `gltf-validator` runs in a separate process and is stored next to the Walkcheck report.');
 add('- Profiles are assigned by intended asset class, not by the dimensions of a possibly broken export. A normalized 1 m AI building is still classified as a building and its scale stays a finding.');
 add('- All general profiles use `requiredNodePrefixes: []`. `SPAWN_`/`ZONE_` are required only by the two `scope: example-game` Smogport profiles.');
 add(`- \`sample (1).glb\` is a byte-identical duplicate of \`sample.glb\`; it is excluded from statistics, leaving ${fairRows.length} unique Group A/B files.`);
@@ -169,7 +169,7 @@ add('');
 add('| File | Profile | Verdict | Exit | Triangles | VRAM MiB | Key remaining findings |');
 add('|---|---|---|---:|---:|---:|---|');
 for (const row of fairConclusive.sort((a, b) => a.fileName.localeCompare(b.fileName))) {
-  add(`| ${esc(row.fileName)} | \`${row.profile}\` | **${row.gatekeeperVerdict}** | ${row.exitCode} | ${fmt(row.triangles, 0)} | ${fmt(row.estimatedVramMB, 2)} | ${esc(row.topWarnRules || row.topErrorRules || 'none')} |`);
+  add(`| ${esc(row.fileName)} | \`${row.profile}\` | **${row.walkcheckVerdict}** | ${row.exitCode} | ${fmt(row.triangles, 0)} | ${fmt(row.estimatedVramMB, 2)} | ${esc(row.topWarnRules || row.topErrorRules || 'none')} |`);
 }
 add('');
 add('## 4. Strict Custom Contract');
@@ -243,7 +243,7 @@ const csvCell = (value) => {
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
 const csvRows = fairRows.map((row) => [
-  row.group, row.fileName, row.profile, row.executionStatus, row.gatekeeperVerdict,
+  row.group, row.fileName, row.profile, row.executionStatus, row.walkcheckVerdict,
   row.exitCode, row.durationMs, row.triangles, row.drawCalls, row.estimatedVramMB,
   row.maxTextureSize, row.l0GlTFValidatorPassed, row.topErrorRules, row.topWarnRules,
 ].map(csvCell).join(','));

@@ -1,4 +1,4 @@
-# Gatekeeper Operator Guide
+# Walkcheck Operator Guide
 
 This guide covers installation, CLI usage, report interpretation, the local viewer and packaging. For agent integration see [`AGENTS.md`](AGENTS.md), [`SKILL.md`](SKILL.md) and [`llms.txt`](llms.txt).
 
@@ -21,15 +21,15 @@ Run the CLI:
 node ./dist/cli.js check ./scene.glb --profile playable-interior --out ./output
 ```
 
-After `npm link`, use `gatekeeper` directly.
+After `npm link`, use `walkcheck` directly.
 
 ## CLI
 
 ```bash
-gatekeeper check <scene> --profile <id|file.json> [options]
-gatekeeper profiles [--json]
-gatekeeper serve <output-dir> [--scene <scene>] [--no-open]
-gatekeeper mcp
+walkcheck check <scene> --profile <id|file.json> [options]
+walkcheck profiles [--json]
+walkcheck serve <output-dir> [--scene <scene>] [--no-open]
+walkcheck mcp
 ```
 
 Useful `check` options:
@@ -57,7 +57,7 @@ The default profile is `playable-interior`. Built-in profiles:
 - `smogport-slot-50x50` — example-game city slot with `SPAWN_`/`ZONE_`;
 - `smogport-street-slot-50x50` — example-game street slot with pedestrian/vehicle routes.
 
-Legacy IDs `prop-asset`, `indie-interior` and `webgl-room` resolve as aliases. Copy a built-in JSON profile or use `extends` in `gatekeeper.config.json` to customize bounds, budgets, layers, severities and waivers. Unknown fields are rejected so typos do not disappear silently.
+Legacy IDs `prop-asset`, `indie-interior` and `webgl-room` resolve as aliases. Copy a built-in JSON profile or use `extends` in `walkcheck.config.json` to customize bounds, budgets, layers, severities and waivers. Unknown fields are rejected so typos do not disappear silently.
 
 ## Reports
 
@@ -84,7 +84,7 @@ Agent mode removes render meshes and INFO findings, caps findings and adds `tota
 Open `report.html` directly, or use `serve` for the full experience:
 
 ```bash
-gatekeeper serve ./output --scene ./scene.glb
+walkcheck serve ./output --scene ./scene.glb
 ```
 
 Viewer features:

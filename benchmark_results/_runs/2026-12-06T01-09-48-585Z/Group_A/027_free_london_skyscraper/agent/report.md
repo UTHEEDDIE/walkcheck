@@ -1,4 +1,4 @@
-# Gatekeeper report: free_london_skyscraper.glb
+# Walkcheck report: free_london_skyscraper.glb
 
 - Verdict: **REJECT**
 - Profile: `playable-level` (Playable level)

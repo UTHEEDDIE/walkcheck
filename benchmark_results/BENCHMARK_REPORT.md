@@ -1,6 +1,6 @@
-# Gatekeeper Benchmark Report
+# Walkcheck Benchmark Report
 
-Generated: 2026-12-06T11:39:48.286Z
+Generated: 2026-12-06T11:48:10.133Z
 
 - Repository: https://github.com/UTHEEDDIE/walkcheck
 - Git commit: `347d4547970ecfa81f24a55a741f4d64cd05fd11`
@@ -16,7 +16,7 @@ This report answers two different questions:
 1. **Fair Class Benchmark** - is a scene ready for the kind of asset it actually is? Each file is checked with `game-prop`, `playable-interior` or `playable-level` from `scripts/benchmark_profiles.json`. General profiles have `requiredNodePrefixes: []`, so a normal room is never punished for lacking Smogport tags.
 2. **Strict Custom Contract** - the same files under `smogport-slot-50x50`. That profile is an example-game contract with `SPAWN_`, reachable `ZONE_`, 50 x 30 x 50 m bounds and a 12 m2 walkable floor. It shows how a project-specific contract rejects unlabelled marketplace scenes; it is not a general quality score.
 
-Under the fair class benchmark, the independent Khronos glTF Validator passes 64/70 files (91.4%), while Gatekeeper returns PASS or WARN for 1/70 (1.4%) and REJECT for 69/70 (98.6%).
+Under the fair class benchmark, the independent Khronos glTF Validator passes 64/70 files (91.4%), while Walkcheck returns PASS or WARN for 1/70 (1.4%) and REJECT for 69/70 (98.6%).
 
 9/70 files stop at L0 (invalid file or resource safety limit); 0 crashed or timed out. The PASS/WARN/REJECT totals include those L0 rejects.
 
@@ -27,7 +27,7 @@ No threshold was tuned to reach 100% REJECT. A lower pass rate would be easy to 
 ## 2. Method
 
 - A fresh `node dist/cli.js check` process per file. One crash or OOM cannot poison the batch.
-- The independent `gltf-validator` runs in a separate process and is stored next to the Gatekeeper report.
+- The independent `gltf-validator` runs in a separate process and is stored next to the Walkcheck report.
 - Profiles are assigned by intended asset class, not by the dimensions of a possibly broken export. A normalized 1 m AI building is still classified as a building and its scale stays a finding.
 - All general profiles use `requiredNodePrefixes: []`. `SPAWN_`/`ZONE_` are required only by the two `scope: example-game` Smogport profiles.
 - `sample (1).glb` is a byte-identical duplicate of `sample.glb`; it is excluded from statistics, leaving 70 unique Group A/B files.

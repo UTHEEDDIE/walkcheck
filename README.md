@@ -1,8 +1,8 @@
-# Gatekeeper
+# Walkcheck
 
 **A deterministic local CLI/MCP linter for glTF 2.0 scenes: the "ESLint / customs checkpoint" for `.glb` and `.gltf` files used by AI agents, web engines, and game pipelines.**
 
-Gatekeeper validates structure, budgets, scale, pivots, floor surfaces, and capsule-based reachability, then returns machine-readable repair targets. It does not upload files, run a cloud service, or require a database.
+Walkcheck validates structure, budgets, scale, pivots, floor surfaces, and capsule-based reachability, then returns machine-readable repair targets. It does not upload files, run a cloud service, or require a database.
 
 ```text
 inspect -> check -> read targets/remediation -> fix -> check again
@@ -32,17 +32,23 @@ node dist/cli.js check ./street.glb --profile playable-level --out ./output
 node dist/cli.js profiles --json
 ```
 
-Without `--profile` and without `gatekeeper.config.json`, the default is **`playable-interior`**. It has no required gameplay tags.
+Without `--profile` and without `walkcheck.config.json`, the default is **`playable-interior`**. It has no required gameplay tags.
 
-After `npm link` or installation, the `gatekeeper` binary is available:
+After `npm link` or installation, the `walkcheck` binary is available:
 
 ```bash
-gatekeeper check ./scene.glb --json --no-html
-gatekeeper profiles --json
-gatekeeper mcp
+walkcheck check ./scene.glb --json --no-html
+walkcheck profiles --json
+walkcheck mcp
 ```
 
 Agent contract: [`SKILL.md`](SKILL.md). Detailed setup: [`AGENTS.md`](AGENTS.md), [`docs/agent-setup.md`](docs/agent-setup.md), [`llms.txt`](llms.txt).
+
+## Live demo
+
+GitHub Pages serves a static, precomputed demo at **https://utheeddie.github.io/walkcheck/**. It opens real Walkcheck reports for two synthetic test scenes: a blocked street with pedestrian and vehicle agents, and a tight doorway. Orbit the scene, click findings, switch agents, and toggle the X-Ray navmesh.
+
+The demo is static and does not upload or analyze files. The validator itself runs locally. The Pages workflow rebuilds `docs/` from the committed `test_models` scenes on every push to `main`; the same files can be generated locally with `npm run pages`.
 
 ### Exit codes
 
@@ -65,13 +71,13 @@ A missing required CLI argument also returns `2` with `INVALID_ARGUMENT` when `-
 ### `check`
 
 ```bash
-gatekeeper check <scene.glb|scene.gltf> [options]
+walkcheck check <scene.glb|scene.gltf> [options]
 ```
 
 | Flag | Behavior |
 |---|---|
 | `-p, --profile <id|profile.json>` | Built-in ID or custom JSON profile. Default: `playable-interior`. |
-| `--config <file>` | Project config. Default: `./gatekeeper.config.json` when present. |
+| `--config <file>` | Project config. Default: `./walkcheck.config.json` when present. |
 | `--out <directory>` | Output directory for reports. Default: `./output`. |
 | `--max-input-mib <MiB>` | Combined scene and external-resource cap. Default: `256`; maximum: `8192`. |
 | `--json` | One compact JSON document on stdout; logs on stderr. |
@@ -95,7 +101,7 @@ gatekeeper check <scene.glb|scene.gltf> [options]
 ### `profiles`
 
 ```bash
-gatekeeper profiles --json
+walkcheck profiles --json
 ```
 
 Returns the exact built-in profile IDs plus machine-readable metadata: `id`, `name`, `scope`, `useCase`, `enabledLayers`, `boundsRangeMeters`, `requiredNodePrefixes`, `vramMode`, budgets, agent settings, required nodes and naming prefixes.
@@ -103,7 +109,7 @@ Returns the exact built-in profile IDs plus machine-readable metadata: `id`, `na
 ### `fix`
 
 ```bash
-gatekeeper fix <scene.glb> --out <fixed.glb> [--profile <id|profile.json>] [--config <file>] [--json]
+walkcheck fix <scene.glb> --out <fixed.glb> [--profile <id|profile.json>] [--config <file>] [--json]
 ```
 
 `--out` is required. The input file is never modified. Safe fixes currently applied:
@@ -117,26 +123,26 @@ This is deliberately limited. It does not rewrite topology, decimate, invent UVs
 ### `diff`
 
 ```bash
-gatekeeper diff before.json after.json [--json]
+walkcheck diff before.json after.json [--json]
 ```
 
-Compares two Gatekeeper JSON reports and returns `fixed`, `remaining`, and `regressions` counts/lists. `INFO` findings are ignored. Truncated reports produce a warning because the comparison would be incomplete.
+Compares two Walkcheck JSON reports and returns `fixed`, `remaining`, and `regressions` counts/lists. `INFO` findings are ignored. Truncated reports produce a warning because the comparison would be incomplete.
 
 ### `skill`, `--help`, `serve`, `mcp`
 
 ```bash
-gatekeeper skill          # print SKILL.md for an agent
-gatekeeper --help
-gatekeeper check --help
-gatekeeper serve ./output --scene ./scene.glb --no-open
-gatekeeper mcp
+walkcheck skill          # print SKILL.md for an agent
+walkcheck --help
+walkcheck check --help
+walkcheck serve ./output --scene ./scene.glb --no-open
+walkcheck mcp
 ```
 
 `serve` hosts the interactive report viewer and ZIP package on `localhost:4173`; scene/resource hashes are checked against `report.json`. `mcp` starts the local stdio server described below.
 
 ## Project config
 
-Place `gatekeeper.config.json` in the project root or pass `--config`. The CLI and MCP `check_scene` use the same loader. Supported keys are only:
+Place `walkcheck.config.json` in the project root or pass `--config`. The CLI and MCP `check_scene` use the same loader. Supported keys are only:
 
 | Key | Purpose |
 |---|---|
@@ -145,7 +151,7 @@ Place `gatekeeper.config.json` in the project root or pass `--config`. The CLI a
 | `rules` | Per-rule severity and budget overrides. |
 | `waivers` | Targeted exceptions by rule and optional node/material. |
 
-Example (also in [`docs/gatekeeper.config.example.json`](docs/gatekeeper.config.example.json)):
+Example (also in [`docs/walkcheck.config.example.json`](docs/walkcheck.config.example.json)):
 
 ```json
 {
@@ -169,7 +175,7 @@ Example (also in [`docs/gatekeeper.config.example.json`](docs/gatekeeper.config.
 
 `compressed-engine` uses a 4:1 estimate by default; `compressed-bptc` maps to the compressed mode with a 6:1 estimate. `raw-rgba8` is 1:1 with an explicit raw texture breakdown in the report. Unknown keys, invalid severities, and budget fields on the wrong rule are rejected instead of silently ignored.
 
-`floorTagPrefixes` is a **profile** field (`walkabilityConfig.floorTagPrefixes`, default `["FLOOR_"]`), not a `gatekeeper.config.json` key.
+`floorTagPrefixes` is a **profile** field (`walkabilityConfig.floorTagPrefixes`, default `["FLOOR_"]`), not a `walkcheck.config.json` key.
 
 Memory guard environment variables:
 
@@ -296,7 +302,7 @@ L3 and L4 are one coupled walkability pass. Include both in `layers` or neither;
 ## MCP
 
 ```bash
-gatekeeper mcp
+walkcheck mcp
 ```
 
 Local stdio JSON-RPC; three tools:
@@ -310,9 +316,9 @@ Local stdio JSON-RPC; three tools:
 ```json
 {
   "mcpServers": {
-    "gatekeeper": {
+    "walkcheck": {
       "command": "npx",
-      "args": ["gatekeeper", "mcp"]
+      "args": ["walkcheck", "mcp"]
     }
   }
 }
@@ -332,17 +338,17 @@ For a source checkout use `node` with the absolute path to `dist/cli.js` and `mc
 }
 ```
 
-`profile` defaults to `playable-interior`. `customProfilePath` takes precedence. Project config `extends` wins when no explicit profile is passed. The MCP process reads `gatekeeper.config.json` from its working directory, same as the CLI.
+`profile` defaults to `playable-interior`. `customProfilePath` takes precedence. Project config `extends` wins when no explicit profile is passed. The MCP process reads `walkcheck.config.json` from its working directory, same as the CLI.
 
 ## Benchmark: why human-authored and AI-generated scenes need a gate
 
 The full generated report is [`benchmark_results/BENCHMARK_REPORT.md`](benchmark_results/BENCHMARK_REPORT.md). Raw data: [`benchmark_raw.json`](benchmark_results/benchmark_raw.json), strict raw: [`benchmark_results_strict/benchmark_raw.json`](benchmark_results_strict/benchmark_raw.json), CSV: [`benchmark_summary.csv`](benchmark_results/benchmark_summary.csv).
 
-**Important scope note:** the final committed run uses **70 unique Group A/B files** (38 A, 32 B) and **78 tests**. The duplicate `sample (1).glb` is excluded. Older drafts that quote 76 files, 71 scenes, or 68 tests are superseded; the figures below are recomputed from the committed raw JSON at code commit `347d454` (evidence commit `981e48f`). The benchmark keeps only scene-analysis evidence. Gatekeeper self-test fixtures, contract probes, and repair-loop transcripts are not part of the published dataset.
+**Important scope note:** the final committed run uses **70 unique Group A/B files** (38 A, 32 B) and **78 tests**. The duplicate `sample (1).glb` is excluded. Older drafts that quote 76 files, 71 scenes, or 68 tests are superseded; the figures below are recomputed from the committed raw JSON at code commit `347d454` (evidence commit `981e48f`). The benchmark keeps only scene-analysis evidence. Walkcheck self-test fixtures, contract probes, and repair-loop transcripts are not part of the published dataset.
 
 ### The standard gap
 
-| Run | Files | Khronos Validator pass | Gatekeeper PASS/WARN | REJECT | L0 stops | Crash/timeout |
+| Run | Files | Khronos Validator pass | Walkcheck PASS/WARN | REJECT | L0 stops | Crash/timeout |
 |---|---:|---:|---:|---:|---:|---:|
 | Fair class (target-profile assignment) | 70 | 64 (91.4%) | 1 (1.4%) | 69 (98.6%) | 9 | 0 |
 | Strict `smogport-slot-50x50` contract | 70 | 64 (91.4%) | 0 | 70 (100%) | 9 | 0 |
@@ -409,7 +415,7 @@ Across all 61 OK scenes, the median raw report is 3,615 tokens and the compact a
 ### Reproducibility
 
 - 78/78 tests pass (`npm test`); `npm run build` is clean.
-- Each benchmark row stores a fresh Gatekeeper report and an independent Khronos validator report under `_runs/`.
+- Each benchmark row stores a fresh Walkcheck report and an independent Khronos validator report under `_runs/`.
 - The raw JSON and CSV are committed; the report is regenerated with `node scripts/build-fair-report.mjs`.
 - Source models are not redistributed. The runner reads them from `input_files/structured_models` and `input_files/ai_slop`; the assignment file and per-file reports make the analysis reproducible with the same inputs.
 

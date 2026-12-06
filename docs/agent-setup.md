@@ -1,6 +1,6 @@
 # Agent Setup
 
-This runbook installs Gatekeeper for Claude Code, Codex, Cursor, Blender MCP or any shell-capable agent. All steps are local.
+This runbook installs Walkcheck for Claude Code, Codex, Cursor, Blender MCP or any shell-capable agent. All steps are local.
 
 ## 1. Build
 
@@ -24,10 +24,10 @@ The last command should exit `0` and print compact JSON without `walkableMesh`.
 
 ```bash
 npm link
-gatekeeper --version
+walkcheck --version
 ```
 
-This exposes `gatekeeper` and the legacy `walkcheck` alias.
+This exposes the `walkcheck` binary.
 
 ## 3. MCP client configuration
 
@@ -36,7 +36,7 @@ For a source checkout:
 ```json
 {
   "mcpServers": {
-    "gatekeeper": {
+    "walkcheck": {
       "command": "node",
       "args": ["C:/absolute/path/to/walkcheck/dist/cli.js", "mcp"]
     }
@@ -49,9 +49,9 @@ For a linked/global install:
 ```json
 {
   "mcpServers": {
-    "gatekeeper": {
+    "walkcheck": {
       "command": "npx",
-      "args": ["gatekeeper", "mcp"]
+      "args": ["walkcheck", "mcp"]
     }
   }
 }
@@ -94,7 +94,7 @@ Expected: exit `0`, `findings: []`, `totalFindings: 0`, no `walkableMesh`.
 5. Fix the geometry or material.
 6. Export and repeat until `exitCode: 0`.
 
-For a human-viewable artifact, pass `writeHtmlReport: true`; the report is written as `<scene>.gatekeeper.html`.
+For a human-viewable artifact, pass `writeHtmlReport: true`; the report is written as `<scene>.walkcheck.html`.
 
 ## 7. Troubleshooting
 

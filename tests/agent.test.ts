@@ -77,9 +77,9 @@ async function makeMultiPrimitiveScene(): Promise<Uint8Array> {
   return new NodeIO().writeBinary(document);
 }
 
-describe('agent-facing Gatekeeper contract', () => {
+describe('agent-facing Walkcheck contract', () => {
   it('prints only valid compact JSON and returns exit 0 for PASS', () => {
-    const directory = mkdtempSync(join(tmpdir(), 'gatekeeper-pass-'));
+    const directory = mkdtempSync(join(tmpdir(), 'walkcheck-pass-'));
     try {
       const result = runCli([
         'check', 'test_models/02_room-clear-door.glb', '--profile', 'indie-interior',
@@ -110,7 +110,7 @@ describe('agent-facing Gatekeeper contract', () => {
   }, 120_000);
 
   it('returns exit 1, truncates findings and keeps actionable targets on REJECT', () => {
-    const directory = mkdtempSync(join(tmpdir(), 'gatekeeper-reject-'));
+    const directory = mkdtempSync(join(tmpdir(), 'walkcheck-reject-'));
     try {
       const result = runCli([
         'check', 'test_models/03_room-tight-door.glb', '--profile', 'indie-interior',
@@ -136,7 +136,7 @@ describe('agent-facing Gatekeeper contract', () => {
   }, 120_000);
 
   it('fills textureNames when a texture exceeds the profile limit', async () => {
-    const directory = mkdtempSync(join(tmpdir(), 'gatekeeper-texture-'));
+    const directory = mkdtempSync(join(tmpdir(), 'walkcheck-texture-'));
     try {
       const scene = join(directory, 'textured.glb');
       writeFileSync(scene, await makeTexturedScene());
@@ -167,7 +167,7 @@ describe('agent-facing Gatekeeper contract', () => {
   }, 120_000);
 
   it('fills draw-call targets when the budget is exceeded', async () => {
-    const directory = mkdtempSync(join(tmpdir(), 'gatekeeper-draw-'));
+    const directory = mkdtempSync(join(tmpdir(), 'walkcheck-draw-'));
     try {
       const scene = join(directory, 'multi.glb');
       writeFileSync(scene, await makeMultiPrimitiveScene());
@@ -198,7 +198,7 @@ describe('agent-facing Gatekeeper contract', () => {
   }, 120_000);
 
   it('returns exit 1 for WARN under --strict', () => {
-    const directory = mkdtempSync(join(tmpdir(), 'gatekeeper-strict-'));
+    const directory = mkdtempSync(join(tmpdir(), 'walkcheck-strict-'));
     try {
       const result = runCli([
         'check', 'test_models/09_room-small-mesh.glb', '--profile', 'indie-interior',
@@ -213,7 +213,7 @@ describe('agent-facing Gatekeeper contract', () => {
   }, 120_000);
 
   it('returns structured JSON and exit 2 for an unreadable input', () => {
-    const directory = mkdtempSync(join(tmpdir(), 'gatekeeper-error-'));
+    const directory = mkdtempSync(join(tmpdir(), 'walkcheck-error-'));
     try {
       const result = runCli([
         'check', join(directory, 'missing.glb'), '--profile', 'indie-interior',

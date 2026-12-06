@@ -25,7 +25,6 @@
   ],
   "type": "module",
   "bin": {
-    "gatekeeper": "dist/cli.js",
     "walkcheck": "dist/cli.js"
   },
   "scripts": {
@@ -33,6 +32,7 @@
     "walkcheck": "node dist/cli.js",
     "mcp": "node dist/cli.js mcp",
     "profiles": "node dist/cli.js profiles --json",
+    "pages": "node scripts/build-pages.mjs",
     "test": "vitest run",
     "demo:models": "vitest run test_models/create_demo_models.test.ts"
   },
