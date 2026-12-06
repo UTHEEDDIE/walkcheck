@@ -1,1 +1,0 @@
-{"ok":true,"format":"glb","numErrors":1,"numWarnings":0,"numInfos":0,"numHints":0,"messages":[{"code":"MESH_PRIMITIVE_NO_TANGENT_SPACE","severity":0,"pointer":"/meshes/0/primitives/0/material","message":"Material requires a tangent space but the mesh primitive does not provide it and the material does not contain a normal map to generate it."}],"externalResourceError":null}
