@@ -28,8 +28,59 @@ export interface ProjectConfig {
   waivers?: Waiver[];
 }
 
+const RULE_OVERRIDE_KEYS = new Set(['severity', 'max', 'maxMB', 'maxDim', 'mode', 'ratio']);
+const SEVERITIES = new Set(['off', 'warn', 'error']);
+const VRAM_MODES = new Set(['raw-rgba8', 'compressed-engine', 'compressed-bptc']);
+const TRIANGLE_OR_DRAW_RULES = new Set(['L1_TRIANGLE_BUDGET', 'L1_DRAW_CALL_BUDGET']);
+const VRAM_RULES = new Set(['L1_VRAM_BUDGET']);
+const TEXTURE_RULES = new Set(['L1_TEXTURE_SIZE']);
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function validateRuleOverride(rule: string, raw: unknown): void {
+  const override = typeof raw === 'string' ? { severity: raw } : raw;
+  if (!isRecord(override)) {
+    throw new Error(`config.rules.${rule} must be a severity string or an object.`);
+  }
+  for (const key of Object.keys(override)) {
+    if (!RULE_OVERRIDE_KEYS.has(key)) throw new Error(`Unknown config field config.rules.${rule}.${key}.`);
+  }
+  if (override.severity !== undefined
+    && (typeof override.severity !== 'string' || !SEVERITIES.has(override.severity))) {
+    throw new Error(`config.rules.${rule}.severity must be off, warn, or error.`);
+  }
+  const numeric = (key: 'max' | 'maxMB' | 'maxDim' | 'ratio'): number | undefined => {
+    const value = override[key];
+    if (value === undefined) return undefined;
+    if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) {
+      throw new Error(`config.rules.${rule}.${key} must be a positive number.`);
+    }
+    return value;
+  };
+  const max = numeric('max');
+  const maxMB = numeric('maxMB');
+  const maxDim = numeric('maxDim');
+  const ratio = numeric('ratio');
+  if (max !== undefined && !TRIANGLE_OR_DRAW_RULES.has(rule)) {
+    throw new Error(`config.rules.${rule}.max only applies to L1_TRIANGLE_BUDGET or L1_DRAW_CALL_BUDGET.`);
+  }
+  if (maxMB !== undefined && !VRAM_RULES.has(rule)) {
+    throw new Error(`config.rules.${rule}.maxMB only applies to L1_VRAM_BUDGET.`);
+  }
+  if (maxDim !== undefined && !TEXTURE_RULES.has(rule)) {
+    throw new Error(`config.rules.${rule}.maxDim only applies to L1_TEXTURE_SIZE.`);
+  }
+  if (ratio !== undefined && !VRAM_RULES.has(rule)) {
+    throw new Error(`config.rules.${rule}.ratio only applies to L1_VRAM_BUDGET.`);
+  }
+  if (override.mode !== undefined) {
+    if (!VRAM_RULES.has(rule)) throw new Error(`config.rules.${rule}.mode only applies to L1_VRAM_BUDGET.`);
+    if (typeof override.mode !== 'string' || !VRAM_MODES.has(override.mode)) {
+      throw new Error(`config.rules.${rule}.mode must be raw-rgba8, compressed-engine, or compressed-bptc.`);
+    }
+  }
 }
 
 export async function loadProjectConfig(path?: string): Promise<ProjectConfig | null> {
@@ -54,6 +105,9 @@ export async function loadProjectConfig(path?: string): Promise<ProjectConfig | 
     throw new Error('config.layers must be an array of L0..L4.');
   }
   if (value.rules !== undefined && !isRecord(value.rules)) throw new Error('config.rules must be an object.');
+  for (const [rule, override] of Object.entries(value.rules ?? {})) {
+    validateRuleOverride(rule, override);
+  }
   if (value.waivers !== undefined && !Array.isArray(value.waivers)) throw new Error('config.waivers must be an array.');
   for (const [index, waiver] of (value.waivers ?? []).entries()) {
     if (!isRecord(waiver) || typeof waiver.rule !== 'string' || !waiver.rule) throw new Error(`config.waivers[${index}].rule must be a non-empty string.`);

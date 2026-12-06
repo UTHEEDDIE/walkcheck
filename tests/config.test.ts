@@ -124,6 +124,18 @@ describe('project config overrides', () => {
 
       writeFileSync(path, JSON.stringify({ unknownKey: true }));
       await expect(loadProjectConfig(path)).rejects.toThrow('Unknown config key');
+
+      writeFileSync(path, JSON.stringify({ rules: { L1_TRIANGLE_BUDGT: { max: 1000 } } }));
+      await expect(loadProjectConfig(path)).rejects.toThrow('max only applies');
+      writeFileSync(path, JSON.stringify({ rules: { L1_TRIANGLE_BUDGET: { maxx: 1000 } } }));
+      await expect(loadProjectConfig(path)).rejects.toThrow('Unknown config field');
+      writeFileSync(path, JSON.stringify({ rules: { L2_GROUND_ALIGNMENT: 'fatal' } }));
+      await expect(loadProjectConfig(path)).rejects.toThrow('severity must be');
+      writeFileSync(path, JSON.stringify({ rules: { L1_VRAM_BUDGET: { maxMB: 0 } } }));
+      await expect(loadProjectConfig(path)).rejects.toThrow('positive number');
+
+      writeFileSync(path, JSON.stringify({ rules: { L1_VRAM_BUDGET: { mode: 'compressed-bptc', maxMB: 64 } } }));
+      expect((await loadProjectConfig(path))?.rules?.L1_VRAM_BUDGET).toEqual({ mode: 'compressed-bptc', maxMB: 64 });
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
