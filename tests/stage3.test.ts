@@ -123,7 +123,10 @@ describe('Walkcheck Stage 3', () => {
     expect(html).toContain('id="scene-progress" max="100" value="0" hidden');
     expect(html).toContain('class="brand-logo"');
     expect(html).toContain('data:image/svg+xml;base64,');
-    expect(html).toContain('language-control::after');
+    expect(html).toContain('.ts-wrapper');
+    expect(html).toContain('.ts-dropdown');
+    expect(html).toContain('.ts-wrapper.single .ts-control:after');
+    expect(html).not.toContain('language-control::after');
     expect(html).toContain('appearance:none');
     expect(html).not.toContain('::picker(select)');
     expect(html).toContain('text-align:center;text-align-last:center');

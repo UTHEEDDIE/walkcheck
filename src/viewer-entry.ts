@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import TomSelect from 'tom-select';
+import tomSelectCss from 'tom-select/dist/css/tom-select.min.css';
 import type { AnalysisReport, Finding } from './types.js';
 import { findingCopy } from './report-copy.js';
 import type { EmbeddedScenePackage } from './report-package.js';
@@ -39,6 +41,43 @@ let sceneSource: ArrayBuffer | string | null = null;
 let sceneFileMap: Map<string, string> | undefined;
 let sceneObjectUrls: string[] = [];
 let parseGeneration = 0;
+let languageTomSelect: TomSelect | null = null;
+let detailTomSelect: TomSelect | null = null;
+let agentTomSelect: TomSelect | null = null;
+
+const tomSelectBaseStyle = document.createElement('style');
+tomSelectBaseStyle.id = 'walkcheck-tom-select-base';
+tomSelectBaseStyle.textContent = tomSelectCss;
+document.head.appendChild(tomSelectBaseStyle);
+
+const tomSelectThemeStyle = document.createElement('style');
+tomSelectThemeStyle.id = 'walkcheck-tom-select-theme';
+tomSelectThemeStyle.textContent = `
+.ts-wrapper{width:176px;min-width:176px;flex:0 0 auto}
+.language-control .ts-wrapper{width:176px;min-width:176px}
+.detail-control .ts-wrapper{width:min(36vw,205px);min-width:136px}
+.agent-select-label .ts-wrapper{width:140px;min-width:140px}
+.agent-select-label .ts-control{height:30px;min-height:30px;font-size:11px;padding-right:28px!important}
+.agent-select-label .ts-control:after{right:10px}
+.ts-wrapper.single .ts-control{height:36px;min-height:36px;padding:0 32px 0 16px!important;border:1px solid #344653;border-radius:9px;background:linear-gradient(180deg,#1b2731,#141c23);color:#edf4f8;display:flex;align-items:center;justify-content:center;font:inherit;font-size:11px;line-height:1.2;box-shadow:0 3px 12px #0002;cursor:pointer;overflow:visible}
+.ts-wrapper.single .ts-control .item{width:100%;text-align:center;color:#edf4f8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail-control .ts-wrapper.single .ts-control,.language-control .ts-wrapper.single .ts-control,.agent-select-label .ts-wrapper.single .ts-control{background:linear-gradient(180deg,#1b2731,#141c23)!important;color:#edf4f8}
+.ts-wrapper.single .ts-control:after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;border-right:1.5px solid #8ba2b0;border-bottom:1.5px solid #8ba2b0;transform:translateY(-65%) rotate(45deg);pointer-events:none}
+.ts-wrapper.single.disabled .ts-control{opacity:.55;cursor:wait}
+.detail-control .ts-wrapper .ts-control{height:30px;min-height:30px;font-size:10px}
+.ts-wrapper.focus .ts-control{border-color:#42ddb0;outline:2px solid #42ddb0;outline-offset:2px}
+.ts-dropdown{z-index:10000;background:#172129;border:1px solid #354854;border-radius:10px;box-shadow:0 16px 42px #000b;color:#edf4f8;margin-top:6px;overflow:hidden;padding:6px;min-width:176px}
+.ts-dropdown .ts-dropdown-content{max-height:min(60vh,420px);overflow-y:auto;scrollbar-gutter:stable}
+.ts-dropdown .option{padding:8px 12px;border-radius:7px;color:#edf4f8;font:inherit;font-size:12px;line-height:1.3;text-align:left;white-space:nowrap}
+.ts-dropdown .option.active{background:#253641;color:#fff}
+.ts-dropdown .option.selected{background:#1d4a3c;color:#9cf4d0}
+.ts-dropdown .option.selected::before{content:"✓";display:inline-block;width:18px;color:#81ecc0}
+.ts-dropdown .option:not(.selected)::before{content:"";display:inline-block;width:18px}
+@media(max-width:1050px){.detail-control .ts-wrapper{width:min(34vw,190px);min-width:130px}}
+@media(max-width:800px){.detail-control .ts-wrapper{width:140px;min-width:124px}.detail-control .ts-wrapper .ts-control{height:28px;min-height:28px;font-size:9px}}
+@media(max-width:480px){.detail-control .ts-wrapper{width:120px;min-width:116px}.language-control .ts-wrapper{width:136px;min-width:136px}.agent-select-label .ts-wrapper{width:124px;min-width:124px}}
+`;
+document.head.appendChild(tomSelectThemeStyle);
 
 function tr(key: UiCopyKey, values: Record<string, string | number> = {}): string {
   return (UI_COPY[language][key] ?? UI_COPY.en[key] ?? key).replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? ''));
@@ -380,13 +419,23 @@ function applyLanguage(nextLanguage: UiLanguage): void {
     agentSelector.setAttribute('aria-label', tr('agent'));
     for (const option of Array.from(agentSelector.options)) {
       const agent = agentResults.find((item) => item.id === option.value);
-      if (agent) option.textContent = agentLabel(agent);
+      if (!agent) continue;
+      const text = agentLabel(agent);
+      option.textContent = text;
+      agentTomSelect?.updateOption(option.value, { value: option.value, text });
     }
+    agentTomSelect?.refreshOptions(false);
+    agentTomSelect?.refreshItems();
   }
   for (const option of Array.from(detailSelector.options)) {
     const key = option.dataset.copy as UiCopyKey | undefined;
-    if (key) option.textContent = tr(key);
+    if (!key) continue;
+    const text = tr(key);
+    option.textContent = text;
+    detailTomSelect?.updateOption(option.value, { value: option.value, text });
   }
+  detailTomSelect?.refreshOptions(false);
+  detailTomSelect?.refreshItems();
   renderFindingRows();
   if (selectedFindingIndex !== null) renderFindingDetails(selectedFindingIndex);
   updateTelemetry();
@@ -755,6 +804,7 @@ function setSceneSource(source: ArrayBuffer | string, fileMap: Map<string, strin
   sceneSource = source;
   sceneFileMap = fileMap;
   detailSelector.disabled = false;
+  detailTomSelect?.enable();
   void renderCurrentScene();
 }
 
@@ -837,6 +887,7 @@ function acceptFiles(files: FileList | File[]): void {
   sceneFileName = modelFile.name;
   sceneFileBytes = modelFile.size;
   detailSelector.disabled = true;
+  detailTomSelect?.disable();
   setProgress(null, true);
   setStatus('downloadingScene', {
     name: modelFile.name,
@@ -973,9 +1024,49 @@ document.querySelector<HTMLButtonElement>('#fit-slot')?.addEventListener('click'
 });
 document.querySelector<HTMLButtonElement>('#choose-scene')?.addEventListener('click', () => fileInput.click());
 
-agentSelector?.addEventListener('change', () => selectAgentOverlay(agentSelector.value));
-languageSelector.addEventListener('change', () => applyLanguage(UI_LANGUAGES.find((item) => item.code === languageSelector.value)?.code ?? 'en'));
-detailSelector.addEventListener('change', () => void renderCurrentScene());
+const tomSelectDefaults = {
+  controlInput: null,
+  maxItems: 1,
+  create: false,
+  dropdownParent: 'body',
+} as const;
+languageTomSelect = new TomSelect(languageSelector, {
+  ...tomSelectDefaults,
+  onChange: (value: string) => applyLanguage(UI_LANGUAGES.find((item) => item.code === value)?.code ?? 'en'),
+});
+detailTomSelect = new TomSelect(detailSelector, {
+  ...tomSelectDefaults,
+  onChange: () => void renderCurrentScene(),
+});
+if (agentSelector) {
+  agentTomSelect = new TomSelect(agentSelector, {
+    ...tomSelectDefaults,
+    onChange: (value: string) => selectAgentOverlay(value),
+  });
+}
+function bindTomSelectKeyboard(control: TomSelect | null): void {
+  if (!control) return;
+  control.control.tabIndex = 0;
+  control.control.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    control.close();
+    control.blur();
+  });
+}
+for (const control of [languageTomSelect, detailTomSelect, agentTomSelect]) bindTomSelectKeyboard(control);
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  for (const control of [languageTomSelect, detailTomSelect, agentTomSelect]) control?.close();
+}, true);
+document.addEventListener('pointerdown', (event) => {
+  const target = event.target as Node;
+  for (const control of [languageTomSelect, detailTomSelect, agentTomSelect]) {
+    if (!control?.isOpen) continue;
+    if (control.wrapper.contains(target) || control.dropdown.contains(target)) continue;
+    control.close();
+  }
+}, true);
 
 const downloadReportButton = document.querySelector<HTMLButtonElement>('#download-report');
 downloadReportButton?.addEventListener('click', (event) => {

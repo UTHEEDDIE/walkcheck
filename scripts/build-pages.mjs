@@ -78,7 +78,8 @@ async function buildDemo(demo) {
   html = html.replace('</head>', `${demoStyles()}</head>`);
   html = html.replace('<span>3D Game-Ready Walkcheck</span>', '<span>3D Game-Ready Walkcheck · demo</span>');
   if (demo.defaultDetail && demo.defaultDetail !== 'geometry') {
-    html = html.replace('</body>', `<script>const detailSelect = document.getElementById('scene-detail'); if (detailSelect) { detailSelect.value = ${JSON.stringify(demo.defaultDetail)}; detailSelect.dispatchEvent(new Event('change')); }</script></body>`);
+    const optionPattern = new RegExp(`<option value="${demo.defaultDetail}"([^>]*)>`);
+    html = html.replace(optionPattern, `<option value="${demo.defaultDetail}"$1 selected>`);
   }
   const target = resolve(DEMO_DIR, `${demo.slug}.html`);
   await writeFile(target, html);

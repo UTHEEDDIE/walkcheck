@@ -13,5 +13,6 @@ Third-party components include:
 - @modelcontextprotocol/sdk, MIT
 - Draco, Copyright Google LLC, Apache-2.0
 - meshoptimizer, Copyright 2016-2026 Arseny Kapoulkine, MIT
+- Tom Select, Copyright contributors, Apache-2.0
 
 See each package's license in node_modules for the complete text.
