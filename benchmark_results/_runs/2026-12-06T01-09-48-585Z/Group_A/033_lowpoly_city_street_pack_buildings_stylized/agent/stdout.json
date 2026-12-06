@@ -1,0 +1,47 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "lowpoly_city_street_pack_buildings_stylized.glb",
+  "sourceSha256": "9cfab0b4f8c90803a37a6a7771730e9c40638bb95b259fc67fe9b55d98368704",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "playable-level",
+  "profileName": "Playable level",
+  "profileSha256": "23c0743e682035f3318bb3a74b68c019049eb9350d5c41eb0b83fbc069953457",
+  "assetType": "outdoor",
+  "checksPerformed": [
+    "L0"
+  ],
+  "profileBounds": {
+    "maxX": 120,
+    "maxY": 80,
+    "maxZ": 120,
+    "maxPivotOffsetMeters": 1,
+    "maxGroundOffsetMeters": 0.5,
+    "minLargestDimensionMeters": 10
+  },
+  "profileBudgets": {
+    "maxTriangles": 350000,
+    "maxDrawCalls": 150,
+    "maxVramMB": 128,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": null,
+  "findings": [
+    {
+      "ruleId": "GLTF_NODE_MATRIX_NON_TRS",
+      "layer": "L0",
+      "severity": "ERROR",
+      "measured": "NODE_MATRIX_NON_TRS",
+      "limit": "valid glTF 2.0 structure",
+      "message": "Matrix must be decomposable to TRS.",
+      "hint": "Open /nodes/342/matrix in the glTF JSON and review this validator finding."
+    }
+  ],
+  "stoppedAt": "L0",
+  "agentResults": [],
+  "totalFindings": 1,
+  "findingsTruncated": false
+}

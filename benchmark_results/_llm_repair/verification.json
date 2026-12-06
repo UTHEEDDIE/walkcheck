@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T23:43:32.756Z",
+  "generatedAt": "2026-12-06T01:19:57.673Z",
   "checkedWith": "node dist/cli.js check <copy> --profile <profile> --json --no-html --max-findings 100",
   "sourceDatasetEdited": false,
   "runs": [

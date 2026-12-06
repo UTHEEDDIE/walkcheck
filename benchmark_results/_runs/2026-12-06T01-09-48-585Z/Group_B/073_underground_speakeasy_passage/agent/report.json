@@ -1,0 +1,457 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "underground_speakeasy_passage.glb",
+  "sourceSha256": "3ee829bd0cc825acfa07813963a4b0bf5a8531d37f58894601ebc5fc2c6b29c4",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "playable-interior",
+  "profileName": "Playable interior",
+  "profileSha256": "90ea233b25fb5dc93ad173ad4a13364ae689dcb58cbc0cb519293533a8097ea1",
+  "assetType": "building",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 46984,
+    "drawCalls": 23,
+    "uniqueMaterials": 23,
+    "uniqueTextures": 0,
+    "maxTextureSize": 0,
+    "textureVramMB": 0,
+    "textureVramRawMB": 0,
+    "textureBreakdown": [],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Underground_Speakeasy_Passage_black",
+        "materialNames": [
+          "black"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_brass",
+        "materialNames": [
+          "brass"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_brick",
+        "materialNames": [
+          "brick"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_brick_dark",
+        "materialNames": [
+          "brick dark"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_brick_light",
+        "materialNames": [
+          "brick light"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_concrete",
+        "materialNames": [
+          "concrete"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_fabric",
+        "materialNames": [
+          "fabric"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_glass_warm",
+        "materialNames": [
+          "glass warm"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_glow_amber",
+        "materialNames": [
+          "glow amber"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_green",
+        "materialNames": [
+          "green"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "black",
+        "primitives": 1
+      },
+      {
+        "materialName": "brass",
+        "primitives": 1
+      },
+      {
+        "materialName": "brick",
+        "primitives": 1
+      },
+      {
+        "materialName": "brick dark",
+        "primitives": 1
+      },
+      {
+        "materialName": "brick light",
+        "primitives": 1
+      },
+      {
+        "materialName": "concrete",
+        "primitives": 1
+      },
+      {
+        "materialName": "fabric",
+        "primitives": 1
+      },
+      {
+        "materialName": "glass warm",
+        "primitives": 1
+      },
+      {
+        "materialName": "glow amber",
+        "primitives": 1
+      },
+      {
+        "materialName": "green",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Underground_Speakeasy_Passage_brick",
+        "triangles": 27288,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_brick_light",
+        "triangles": 6768,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_tile",
+        "triangles": 3396,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_brass",
+        "triangles": 2056,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_rust",
+        "triangles": 1920,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_wood_dark",
+        "triangles": 1348,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_steel",
+        "triangles": 944,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_green",
+        "triangles": 864,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_wood_light",
+        "triangles": 472,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Underground_Speakeasy_Passage_stone",
+        "triangles": 468,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0.88,
+    "estimatedVramMB": 0.88,
+    "boundsMeters": {
+      "min": [
+        -4.84,
+        -0.3,
+        -10.1
+      ],
+      "max": [
+        3.9,
+        4.95,
+        10.1
+      ],
+      "size": [
+        8.74,
+        5.25,
+        20.2
+      ]
+    },
+    "activeNodes": 23,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 99.03,
+    "rawHorizontalAreaM2": 542.81,
+    "navmeshAreaM2": 57.07,
+    "mainConnectedAreaM2": 56.52,
+    "navmeshPolygons": 40,
+    "stackedVoxelColumns": 1556,
+    "maxLayersPerColumn": 2,
+    "navInputTriangles": 46984,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0.15,
+    "surfaceSampleCells": 7965
+  },
+  "findings": [
+    {
+      "ruleId": "L3_SINGLE_SIDED_WALLS",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": "3 node(s); 43.36 / 68.23 m² sampled open",
+      "limit": "< 10% reverse-side rays entering open space for each node",
+      "message": "Found 3 large vertical single-sided mesh node(s) with open space behind their reverse faces.",
+      "hint": "Add thickness or a back face, enable double-sided rendering where appropriate, or confirm that the surface should be visible from only one side.\n\nAffected nodes (up to 5): Underground_Speakeasy_Passage_wood: 73.73% exposed (31.79 / 43.12 m²), node center [-0.91, 1.52, 3.78], sample points [-1.27, 1.25, -0.66], [-1.27, 1.55, 0.26], [-0.93, 1.25, 0.26], [-0.93, 1.55, -0.66], [-2.17, 1.25, -1.46]; Underground_Speakeasy_Passage_wood_dark: 42.12% exposed (8.33 / 19.79 m²), node center [-0.27, 2.4, -0.04], sample points [2.47, 0.99, 1.45], [2.47, 0.51, 2.55], [2.92, 0.99, 2.18], [1.58, 0.99, 1.82], [1.58, 0.51, 2.18]; Underground_Speakeasy_Passage_wood_light: 60.84% exposed (3.24 / 5.32 m²), node center [-0.15, 1.87, 0.48], sample points [-3.45, 3.49, 8.97], [-3.45, 3.41, 9.03], [-1.25, 3.49, 9.03], [-1.25, 3.41, 8.97], [-2.45, 0.46, 4.75].",
+      "position": [
+        -0.91,
+        1.52,
+        3.78
+      ],
+      "targets": {
+        "nodeNames": [
+          "Underground_Speakeasy_Passage_wood",
+          "Underground_Speakeasy_Passage_wood_dark",
+          "Underground_Speakeasy_Passage_wood_light"
+        ],
+        "materialNames": [
+          "wood",
+          "wood dark",
+          "wood light"
+        ]
+      },
+      "remediation": {
+        "action": "add_thickness_or_backfaces",
+        "targetNodes": [
+          "Underground_Speakeasy_Passage_wood",
+          "Underground_Speakeasy_Passage_wood_dark",
+          "Underground_Speakeasy_Passage_wood_light"
+        ],
+        "targetMaterials": [
+          "wood",
+          "wood dark",
+          "wood light"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_BOTTLENECK",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0.53,
+      "limit": 0.9,
+      "position": [
+        -1.1636112636990017,
+        0.09999998807907107,
+        9.55138850741916
+      ],
+      "message": "A route bottleneck is narrower than the configured agent clearance.",
+      "hint": "Widen the passage or refine voxel resolution for a more precise estimate.",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "Underground_Speakeasy_Passage_brick",
+          "Underground_Speakeasy_Passage_brick_light",
+          "Underground_Speakeasy_Passage_brick_dark"
+        ]
+      },
+      "remediation": {
+        "action": "widen_passage",
+        "position": [
+          -1.1636112636990017,
+          0.09999998807907107,
+          9.55138850741916
+        ],
+        "requiredWidth": 0.9
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": -0.3,
+      "limit": 0.25,
+      "message": "The scene bottom is 0.3 m below Y = 0.",
+      "hint": "Suggested root offset: translate root by +0.3 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "Underground_Speakeasy_Passage_brick",
+          "Underground_Speakeasy_Passage_brick_light",
+          "Underground_Speakeasy_Passage_brick_dark",
+          "Underground_Speakeasy_Passage_mortar",
+          "Underground_Speakeasy_Passage_stone"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": 0.3
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "2 edge(s); 2.7 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        0.82,
+        1.27,
+        -7.62
+      ],
+      "targets": {
+        "nodeNames": [
+          "Underground_Speakeasy_Passage_brick"
+        ]
+      },
+      "message": "Found 2 unguarded edge segment(s) on an elevated walkable surface, 2.7 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          0.82,
+          1.27,
+          -7.62
+        ],
+        "targetNodes": [
+          "Underground_Speakeasy_Passage_brick"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "2 edge(s); 1.5 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        -0.53,
+        1.27,
+        -7.06
+      ],
+      "targets": {
+        "nodeNames": [
+          "Underground_Speakeasy_Passage_brick"
+        ]
+      },
+      "message": "Found 2 unguarded edge segment(s) on an elevated walkable surface, 1.5 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          -0.53,
+          1.27,
+          -7.06
+        ],
+        "targetNodes": [
+          "Underground_Speakeasy_Passage_brick"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_DISCONNECTED_ISLANDS",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 2,
+      "limit": "1 connected walkable component",
+      "position": [
+        0.36730080282612226,
+        0.15663149020221329,
+        1.2256669155047948
+      ],
+      "message": "The agent-valid navigation mesh contains multiple disconnected walkable islands.",
+      "hint": "Check door openings, floor continuity, and whether separate areas should be connected.\n\nNearest component centers: [0.37, 0.16, 1.23] (56.52 m²) and [-0.15, 1.17, -7.36] (0.55 m²), approximately 8.66 m apart",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "Underground_Speakeasy_Passage_brick",
+          "Underground_Speakeasy_Passage_brick_light",
+          "Underground_Speakeasy_Passage_brick_dark"
+        ]
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 99.03,
+        "rawHorizontalAreaM2": 542.81,
+        "navmeshAreaM2": 57.07,
+        "mainConnectedAreaM2": 56.52,
+        "navmeshPolygons": 40,
+        "stackedVoxelColumns": 1556,
+        "maxLayersPerColumn": 2,
+        "navInputTriangles": 46984,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.15,
+        "surfaceSampleCells": 7965
+      }
+    }
+  ],
+  "totalFindings": 6,
+  "findingsTruncated": false
+}

@@ -1,0 +1,91 @@
+{
+  "version": "0.1.0",
+  "verdict": "PASS",
+  "source": "01_prop-box.glb",
+  "sourceSha256": "f4e1efa7c21c6de318bfcafe4c7958893676ef6aebde48017cf28432f6e5f0d5",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "game-prop",
+  "profileName": "Game prop",
+  "profileSha256": "28f481d3ddf236754d23efc7437b7eef4cf41e5cc2cb29db82c5f2f7999513c3",
+  "assetType": "prop",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2"
+  ],
+  "profileBounds": {
+    "maxX": 20,
+    "maxY": 20,
+    "maxZ": 20,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0.1
+  },
+  "profileBudgets": {
+    "maxTriangles": 50000,
+    "maxTrianglesWarn": 30000,
+    "maxDrawCalls": 16,
+    "maxVramMB": 32,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 12,
+    "drawCalls": 1,
+    "uniqueMaterials": 0,
+    "uniqueTextures": 0,
+    "maxTextureSize": 0,
+    "textureVramMB": 0,
+    "textureVramRawMB": 0,
+    "textureBreakdown": [],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "STRUCTURE_demo",
+        "materialNames": [
+          "(default material)"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "(default material)",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "STRUCTURE_demo",
+        "triangles": 12,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0,
+    "estimatedVramMB": 0,
+    "boundsMeters": {
+      "min": [
+        -0.5,
+        0,
+        -0.5
+      ],
+      "max": [
+        0.5,
+        1,
+        0.5
+      ],
+      "size": [
+        1,
+        1,
+        1
+      ]
+    },
+    "activeNodes": 2
+  },
+  "findings": [],
+  "agentResults": [],
+  "totalFindings": 0,
+  "findingsTruncated": false
+}

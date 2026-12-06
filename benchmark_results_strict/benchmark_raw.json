@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T23:12:28.617Z",
+  "generatedAt": "2026-12-06T01:19:32.989Z",
   "repoRoot": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck",
   "tool": {
     "name": "walkcheck",
     "version": "0.1.0",
-    "gitCommit": "70de7892899a67c872c53d214888269d5bbeb773",
+    "gitCommit": "347d4547970ecfa81f24a55a741f4d64cd05fd11",
     "node": "v22.14.0",
     "platform": "win32 10.0.22631",
     "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
@@ -36,7 +36,7 @@
     "WALKCHECK_MEMORY_HEADROOM_MB": "128",
     "WALKCHECK_WORKING_SET_MULTIPLIER": "1.5"
   },
-  "runDir": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z",
+  "runDir": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z",
   "groups": {
     "Edge_Case": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results\\_edge_inputs",
     "Clean_Control": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results\\_clean_inputs",
@@ -51,8 +51,8 @@
       "fileSizeMB": 0,
       "executionStatus": "ERROR",
       "errorText": "L0_GLB_INVALID_HEADER: The GLB header is invalid (0 bytes). An empty, truncated or non-GLB file has no parseable glTF JSON chunk.",
-      "durationMs": 248,
-      "rawDurationMs": 328,
+      "durationMs": 158,
+      "rawDurationMs": 185,
       "rawReportBytes": 1244,
       "rawReportChars": 1244,
       "rawReportTokensEst": 311,
@@ -103,8 +103,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Edge_Case\\001_00_empty_0byte\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Edge_Case\\001_00_empty_0byte\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Edge_Case\\001_00_empty_0byte\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Edge_Case\\001_00_empty_0byte\\validator.stdout.json",
       "notes": "L0 stop: L0_GLB_INVALID_HEADER"
     },
     {
@@ -114,8 +114,8 @@
       "fileSizeMB": 0,
       "executionStatus": "ERROR",
       "errorText": "L0_GLB_INVALID_HEADER: The GLB header is invalid (22 bytes). An empty, truncated or non-GLB file has no parseable glTF JSON chunk.",
-      "durationMs": 305,
-      "rawDurationMs": 345,
+      "durationMs": 148,
+      "rawDurationMs": 154,
       "rawReportBytes": 1249,
       "rawReportChars": 1249,
       "rawReportTokensEst": 313,
@@ -166,8 +166,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Edge_Case\\002_01_malformed_text\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Edge_Case\\002_01_malformed_text\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Edge_Case\\002_01_malformed_text\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Edge_Case\\002_01_malformed_text\\validator.stdout.json",
       "notes": "L0 stop: L0_GLB_INVALID_HEADER"
     },
     {
@@ -177,8 +177,8 @@
       "fileSizeMB": 0.001,
       "executionStatus": "OK",
       "errorText": "",
-      "durationMs": 2146,
-      "rawDurationMs": 1885,
+      "durationMs": 870,
+      "rawDurationMs": 774,
       "rawReportBytes": 1848,
       "rawReportChars": 1848,
       "rawReportTokensEst": 462,
@@ -227,8 +227,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Clean_Control\\003_01_prop-box\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Clean_Control\\003_01_prop-box\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Clean_Control\\003_01_prop-box\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Clean_Control\\003_01_prop-box\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -238,8 +238,8 @@
       "fileSizeMB": 0.004,
       "executionStatus": "OK",
       "errorText": "",
-      "durationMs": 1861,
-      "rawDurationMs": 2109,
+      "durationMs": 1978,
+      "rawDurationMs": 1480,
       "rawReportBytes": 8376,
       "rawReportChars": 8376,
       "rawReportTokensEst": 2094,
@@ -288,8 +288,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Clean_Control\\004_02_room-clear-door\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Clean_Control\\004_02_room-clear-door\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Clean_Control\\004_02_room-clear-door\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Clean_Control\\004_02_room-clear-door\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -299,8 +299,8 @@
       "fileSizeMB": 0.001,
       "executionStatus": "OK",
       "errorText": "",
-      "durationMs": 7707,
-      "rawDurationMs": 8090,
+      "durationMs": 4204,
+      "rawDurationMs": 4990,
       "rawReportBytes": 53651,
       "rawReportChars": 53651,
       "rawReportTokensEst": 13413,
@@ -349,8 +349,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Clean_Control\\005_04_street-clear\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Clean_Control\\005_04_street-clear\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Clean_Control\\005_04_street-clear\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Clean_Control\\005_04_street-clear\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -360,8 +360,8 @@
       "fileSizeMB": 0.718,
       "executionStatus": "OK",
       "errorText": "",
-      "durationMs": 1752,
-      "rawDurationMs": 1844,
+      "durationMs": 1005,
+      "rawDurationMs": 1275,
       "rawReportBytes": 2220,
       "rawReportChars": 2220,
       "rawReportTokensEst": 555,
@@ -410,8 +410,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Clean_Control\\006_05_textured-prop-pass\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Clean_Control\\006_05_textured-prop-pass\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Clean_Control\\006_05_textured-prop-pass\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Clean_Control\\006_05_textured-prop-pass\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -421,8 +421,8 @@
       "fileSizeMB": 0.722,
       "executionStatus": "OK",
       "errorText": "",
-      "durationMs": 1834,
-      "rawDurationMs": 1578,
+      "durationMs": 1508,
+      "rawDurationMs": 1106,
       "rawReportBytes": 8713,
       "rawReportChars": 8713,
       "rawReportTokensEst": 2179,
@@ -471,8 +471,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Clean_Control\\007_06_textured-room-pass\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Clean_Control\\007_06_textured-room-pass\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Clean_Control\\007_06_textured-room-pass\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Clean_Control\\007_06_textured-room-pass\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -482,16 +482,16 @@
       "fileSizeMB": 38.116,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_NAVMESH_EMPTY: No connected navigation mesh remains for the configured agent.",
-      "durationMs": 6964,
-      "rawDurationMs": 6760,
-      "rawReportBytes": 17977,
-      "rawReportChars": 17960,
-      "rawReportTokensEst": 4490,
-      "agentJsonBytes": 17125,
-      "agentJsonChars": 17115,
-      "agentJsonTokensEst": 4279,
-      "agentJson1000Bytes": 17125,
-      "agentJson1000TokensEst": 4279,
+      "durationMs": 5023,
+      "rawDurationMs": 4908,
+      "rawReportBytes": 18002,
+      "rawReportChars": 17985,
+      "rawReportTokensEst": 4497,
+      "agentJsonBytes": 17150,
+      "agentJsonChars": 17140,
+      "agentJsonTokensEst": 4285,
+      "agentJson1000Bytes": 17150,
+      "agentJson1000TokensEst": 4285,
       "l0GlTFValidatorPassed": true,
       "l0GlTFValidatorErrors": 0,
       "l0GlTFValidatorWarnings": 0,
@@ -544,8 +544,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\008_2024_porsche_992_gt3_r\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\008_2024_porsche_992_gt3_r\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\008_2024_porsche_992_gt3_r\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\008_2024_porsche_992_gt3_r\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -555,8 +555,8 @@
       "fileSizeMB": 31.982,
       "executionStatus": "OK",
       "errorText": "L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Y: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L2_GROUND_ALIGNMENT: The scene bottom is 68.1972 m below Y = 0. | L3_GRID_LIMIT: Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed. | L4_GRID_LIMIT: Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
-      "durationMs": 2037,
-      "rawDurationMs": 2042,
+      "durationMs": 1526,
+      "rawDurationMs": 2067,
       "rawReportBytes": 15394,
       "rawReportChars": 15383,
       "rawReportTokensEst": 3846,
@@ -617,8 +617,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\009_apocalyptic_city\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\009_apocalyptic_city\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\009_apocalyptic_city\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\009_apocalyptic_city\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -628,8 +628,8 @@
       "fileSizeMB": 2.889,
       "executionStatus": "OK",
       "errorText": "L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Y: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L3_GRID_LIMIT: Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed. | L4_GRID_LIMIT: Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
-      "durationMs": 1657,
-      "rawDurationMs": 1641,
+      "durationMs": 1530,
+      "rawDurationMs": 1183,
       "rawReportBytes": 11841,
       "rawReportChars": 11840,
       "rawReportTokensEst": 2960,
@@ -686,8 +686,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\010_asia_building\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\010_asia_building\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\010_asia_building\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\010_asia_building\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -697,8 +697,8 @@
       "fileSizeMB": 15.046,
       "executionStatus": "OK",
       "errorText": "L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_NAVMESH_EMPTY: No connected navigation mesh remains for the configured agent.",
-      "durationMs": 1393,
-      "rawDurationMs": 1516,
+      "durationMs": 994,
+      "rawDurationMs": 1067,
       "rawReportBytes": 8108,
       "rawReportChars": 8103,
       "rawReportTokensEst": 2026,
@@ -753,8 +753,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\011_bench_-_street_furniture\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\011_bench_-_street_furniture\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\011_bench_-_street_furniture\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\011_bench_-_street_furniture\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -764,8 +764,8 @@
       "fileSizeMB": 7.285,
       "executionStatus": "OK",
       "errorText": "L2_BOUNDS_Y: The asset dimensions exceed the profile bounds. | L2_GROUND_ALIGNMENT: The scene bottom is 16.2995 m below Y = 0. | L3_FLOOR_HOLE: A support gap was found inside a horizontal walkable surface. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 11505,
-      "rawDurationMs": 12257,
+      "durationMs": 8972,
+      "rawDurationMs": 9802,
       "rawReportBytes": 473206,
       "rawReportChars": 473202,
       "rawReportTokensEst": 118301,
@@ -825,8 +825,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\012_building_interior_effect\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\012_building_interior_effect\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\012_building_interior_effect\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\012_building_interior_effect\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -836,8 +836,8 @@
       "fileSizeMB": 61.39,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_GROUND_ALIGNMENT: The scene bottom is 28.4672 m above Y = 0. | L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_NAVMESH_EMPTY: No connected navigation mesh remains for the configured agent.",
-      "durationMs": 7703,
-      "rawDurationMs": 7107,
+      "durationMs": 6775,
+      "rawDurationMs": 5719,
       "rawReportBytes": 7673,
       "rawReportChars": 7671,
       "rawReportTokensEst": 1918,
@@ -895,8 +895,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\013_building_test_phantom_4_pro_-_20mp_cam\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\013_building_test_phantom_4_pro_-_20mp_cam\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\013_building_test_phantom_4_pro_-_20mp_cam\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\013_building_test_phantom_4_pro_-_20mp_cam\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -906,8 +906,8 @@
       "fileSizeMB": 2.586,
       "executionStatus": "ERROR",
       "errorText": "GLTF_MESH_PRIMITIVE_NO_TANGENT_SPACE: Material requires a tangent space but the mesh primitive does not provide it and the material does not contain a normal map to generate it.",
-      "durationMs": 734,
-      "rawDurationMs": 712,
+      "durationMs": 949,
+      "rawDurationMs": 574,
       "rawReportBytes": 1678,
       "rawReportChars": 1678,
       "rawReportTokensEst": 420,
@@ -958,8 +958,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\014_building\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\014_building\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\014_building\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\014_building\\validator.stdout.json",
       "notes": "L0 stop: GLTF_MESH_PRIMITIVE_NO_TANGENT_SPACE"
     },
     {
@@ -969,8 +969,8 @@
       "fileSizeMB": 34.293,
       "executionStatus": "OK",
       "errorText": "L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Y: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L3_GRID_LIMIT: Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed. | L4_GRID_LIMIT: Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
-      "durationMs": 2553,
-      "rawDurationMs": 2594,
+      "durationMs": 2122,
+      "rawDurationMs": 2449,
       "rawReportBytes": 15428,
       "rawReportChars": 15416,
       "rawReportTokensEst": 3854,
@@ -1030,8 +1030,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\015_car_scene\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\015_car_scene\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\015_car_scene\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\015_car_scene\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -1041,8 +1041,8 @@
       "fileSizeMB": 13.717,
       "executionStatus": "OK",
       "errorText": "L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Y: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L2_NEGATIVE_SCALE: Found 6 mesh node(s) with a negative world-matrix determinant. Mirrored transforms invert normals and backface winding. | L3_GRID_LIMIT: Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed. | L4_GRID_LIMIT: Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
-      "durationMs": 4065,
-      "rawDurationMs": 3891,
+      "durationMs": 3340,
+      "rawDurationMs": 3543,
       "rawReportBytes": 15925,
       "rawReportChars": 15923,
       "rawReportTokensEst": 3981,
@@ -1102,8 +1102,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\016_ccity_building_set_1\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\016_ccity_building_set_1\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\016_ccity_building_set_1\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\016_ccity_building_set_1\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -1113,8 +1113,8 @@
       "fileSizeMB": 79.158,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L3_FLOOR_HOLE: A support gap was found inside a horizontal walkable surface. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 19427,
-      "rawDurationMs": 20801,
+      "durationMs": 16819,
+      "rawDurationMs": 14293,
       "rawReportBytes": 508778,
       "rawReportChars": 508762,
       "rawReportTokensEst": 127191,
@@ -1177,8 +1177,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\017_city_1\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\017_city_1\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\017_city_1\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\017_city_1\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -1188,16 +1188,16 @@
       "fileSizeMB": 28.252,
       "executionStatus": "OK",
       "errorText": "L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L2_GROUND_ALIGNMENT: The scene bottom is 1.7168 m below Y = 0. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_BOTTLENECK: A route bottleneck is narrower than the configured agent clearance.",
-      "durationMs": 5256,
-      "rawDurationMs": 5245,
-      "rawReportBytes": 180335,
-      "rawReportChars": 180332,
-      "rawReportTokensEst": 45083,
-      "agentJsonBytes": 21278,
-      "agentJsonChars": 21275,
-      "agentJsonTokensEst": 5319,
-      "agentJson1000Bytes": 21278,
-      "agentJson1000TokensEst": 5319,
+      "durationMs": 3551,
+      "rawDurationMs": 3551,
+      "rawReportBytes": 180360,
+      "rawReportChars": 180357,
+      "rawReportTokensEst": 45090,
+      "agentJsonBytes": 21303,
+      "agentJsonChars": 21300,
+      "agentJsonTokensEst": 5325,
+      "agentJson1000Bytes": 21303,
+      "agentJson1000TokensEst": 5325,
       "l0GlTFValidatorPassed": true,
       "l0GlTFValidatorErrors": 0,
       "l0GlTFValidatorWarnings": 0,
@@ -1251,8 +1251,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\018_city_scene_tokyo\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\018_city_scene_tokyo\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\018_city_scene_tokyo\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\018_city_scene_tokyo\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -1262,16 +1262,16 @@
       "fileSizeMB": 45.735,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_WALKABLE_AREA_LOW: The total agent-valid navmesh area is only 1.45 m², below the profile minimum of 12 m².",
-      "durationMs": 5844,
-      "rawDurationMs": 5864,
-      "rawReportBytes": 13768,
-      "rawReportChars": 13759,
-      "rawReportTokensEst": 3440,
-      "agentJsonBytes": 11652,
-      "agentJsonChars": 11648,
-      "agentJsonTokensEst": 2912,
-      "agentJson1000Bytes": 11652,
-      "agentJson1000TokensEst": 2912,
+      "durationMs": 3855,
+      "rawDurationMs": 3971,
+      "rawReportBytes": 13793,
+      "rawReportChars": 13784,
+      "rawReportTokensEst": 3446,
+      "agentJsonBytes": 11677,
+      "agentJsonChars": 11673,
+      "agentJsonTokensEst": 2919,
+      "agentJson1000Bytes": 11677,
+      "agentJson1000TokensEst": 2919,
       "l0GlTFValidatorPassed": true,
       "l0GlTFValidatorErrors": 0,
       "l0GlTFValidatorWarnings": 0,
@@ -1321,8 +1321,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\019_city-_shanghai-sandboxie\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\019_city-_shanghai-sandboxie\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\019_city-_shanghai-sandboxie\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\019_city-_shanghai-sandboxie\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -1332,8 +1332,8 @@
       "fileSizeMB": 26.131,
       "executionStatus": "ERROR",
       "errorText": "GLTF_ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE: bufferView.byteStride must not be defined for buffer views used by animation sampler accessors. (repeated 64 times).",
-      "durationMs": 2129,
-      "rawDurationMs": 2341,
+      "durationMs": 1490,
+      "rawDurationMs": 1568,
       "rawReportBytes": 2107,
       "rawReportChars": 2104,
       "rawReportTokensEst": 526,
@@ -1384,8 +1384,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\020_city\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\020_city\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\020_city\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\020_city\\validator.stdout.json",
       "notes": "L0 stop: GLTF_ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE"
     },
     {
@@ -1395,16 +1395,16 @@
       "fileSizeMB": 156.585,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L3_SINGLE_SIDED_WALLS: Found 2 large vertical single-sided mesh node(s) with open space behind their reverse faces. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 16359,
-      "rawDurationMs": 15525,
-      "rawReportBytes": 192505,
-      "rawReportChars": 192485,
-      "rawReportTokensEst": 48122,
-      "agentJsonBytes": 22767,
-      "agentJsonChars": 22751,
-      "agentJsonTokensEst": 5688,
-      "agentJson1000Bytes": 22767,
-      "agentJson1000TokensEst": 5688,
+      "durationMs": 11071,
+      "rawDurationMs": 11017,
+      "rawReportBytes": 192530,
+      "rawReportChars": 192510,
+      "rawReportTokensEst": 48128,
+      "agentJsonBytes": 22792,
+      "agentJsonChars": 22776,
+      "agentJsonTokensEst": 5694,
+      "agentJson1000Bytes": 22792,
+      "agentJson1000TokensEst": 5694,
       "l0GlTFValidatorPassed": true,
       "l0GlTFValidatorErrors": 0,
       "l0GlTFValidatorWarnings": 0,
@@ -1458,8 +1458,8 @@
         "singleSidedTotal": 1,
         "singleSidedWithTargets": 1
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\021_cyberpunk_city\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\021_cyberpunk_city\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\021_cyberpunk_city\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\021_cyberpunk_city\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -1469,8 +1469,8 @@
       "fileSizeMB": 112.457,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_GROUND_ALIGNMENT: The scene bottom is 3.7465 m below Y = 0.",
-      "durationMs": 11227,
-      "rawDurationMs": 10962,
+      "durationMs": 7596,
+      "rawDurationMs": 7530,
       "rawReportBytes": 10442,
       "rawReportChars": 10439,
       "rawReportTokensEst": 2610,
@@ -1527,8 +1527,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\022_destroyed_car_07_raw_scan\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\022_destroyed_car_07_raw_scan\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\022_destroyed_car_07_raw_scan\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\022_destroyed_car_07_raw_scan\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -1538,8 +1538,8 @@
       "fileSizeMB": 195.612,
       "executionStatus": "ERROR",
       "errorText": "L0_TEXTURE_BYTES_LIMIT: A texture exceeds the 33554432-byte safety limit.",
-      "durationMs": 1591,
-      "rawDurationMs": 1504,
+      "durationMs": 1131,
+      "rawDurationMs": 1118,
       "rawReportBytes": 1248,
       "rawReportChars": 1248,
       "rawReportTokensEst": 312,
@@ -1590,8 +1590,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\023_destroyed_cars\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\023_destroyed_cars\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\023_destroyed_cars\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\023_destroyed_cars\\validator.stdout.json",
       "notes": "L0 stop: L0_TEXTURE_BYTES_LIMIT"
     },
     {
@@ -1601,8 +1601,8 @@
       "fileSizeMB": 33.183,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Y: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L3_GRID_LIMIT: Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 15543,
-      "rawDurationMs": 15070,
+      "durationMs": 9925,
+      "rawDurationMs": 10222,
       "rawReportBytes": 982913,
       "rawReportChars": 982909,
       "rawReportTokensEst": 245728,
@@ -1662,8 +1662,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\024_employee_set_-_office_furniture\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\024_employee_set_-_office_furniture\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\024_employee_set_-_office_furniture\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\024_employee_set_-_office_furniture\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -1673,8 +1673,8 @@
       "fileSizeMB": 40.555,
       "executionStatus": "OK",
       "errorText": "L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_GROUND_ALIGNMENT: The scene bottom is 1.4026 m below Y = 0. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 3060,
-      "rawDurationMs": 2827,
+      "durationMs": 1791,
+      "rawDurationMs": 1814,
       "rawReportBytes": 26498,
       "rawReportChars": 26485,
       "rawReportTokensEst": 6622,
@@ -1734,8 +1734,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\025_free_gmc_motorhome_reimagined_low_poly\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\025_free_gmc_motorhome_reimagined_low_poly\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\025_free_gmc_motorhome_reimagined_low_poly\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\025_free_gmc_motorhome_reimagined_low_poly\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -1745,8 +1745,8 @@
       "fileSizeMB": 12.28,
       "executionStatus": "OK",
       "errorText": "L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L2_GROUND_ALIGNMENT: The scene bottom is 8.6481 m below Y = 0. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_BOTTLENECK: A route bottleneck is narrower than the configured agent clearance.",
-      "durationMs": 5997,
-      "rawDurationMs": 5481,
+      "durationMs": 3622,
+      "rawDurationMs": 3568,
       "rawReportBytes": 159413,
       "rawReportChars": 159407,
       "rawReportTokensEst": 39852,
@@ -1806,8 +1806,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\026_free_loft_17_interior_floors_view_of_the_city\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\026_free_loft_17_interior_floors_view_of_the_city\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\026_free_loft_17_interior_floors_view_of_the_city\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\026_free_loft_17_interior_floors_view_of_the_city\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -1817,8 +1817,8 @@
       "fileSizeMB": 43.972,
       "executionStatus": "ERROR",
       "errorText": "GLTF_MESH_PRIMITIVE_NO_TANGENT_SPACE: Material requires a tangent space but the mesh primitive does not provide it and the material does not contain a normal map to generate it. (repeated 4 times).",
-      "durationMs": 2042,
-      "rawDurationMs": 1857,
+      "durationMs": 1279,
+      "rawDurationMs": 1123,
       "rawReportBytes": 2122,
       "rawReportChars": 2119,
       "rawReportTokensEst": 530,
@@ -1869,8 +1869,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\027_free_london_skyscraper\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\027_free_london_skyscraper\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\027_free_london_skyscraper\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\027_free_london_skyscraper\\validator.stdout.json",
       "notes": "L0 stop: GLTF_MESH_PRIMITIVE_NO_TANGENT_SPACE"
     },
     {
@@ -1880,8 +1880,8 @@
       "fileSizeMB": 3.035,
       "executionStatus": "OK",
       "errorText": "L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Y: The asset dimensions exceed the profile bounds. | L2_GROUND_ALIGNMENT: The scene bottom is 9.614 m below Y = 0. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 5067,
-      "rawDurationMs": 6551,
+      "durationMs": 3262,
+      "rawDurationMs": 3259,
       "rawReportBytes": 142034,
       "rawReportChars": 142029,
       "rawReportTokensEst": 35508,
@@ -1941,8 +1941,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\028_free_simple_storefront_interior_pack\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\028_free_simple_storefront_interior_pack\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\028_free_simple_storefront_interior_pack\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\028_free_simple_storefront_interior_pack\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -1952,8 +1952,8 @@
       "fileSizeMB": 11.085,
       "executionStatus": "OK",
       "errorText": "L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 3538,
-      "rawDurationMs": 3208,
+      "durationMs": 2077,
+      "rawDurationMs": 2099,
       "rawReportBytes": 53157,
       "rawReportChars": 53154,
       "rawReportTokensEst": 13289,
@@ -2012,8 +2012,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\029_general_supermarket_-_furniture\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\029_general_supermarket_-_furniture\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\029_general_supermarket_-_furniture\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\029_general_supermarket_-_furniture\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -2023,8 +2023,8 @@
       "fileSizeMB": 0.853,
       "executionStatus": "OK",
       "errorText": "L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 2562,
-      "rawDurationMs": 2358,
+      "durationMs": 1436,
+      "rawDurationMs": 1318,
       "rawReportBytes": 23814,
       "rawReportChars": 23811,
       "rawReportTokensEst": 5953,
@@ -2082,8 +2082,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\030_low_poly_building\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\030_low_poly_building\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\030_low_poly_building\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\030_low_poly_building\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -2093,8 +2093,8 @@
       "fileSizeMB": 2.175,
       "executionStatus": "OK",
       "errorText": "L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L2_GROUND_ALIGNMENT: The scene bottom is 2.5 m below Y = 0. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_WALKABLE_AREA_LOW: The total agent-valid navmesh area is only 1.56 m², below the profile minimum of 12 m².",
-      "durationMs": 2718,
-      "rawDurationMs": 2714,
+      "durationMs": 1703,
+      "rawDurationMs": 1731,
       "rawReportBytes": 19692,
       "rawReportChars": 19686,
       "rawReportTokensEst": 4922,
@@ -2153,8 +2153,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\031_low_poly_furniture_pack\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\031_low_poly_furniture_pack\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\031_low_poly_furniture_pack\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\031_low_poly_furniture_pack\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -2164,8 +2164,8 @@
       "fileSizeMB": 31.339,
       "executionStatus": "OK",
       "errorText": "L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_BOTTLENECK: A route bottleneck is narrower than the configured agent clearance. | L4_WALKABLE_AREA_LOW: The total agent-valid navmesh area is only 0.53 m², below the profile minimum of 12 m².",
-      "durationMs": 1960,
-      "rawDurationMs": 1791,
+      "durationMs": 1110,
+      "rawDurationMs": 1221,
       "rawReportBytes": 16592,
       "rawReportChars": 16505,
       "rawReportTokensEst": 4127,
@@ -2223,8 +2223,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\032_low-poly_city_buildings\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\032_low-poly_city_buildings\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\032_low-poly_city_buildings\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\032_low-poly_city_buildings\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -2234,8 +2234,8 @@
       "fileSizeMB": 19.276,
       "executionStatus": "ERROR",
       "errorText": "GLTF_NODE_MATRIX_NON_TRS: Matrix must be decomposable to TRS.",
-      "durationMs": 1241,
-      "rawDurationMs": 1169,
+      "durationMs": 1094,
+      "rawDurationMs": 977,
       "rawReportBytes": 1927,
       "rawReportChars": 1924,
       "rawReportTokensEst": 481,
@@ -2286,8 +2286,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\033_lowpoly_city_street_pack_buildings_stylized\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\033_lowpoly_city_street_pack_buildings_stylized\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\033_lowpoly_city_street_pack_buildings_stylized\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\033_lowpoly_city_street_pack_buildings_stylized\\validator.stdout.json",
       "notes": "L0 stop: GLTF_NODE_MATRIX_NON_TRS"
     },
     {
@@ -2297,16 +2297,16 @@
       "fileSizeMB": 9.597,
       "executionStatus": "OK",
       "errorText": "L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Y: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L2_GROUND_ALIGNMENT: The scene bottom is 23.4055 m above Y = 0. | L3_SINGLE_SIDED_WALLS: Found 39 large vertical single-sided mesh node(s) with open space behind their reverse faces. | L3_GRID_LIMIT: Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed. | L4_GRID_LIMIT: Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
-      "durationMs": 2913,
-      "rawDurationMs": 2753,
-      "rawReportBytes": 14816,
-      "rawReportChars": 14809,
-      "rawReportTokensEst": 3703,
-      "agentJsonBytes": 13831,
-      "agentJsonChars": 13825,
-      "agentJsonTokensEst": 3457,
-      "agentJson1000Bytes": 13831,
-      "agentJson1000TokensEst": 3457,
+      "durationMs": 2155,
+      "rawDurationMs": 2031,
+      "rawReportBytes": 14841,
+      "rawReportChars": 14834,
+      "rawReportTokensEst": 3709,
+      "agentJsonBytes": 13856,
+      "agentJsonChars": 13850,
+      "agentJsonTokensEst": 3463,
+      "agentJson1000Bytes": 13856,
+      "agentJson1000TokensEst": 3463,
       "l0GlTFValidatorPassed": true,
       "l0GlTFValidatorErrors": 0,
       "l0GlTFValidatorWarnings": 0,
@@ -2359,8 +2359,8 @@
         "singleSidedTotal": 1,
         "singleSidedWithTargets": 1
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\034_modern_apartment_interior\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\034_modern_apartment_interior\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\034_modern_apartment_interior\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\034_modern_apartment_interior\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -2370,8 +2370,8 @@
       "fileSizeMB": 45.371,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_GROUND_ALIGNMENT: The scene bottom is 1.6626 m below Y = 0. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_BOTTLENECK: A route bottleneck is narrower than the configured agent clearance. | L4_WALKABLE_AREA_LOW: The total agent-valid navmesh area is only 10.57 m², below the profile minimum of 12 m².",
-      "durationMs": 6840,
-      "rawDurationMs": 6515,
+      "durationMs": 4707,
+      "rawDurationMs": 4734,
       "rawReportBytes": 38223,
       "rawReportChars": 38214,
       "rawReportTokensEst": 9554,
@@ -2433,8 +2433,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\035_new_york_city._manhattan\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\035_new_york_city._manhattan\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\035_new_york_city._manhattan\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\035_new_york_city._manhattan\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -2444,8 +2444,8 @@
       "fileSizeMB": 15.519,
       "executionStatus": "OK",
       "errorText": "L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L3_SINGLE_SIDED_WALLS: Found 6 large vertical single-sided mesh node(s) with open space behind their reverse faces. | L3_GRID_LIMIT: Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_BOTTLENECK: A route bottleneck is narrower than the configured agent clearance.",
-      "durationMs": 12536,
-      "rawDurationMs": 11695,
+      "durationMs": 8873,
+      "rawDurationMs": 8674,
       "rawReportBytes": 1340986,
       "rawReportChars": 1340977,
       "rawReportTokensEst": 335245,
@@ -2506,8 +2506,8 @@
         "singleSidedTotal": 1,
         "singleSidedWithTargets": 1
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\036_pack_-_low_poly_-_15_building\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\036_pack_-_low_poly_-_15_building\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\036_pack_-_low_poly_-_15_building\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\036_pack_-_low_poly_-_15_building\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -2517,8 +2517,8 @@
       "fileSizeMB": 45.671,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Y: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L2_GROUND_ALIGNMENT: The scene bottom is 111 m below Y = 0. | L3_GRID_LIMIT: Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed. | L4_GRID_LIMIT: Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
-      "durationMs": 6312,
-      "rawDurationMs": 5368,
+      "durationMs": 3897,
+      "rawDurationMs": 4158,
       "rawReportBytes": 14740,
       "rawReportChars": 14739,
       "rawReportTokensEst": 3685,
@@ -2579,8 +2579,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\037_persian_city\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\037_persian_city\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\037_persian_city\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\037_persian_city\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -2590,8 +2590,8 @@
       "fileSizeMB": 14.341,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L2_GROUND_ALIGNMENT: The scene bottom is 4.7974 m below Y = 0. | L2_NEGATIVE_SCALE: Found 1 mesh node(s) with a negative world-matrix determinant. Mirrored transforms invert normals and backface winding. | L3_SINGLE_SIDED_WALLS: Found 1 large vertical single-sided mesh node(s) with open space behind their reverse faces. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_BOTTLENECK: A route bottleneck is narrower than the configured agent clearance.",
-      "durationMs": 8255,
-      "rawDurationMs": 8260,
+      "durationMs": 6399,
+      "rawDurationMs": 6139,
       "rawReportBytes": 141689,
       "rawReportChars": 141674,
       "rawReportTokensEst": 35419,
@@ -2654,8 +2654,8 @@
         "singleSidedTotal": 1,
         "singleSidedWithTargets": 1
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\038_pool_room_furniture_scene_-_for_client\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\038_pool_room_furniture_scene_-_for_client\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\038_pool_room_furniture_scene_-_for_client\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\038_pool_room_furniture_scene_-_for_client\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -2665,8 +2665,8 @@
       "fileSizeMB": 110.754,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Y: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L2_GROUND_ALIGNMENT: The scene bottom is 14.0095 m below Y = 0. | L3_GRID_LIMIT: Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed. | L4_GRID_LIMIT: Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
-      "durationMs": 4195,
-      "rawDurationMs": 4035,
+      "durationMs": 3243,
+      "rawDurationMs": 3788,
       "rawReportBytes": 20182,
       "rawReportChars": 20168,
       "rawReportTokensEst": 5042,
@@ -2730,8 +2730,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\039_postwar_city_-_exterior_scene\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\039_postwar_city_-_exterior_scene\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\039_postwar_city_-_exterior_scene\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\039_postwar_city_-_exterior_scene\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -2741,8 +2741,8 @@
       "fileSizeMB": 30.504,
       "executionStatus": "OK",
       "errorText": "L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Y: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L2_GROUND_ALIGNMENT: The scene bottom is 111.0183 m below Y = 0. | L3_GRID_LIMIT: Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed. | L4_GRID_LIMIT: Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
-      "durationMs": 3068,
-      "rawDurationMs": 3221,
+      "durationMs": 2263,
+      "rawDurationMs": 3776,
       "rawReportBytes": 14788,
       "rawReportChars": 14777,
       "rawReportTokensEst": 3695,
@@ -2803,8 +2803,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\040_san_francisco_city\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\040_san_francisco_city\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\040_san_francisco_city\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\040_san_francisco_city\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -2814,8 +2814,8 @@
       "fileSizeMB": 125.21,
       "executionStatus": "ERROR",
       "errorText": "L0_TEXTURE_BYTES_LIMIT: A texture exceeds the 33554432-byte safety limit.",
-      "durationMs": 1285,
-      "rawDurationMs": 1178,
+      "durationMs": 1284,
+      "rawDurationMs": 1357,
       "rawReportBytes": 1249,
       "rawReportChars": 1249,
       "rawReportTokensEst": 313,
@@ -2866,8 +2866,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\041_sellers_mansion\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\041_sellers_mansion\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\041_sellers_mansion\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\041_sellers_mansion\\validator.stdout.json",
       "notes": "L0 stop: L0_TEXTURE_BYTES_LIMIT"
     },
     {
@@ -2877,8 +2877,8 @@
       "fileSizeMB": 0.384,
       "executionStatus": "OK",
       "errorText": "L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_WALKABLE_AREA_LOW: The total agent-valid navmesh area is only 0.54 m², below the profile minimum of 12 m².",
-      "durationMs": 1935,
-      "rawDurationMs": 1950,
+      "durationMs": 1627,
+      "rawDurationMs": 1801,
       "rawReportBytes": 19122,
       "rawReportChars": 19118,
       "rawReportTokensEst": 4780,
@@ -2935,8 +2935,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\042_tavern_furniture\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\042_tavern_furniture\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\042_tavern_furniture\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\042_tavern_furniture\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -2946,8 +2946,8 @@
       "fileSizeMB": 160.93,
       "executionStatus": "OK",
       "errorText": "L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L3_FLOOR_HOLE: A support gap was found inside a horizontal walkable surface. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_BOTTLENECK: A route bottleneck is narrower than the configured agent clearance. | L4_WALKABLE_AREA_LOW: The total agent-valid navmesh area is only 7.93 m², below the profile minimum of 12 m².",
-      "durationMs": 4490,
-      "rawDurationMs": 4290,
+      "durationMs": 3609,
+      "rawDurationMs": 4021,
       "rawReportBytes": 36811,
       "rawReportChars": 36786,
       "rawReportTokensEst": 9197,
@@ -3012,8 +3012,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\043_the_bathroom_free\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\043_the_bathroom_free\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\043_the_bathroom_free\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\043_the_bathroom_free\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -3023,8 +3023,8 @@
       "fileSizeMB": 123.767,
       "executionStatus": "ERROR",
       "errorText": "L0_TEXTURE_BYTES_LIMIT: A texture exceeds the 33554432-byte safety limit.",
-      "durationMs": 1230,
-      "rawDurationMs": 1200,
+      "durationMs": 1300,
+      "rawDurationMs": 1084,
       "rawReportBytes": 1248,
       "rawReportChars": 1248,
       "rawReportTokensEst": 312,
@@ -3075,8 +3075,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\044_vandalized_car\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\044_vandalized_car\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\044_vandalized_car\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\044_vandalized_car\\validator.stdout.json",
       "notes": "L0 stop: L0_TEXTURE_BYTES_LIMIT"
     },
     {
@@ -3086,8 +3086,8 @@
       "fileSizeMB": 81.909,
       "executionStatus": "OK",
       "errorText": "L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Y: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L2_GROUND_ALIGNMENT: The scene bottom is 5 m below Y = 0. | L3_SINGLE_SIDED_WALLS: Found 13 large vertical single-sided mesh node(s) with open space behind their reverse faces. | L3_GRID_LIMIT: Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed. | L4_GRID_LIMIT: Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
-      "durationMs": 4424,
-      "rawDurationMs": 4194,
+      "durationMs": 3676,
+      "rawDurationMs": 3394,
       "rawReportBytes": 13816,
       "rawReportChars": 13805,
       "rawReportTokensEst": 3452,
@@ -3147,8 +3147,8 @@
         "singleSidedTotal": 1,
         "singleSidedWithTargets": 1
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\045_warehouse_building\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_A\\045_warehouse_building\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\045_warehouse_building\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_A\\045_warehouse_building\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -3158,8 +3158,8 @@
       "fileSizeMB": 1.661,
       "executionStatus": "OK",
       "errorText": "L2_GROUND_ALIGNMENT: The scene bottom is 3.075 m below Y = 0. | L3_SINGLE_SIDED_WALLS: Found 3 large vertical single-sided mesh node(s) with open space behind their reverse faces. | L3_FLOOR_HOLE: A support gap was found inside a horizontal walkable surface. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 6786,
-      "rawDurationMs": 6904,
+      "durationMs": 5756,
+      "rawDurationMs": 5078,
       "rawReportBytes": 136158,
       "rawReportChars": 136152,
       "rawReportTokensEst": 34038,
@@ -3218,8 +3218,8 @@
         "singleSidedTotal": 1,
         "singleSidedWithTargets": 1
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\046_abandoned_warehouse\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\046_abandoned_warehouse\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\046_abandoned_warehouse\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\046_abandoned_warehouse\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -3229,8 +3229,8 @@
       "fileSizeMB": 1.725,
       "executionStatus": "OK",
       "errorText": "L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L3_GRID_LIMIT: Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed. | L4_GRID_LIMIT: Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
-      "durationMs": 1839,
-      "rawDurationMs": 1730,
+      "durationMs": 1570,
+      "rawDurationMs": 1707,
       "rawReportBytes": 15547,
       "rawReportChars": 15546,
       "rawReportTokensEst": 3887,
@@ -3289,8 +3289,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\047_algkai\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\047_algkai\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\047_algkai\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\047_algkai\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -3300,8 +3300,8 @@
       "fileSizeMB": 121,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_NAVMESH_EMPTY: No connected navigation mesh remains for the configured agent.",
-      "durationMs": 14555,
-      "rawDurationMs": 14596,
+      "durationMs": 10730,
+      "rawDurationMs": 10306,
       "rawReportBytes": 12122,
       "rawReportChars": 12115,
       "rawReportTokensEst": 3029,
@@ -3358,8 +3358,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\048_antique_french_wooden_dresser\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\048_antique_french_wooden_dresser\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\048_antique_french_wooden_dresser\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\048_antique_french_wooden_dresser\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -3369,8 +3369,8 @@
       "fileSizeMB": 1.205,
       "executionStatus": "OK",
       "errorText": "L3_SINGLE_SIDED_WALLS: Found 6 large vertical single-sided mesh node(s) with open space behind their reverse faces. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_BOTTLENECK: A route bottleneck is narrower than the configured agent clearance.",
-      "durationMs": 4415,
-      "rawDurationMs": 4444,
+      "durationMs": 2932,
+      "rawDurationMs": 2993,
       "rawReportBytes": 68803,
       "rawReportChars": 68797,
       "rawReportTokensEst": 17200,
@@ -3426,8 +3426,8 @@
         "singleSidedTotal": 1,
         "singleSidedWithTargets": 1
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\049_automotive_workshop\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\049_automotive_workshop\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\049_automotive_workshop\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\049_automotive_workshop\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -3437,8 +3437,8 @@
       "fileSizeMB": 39.97,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_NAVMESH_EMPTY: No connected navigation mesh remains for the configured agent.",
-      "durationMs": 6749,
-      "rawDurationMs": 6650,
+      "durationMs": 4593,
+      "rawDurationMs": 4547,
       "rawReportBytes": 6023,
       "rawReportChars": 6023,
       "rawReportTokensEst": 1506,
@@ -3494,8 +3494,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\050_cartoon_building_7\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\050_cartoon_building_7\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\050_cartoon_building_7\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\050_cartoon_building_7\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -3505,8 +3505,8 @@
       "fileSizeMB": 25.707,
       "executionStatus": "OK",
       "errorText": "L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_NAVMESH_EMPTY: No connected navigation mesh remains for the configured agent.",
-      "durationMs": 1348,
-      "rawDurationMs": 1460,
+      "durationMs": 855,
+      "rawDurationMs": 823,
       "rawReportBytes": 6934,
       "rawReportChars": 6930,
       "rawReportTokensEst": 1733,
@@ -3562,8 +3562,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\051_city_ruins_1\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\051_city_ruins_1\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\051_city_ruins_1\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\051_city_ruins_1\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -3573,8 +3573,8 @@
       "fileSizeMB": 74.732,
       "executionStatus": "ERROR",
       "errorText": "GLTF_ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE: bufferView.byteStride must not be defined for buffer views used by animation sampler accessors. (repeated 6 times).",
-      "durationMs": 1919,
-      "rawDurationMs": 1848,
+      "durationMs": 1262,
+      "rawDurationMs": 1183,
       "rawReportBytes": 2207,
       "rawReportChars": 2200,
       "rawReportTokensEst": 550,
@@ -3625,8 +3625,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\052_city\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\052_city\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\052_city\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\052_city\\validator.stdout.json",
       "notes": "L0 stop: GLTF_ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE"
     },
     {
@@ -3636,8 +3636,8 @@
       "fileSizeMB": 33.106,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_NAVMESH_EMPTY: No connected navigation mesh remains for the configured agent.",
-      "durationMs": 4796,
-      "rawDurationMs": 4848,
+      "durationMs": 3206,
+      "rawDurationMs": 3158,
       "rawReportBytes": 10556,
       "rawReportChars": 10549,
       "rawReportTokensEst": 2638,
@@ -3695,8 +3695,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\053_dalle3xtripo3d_stalker_furniture_benchmark\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\053_dalle3xtripo3d_stalker_furniture_benchmark\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\053_dalle3xtripo3d_stalker_furniture_benchmark\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\053_dalle3xtripo3d_stalker_furniture_benchmark\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -3706,8 +3706,8 @@
       "fileSizeMB": 46.817,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_NAVMESH_EMPTY: No connected navigation mesh remains for the configured agent.",
-      "durationMs": 8156,
-      "rawDurationMs": 8095,
+      "durationMs": 5774,
+      "rawDurationMs": 5537,
       "rawReportBytes": 12297,
       "rawReportChars": 12291,
       "rawReportTokensEst": 3073,
@@ -3766,8 +3766,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\054_destroyed_x_building_3\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\054_destroyed_x_building_3\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\054_destroyed_x_building_3\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\054_destroyed_x_building_3\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -3777,8 +3777,8 @@
       "fileSizeMB": 162.653,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L2_SCALE_ANOMALY: The asset scale is outside the expected range.",
-      "durationMs": 14943,
-      "rawDurationMs": 15040,
+      "durationMs": 10354,
+      "rawDurationMs": 10005,
       "rawReportBytes": 11668,
       "rawReportChars": 11664,
       "rawReportTokensEst": 2916,
@@ -3836,8 +3836,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\055_digimon_adv_02_steel_city\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\055_digimon_adv_02_steel_city\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\055_digimon_adv_02_steel_city\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\055_digimon_adv_02_steel_city\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -3847,8 +3847,8 @@
       "fileSizeMB": 40.018,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L3_FLOOR_HOLE: A support gap was found inside a horizontal walkable surface. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_WALKABLE_AREA_LOW: The total agent-valid navmesh area is only 4.27 m², below the profile minimum of 12 m².",
-      "durationMs": 9115,
-      "rawDurationMs": 8931,
+      "durationMs": 5922,
+      "rawDurationMs": 5944,
       "rawReportBytes": 22421,
       "rawReportChars": 22409,
       "rawReportTokensEst": 5603,
@@ -3908,8 +3908,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\056_free_hyper-realistic_model_of_bmw_m8_competition\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\056_free_hyper-realistic_model_of_bmw_m8_competition\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\056_free_hyper-realistic_model_of_bmw_m8_competition\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\056_free_hyper-realistic_model_of_bmw_m8_competition\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -3919,8 +3919,8 @@
       "fileSizeMB": 14.142,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L3_FLOOR_HOLE: A support gap was found inside a horizontal walkable surface. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_BOTTLENECK: A route bottleneck is narrower than the configured agent clearance.",
-      "durationMs": 14871,
-      "rawDurationMs": 14961,
+      "durationMs": 9476,
+      "rawDurationMs": 9516,
       "rawReportBytes": 222455,
       "rawReportChars": 222445,
       "rawReportTokensEst": 55612,
@@ -3986,8 +3986,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\057_free_sci-fi_flying_car_cyberpunk_edition\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\057_free_sci-fi_flying_car_cyberpunk_edition\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\057_free_sci-fi_flying_car_cyberpunk_edition\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\057_free_sci-fi_flying_car_cyberpunk_edition\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -3997,8 +3997,8 @@
       "fileSizeMB": 11.475,
       "executionStatus": "OK",
       "errorText": "L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_WALKABLE_AREA_LOW: The total agent-valid navmesh area is only 0.13 m², below the profile minimum of 12 m².",
-      "durationMs": 2097,
-      "rawDurationMs": 2302,
+      "durationMs": 1474,
+      "rawDurationMs": 1394,
       "rawReportBytes": 9646,
       "rawReportChars": 9641,
       "rawReportTokensEst": 2411,
@@ -4056,8 +4056,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\058_futuristic_x_building-i\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\058_futuristic_x_building-i\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\058_futuristic_x_building-i\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\058_futuristic_x_building-i\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -4067,8 +4067,8 @@
       "fileSizeMB": 101.835,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L2_SCALE_ANOMALY: The asset scale is outside the expected range.",
-      "durationMs": 11951,
-      "rawDurationMs": 10886,
+      "durationMs": 8376,
+      "rawDurationMs": 7858,
       "rawReportBytes": 8395,
       "rawReportChars": 8395,
       "rawReportTokensEst": 2099,
@@ -4124,8 +4124,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\059_humber_armoured_car1941-1960s\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\059_humber_armoured_car1941-1960s\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\059_humber_armoured_car1941-1960s\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\059_humber_armoured_car1941-1960s\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -4135,8 +4135,8 @@
       "fileSizeMB": 28.684,
       "executionStatus": "OK",
       "errorText": "L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Y: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L2_GROUND_ALIGNMENT: The scene bottom is 4.9438 m below Y = 0. | L3_GRID_LIMIT: Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 13775,
-      "rawDurationMs": 14245,
+      "durationMs": 9777,
+      "rawDurationMs": 9828,
       "rawReportBytes": 561207,
       "rawReportChars": 560809,
       "rawReportTokensEst": 140203,
@@ -4199,8 +4199,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\060_interior_15_minimalist_panoramic_viem\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\060_interior_15_minimalist_panoramic_viem\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\060_interior_15_minimalist_panoramic_viem\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\060_interior_15_minimalist_panoramic_viem\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -4210,8 +4210,8 @@
       "fileSizeMB": 18.315,
       "executionStatus": "ERROR",
       "errorText": "GLTF_MESH_PRIMITIVE_NO_TANGENT_SPACE: Material requires a tangent space but the mesh primitive does not provide it and the material does not contain a normal map to generate it.",
-      "durationMs": 1071,
-      "rawDurationMs": 896,
+      "durationMs": 656,
+      "rawDurationMs": 643,
       "rawReportBytes": 1408,
       "rawReportChars": 1408,
       "rawReportTokensEst": 352,
@@ -4262,8 +4262,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\061_livingroom_furniture_set_-_ai_slop\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\061_livingroom_furniture_set_-_ai_slop\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\061_livingroom_furniture_set_-_ai_slop\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\061_livingroom_furniture_set_-_ai_slop\\validator.stdout.json",
       "notes": "L0 stop: GLTF_MESH_PRIMITIVE_NO_TANGENT_SPACE"
     },
     {
@@ -4273,8 +4273,8 @@
       "fileSizeMB": 20.346,
       "executionStatus": "OK",
       "errorText": "L2_BOUNDS_X: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Y: The asset dimensions exceed the profile bounds. | L2_BOUNDS_Z: The asset dimensions exceed the profile bounds. | L3_GRID_LIMIT: Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed. | L4_GRID_LIMIT: Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
-      "durationMs": 1639,
-      "rawDurationMs": 1565,
+      "durationMs": 958,
+      "rawDurationMs": 967,
       "rawReportBytes": 10272,
       "rawReportChars": 10271,
       "rawReportTokensEst": 2568,
@@ -4332,8 +4332,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\062_low_poly_classical_new_york_city_homes\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\062_low_poly_classical_new_york_city_homes\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\062_low_poly_classical_new_york_city_homes\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\062_low_poly_classical_new_york_city_homes\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -4343,8 +4343,8 @@
       "fileSizeMB": 5.658,
       "executionStatus": "OK",
       "errorText": "L3_FLOOR_HOLE: A support gap was found inside a horizontal walkable surface. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 3169,
-      "rawDurationMs": 3020,
+      "durationMs": 1988,
+      "rawDurationMs": 1903,
       "rawReportBytes": 91009,
       "rawReportChars": 91006,
       "rawReportTokensEst": 22752,
@@ -4403,8 +4403,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\063_model_1\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\063_model_1\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\063_model_1\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\063_model_1\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -4414,8 +4414,8 @@
       "fileSizeMB": 7.386,
       "executionStatus": "OK",
       "errorText": "L3_SINGLE_SIDED_WALLS: Found 5 large vertical single-sided mesh node(s) with open space behind their reverse faces. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_BOTTLENECK: A route bottleneck is narrower than the configured agent clearance. | L4_WALKABLE_AREA_LOW: The total agent-valid navmesh area is only 2.2 m², below the profile minimum of 12 m².",
-      "durationMs": 2755,
-      "rawDurationMs": 2424,
+      "durationMs": 1718,
+      "rawDurationMs": 1526,
       "rawReportBytes": 24054,
       "rawReportChars": 24042,
       "rawReportTokensEst": 6011,
@@ -4474,8 +4474,8 @@
         "singleSidedTotal": 1,
         "singleSidedWithTargets": 1
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\064_model\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\064_model\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\064_model\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\064_model\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -4485,8 +4485,8 @@
       "fileSizeMB": 3.986,
       "executionStatus": "OK",
       "errorText": "L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L2_GROUND_ALIGNMENT: The scene bottom is 8.5 m below Y = 0. | L3_SINGLE_SIDED_WALLS: Found 9 large vertical single-sided mesh node(s) with open space behind their reverse faces. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_WALKABLE_AREA_LOW: The total agent-valid navmesh area is only 8.94 m², below the profile minimum of 12 m².",
-      "durationMs": 2817,
-      "rawDurationMs": 2826,
+      "durationMs": 1785,
+      "rawDurationMs": 1801,
       "rawReportBytes": 35824,
       "rawReportChars": 35811,
       "rawReportTokensEst": 8953,
@@ -4548,8 +4548,8 @@
         "singleSidedTotal": 1,
         "singleSidedWithTargets": 1
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\065_neon_alley_3d_detailed\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\065_neon_alley_3d_detailed\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\065_neon_alley_3d_detailed\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\065_neon_alley_3d_detailed\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -4559,8 +4559,8 @@
       "fileSizeMB": 2.524,
       "executionStatus": "OK",
       "errorText": "L1_DRAW_CALL_BUDGET: Draw calls exceed the profile budget. | L2_GROUND_ALIGNMENT: The scene bottom is 5 m below Y = 0. | L3_SINGLE_SIDED_WALLS: Found 2 large vertical single-sided mesh node(s) with open space behind their reverse faces. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_WALKABLE_AREA_LOW: The total agent-valid navmesh area is only 11.33 m², below the profile minimum of 12 m².",
-      "durationMs": 1919,
-      "rawDurationMs": 1934,
+      "durationMs": 1196,
+      "rawDurationMs": 1239,
       "rawReportBytes": 29748,
       "rawReportChars": 29739,
       "rawReportTokensEst": 7435,
@@ -4622,8 +4622,8 @@
         "singleSidedTotal": 1,
         "singleSidedWithTargets": 1
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\066_neon_alley_3d\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\066_neon_alley_3d\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\066_neon_alley_3d\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\066_neon_alley_3d\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -4633,8 +4633,8 @@
       "fileSizeMB": 1.219,
       "executionStatus": "OK",
       "errorText": "L2_GROUND_ALIGNMENT: The scene bottom is 9.5 m below Y = 0. | L3_SINGLE_SIDED_WALLS: Found 6 large vertical single-sided mesh node(s) with open space behind their reverse faces. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 4580,
-      "rawDurationMs": 4642,
+      "durationMs": 3027,
+      "rawDurationMs": 3009,
       "rawReportBytes": 33747,
       "rawReportChars": 33739,
       "rawReportTokensEst": 8435,
@@ -4691,8 +4691,8 @@
         "singleSidedTotal": 1,
         "singleSidedWithTargets": 1
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\067_neon_alley_full_3d_v3\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\067_neon_alley_full_3d_v3\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\067_neon_alley_full_3d_v3\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\067_neon_alley_full_3d_v3\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -4702,8 +4702,8 @@
       "fileSizeMB": 10.754,
       "executionStatus": "OK",
       "errorText": "L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_WALKABLE_AREA_LOW: The total agent-valid navmesh area is only 0.26 m², below the profile minimum of 12 m².",
-      "durationMs": 1790,
-      "rawDurationMs": 1677,
+      "durationMs": 1165,
+      "rawDurationMs": 1049,
       "rawReportBytes": 12553,
       "rawReportChars": 12545,
       "rawReportTokensEst": 3137,
@@ -4762,8 +4762,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\068_old_soviet_apartment_building\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\068_old_soviet_apartment_building\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\068_old_soviet_apartment_building\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\068_old_soviet_apartment_building\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -4773,8 +4773,8 @@
       "fileSizeMB": 3.018,
       "executionStatus": "OK",
       "errorText": "L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_NAVMESH_EMPTY: No connected navigation mesh remains for the configured agent.",
-      "durationMs": 1630,
-      "rawDurationMs": 1715,
+      "durationMs": 1101,
+      "rawDurationMs": 1118,
       "rawReportBytes": 4782,
       "rawReportChars": 4782,
       "rawReportTokensEst": 1196,
@@ -4828,8 +4828,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\069_old_urban_motel_building\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\069_old_urban_motel_building\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\069_old_urban_motel_building\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\069_old_urban_motel_building\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -4839,8 +4839,8 @@
       "fileSizeMB": 1.694,
       "executionStatus": "OK",
       "errorText": "L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_NAVMESH_EMPTY: No connected navigation mesh remains for the configured agent.",
-      "durationMs": 1517,
-      "rawDurationMs": 1668,
+      "durationMs": 1037,
+      "rawDurationMs": 1049,
       "rawReportBytes": 5286,
       "rawReportChars": 5286,
       "rawReportTokensEst": 1322,
@@ -4894,8 +4894,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\070_sample\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\070_sample\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\070_sample\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\070_sample\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -4905,8 +4905,8 @@
       "fileSizeMB": 3.986,
       "executionStatus": "OK",
       "errorText": "L2_GROUND_ALIGNMENT: The scene bottom is 1.3297 m below Y = 0. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 3863,
-      "rawDurationMs": 3539,
+      "durationMs": 2467,
+      "rawDurationMs": 2372,
       "rawReportBytes": 38964,
       "rawReportChars": 38962,
       "rawReportTokensEst": 9741,
@@ -4962,8 +4962,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\071_tipoca_city_interior\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\071_tipoca_city_interior\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\071_tipoca_city_interior\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\071_tipoca_city_interior\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -4973,8 +4973,8 @@
       "fileSizeMB": 0.982,
       "executionStatus": "OK",
       "errorText": "L3_SINGLE_SIDED_WALLS: Found 4 large vertical single-sided mesh node(s) with open space behind their reverse faces. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 4272,
-      "rawDurationMs": 4237,
+      "durationMs": 2721,
+      "rawDurationMs": 2792,
       "rawReportBytes": 56226,
       "rawReportChars": 56219,
       "rawReportTokensEst": 14055,
@@ -5032,8 +5032,8 @@
         "singleSidedTotal": 1,
         "singleSidedWithTargets": 1
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\072_two_story_brick_interior\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\072_two_story_brick_interior\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\072_two_story_brick_interior\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\072_two_story_brick_interior\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -5043,8 +5043,8 @@
       "fileSizeMB": 0.902,
       "executionStatus": "OK",
       "errorText": "L3_SINGLE_SIDED_WALLS: Found 3 large vertical single-sided mesh node(s) with open space behind their reverse faces. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
-      "durationMs": 4215,
-      "rawDurationMs": 4095,
+      "durationMs": 2782,
+      "rawDurationMs": 2703,
       "rawReportBytes": 58271,
       "rawReportChars": 58265,
       "rawReportTokensEst": 14567,
@@ -5101,8 +5101,8 @@
         "singleSidedTotal": 1,
         "singleSidedWithTargets": 1
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\073_underground_speakeasy_passage\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\073_underground_speakeasy_passage\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\073_underground_speakeasy_passage\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\073_underground_speakeasy_passage\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -5112,8 +5112,8 @@
       "fileSizeMB": 13.541,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_TAGS_MISSING: The scene does not contain the full set of explicit spawn and zone markers. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1. | L4_REQUIRED_NODES_MISSING: The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1. | L4_WALKABLE_AREA_LOW: The total agent-valid navmesh area is only 0.76 m², below the profile minimum of 12 m².",
-      "durationMs": 5118,
-      "rawDurationMs": 4890,
+      "durationMs": 3665,
+      "rawDurationMs": 3519,
       "rawReportBytes": 8973,
       "rawReportChars": 8969,
       "rawReportTokensEst": 2243,
@@ -5171,8 +5171,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\074_white_mesh\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\074_white_mesh\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\074_white_mesh\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\074_white_mesh\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -5182,8 +5182,8 @@
       "fileSizeMB": 65.43,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_NAVMESH_EMPTY: No connected navigation mesh remains for the configured agent.",
-      "durationMs": 8658,
-      "rawDurationMs": 8632,
+      "durationMs": 5946,
+      "rawDurationMs": 5791,
       "rawReportBytes": 12281,
       "rawReportChars": 12274,
       "rawReportTokensEst": 3069,
@@ -5241,8 +5241,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\075_x-city-part--13-\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\075_x-city-part--13-\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\075_x-city-part--13-\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\075_x-city-part--13-\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -5252,8 +5252,8 @@
       "fileSizeMB": 98.868,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_NAVMESH_EMPTY: No connected navigation mesh remains for the configured agent.",
-      "durationMs": 13513,
-      "rawDurationMs": 12473,
+      "durationMs": 9404,
+      "rawDurationMs": 8376,
       "rawReportBytes": 11636,
       "rawReportChars": 11631,
       "rawReportTokensEst": 2908,
@@ -5311,8 +5311,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\076_x-city-part--6-\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\076_x-city-part--6-\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\076_x-city-part--6-\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\076_x-city-part--6-\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -5322,8 +5322,8 @@
       "fileSizeMB": 95.478,
       "executionStatus": "OK",
       "errorText": "L1_TRIANGLE_BUDGET: Triangle count exceeds the profile budget. | L1_VRAM_BUDGET: Estimated runtime VRAM exceeds the profile budget. | L1_TEXTURE_SIZE: A texture exceeds the maximum size allowed by the profile. | L2_SCALE_ANOMALY: The asset scale is outside the expected range. | L4_NAVMESH_EMPTY: No connected navigation mesh remains for the configured agent.",
-      "durationMs": 13006,
-      "rawDurationMs": 14291,
+      "durationMs": 8958,
+      "rawDurationMs": 8817,
       "rawReportBytes": 12097,
       "rawReportChars": 12091,
       "rawReportTokensEst": 3023,
@@ -5381,8 +5381,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\077_x-city-part--7-\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-05T23-12-28-435Z\\Group_B\\077_x-city-part--7-\\validator.stdout.json",
+      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\077_x-city-part--7-\\agent\\report.json",
+      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_strict\\_runs\\2026-12-06T01-19-32-893Z\\Group_B\\077_x-city-part--7-\\validator.stdout.json",
       "notes": ""
     }
   ],

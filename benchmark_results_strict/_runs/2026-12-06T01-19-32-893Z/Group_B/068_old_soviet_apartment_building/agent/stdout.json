@@ -1,0 +1,406 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "old_soviet_apartment_building.glb",
+  "sourceSha256": "eaf89f8f78158264c54aca5d07dc7c28d997f0c0074e329e54e89fe14e6bf5d5",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "466085fe069d2bfcd8536554e1e4800671e4d2663003c725470e93977c8f4d5c",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 22027,
+    "drawCalls": 1,
+    "uniqueMaterials": 1,
+    "uniqueTextures": 3,
+    "maxTextureSize": 2048,
+    "textureVramMB": 15.96,
+    "textureVramRawMB": 63.84,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 1,
+        "name": "Texture 2",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 2,
+        "name": "Texture 3",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Object_4",
+        "materialNames": [
+          "material_0"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "material_0",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Object_4",
+        "triangles": 22027,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 1.35,
+    "estimatedVramMB": 17.31,
+    "boundsMeters": {
+      "min": [
+        -1,
+        -0.81,
+        -0.6
+      ],
+      "max": [
+        1,
+        0.53,
+        0.59
+      ],
+      "size": [
+        1.99,
+        1.34,
+        1.19
+      ]
+    },
+    "activeNodes": 5,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 100,
+    "rawHorizontalAreaM2": 2.39,
+    "navmeshAreaM2": 0.26,
+    "mainConnectedAreaM2": 0.26,
+    "navmeshPolygons": 1,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 1,
+    "navInputTriangles": 22027,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0.12,
+    "surfaceSampleCells": 170
+  },
+  "findings": [
+    {
+      "ruleId": "L2_SCALE_ANOMALY",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 1.9936,
+      "limit": "expected dimensions around 4-5000 m",
+      "message": "The asset scale is outside the expected range.",
+      "hint": "Check the source units and export scale."
+    },
+    {
+      "ruleId": "L4_TAGS_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": "0 SPAWN, 0 ZONE",
+      "limit": "at least one SPAWN_ and one ZONE_ node",
+      "position": [
+        0.023634989261627215,
+        0.5891610026359559,
+        0.004133975505828835
+      ],
+      "message": "The scene does not contain the full set of explicit spawn and zone markers.",
+      "hint": "Add SPAWN_ and ZONE_ nodes at gameplay locations to check reachability.",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model",
+          "root",
+          "GLTF_SceneRootNode"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_REQUIRED_NODES_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": 1,
+      "message": "The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1.",
+      "hint": "Add at least 1 node(s) whose names start with SPAWN_.",
+      "remediation": {
+        "action": "add_required_node",
+        "prefix": "SPAWN_",
+        "min": 1,
+        "suggestedPosition": [
+          0.023634989261627215,
+          0.5891610026359559,
+          0.004133975505828835
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_REQUIRED_NODES_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": 1,
+      "message": "The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
+      "hint": "Add at least 1 node(s) whose names start with ZONE_.",
+      "remediation": {
+        "action": "add_required_node",
+        "prefix": "ZONE_",
+        "min": 1,
+        "suggestedPosition": [
+          0.023634989261627215,
+          0.5891610026359559,
+          0.004133975505828835
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_WALKABLE_AREA_LOW",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0.26,
+      "limit": 12,
+      "position": [
+        0.023634989261627215,
+        0.5891610026359559,
+        0.004133975505828835
+      ],
+      "message": "The total agent-valid navmesh area is only 0.26 m², below the profile minimum of 12 m².",
+      "hint": "A high connected percentage on a tiny surface (a car roof, shelf or 1–2 m AI building) is not a playable slot. Add real floor area or use a prop/interior profile with explicit small-area limits.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "increase_walkable_area",
+        "current": 0.26,
+        "limit": 12,
+        "position": [
+          0.023634989261627215,
+          0.5891610026359559,
+          0.004133975505828835
+        ]
+      }
+    },
+    {
+      "ruleId": "L1_TEXEL_DENSITY",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 1027.2626,
+      "limit": "px per meter",
+      "message": "A 2048px texture is used on a 1.99m object; texel density is likely wasted.",
+      "hint": "Use a smaller texture for small props, or split the texture budget toward the actual gameplay footprint.",
+      "targets": {
+        "textureNames": [
+          "Texture 1 2048x2048",
+          "Texture 2 2048x2048",
+          "Texture 3 2048x2048"
+        ]
+      },
+      "remediation": {
+        "action": "resize_texture",
+        "targets": [
+          "Texture 1 2048x2048",
+          "Texture 2 2048x2048",
+          "Texture 3 2048x2048"
+        ],
+        "maxDim": 1024,
+        "note": "reduce texel density for small object"
+      }
+    },
+    {
+      "ruleId": "L1_DOUBLE_SIDED_HEAVY",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 13.533,
+      "limit": 10,
+      "message": "Double-sided surfaces total 13.533 m² of world-space area; doubled fragment work can hide inverted normals.",
+      "hint": "Disable doubleSided after fixing winding; keep it only for intentional thin cards or foliage.",
+      "targets": {
+        "nodeNames": [
+          "Object_4"
+        ],
+        "materialNames": [
+          "material_0"
+        ]
+      },
+      "remediation": {
+        "action": "disable_double_sided",
+        "targetMaterials": [
+          "material_0"
+        ]
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": -0.8108,
+      "limit": 0.25,
+      "message": "The scene bottom is 0.8108 m below Y = 0.",
+      "hint": "Suggested root offset: translate root by +0.8108 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": 0.8108
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "2 edge(s); 1.68 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        0.65,
+        0.37,
+        0.21
+      ],
+      "targets": {
+        "nodeNames": [
+          "Object_4"
+        ]
+      },
+      "message": "Found 2 unguarded edge segment(s) on an elevated walkable surface, 1.68 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          0.65,
+          0.37,
+          0.21
+        ],
+        "targetNodes": [
+          "Object_4"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "2 edge(s); 1.56 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        -0.7,
+        0.37,
+        0.21
+      ],
+      "targets": {
+        "nodeNames": [
+          "Object_4"
+        ]
+      },
+      "message": "Found 2 unguarded edge segment(s) on an elevated walkable surface, 1.56 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          -0.7,
+          0.37,
+          0.21
+        ],
+        "targetNodes": [
+          "Object_4"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "1 edge(s); 0.84 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        -0.34,
+        0.37,
+        -0.42
+      ],
+      "targets": {
+        "nodeNames": [
+          "Object_4"
+        ]
+      },
+      "message": "Found 1 unguarded edge segment(s) on an elevated walkable surface, 0.84 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          -0.34,
+          0.37,
+          -0.42
+        ],
+        "targetNodes": [
+          "Object_4"
+        ]
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 100,
+        "rawHorizontalAreaM2": 2.39,
+        "navmeshAreaM2": 0.26,
+        "mainConnectedAreaM2": 0.26,
+        "navmeshPolygons": 1,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 1,
+        "navInputTriangles": 22027,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.12,
+        "surfaceSampleCells": 170
+      }
+    }
+  ],
+  "totalFindings": 11,
+  "findingsTruncated": false
+}

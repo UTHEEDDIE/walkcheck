@@ -1,12 +1,12 @@
 # Gatekeeper Benchmark Report
 
-Generated: 2026-12-05T23:43:40.996Z
+Generated: 2026-12-06T01:31:39.936Z
 
 - Repository: `C:\Users\magno\OneDrive\Desktop\Игра\Smogport\walkcheck`
-- Git commit: `70de7892899a67c872c53d214888269d5bbeb773`
+- Git commit: `347d4547970ecfa81f24a55a741f4d64cd05fd11`
 - Node: `v22.14.0`; CPU: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz; RAM: 8,072 MB
-- Fair run: `2026-12-05T22:55:00.952Z`; command: `C:\Program Files\nodejs\node.exe C:\Users\magno\OneDrive\Desktop\Игра\Smogport\walkcheck\scripts\run-benchmark.ts --edge-dir benchmark_results/_edge_inputs --clean-dir benchmark_results/_clean_inputs --classification scripts/benchmark_profiles.json --out benchmark_results`
-- Strict run: `2026-12-05T23:12:28.617Z`; profile `smogport-slot-50x50`
+- Fair run: `2026-12-06T01:09:48.680Z`; command: `C:\Program Files\nodejs\node.exe C:\Users\magno\OneDrive\Desktop\Игра\Smogport\walkcheck\scripts\run-benchmark.ts --edge-dir benchmark_results/_edge_inputs --clean-dir benchmark_results/_clean_inputs --classification scripts/benchmark_profiles.json --out benchmark_results`
+- Strict run: `2026-12-06T01:19:32.989Z`; profile `smogport-slot-50x50`
 - Unique Group A/B files: **70**; duplicate excluded: `Group_B/sample (1).glb` (Byte-identical duplicate (1776200 bytes); counting it twice inflates the sample.)
 - Clean controls: **5**; edge cases: **2**
 
@@ -18,6 +18,8 @@ This report deliberately separates two questions:
 2. **Strict Custom Contract** - the same files under `smogport-slot-50x50`. That profile is an example-game contract with `SPAWN_`, reachable `ZONE_`, 50 x 50 m bounds and a 12 m2 walkable floor. It shows how a project-specific contract rejects unlabelled marketplace scenes; it is not a general quality score.
 
 Under the fair class benchmark, the independent Khronos glTF Validator passes 64/70 files (91.4%), while Gatekeeper returns PASS or WARN for 1/70 (1.4%) and REJECT for 69/70 (98.6%).
+
+9/70 files stop at L0 (invalid file or resource safety limit); 0 crashed or timed out. The PASS/WARN/REJECT totals include those L0 rejects.
 
 Of those rejects, 63 pass the independent Khronos validator and still fail target-class production checks: budgets, dimensions, ground contact, floor geometry or walkability. The fair benchmark changes the reason for rejection, not the count by lowering thresholds.
 
@@ -44,12 +46,12 @@ No threshold was tuned to reach 100% REJECT. A lower pass rate would be easy to 
 
 ### Verdicts by assigned profile
 
-| Profile | Files | Validator pass | PASS | WARN | REJECT | Execution errors | Median ms | p95 ms |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `game-prop` | 19 | 18 (94.7%) | 0 | 0 | 19 | 0 | 2,523 | 7,527 |
-| `playable-interior` | 21 | 20 (95.2%) | 0 | 0 | 21 | 0 | 3,859 | 10,346 |
-| `playable-level` | 30 | 26 (86.7%) | 0 | 1 | 29 | 0 | 5,716 | 29,878 |
-| **All** | **70** | **64 (91.4%)** | **0** | **1** | **69** | **0** | **3,992** | **16,199** |
+| Profile | Files | Validator pass | PASS | WARN | REJECT | L0 stops | Crash/timeout | Median ms | p95 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `game-prop` | 19 | 18 (94.7%) | 0 | 0 | 19 | 3 | 0 | 1,383 | 5,099 |
+| `playable-interior` | 21 | 20 (95.2%) | 0 | 0 | 21 | 2 | 0 | 2,281 | 5,416 |
+| `playable-level` | 30 | 26 (86.7%) | 0 | 1 | 29 | 4 | 0 | 3,766 | 18,515 |
+| **All** | **70** | **64 (91.4%)** | **0** | **1** | **69** | **9** | **0** | **2,289** | **10,175** |
 
 ### Group A vs Group B
 
@@ -102,7 +104,8 @@ The same unique files, without per-file assignment, checked against `smogport-sl
 | PASS | 0 | 0% |
 | WARN | 0 | 0% |
 | REJECT | 70 | 100% |
-| Execution errors | 0 | 0% |
+| L0 stops | 9 | 12.9% |
+| Crash/timeout | 0 | 0% |
 
 Only 0/70 files survive the project contract without new tags. That is expected: the contract was written for one game and one 50 x 50 m slot. The fair benchmark above is the number to quote for general asset quality.
 
@@ -160,9 +163,9 @@ Full command transcripts: `benchmark_results/_llm_repair/work/<file>/commands.lo
 
 ### Live contract checks (`qa_results.json`)
 
-- Git commit: `70de7892899a67c872c53d214888269d5bbeb773`
-- profiles --json (node): valid JSON, 7 profiles, exit 0, 233 ms
-- profiles --json (npx): valid JSON, 7 profiles, exit 0, 4379 ms
+- Git commit: `347d4547970ecfa81f24a55a741f4d64cd05fd11`
+- profiles --json (node): valid JSON, 7 profiles, exit 0, 166 ms
+- profiles --json (npx): valid JSON, 7 profiles, exit 0, 2962 ms
 - stdout purity: 6/6 runs returned exactly one JSON document; extra text: 0
 - project config: layers L0–L2 → PASS; waiver → PASS (waived 1); rule:error → REJECT
 - walkableMesh in compact JSON: removed from top level and agentResults
@@ -178,18 +181,18 @@ Full command transcripts: `benchmark_results/_llm_repair/work/<file>/commands.lo
 
 | Input | Size | Exit | Verdict | First rule | Duration ms |
 |---|---:|---:|---|---|---:|
-| 00_empty_0byte.glb | 0 MB | 1 | REJECT | L0_GLB_INVALID_HEADER | 462 |
-| 01_malformed_text.glb | 0 MB | 1 | REJECT | L0_GLB_INVALID_HEADER | 388 |
+| 00_empty_0byte.glb | 0 MB | 1 | REJECT | L0_GLB_INVALID_HEADER | 147 |
+| 01_malformed_text.glb | 0 MB | 1 | REJECT | L0_GLB_INVALID_HEADER | 152 |
 
 Slowest fair-class checks:
 
 | File | Profile | Duration ms | Triangles | Size MB |
 |---|---|---:|---:|---:|
-| postwar_city_-_exterior_scene.glb | `playable-level` | 32,376 | 166,600 | 110.8 |
-| asia_building.glb | `playable-level` | 29,878 | 14,336 | 2.9 |
-| interior_15__minimalist_panoramic_viem.glb | `playable-level` | 16,669 | 12,471 | 28.7 |
-| cyberpunk_city.glb | `playable-level` | 16,199 | 1,257,909 | 156.6 |
-| digimon_adv_02_steel_city.glb | `playable-level` | 14,860 | 2,970,486 | 162.7 |
+| postwar_city_-_exterior_scene.glb | `playable-level` | 21,417 | 166,600 | 110.8 |
+| asia_building.glb | `playable-level` | 18,515 | 14,336 | 2.9 |
+| interior_15__minimalist_panoramic_viem.glb | `playable-level` | 10,576 | 12,471 | 28.7 |
+| digimon_adv_02_steel_city.glb | `playable-level` | 10,175 | 2,970,486 | 162.7 |
+| cyberpunk_city.glb | `playable-level` | 9,741 | 1,257,909 | 156.6 |
 
 ## 9. Reproduce
 

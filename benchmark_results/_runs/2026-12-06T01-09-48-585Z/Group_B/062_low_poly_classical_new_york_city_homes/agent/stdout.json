@@ -1,0 +1,524 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "low_poly_classical_new_york_city_homes.glb",
+  "sourceSha256": "c60035768a399e43eaf8387b04af9cfee904cc96ff920605d0227d1ff88e0f90",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "playable-level",
+  "profileName": "Playable level",
+  "profileSha256": "23c0743e682035f3318bb3a74b68c019049eb9350d5c41eb0b83fbc069953457",
+  "assetType": "outdoor",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 120,
+    "maxY": 80,
+    "maxZ": 120,
+    "maxPivotOffsetMeters": 1,
+    "maxGroundOffsetMeters": 0.5,
+    "minLargestDimensionMeters": 10
+  },
+  "profileBudgets": {
+    "maxTriangles": 350000,
+    "maxDrawCalls": 150,
+    "maxVramMB": 128,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 8146,
+    "drawCalls": 6,
+    "uniqueMaterials": 6,
+    "uniqueTextures": 10,
+    "maxTextureSize": 2048,
+    "textureVramMB": 33.92,
+    "textureVramRawMB": 135.66,
+    "textureBreakdown": [
+      {
+        "index": 2,
+        "name": "Texture 3",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 3,
+        "name": "Texture 4",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 6,
+        "name": "Texture 7",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 7,
+        "name": "Texture 8",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 8,
+        "name": "Texture 9",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "jg.001_Building3_0",
+        "materialNames": [
+          "Building3"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "jg.002_Construction_0",
+        "materialNames": [
+          "Construction"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "jg.003_Walls_0",
+        "materialNames": [
+          "Walls"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "jg.004_Building1_0",
+        "materialNames": [
+          "Building1"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "jg.005_Fence Trimsheet_0",
+        "materialNames": [
+          "Fence_Trimsheet"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "jg.006_Building2_0",
+        "materialNames": [
+          "Building2"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "Building1",
+        "primitives": 1
+      },
+      {
+        "materialName": "Building2",
+        "primitives": 1
+      },
+      {
+        "materialName": "Building3",
+        "primitives": 1
+      },
+      {
+        "materialName": "Construction",
+        "primitives": 1
+      },
+      {
+        "materialName": "Fence_Trimsheet",
+        "primitives": 1
+      },
+      {
+        "materialName": "Walls",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "jg.004_Building1_0",
+        "triangles": 5192,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "jg.006_Building2_0",
+        "triangles": 1532,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "jg.001_Building3_0",
+        "triangles": 1196,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "jg.003_Walls_0",
+        "triangles": 118,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "jg.002_Construction_0",
+        "triangles": 72,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "jg.005_Fence Trimsheet_0",
+        "triangles": 36,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0.51,
+    "estimatedVramMB": 34.43,
+    "boundsMeters": {
+      "min": [
+        -69.02,
+        1,
+        -163.92
+      ],
+      "max": [
+        118.75,
+        104.79,
+        -51.34
+      ],
+      "size": [
+        187.77,
+        103.79,
+        112.58
+      ]
+    },
+    "activeNodes": 15,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 30.02,
+    "rawHorizontalAreaM2": 14416.05,
+    "navmeshAreaM2": 10836,
+    "mainConnectedAreaM2": 3252.91,
+    "navmeshPolygons": 412,
+    "stackedVoxelColumns": 8828,
+    "maxLayersPerColumn": 8,
+    "navInputTriangles": 8146,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0.3,
+    "surfaceSampleCells": 235376
+  },
+  "findings": [
+    {
+      "ruleId": "L2_BOUNDS_X",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 187.769,
+      "limit": 120,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "targets": {
+        "nodeNames": [
+          "jg.004_Building1_0",
+          "jg.002_Construction_0",
+          "jg.003_Walls_0"
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "x",
+        "current": 187.769,
+        "limit": 120
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_Y",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 103.7931,
+      "limit": 80,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "targets": {
+        "nodeNames": [
+          "jg.004_Building1_0",
+          "jg.001_Building3_0",
+          "jg.003_Walls_0"
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "y",
+        "current": 103.7931,
+        "limit": 80
+      }
+    },
+    {
+      "ruleId": "L1_DOUBLE_SIDED_HEAVY",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 114720.766,
+      "limit": 10,
+      "message": "Double-sided surfaces total 114720.766 m² of world-space area; doubled fragment work can hide inverted normals.",
+      "hint": "Disable doubleSided after fixing winding; keep it only for intentional thin cards or foliage.",
+      "targets": {
+        "nodeNames": [
+          "jg.005_Fence Trimsheet_0",
+          "jg.001_Building3_0",
+          "jg.002_Construction_0",
+          "jg.003_Walls_0",
+          "jg.004_Building1_0",
+          "jg.006_Building2_0"
+        ],
+        "materialNames": [
+          "Fence_Trimsheet",
+          "Building3",
+          "Construction",
+          "Walls",
+          "Building1",
+          "Building2"
+        ]
+      },
+      "remediation": {
+        "action": "disable_double_sided",
+        "targetMaterials": [
+          "Fence_Trimsheet",
+          "Building3",
+          "Construction",
+          "Walls",
+          "Building1",
+          "Building2"
+        ]
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": 0.999,
+      "limit": 0.5,
+      "message": "The scene bottom is 0.999 m above Y = 0.",
+      "hint": "Suggested root offset: translate root by -0.999 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": -0.999
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "1 edge(s); 266.1 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        94.55,
+        86.45,
+        -114.53
+      ],
+      "targets": {
+        "nodeNames": [
+          "jg.004_Building1_0"
+        ]
+      },
+      "message": "Found 1 unguarded edge segment(s) on an elevated walkable surface, 266.1 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          94.55,
+          86.45,
+          -114.53
+        ],
+        "targetNodes": [
+          "jg.004_Building1_0"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "5 edge(s); 172.5 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        25.02,
+        30.28,
+        -65.57
+      ],
+      "targets": {
+        "nodeNames": [
+          "jg.004_Building1_0"
+        ]
+      },
+      "message": "Found 5 unguarded edge segment(s) on an elevated walkable surface, 172.5 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          25.02,
+          30.28,
+          -65.57
+        ],
+        "targetNodes": [
+          "jg.004_Building1_0"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "7 edge(s); 162 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        -9.27,
+        38.85,
+        -72.08
+      ],
+      "targets": {
+        "nodeNames": [
+          "jg.004_Building1_0"
+        ]
+      },
+      "message": "Found 7 unguarded edge segment(s) on an elevated walkable surface, 162 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          -9.27,
+          38.85,
+          -72.08
+        ],
+        "targetNodes": [
+          "jg.004_Building1_0"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "1 edge(s); 90 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        53.87,
+        84.28,
+        -88.32
+      ],
+      "targets": {
+        "nodeNames": [
+          "jg.006_Building2_0"
+        ]
+      },
+      "message": "Found 1 unguarded edge segment(s) on an elevated walkable surface, 90 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          53.87,
+          84.28,
+          -88.32
+        ],
+        "targetNodes": [
+          "jg.006_Building2_0"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "3 edge(s); 83.1 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        59.23,
+        75.79,
+        -72.41
+      ],
+      "targets": {
+        "nodeNames": [
+          "jg.006_Building2_0"
+        ]
+      },
+      "message": "Found 3 unguarded edge segment(s) on an elevated walkable surface, 83.1 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          59.23,
+          75.79,
+          -72.41
+        ],
+        "targetNodes": [
+          "jg.006_Building2_0"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_DISCONNECTED_ISLANDS",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 39,
+      "limit": "1 connected walkable component",
+      "position": [
+        25.030164811756546,
+        3.8989513831308162,
+        -55.62302987446675
+      ],
+      "message": "The agent-valid navigation mesh contains multiple disconnected walkable islands.",
+      "hint": "Check door openings, floor continuity, and whether separate areas should be connected.\n\nNearest component centers: [25.03, 3.9, -55.62] (8.1 m²) and [24.96, 2.5, -53.67] (3.1 m²), approximately 2.4 m apart",
+      "agentId": "pedestrian"
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 30.02,
+        "rawHorizontalAreaM2": 14416.05,
+        "navmeshAreaM2": 10836,
+        "mainConnectedAreaM2": 3252.91,
+        "navmeshPolygons": 412,
+        "stackedVoxelColumns": 8828,
+        "maxLayersPerColumn": 8,
+        "navInputTriangles": 8146,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.3,
+        "surfaceSampleCells": 235376
+      }
+    }
+  ],
+  "totalFindings": 10,
+  "findingsTruncated": false
+}

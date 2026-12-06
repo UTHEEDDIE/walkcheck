@@ -1,0 +1,439 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "city-_shanghai-sandboxie.glb",
+  "sourceSha256": "cd13bf00124f2b7cc1a86b53ce1c0fa01a1c7f07e36432a1bbd6a0eb92b3dcd9",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "466085fe069d2bfcd8536554e1e4800671e4d2663003c725470e93977c8f4d5c",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 417252,
+    "drawCalls": 24,
+    "uniqueMaterials": 9,
+    "uniqueTextures": 0,
+    "maxTextureSize": 0,
+    "textureVramMB": 0,
+    "textureVramRawMB": 0,
+    "textureBreakdown": [],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Shanghai-01_city_0",
+        "materialNames": [
+          "city"
+        ],
+        "primitives": 5
+      },
+      {
+        "nodeName": "Shanghai-05_city_0",
+        "materialNames": [
+          "city"
+        ],
+        "primitives": 2
+      },
+      {
+        "nodeName": "Shanghai-06_city_0",
+        "materialNames": [
+          "city"
+        ],
+        "primitives": 2
+      },
+      {
+        "nodeName": "Shanghai-07_city_0",
+        "materialNames": [
+          "city"
+        ],
+        "primitives": 2
+      },
+      {
+        "nodeName": "01-shanghaizhongxindasha_shanghaizhongxindasha_0",
+        "materialNames": [
+          "shanghaizhongxindasha"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "02-huanqiujinrongzhongxin_huanqiujinrongzhongxin_0",
+        "materialNames": [
+          "huanqiujinrongzhongxin"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "03-jinmaodasha_jjinmaodasha_0",
+        "materialNames": [
+          "jjinmaodasha"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "04-dongfangmingzhu_dongfangmingzhu_0",
+        "materialNames": [
+          "dongfangmingzhu"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object001_city_0",
+        "materialNames": [
+          "city"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object002_city_0",
+        "materialNames": [
+          "city"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "city",
+        "primitives": 16
+      },
+      {
+        "materialName": "dongfangmingzhu",
+        "primitives": 1
+      },
+      {
+        "materialName": "Floor",
+        "primitives": 1
+      },
+      {
+        "materialName": "huanqiujinrongzhongxin",
+        "primitives": 1
+      },
+      {
+        "materialName": "jjinmaodasha",
+        "primitives": 1
+      },
+      {
+        "materialName": "River",
+        "primitives": 1
+      },
+      {
+        "materialName": "shanghaizhongxindasha",
+        "primitives": 1
+      },
+      {
+        "materialName": "test-base",
+        "primitives": 1
+      },
+      {
+        "materialName": "text",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Shanghai-01_city_0",
+        "triangles": 194471,
+        "primitives": 5,
+        "instances": 1
+      },
+      {
+        "nodeName": "Shanghai-06_city_0",
+        "triangles": 52985,
+        "primitives": 2,
+        "instances": 1
+      },
+      {
+        "nodeName": "Shanghai-05_city_0",
+        "triangles": 46566,
+        "primitives": 2,
+        "instances": 1
+      },
+      {
+        "nodeName": "Shanghai-07_city_0",
+        "triangles": 36092,
+        "primitives": 2,
+        "instances": 1
+      },
+      {
+        "nodeName": "04-dongfangmingzhu_dongfangmingzhu_0",
+        "triangles": 20321,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Shanghai-03_city_0",
+        "triangles": 17391,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Shanghai-04_city_0",
+        "triangles": 12471,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Shanghai-02_city_0",
+        "triangles": 10516,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "03-jinmaodasha_jjinmaodasha_0",
+        "triangles": 8954,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "01-shanghaizhongxindasha_shanghaizhongxindasha_0",
+        "triangles": 8019,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 45.7,
+    "estimatedVramMB": 45.7,
+    "boundsMeters": {
+      "min": [
+        -2.24,
+        -0.01,
+        -2.27
+      ],
+      "max": [
+        0.06,
+        0.4,
+        0.11
+      ],
+      "size": [
+        2.3,
+        0.42,
+        2.38
+      ]
+    },
+    "activeNodes": 46,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 100,
+    "rawHorizontalAreaM2": 9.37,
+    "navmeshAreaM2": 1.45,
+    "mainConnectedAreaM2": 1.45,
+    "navmeshPolygons": 1,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 1,
+    "navInputTriangles": 416932,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 2,
+    "surfaceSampleStepMeters": 0.12,
+    "surfaceSampleCells": 400
+  },
+  "findings": [
+    {
+      "ruleId": "L1_TRIANGLE_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 417252,
+      "limit": 150000,
+      "message": "Triangle count exceeds the profile budget.",
+      "hint": "Decimate the heaviest mesh nodes listed in targets. Top nodes: Shanghai-01_city_0 (194,471 tris), Shanghai-06_city_0 (52,985 tris), Shanghai-05_city_0 (46,566 tris), Shanghai-07_city_0 (36,092 tris), 04-dongfangmingzhu_dongfangmingzhu_0 (20,321 tris).",
+      "targets": {
+        "nodeNames": [
+          "Shanghai-01_city_0",
+          "Shanghai-06_city_0",
+          "Shanghai-05_city_0",
+          "Shanghai-07_city_0",
+          "04-dongfangmingzhu_dongfangmingzhu_0"
+        ]
+      },
+      "remediation": {
+        "action": "decimate",
+        "targetNodes": [
+          "Shanghai-01_city_0",
+          "Shanghai-06_city_0",
+          "Shanghai-05_city_0"
+        ],
+        "current": 417252,
+        "limit": 150000,
+        "targetRatio": 0.36
+      }
+    },
+    {
+      "ruleId": "L2_SCALE_ANOMALY",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 2.3807,
+      "limit": "expected dimensions around 4-5000 m",
+      "message": "The asset scale is outside the expected range.",
+      "hint": "Check the source units and export scale."
+    },
+    {
+      "ruleId": "L4_TAGS_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": "0 SPAWN, 0 ZONE",
+      "limit": "at least one SPAWN_ and one ZONE_ node",
+      "position": [
+        -1.0951456035663092,
+        0.10266942103719784,
+        -0.9467674984460861
+      ],
+      "message": "The scene does not contain the full set of explicit spawn and zone markers.",
+      "hint": "Add SPAWN_ and ZONE_ nodes at gameplay locations to check reachability.",
+      "targets": {
+        "nodeNames": [
+          "Object_27",
+          "Shanghai-06_city_0",
+          "Shanghai-06_city_0"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_REQUIRED_NODES_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": 1,
+      "message": "The scene has 0 node(s) with prefix SPAWN_; the profile requires at least 1.",
+      "hint": "Add at least 1 node(s) whose names start with SPAWN_.",
+      "remediation": {
+        "action": "add_required_node",
+        "prefix": "SPAWN_",
+        "min": 1,
+        "suggestedPosition": [
+          -1.0951456035663092,
+          0.10266942103719784,
+          -0.9467674984460861
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_REQUIRED_NODES_MISSING",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": 1,
+      "message": "The scene has 0 node(s) with prefix ZONE_; the profile requires at least 1.",
+      "hint": "Add at least 1 node(s) whose names start with ZONE_.",
+      "remediation": {
+        "action": "add_required_node",
+        "prefix": "ZONE_",
+        "min": 1,
+        "suggestedPosition": [
+          -1.0951456035663092,
+          0.10266942103719784,
+          -0.9467674984460861
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_WALKABLE_AREA_LOW",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 1.45,
+      "limit": 12,
+      "position": [
+        -1.0951456035663092,
+        0.10266942103719784,
+        -0.9467674984460862
+      ],
+      "message": "The total agent-valid navmesh area is only 1.45 m², below the profile minimum of 12 m².",
+      "hint": "A high connected percentage on a tiny surface (a car roof, shelf or 1–2 m AI building) is not a playable slot. Add real floor area or use a prop/interior profile with explicit small-area limits.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "increase_walkable_area",
+        "current": 1.45,
+        "limit": 12,
+        "position": [
+          -1.0951456035663092,
+          0.10266942103719784,
+          -0.9467674984460862
+        ]
+      }
+    },
+    {
+      "ruleId": "L1_UV_OUT_OF_RANGE",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 14,
+      "limit": "material/UV contract",
+      "message": "UV coordinates leave [0,1] on a CLAMP_TO_EDGE texture, or contain an exporter anomaly (|u| or |v| > 100).",
+      "hint": "Set wrapS/wrapT to REPEAT for tiling materials, keep UVs inside [0,1] for CLAMP_TO_EDGE textures, and repair corrupted UV exports.",
+      "targets": {
+        "nodeNames": [
+          "Shanghai-01_city_0",
+          "Shanghai-07_city_0",
+          "01-shanghaizhongxindasha_shanghaizhongxindasha_0",
+          "04-dongfangmingzhu_dongfangmingzhu_0",
+          "02-huanqiujinrongzhongxin_huanqiujinrongzhongxin_0",
+          "03-jinmaodasha_jjinmaodasha_0",
+          "Shanghai-06_city_0",
+          "Shanghai-05_city_0",
+          "Shanghai-04_city_0",
+          "Shanghai-03_city_0"
+        ],
+        "materialNames": [
+          "city",
+          "shanghaizhongxindasha",
+          "dongfangmingzhu",
+          "huanqiujinrongzhongxin",
+          "jjinmaodasha",
+          "text"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_SMALL_GEOMETRY_CULLED",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 2,
+      "limit": "unculled small geometry instances",
+      "message": "Some small meshes were excluded from the navigation mesh by profile size thresholds.",
+      "hint": "Review the filtered-instance metric; include important blockers or lower the geometry thresholds.",
+      "agentId": "pedestrian"
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 100,
+        "rawHorizontalAreaM2": 9.37,
+        "navmeshAreaM2": 1.45,
+        "mainConnectedAreaM2": 1.45,
+        "navmeshPolygons": 1,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 1,
+        "navInputTriangles": 416932,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 2,
+        "surfaceSampleStepMeters": 0.12,
+        "surfaceSampleCells": 400
+      }
+    }
+  ],
+  "totalFindings": 8,
+  "findingsTruncated": false
+}

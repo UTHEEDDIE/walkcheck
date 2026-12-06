@@ -1,0 +1,538 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "algkai.glb",
+  "sourceSha256": "e9d9cc85bc4b0532819a7e5858e982f45c6b3aff4195e37b2e01a0342ab8fd8e",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "smogport-slot-50x50",
+  "profileName": "Smogport city slot 50 x 50 m",
+  "profileSha256": "466085fe069d2bfcd8536554e1e4800671e4d2663003c725470e93977c8f4d5c",
+  "assetType": "generic",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 14156,
+    "drawCalls": 331,
+    "uniqueMaterials": 11,
+    "uniqueTextures": 11,
+    "maxTextureSize": 512,
+    "textureVramMB": 3.66,
+    "textureVramRawMB": 14.63,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 1,
+        "name": "Texture 2",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 2,
+        "name": "Texture 3",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 3,
+        "name": "Texture 4",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 4,
+        "name": "Texture 5",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "amber under-counter light",
+        "materialNames": [
+          "warm luminous amber"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "back bar backing",
+        "materialNames": [
+          "dark stained walnut"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "back bar lower cabinet",
+        "materialNames": [
+          "dark stained walnut"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "black straw 0",
+        "materialNames": [
+          "matte charcoal"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "black straw 1",
+        "materialNames": [
+          "matte charcoal"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "black straw 10",
+        "materialNames": [
+          "matte charcoal"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "black straw 11",
+        "materialNames": [
+          "matte charcoal"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "black straw 12",
+        "materialNames": [
+          "matte charcoal"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "black straw 13",
+        "materialNames": [
+          "matte charcoal"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "black straw 14",
+        "materialNames": [
+          "matte charcoal"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "ivy foliage",
+        "primitives": 116
+      },
+      {
+        "materialName": "dark stained walnut",
+        "primitives": 81
+      },
+      {
+        "materialName": "aged brass",
+        "primitives": 35
+      },
+      {
+        "materialName": "aged cream paper",
+        "primitives": 27
+      },
+      {
+        "materialName": "amber spirit glass",
+        "primitives": 20
+      },
+      {
+        "materialName": "matte charcoal",
+        "primitives": 20
+      },
+      {
+        "materialName": "clear glass",
+        "primitives": 12
+      },
+      {
+        "materialName": "aged dark walnut",
+        "primitives": 6
+      },
+      {
+        "materialName": "warm luminous amber",
+        "primitives": 6
+      },
+      {
+        "materialName": "green bottle glass",
+        "primitives": 5
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "rail end finial",
+        "triangles": 320,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "bottle low0",
+        "triangles": 276,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "bottle low1",
+        "triangles": 276,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "bottle low10",
+        "triangles": 276,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "bottle low11",
+        "triangles": 276,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "bottle low2",
+        "triangles": 276,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "bottle low3",
+        "triangles": 276,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "bottle low4",
+        "triangles": 276,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "bottle low5",
+        "triangles": 276,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "bottle low6",
+        "triangles": 276,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0.12,
+    "estimatedVramMB": 3.78,
+    "boundsMeters": {
+      "min": [
+        -100,
+        -0.1,
+        -100.15
+      ],
+      "max": [
+        100,
+        3.54,
+        99.85
+      ],
+      "size": [
+        200,
+        3.65,
+        200
+      ]
+    },
+    "activeNodes": 331,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 0,
+    "rawHorizontalAreaM2": 40021.81,
+    "navmeshAreaM2": 0,
+    "mainConnectedAreaM2": 0,
+    "navmeshPolygons": 0,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 0,
+    "navInputTriangles": 9528,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 250,
+    "surfaceSampleStepMeters": 0,
+    "surfaceSampleCells": 0
+  },
+  "findings": [
+    {
+      "ruleId": "L1_DRAW_CALL_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 331,
+      "limit": 80,
+      "message": "Draw calls exceed the profile budget.",
+      "hint": "Merge primitives on the listed nodes and materials. Top nodes: amber under-counter light (1 primitives), back bar backing (1 primitives), back bar lower cabinet (1 primitives), black straw 0 (1 primitives), black straw 1 (1 primitives). Top materials by primitive count: ivy foliage (116), dark stained walnut (81), aged brass (35), aged cream paper (27), amber spirit glass (20). Merge enough groups to save at least 251 draw calls.",
+      "targets": {
+        "nodeNames": [
+          "amber under-counter light",
+          "back bar backing",
+          "back bar lower cabinet",
+          "black straw 0",
+          "black straw 1"
+        ],
+        "materialNames": [
+          "ivy foliage",
+          "dark stained walnut",
+          "aged brass",
+          "aged cream paper",
+          "amber spirit glass",
+          "matte charcoal",
+          "clear glass",
+          "aged dark walnut",
+          "warm luminous amber",
+          "green bottle glass"
+        ]
+      },
+      "remediation": {
+        "action": "merge_primitives",
+        "targetNodes": [
+          "amber under-counter light",
+          "back bar backing",
+          "back bar lower cabinet",
+          "black straw 0",
+          "black straw 1"
+        ],
+        "targetMaterials": [
+          "ivy foliage",
+          "dark stained walnut",
+          "aged brass",
+          "aged cream paper",
+          "amber spirit glass",
+          "matte charcoal",
+          "clear glass",
+          "aged dark walnut",
+          "warm luminous amber",
+          "green bottle glass"
+        ],
+        "current": 331,
+        "limit": 80,
+        "mergeAtLeast": 251
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_X",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 200,
+      "limit": 50,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "targets": {
+        "nodeNames": [
+          "matte floor",
+          "counter top slab",
+          "counter lower plinth"
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "x",
+        "current": 200,
+        "limit": 50
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_Z",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 200,
+      "limit": 50,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the asset size or choose a profile with matching bounds.",
+      "targets": {
+        "nodeNames": [
+          "matte floor",
+          "counter top slab",
+          "counter lower plinth"
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "z",
+        "current": 200,
+        "limit": 50
+      }
+    },
+    {
+      "ruleId": "L3_GRID_LIMIT",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": 2778889,
+      "limit": 400000,
+      "message": "Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed.",
+      "hint": "Use a larger voxel step or split the scene into sections; do not treat a skipped L3 check as a pass.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L4_GRID_LIMIT",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 2778889,
+      "limit": 800000,
+      "message": "Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
+      "hint": "Increase cellSize or split the scene into sections; do not treat a skipped L4 check as a pass.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L1_ORPHAN_RESOURCE",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 26,
+      "limit": 0,
+      "message": "Found 26 unused mesh(es), 0 unused material(s) and 0 unused texture(s) outside the active scene graph.",
+      "hint": "Run a prune pass before shipping; orphan resources inflate download size and GPU upload.",
+      "targets": {
+        "nodeNames": [
+          "mesh[4] front stile",
+          "mesh[5] front stile_1",
+          "mesh[6] front stile_2",
+          "mesh[7] front stile_3",
+          "mesh[9] recessed front panel",
+          "mesh[10] panel inset face",
+          "mesh[11] panel bottom rail",
+          "mesh[12] recessed front panel_1",
+          "mesh[13] panel inset face_1",
+          "mesh[14] panel bottom rail_1",
+          "mesh[15] recessed front panel_2",
+          "mesh[16] panel inset face_2",
+          "mesh[17] panel bottom rail_2",
+          "mesh[21] counter end inset",
+          "mesh[22] counter end panel",
+          "mesh[26] foot rail support",
+          "mesh[27] support collar",
+          "mesh[28] foot rail support_1",
+          "mesh[29] support collar_1",
+          "mesh[30] foot rail support_2",
+          "mesh[31] support collar_2",
+          "mesh[32] foot rail support_3",
+          "mesh[33] support collar_3",
+          "mesh[36] rail end finial",
+          "mesh[41] shelf upright",
+          "mesh[49] shelf brass lip"
+        ],
+        "materialNames": [],
+        "textureNames": []
+      },
+      "remediation": {
+        "action": "prune_resources",
+        "targetTextures": [],
+        "targetNodes": [
+          "mesh[4] front stile",
+          "mesh[5] front stile_1",
+          "mesh[6] front stile_2",
+          "mesh[7] front stile_3",
+          "mesh[9] recessed front panel",
+          "mesh[10] panel inset face",
+          "mesh[11] panel bottom rail",
+          "mesh[12] recessed front panel_1",
+          "mesh[13] panel inset face_1",
+          "mesh[14] panel bottom rail_1",
+          "mesh[15] recessed front panel_2",
+          "mesh[16] panel inset face_2",
+          "mesh[17] panel bottom rail_2",
+          "mesh[21] counter end inset",
+          "mesh[22] counter end panel",
+          "mesh[26] foot rail support",
+          "mesh[27] support collar",
+          "mesh[28] foot rail support_1",
+          "mesh[29] support collar_1",
+          "mesh[30] foot rail support_2",
+          "mesh[31] support collar_2",
+          "mesh[32] foot rail support_3",
+          "mesh[33] support collar_3",
+          "mesh[36] rail end finial",
+          "mesh[41] shelf upright",
+          "mesh[49] shelf brass lip"
+        ],
+        "targetMaterials": []
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_OUTLIER",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": 1,
+      "limit": "0 nodes outside the compact geometry bounds",
+      "message": "A small amount of geometry expands the scene bounds away from the compact asset.",
+      "hint": "Review the listed nodes; distant cameras, background meshes, and accidental exports often cause this pattern.\n\nNodes and coordinates: matte floor at [0, -0.05, -0.15] (12 triangles)",
+      "position": [
+        0,
+        -0.05,
+        -0.15
+      ]
+    },
+    {
+      "ruleId": "L4_SMALL_GEOMETRY_CULLED",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 250,
+      "limit": "unculled small geometry instances",
+      "message": "Some small meshes were excluded from the navigation mesh by profile size thresholds.",
+      "hint": "Review the filtered-instance metric; include important blockers or lower the geometry thresholds.",
+      "agentId": "pedestrian"
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 0,
+        "rawHorizontalAreaM2": 40021.81,
+        "navmeshAreaM2": 0,
+        "mainConnectedAreaM2": 0,
+        "navmeshPolygons": 0,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 0,
+        "navInputTriangles": 9528,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 250,
+        "surfaceSampleStepMeters": 0,
+        "surfaceSampleCells": 0
+      }
+    }
+  ],
+  "totalFindings": 8,
+  "findingsTruncated": false
+}

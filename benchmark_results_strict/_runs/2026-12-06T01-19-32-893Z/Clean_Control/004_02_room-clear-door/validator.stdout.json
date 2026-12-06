@@ -1,0 +1,1 @@
+{"ok":true,"format":"glb","numErrors":0,"numWarnings":0,"numInfos":2,"numHints":0,"messages":[{"code":"NODE_EMPTY","severity":2,"pointer":"/nodes/1","message":"Empty node encountered."},{"code":"NODE_EMPTY","severity":2,"pointer":"/nodes/2","message":"Empty node encountered."}],"externalResourceError":null}
