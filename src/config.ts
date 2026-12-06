@@ -71,7 +71,11 @@ export function applyConfigToProfile(profile: PolicyProfile, config: ProjectConf
     profile.checks.walkability = layers.has('L3') || layers.has('L4');
     if (!profile.checks.walkability) profile.requiredNodes = [];
     if (!layers.has('L3')) profile.walkabilityConfig.minimumHoleAreaM2 = Number.POSITIVE_INFINITY;
-    if (profile.checks.connectors && !layers.has('L4')) profile.checks.connectors = false;
+    // Connector positions are L2 rules and routes are L4 rules. Without both
+    // selected layers the connector check cannot be reported honestly.
+    if (profile.checks.connectors && (!layers.has('L2') || !layers.has('L4'))) {
+      profile.checks.connectors = false;
+    }
   }
   for (const [rule, raw] of Object.entries(config.rules ?? {})) {
     const ruleConfig: RuleOverride = typeof raw === 'string' ? { severity: raw } : raw;

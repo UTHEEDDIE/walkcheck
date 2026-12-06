@@ -214,6 +214,8 @@ Default profile: **`playable-interior`**. It works on a plain room with no custo
 
 `playable-level` uses a 0.30 m voxel and a 0.30 m floor-sample step so a 120 m scene fits the L3/L4 grid instead of stopping at `L3_GRID_LIMIT`/`L4_GRID_LIMIT`.
 
+Config layer selection treats L3 and L4 as one coupled walkability pass: include both to run it, or omit both to skip it. `checksPerformed` reports both when they run.
+
 Legacy IDs `prop-asset`, `indie-interior` and `webgl-room` are resolved as aliases to `game-prop`, `playable-interior` and `web-commerce`; they are not listed as separate built-ins.
 
 Custom profiles are strict JSON. Unknown keys are rejected; tag and agent rules cannot be silently ignored. Project configs use `extends` to inherit a built-in profile and then override layers, budgets, severities and waivers:

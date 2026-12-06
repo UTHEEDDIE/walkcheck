@@ -52,7 +52,10 @@ const verdictCounts = (rows) => ({
   PASS: count(rows, (row) => row.gatekeeperVerdict === 'PASS'),
   WARN: count(rows, (row) => row.gatekeeperVerdict === 'WARN'),
   REJECT: count(rows, (row) => row.gatekeeperVerdict === 'REJECT'),
-  ERROR: count(rows, (row) => row.executionStatus !== 'OK' && row.executionStatus !== 'ERROR'),
+  // `executionStatus: ERROR` means the real CLI stopped at L0 (bad file or
+  // resource limit), not a crash. Keep it separate from CRASH/TIMEOUT.
+  L0Stops: count(rows, (row) => row.executionStatus === 'ERROR'),
+  CrashTimeout: count(rows, (row) => row.executionStatus === 'CRASH' || row.executionStatus === 'TIMEOUT'),
 });
 const profileRows = (rows, profile) => rows.filter((row) => row.profile === profile);
 const ruleEntries = (rows, severity) => {
@@ -115,6 +118,8 @@ add('2. **Strict Custom Contract** - the same files under `smogport-slot-50x50`.
 add('');
 add(`Under the fair class benchmark, the independent Khronos glTF Validator passes ${validatorPass}/${fairRows.length} files (${pct(validatorPass, fairRows.length)}%), while Gatekeeper returns PASS or WARN for ${fairConclusive.length}/${fairRows.length} (${pct(fairConclusive.length, fairRows.length)}%) and REJECT for ${fairSummary.REJECT}/${fairRows.length} (${pct(fairSummary.REJECT, fairRows.length)}%).`);
 add('');
+add(`${fairSummary.L0Stops}/${fairRows.length} files stop at L0 (invalid file or resource safety limit); ${fairSummary.CrashTimeout} crashed or timed out. The PASS/WARN/REJECT totals include those L0 rejects.`);
+add('');
 add(`Of those rejects, ${validatorCleanRejects} pass the independent Khronos validator and still fail target-class production checks: budgets, dimensions, ground contact, floor geometry or walkability. The fair benchmark changes the reason for rejection, not the count by lowering thresholds.`);
 add('');
 add('No threshold was tuned to reach 100% REJECT. A lower pass rate would be easy to manufacture; the assignment file and the raw reports are published so the number can be reproduced and challenged.');
@@ -140,13 +145,13 @@ add('## 3. Fair Class Benchmark');
 add('');
 add('### Verdicts by assigned profile');
 add('');
-add('| Profile | Files | Validator pass | PASS | WARN | REJECT | Execution errors | Median ms | p95 ms |');
-add('|---|---:|---:|---:|---:|---:|---:|---:|---:|');
+add('| Profile | Files | Validator pass | PASS | WARN | REJECT | L0 stops | Crash/timeout | Median ms | p95 ms |');
+add('|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|');
 for (const entry of fairClasses) {
   const validator = count(entry.rows, (row) => row.l0GlTFValidatorPassed);
-  add(`| \`${entry.profile}\` | ${entry.rows.length} | ${validator} (${pct(validator, entry.rows.length)}%) | ${entry.PASS} | ${entry.WARN} | ${entry.REJECT} | ${entry.ERROR} | ${fmt(median(entry.rows.map((row) => row.durationMs)), 0)} | ${fmt(p95(entry.rows.map((row) => row.durationMs)), 0)} |`);
+  add(`| \`${entry.profile}\` | ${entry.rows.length} | ${validator} (${pct(validator, entry.rows.length)}%) | ${entry.PASS} | ${entry.WARN} | ${entry.REJECT} | ${entry.L0Stops} | ${entry.CrashTimeout} | ${fmt(median(entry.rows.map((row) => row.durationMs)), 0)} | ${fmt(p95(entry.rows.map((row) => row.durationMs)), 0)} |`);
 }
-add(`| **All** | **${fairRows.length}** | **${validatorPass} (${pct(validatorPass, fairRows.length)}%)** | **${fairSummary.PASS}** | **${fairSummary.WARN}** | **${fairSummary.REJECT}** | **${fairSummary.ERROR}** | **${fmt(median(fairRows.map((row) => row.durationMs)), 0)}** | **${fmt(p95(fairRows.map((row) => row.durationMs)), 0)}** |`);
+add(`| **All** | **${fairRows.length}** | **${validatorPass} (${pct(validatorPass, fairRows.length)}%)** | **${fairSummary.PASS}** | **${fairSummary.WARN}** | **${fairSummary.REJECT}** | **${fairSummary.L0Stops}** | **${fairSummary.CrashTimeout}** | **${fmt(median(fairRows.map((row) => row.durationMs)), 0)}** | **${fmt(p95(fairRows.map((row) => row.durationMs)), 0)}** |`);
 add('');
 add('### Group A vs Group B');
 add('');
@@ -184,7 +189,8 @@ if (!strict) {
   add(`| PASS | ${strictSummary.PASS} | ${pct(strictSummary.PASS, strictRows.length)}% |`);
   add(`| WARN | ${strictSummary.WARN} | ${pct(strictSummary.WARN, strictRows.length)}% |`);
   add(`| REJECT | ${strictSummary.REJECT} | ${pct(strictSummary.REJECT, strictRows.length)}% |`);
-  add(`| Execution errors | ${strictSummary.ERROR} | ${pct(strictSummary.ERROR, strictRows.length)}% |`);
+  add(`| L0 stops | ${strictSummary.L0Stops} | ${pct(strictSummary.L0Stops, strictRows.length)}% |`);
+  add(`| Crash/timeout | ${strictSummary.CrashTimeout} | ${pct(strictSummary.CrashTimeout, strictRows.length)}% |`);
   add('');
   add(`Only ${strictConclusive.length}/${strictRows.length} files survive the project contract without new tags. That is expected: the contract was written for one game and one 50 x 50 m slot. The fair benchmark above is the number to quote for general asset quality.`);
   add('');

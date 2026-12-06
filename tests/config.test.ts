@@ -23,6 +23,38 @@ async function triangleScene(): Promise<Uint8Array> {
   return new NodeIO().writeBinary(document);
 }
 
+async function degenerateScene(): Promise<Uint8Array> {
+  const document = new Document();
+  const buffer = document.createBuffer('buffer');
+  const positions = document.createAccessor('positions', buffer)
+    .setType(Accessor.Type.VEC3)
+    .setArray(new Float32Array([0, 0, 0, 1, 0, 0, 2, 0, 0]));
+  const indices = document.createAccessor('indices', buffer)
+    .setType(Accessor.Type.SCALAR)
+    .setArray(new Uint16Array([0, 1, 2]));
+  const primitive = document.createPrimitive().setAttribute('POSITION', positions).setIndices(indices);
+  const mesh = document.createMesh('mesh').addPrimitive(primitive);
+  document.getRoot().setDefaultScene(document.createScene('scene').addChild(document.createNode('triangle').setMesh(mesh)));
+  return new NodeIO().writeBinary(document);
+}
+
+async function orphanScene(): Promise<Uint8Array> {
+  const document = new Document();
+  const buffer = document.createBuffer('buffer');
+  const positions = document.createAccessor('positions', buffer)
+    .setType(Accessor.Type.VEC3)
+    .setArray(new Float32Array([0, 0, 0, 1, 0, 0, 0, 0, 1]));
+  const indices = document.createAccessor('indices', buffer)
+    .setType(Accessor.Type.SCALAR)
+    .setArray(new Uint16Array([0, 1, 2]));
+  const activePrimitive = document.createPrimitive().setAttribute('POSITION', positions).setIndices(indices);
+  const activeMesh = document.createMesh('active').addPrimitive(activePrimitive);
+  document.getRoot().setDefaultScene(document.createScene('scene').addChild(document.createNode('triangle').setMesh(activeMesh)));
+  const orphanPrimitive = document.createPrimitive().setAttribute('POSITION', positions).setIndices(indices);
+  document.createMesh('orphan').addPrimitive(orphanPrimitive);
+  return new NodeIO().writeBinary(document);
+}
+
 describe('project config overrides', () => {
   it('overrides budgets, layers, severity and waivers without changing the built-in profile', async () => {
     const loaded = await loadProfile('prop-asset');
@@ -51,6 +83,34 @@ describe('project config overrides', () => {
     const finding = configured.findings.find((item) => item.ruleId === 'L1_TRIANGLE_BUDGET');
     expect(finding?.severity).toBe('WARN');
     expect(configured.verdict).toBe('WARN');
+  });
+
+  it('does not leak L2 findings when the config selects only L0-L1', async () => {
+    const loaded = await loadProfile('game-prop');
+    applyConfigToProfile(loaded.profile, { layers: ['L0', 'L1'] });
+    const report = await analyzeSceneBytes(await degenerateScene(), 'degenerate-l0-l1.glb', loaded);
+
+    expect(report.checksPerformed).toEqual(['L0', 'L1']);
+    expect(report.findings.some((finding) => finding.layer === 'L2')).toBe(false);
+  });
+
+  it('does not leak L1 findings when the config selects only L0-L2', async () => {
+    const loaded = await loadProfile('game-prop');
+    applyConfigToProfile(loaded.profile, { layers: ['L0', 'L2'] });
+    const report = await analyzeSceneBytes(await orphanScene(), 'orphan-l0-l2.glb', loaded);
+
+    expect(report.checksPerformed).toEqual(['L0', 'L2']);
+    expect(report.findings.some((finding) => finding.layer === 'L1')).toBe(false);
+  });
+
+  it('disables connector rules when L2 or L4 is not selected', async () => {
+    const withL2 = await loadProfile('smogport-street-slot-50x50');
+    applyConfigToProfile(withL2.profile, { layers: ['L0', 'L2', 'L3', 'L4'] });
+    expect(withL2.profile.checks.connectors).toBe(true);
+
+    const withoutL2 = await loadProfile('smogport-street-slot-50x50');
+    applyConfigToProfile(withoutL2.profile, { layers: ['L0', 'L3', 'L4'] });
+    expect(withoutL2.profile.checks.connectors).toBe(false);
   });
 
   it('loads a config file and rejects unknown keys', async () => {

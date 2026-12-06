@@ -1032,9 +1032,11 @@ function analyzeReachability(
   const baseY = data.bounds.min[1];
   const start = explicitSpawn?.position ?? automaticStart(actual, main, baseY, profile);
   // A general profile with requiredNodes: [] must not demand Smogport-style
-  // SPAWN_/ZONE_ markers. Only profiles that explicitly require one of these
-  // prefixes opt into the legacy tag-completeness check.
-  const requiresGameplayTags = profile.requiredNodes.some((rule) => rule.prefix === 'SPAWN_' || rule.prefix === 'ZONE_');
+  // SPAWN_/ZONE_ markers. The legacy completeness check applies only when the
+  // profile explicitly opts into both markers; a custom profile that requires
+  // only SPAWN_ must not be failed for a missing ZONE_ it never asked for.
+  const requiresGameplayTags = profile.requiredNodes.some((rule) => rule.prefix === 'SPAWN_')
+    && profile.requiredNodes.some((rule) => rule.prefix === 'ZONE_');
   if (requiresGameplayTags && (!explicitSpawn || zoneTags.length === 0)) {
     const startNote = explicitSpawn
       ? `Using explicit start marker ${explicitSpawn.name}.`

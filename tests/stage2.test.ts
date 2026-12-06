@@ -343,6 +343,19 @@ describe('Walkcheck Stage 2', () => {
     expect(missingZone?.severity).toBe('ERROR');
   }, 30_000);
 
+  it('does not demand ZONE_ when a custom profile requires only SPAWN_', async () => {
+    const positions: number[] = [];
+    const indices: number[] = [];
+    addQuad(positions, indices, [0, 0, 0], [0, 0, 4], [4, 0, 4], [4, 0, 0]);
+    const scene = await makeGlb(positions, indices, [{ name: 'SPAWN_start', position: [1, 0, 1] }]);
+    const loaded = await loadProfile('playable-interior');
+    loaded.profile.requiredNodes = [{ prefix: 'SPAWN_', min: 1, mustBeReachable: false }];
+    const report = await analyzeSceneBytes(scene, 'spawn-only-contract.glb', loaded);
+
+    expect(report.findings.some((item) => item.ruleId === 'L4_TAGS_MISSING')).toBe(false);
+    expect(report.findings.some((item) => item.ruleId === 'L4_REQUIRED_NODES_MISSING' && item.message.includes('ZONE_'))).toBe(false);
+  }, 30_000);
+
   it('checks arbitrary profile node prefixes for minimum count and reachability from spawn', async () => {
     const positions: number[] = [];
     const indices: number[] = [];

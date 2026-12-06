@@ -82,7 +82,7 @@ Place `gatekeeper.config.json` in the project root (or pass `--config`). It can 
 }
 ```
 
-`off` removes a rule from the verdict, `warn` demotes it, `error` promotes it. Waivers only suppress the matching rule/target, never the whole layer.
+`off` removes a rule from the verdict, `warn` demotes it, `error` promotes it. Waivers only suppress the matching rule/target, never the whole layer. L3 and L4 are coupled in one walkability pass: include both or neither in `layers`.
 
 ## Finding targets
 

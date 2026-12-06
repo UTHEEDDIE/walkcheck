@@ -816,8 +816,13 @@ export async function analyzeSceneBytes(
   const metrics = collectMetrics(document, findings, loaded.profile.checks.performance, loaded.profile);
   if (loaded.profile.checks.performance) checkBudgets(metrics, loaded.profile, findings);
   if (loaded.profile.checks.performance || loaded.profile.checks.scale) {
-    checkMaterialAndGeometryHealth(document, findings, loaded.profile.checks.performance);
-    checkOrphans(document, findings);
+    checkMaterialAndGeometryHealth(
+      document,
+      findings,
+      loaded.profile.checks.performance,
+      loaded.profile.checks.scale,
+    );
+    if (loaded.profile.checks.performance) checkOrphans(document, findings);
   }
   if (loaded.profile.checks.scale) {
     checkDeformedGeometry(document, findings);
@@ -1161,7 +1166,7 @@ function checkNegativeScale(document: Document, findings: Finding[]): void {
  * degenerate-triangle detection, UV range checks and double-sided world area.
  * Positions, indices and UVs are decoded once per primitive.
  */
-function checkMaterialAndGeometryHealth(document: Document, findings: Finding[], reportMaterialRules: boolean): void {
+function checkMaterialAndGeometryHealth(document: Document, findings: Finding[], reportMaterialRules: boolean, reportDegenerate: boolean): void {
   const missingUv = new Map<string, Set<string>>();
   const uvOutOfRange = new Map<string, Set<string>>();
   const alphaBlend = new Map<string, Set<string>>();
@@ -1226,10 +1231,11 @@ function checkMaterialAndGeometryHealth(document: Document, findings: Finding[],
         }
       }
 
-      if (!positions || triangles <= 0) continue;
+      const doubleSidedMaterial = reportMaterialRules && material?.getDoubleSided() === true;
+      const needTrianglePass = Boolean(positions) && triangles > 0 && (reportDegenerate || doubleSidedMaterial);
+      if (!positions || !needTrianglePass) continue;
       let degenerate = 0;
       let worldArea = 0;
-      const doubleSidedMaterial = reportMaterialRules && material?.getDoubleSided() === true;
       const matrices = doubleSidedMaterial ? [...worldInstanceMatrices(node)] : [];
       for (let triangle = 0; triangle < scanLimit; triangle += 1) {
         const local = primitiveTriangleIndices(primitive, triangle, indices ?? undefined);
@@ -1258,7 +1264,7 @@ function checkMaterialAndGeometryHealth(document: Document, findings: Finding[],
         const finite = Number.isFinite(ax) && Number.isFinite(ay) && Number.isFinite(az)
           && Number.isFinite(bx) && Number.isFinite(by) && Number.isFinite(bz)
           && Number.isFinite(cx) && Number.isFinite(cy) && Number.isFinite(cz);
-        if (!finite || crossX * crossX + crossY * crossY + crossZ * crossZ <= 1e-24) degenerate += 1;
+        if (reportDegenerate && (!finite || crossX * crossX + crossY * crossY + crossZ * crossZ <= 1e-24)) degenerate += 1;
         if (doubleSidedMaterial && finite) {
           for (const matrix of matrices) {
             const wa = new Vector3(ax, ay, az).applyMatrix4(matrix);
@@ -1268,7 +1274,7 @@ function checkMaterialAndGeometryHealth(document: Document, findings: Finding[],
           }
         }
       }
-      if (degenerate > 0) degenerateByNode.set(nodeName, (degenerateByNode.get(nodeName) ?? 0) + degenerate * instanceCount(node));
+      if (reportDegenerate && degenerate > 0) degenerateByNode.set(nodeName, (degenerateByNode.get(nodeName) ?? 0) + degenerate * instanceCount(node));
       if (doubleSidedMaterial && worldArea > 0) {
         doubleSidedArea += worldArea;
         if (worldArea >= 10) add(doubleSided, nodeName, materialName);
@@ -1276,7 +1282,7 @@ function checkMaterialAndGeometryHealth(document: Document, findings: Finding[],
     }
   }
 
-  if (degenerateByNode.size > 0) {
+  if (reportDegenerate && degenerateByNode.size > 0) {
     const total = [...degenerateByNode.values()].reduce((sum, value) => sum + value, 0);
     findings.push(makeFinding(
       'L2_DEGENERATE_TRIANGLES', 'L2', 'WARN', total, 0,

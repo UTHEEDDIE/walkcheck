@@ -11,6 +11,12 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+console.error(
+  'scripts/build-report.mjs is the legacy single-profile report generator. ' +
+  'It would overwrite the fair-class report with stale text. Use scripts/build-fair-report.mjs instead.',
+);
+process.exit(2);
+
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(process.argv[2] ?? join(REPO_ROOT, 'benchmark_results'));
 const RAW_PATH = join(OUT, 'benchmark_raw.json');
