@@ -50,9 +50,9 @@ Agent contract: [`SKILL.md`](SKILL.md). Detailed setup: [`AGENTS.md`](AGENTS.md)
 
 ## Live demo
 
-GitHub Pages serves a static, precomputed demo at **https://utheeddie.github.io/walkcheck/**. It opens real Walkcheck reports for three synthetic test scenes: a textured PBR room, a blocked street with pedestrian and vehicle agents, and a tight doorway. Orbit the scene, click findings, switch agents, and toggle the X-Ray navmesh. The textured room opens in **Full materials**.
+GitHub Pages serves a static, precomputed demo at **https://utheeddie.github.io/walkcheck/**. It opens real Walkcheck reports for a ready-made **Cesium Milk Truck** asset (CC BY 4.0, opens in Full materials), a blocked street with pedestrian and vehicle agents, and a tight doorway. Orbit the scene, click findings, switch agents, and toggle the X-Ray navmesh.
 
-The demo is static and does not upload or analyze files. The validator itself runs locally. The Pages workflow rebuilds `docs/` from the committed `test_models` scenes on every push to `main`; the same files can be generated locally with `npm run pages`.
+The demo is static and does not upload or analyze files. The validator itself runs locally. The Pages workflow rebuilds `docs/` from the committed `test_models` scenes on every push to `main`; the same files can be generated locally with `npm run pages`. Third-party asset credit: [`test_models/ATTRIBUTION.md`](test_models/ATTRIBUTION.md).
 
 ### Exit codes
 
