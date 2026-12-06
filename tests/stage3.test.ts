@@ -121,11 +121,12 @@ describe('Walkcheck Stage 3', () => {
     expect(html).toContain('<option value="baseColor" data-copy="detailBaseColor">Base color</option>');
     expect(html).toContain('<option value="full" data-copy="detailFullMaterials">Full materials</option>');
     expect(html).toContain('id="scene-progress" max="100" value="0" hidden');
-    expect(html).toContain('@supports (appearance:base-select)');
-    expect(html).toContain('::picker(select)');
+    expect(html).toContain('class="brand-logo"');
+    expect(html).toContain('data:image/svg+xml;base64,');
+    expect(html).toContain('language-control::after');
+    expect(html).toContain('appearance:none');
+    expect(html).not.toContain('::picker(select)');
     expect(html).toContain('text-align:center;text-align-last:center');
-    expect(html).toContain('display:grid;gap:5px');
-    expect(html).toContain('min-height:38px;padding:8px 28px');
     expect(html).not.toContain('.language-select,.detail-select,.language-select option,.detail-select option{text-align:left}');
     expect(html).toContain('id="walkcheck-report-data"');
     expect(html).toContain('sceneParts:');
@@ -135,8 +136,8 @@ describe('Walkcheck Stage 3', () => {
     expect(html).toContain('scrollbar-gutter:stable');
     expect(html).toContain('min-height:42px;max-height:22vh');
     expect(html).toMatch(/<select id="language-select"[^>]*>/);
-    expect(html).toMatch(/\.language-select\s*\{[^}]*appearance:\s*auto/i);
-    expect(html).not.toMatch(/\.language-select\s*\{[^}]*appearance:\s*none/i);
+    expect(html).toMatch(/\.language-select\{[^}]*appearance:none/i);
+    expect(html).not.toMatch(/\.language-select\{[^}]*appearance:auto/i);
     expect(html).toContain('html,body{width:100%;height:100%;overflow:hidden}');
     expect(html).toContain('<option value="zh-CN">简体中文</option>');
     expect(html).toContain('<option value="es-419">Español (Latinoamérica)</option>');

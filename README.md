@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/walkcheck-logo.svg" alt="Walkcheck logo" width="128" height="128">
+</p>
+
 # Walkcheck
 
 **A deterministic local CLI/MCP linter for glTF 2.0 scenes: the "ESLint / customs checkpoint" for `.glb` and `.gltf` files used by AI agents, web engines, and game pipelines.**
@@ -46,7 +50,7 @@ Agent contract: [`SKILL.md`](SKILL.md). Detailed setup: [`AGENTS.md`](AGENTS.md)
 
 ## Live demo
 
-GitHub Pages serves a static, precomputed demo at **https://utheeddie.github.io/walkcheck/**. It opens real Walkcheck reports for two synthetic test scenes: a blocked street with pedestrian and vehicle agents, and a tight doorway. Orbit the scene, click findings, switch agents, and toggle the X-Ray navmesh.
+GitHub Pages serves a static, precomputed demo at **https://utheeddie.github.io/walkcheck/**. It opens real Walkcheck reports for three synthetic test scenes: a textured PBR room, a blocked street with pedestrian and vehicle agents, and a tight doorway. Orbit the scene, click findings, switch agents, and toggle the X-Ray navmesh. The textured room opens in **Full materials**.
 
 The demo is static and does not upload or analyze files. The validator itself runs locally. The Pages workflow rebuilds `docs/` from the committed `test_models` scenes on every push to `main`; the same files can be generated locally with `npm run pages`.
 

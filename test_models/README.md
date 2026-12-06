@@ -13,6 +13,9 @@ These small GLB scenes are locally generated fixtures, not production art or dow
 | `07_null.gltf` | any profile | Valid JSON `null` root; should be rejected at L0 without crashing. |
 | `08_malformed.gltf` | any profile | Incomplete JSON; should be rejected at L0 without crashing. |
 | `09_room-small-mesh.glb` | `indie-interior` | Small untagged mesh; verifies auto-cull warning and persisted filter metrics. |
+| `10_textured-room.glb` | `playable-interior` | Synthetic 1024 px PBR room used by the GitHub Pages demo; verifies full-material rendering. |
+
+`10_textured-room.glb` is a static Pages fixture; the script above regenerates the `01`-`09` scenes and leaves it untouched.
 
 Regenerate them after changing the fixture geometry from the `walkcheck` folder:
 
