@@ -244,11 +244,11 @@ function landingPage(built) {
     <section class="section section-white" id="benchmark">
       <div class="container">
         <div class="benchmark">
-          <div><p class="eyebrow">Measured, not marketed</p><h2>70 real scenes. One honest gate.</h2><p>The final fair-class run checks 70 unique human-authored and AI-generated scenes. 64 pass the Khronos validator, and 63 of those still fail production checks. Raw reports are published.</p></div>
+          <div><p class="eyebrow">Measured, not marketed</p><h2>The gap, in percentages.</h2><p>On the final fair-class sample, 91.4% pass the Khronos validator, while 98.6% fail Walkcheck's target-class checks. 12.9% stop at L0. Raw reports are published.</p><p style="margin-top:10px;color:#8fb2c6;font-size:11px">Percentages are rounded. The sample is intentionally small, so treat them as a signal, not a universal score.</p></div>
           <div class="stats">
-            <div class="stat"><b>70</b><span>unique scenes</span></div>
-            <div class="stat"><b>64</b><span>Khronos pass</span></div>
-            <div class="stat"><b>69</b><span>Walkcheck reject</span></div>
+            <div class="stat"><b>91.4%</b><span>Khronos pass</span></div>
+            <div class="stat"><b>98.6%</b><span>Walkcheck reject</span></div>
+            <div class="stat"><b>12.9%</b><span>stopped at L0</span></div>
           </div>
         </div>
       </div>
