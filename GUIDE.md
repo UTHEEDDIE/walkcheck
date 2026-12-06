@@ -1,6 +1,6 @@
 # Gatekeeper Operator Guide
 
-This guide covers installation, the Windows client, CLI usage, report interpretation, the local viewer and packaging. For agent integration see [`AGENTS.md`](AGENTS.md), [`SKILL.md`](SKILL.md) and [`llms.txt`](llms.txt).
+This guide covers installation, CLI usage, report interpretation, the local viewer and packaging. For agent integration see [`AGENTS.md`](AGENTS.md), [`SKILL.md`](SKILL.md) and [`llms.txt`](llms.txt).
 
 ## Requirements
 
@@ -22,19 +22,6 @@ node ./dist/cli.js check ./scene.glb --profile playable-interior --out ./output
 ```
 
 After `npm link`, use `gatekeeper` directly.
-
-## Windows client
-
-Launch `walkcheck-client.bat` or `walkcheck-launch.vbs`.
-
-- Choose a `.glb`/`.gltf`, a profile, an output folder and an optional input-size cap.
-- **Check scene** runs the CLI and shows the verdict, metrics and findings.
-- **Open report** starts the local viewer and opens `report.html`.
-- **Open folder** opens the output directory.
-- The input-size setting is stored in `.walkcheck-settings.json` next to the client.
-- The Windows client UI currently uses Russian labels; CLI output, reports and agent-facing JSON are English.
-
-If startup fails, check `%TEMP%\walkcheck-client-startup.log`.
 
 ## CLI
 
