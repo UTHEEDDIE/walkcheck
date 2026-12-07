@@ -1,6 +1,6 @@
-# Walkcheck Operator Guide
+# Walkcheck operator guide
 
-This guide covers installation, CLI usage, report interpretation, the local viewer and packaging. For agent integration see [`AGENTS.md`](AGENTS.md), [`SKILL.md`](SKILL.md) and [`llms.txt`](llms.txt).
+This guide covers installation, CLI use, reports, the local viewer, and ZIP packages. For agent setup, see [`AGENTS.md`](AGENTS.md), [`SKILL.md`](SKILL.md), and [`llms.txt`](llms.txt).
 
 ## Requirements
 
@@ -81,7 +81,7 @@ Agent mode removes render meshes and INFO findings, caps findings and adds `tota
 
 ## HTML viewer
 
-Open `report.html` directly, or use `serve` for the full experience:
+Open `report.html` directly. Start `serve` to use the viewer's local server features:
 
 ```bash
 walkcheck serve ./output --scene ./scene.glb

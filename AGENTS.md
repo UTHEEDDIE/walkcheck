@@ -1,6 +1,6 @@
-# Using Walkcheck with AI Agents
+# Walkcheck setup for agents
 
-Walkcheck is a local glTF 2.0 validator for game-ready scenes. It is designed so Claude Code, Codex, Cursor, Blender MCP and shell-based agents can run a deterministic repair loop with minimal context:
+Walkcheck checks glTF 2.0 scenes locally. Claude Code, Codex, Cursor, Blender MCP, and shell-based agents can use it to inspect a scene, find problems, make repairs, and check the scene again.
 
 ```text
 inspect -> check -> read targets -> fix -> check again
@@ -10,9 +10,9 @@ All analysis is local. Walkcheck has no upload, no database and no network MCP s
 
 ---
 
-## 1. Connect via MCP (`walkcheck mcp`) — Recommended
+## 1. Connect through MCP (recommended)
 
-Walkcheck exposes a small stdio JSON-RPC server with **3 tools**. The schema is deliberately compact; a clean pass contains no INFO findings and no render meshes.
+Walkcheck exposes three tools through a local stdio JSON-RPC server. A clean check returns no INFO findings or render meshes.
 
 Build once:
 
@@ -131,7 +131,7 @@ Invalid input paths and unsupported extensions are launch errors (`2`). Malforme
 
 ---
 
-## 3. Token-Efficient Repair Loop
+## 3. Repair loop
 
 1. **Inspect once.** Call `inspect_scene_nodes` to learn node names, sizes, materials and tags. Do not parse `report.html`.
 2. **Check after every export.** Use `check_scene` with `maxFindings: 25` or `check --json --no-html`.
@@ -143,7 +143,7 @@ Clean PASS output is intentionally small: `findings: []`, `totalFindings: 0`, `f
 
 ---
 
-## 4. Typical Repairs
+## 4. Typical repairs
 
 | Rule | Fix |
 |---|---|
@@ -172,7 +172,7 @@ Scene tags (the gameplay tags are optional for general profiles and required onl
 
 ---
 
-## 5. Blender MCP Loop
+## 5. Blender workflow
 
 1. Export `.glb` from Blender.
 2. `inspect_scene_nodes` to confirm object/material names.
@@ -180,11 +180,11 @@ Scene tags (the gameplay tags are optional for general profiles and required onl
 4. Edit the returned `targets` in Blender.
 5. Export again and repeat until `exitCode: 0`.
 
-For a human-viewable result, pass `writeHtmlReport: true`, but do not feed the HTML into the model context.
+To create a report for a person to view, set `writeHtmlReport: true`. Use the JSON result as agent input instead of the HTML report.
 
 ---
 
-## 6. Profiles and Rules
+## 6. Profiles and rules
 
 Run `list_profiles` or `walkcheck profiles --json` before generating a scene. The profile defines:
 

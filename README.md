@@ -4,15 +4,15 @@
 
 # Walkcheck
 
-**A deterministic local CLI/MCP linter for glTF 2.0 scenes: the "ESLint / customs checkpoint" for `.glb` and `.gltf` files used by AI agents, web engines, and game pipelines.**
+**A local CLI and MCP tool for validating glTF 2.0 scenes used by AI agents, web engines, and game pipelines.**
 
-Walkcheck validates structure, budgets, scale, pivots, floor surfaces, and capsule-based reachability, then returns machine-readable repair targets. It does not upload files, run a cloud service, or require a database.
+Walkcheck checks file structure, resource budgets, scale, pivots, floors, and capsule reachability. Reports include machine-readable repair targets. Walkcheck does not upload scene files or use a cloud service or database.
 
 ```text
 inspect -> check -> read targets/remediation -> fix -> check again
 ```
 
-The CLI and the local stdio MCP server use the same analyzer. A clean pass is small; a failing scene tells an agent exactly which node, material, or texture to fix.
+The CLI and local stdio MCP server use the same analyzer. In JSON mode, a clean report has no findings. A report with findings lists repair targets when the analyzer can identify them.
 
 ## Quick start
 
@@ -22,13 +22,13 @@ Requires Node.js 22.12 or newer.
 npm install
 npm run build
 
-# Human-readable report + HTML viewer in ./output
+# Human-readable report and HTML viewer in ./output
 node dist/cli.js check ./scene.glb --out ./output
 
 # Agent loop: one JSON document on stdout, logs on stderr
 node dist/cli.js check ./scene.glb --json --no-html --max-findings 25
 
-# A prop and a large location use different target contracts
+# Use different profiles for props and large scenes
 node dist/cli.js check ./chair.glb --profile game-prop --out ./output
 node dist/cli.js check ./street.glb --profile playable-level --out ./output
 
@@ -50,7 +50,7 @@ Agent contract: [`SKILL.md`](SKILL.md). Detailed setup: [`AGENTS.md`](AGENTS.md)
 
 ## Live demo
 
-GitHub Pages serves a static, precomputed demo at **https://utheeddie.github.io/walkcheck/**. It opens real Walkcheck reports for a ready-made **Cesium Milk Truck** asset (CC BY 4.0, opens in Full materials), a blocked street with pedestrian and vehicle agents, and a tight doorway. Orbit the scene, click findings, switch agents, and toggle the X-Ray navmesh.
+GitHub Pages serves a static demo at **https://utheeddie.github.io/walkcheck/**. The demo contains precomputed reports for the **Cesium Milk Truck** asset (CC BY 4.0, shown with Full materials), a blocked street with pedestrian and vehicle agents, and a narrow doorway. You can orbit the scenes, select findings, switch agents, and show the navmesh overlay.
 
 The demo is static and does not upload or analyze files. The validator itself runs locally. The Pages workflow rebuilds `docs/` from the committed `test_models` scenes on every push to `main`; the same files can be generated locally with `npm run pages`. Third-party asset credit: [`test_models/ATTRIBUTION.md`](test_models/ATTRIBUTION.md).
 
@@ -344,13 +344,13 @@ For a source checkout use `node` with the absolute path to `dist/cli.js` and `mc
 
 `profile` defaults to `playable-interior`. `customProfilePath` takes precedence. Project config `extends` wins when no explicit profile is passed. The MCP process reads `walkcheck.config.json` from its working directory, same as the CLI.
 
-## Benchmark: why human-authored and AI-generated scenes need a gate
+## Benchmark: fair profiles and the Smogport profile
 
 The full generated report is [`benchmark_results/BENCHMARK_REPORT.md`](benchmark_results/BENCHMARK_REPORT.md). Raw data: [`benchmark_raw.json`](benchmark_results/benchmark_raw.json), strict raw: [`benchmark_results_strict/benchmark_raw.json`](benchmark_results_strict/benchmark_raw.json), CSV: [`benchmark_summary.csv`](benchmark_results/benchmark_summary.csv).
 
 **Important scope note:** the final committed run uses **70 unique Group A/B files** (38 A, 32 B) and **78 tests**. The duplicate `sample (1).glb` is excluded. Older drafts that quote 76 files, 71 scenes, or 68 tests are superseded; the figures below are recomputed from the committed raw JSON at code commit `347d454` (evidence commit `981e48f`). The benchmark keeps only scene-analysis evidence. Walkcheck self-test fixtures, contract probes, and repair-loop transcripts are not part of the published dataset.
 
-### The standard gap
+### General profile results
 
 | Run | Files | Khronos Validator pass | Walkcheck PASS/WARN | REJECT | L0 stops | Crash/timeout |
 |---|---:|---:|---:|---:|---:|---:|
@@ -364,7 +364,7 @@ The full generated report is [`benchmark_results/BENCHMARK_REPORT.md`](benchmark
 
 ### Group A vs Group B: different failure modes
 
-Group A is the structured marketplace/human-authored folder. Group B is the original "AI slop" folder; it contains AI-generated scenes and some marketplace-like scenes, not a pure AI-only corpus.
+Group A contains structured marketplace and human-authored scenes. Group B comes from a folder named `AI slop`; it contains AI-generated scenes and some marketplace assets, so it is not an AI-only dataset.
 
 | Metric | Group A (38) | Group B (32) |
 |---|---:|---:|
@@ -395,15 +395,15 @@ Medians use rows that reached L1-L4; L0 stops are excluded from metric medians. 
 | `L3_FLOOR_HOLE` | 10.5% | 3.1% |
 | `L1_TRIANGLE_BUDGET` | 26.3% | 40.6% |
 
-The split is the useful part: **Group A mostly fails on export hygiene and budgets** (VRAM, draw calls, exploded units, detached pieces). **Group B more often fails on geometry and normalization** (degenerate triangles, NPOT/texel density, 4K maps on tiny objects, single-sided shells, orphan resources, normalized 1-2 m scales). Both groups fail walkability often; the strict contract makes that visible.
+The groups show different patterns. **Group A more often fails on export settings and budgets**, including VRAM, draw calls, scale, and detached geometry. **Group B more often fails on geometry and texture setup**, including degenerate triangles, texture dimensions, single-sided surfaces, unused resources, and normalized scale. Both groups often fail walkability checks.
 
 `L1_UV_OUT_OF_RANGE` is already REPEAT-aware: tiled UVs above 1.0 on REPEAT samplers are not findings. The UV/material signal above counts only CLAMP-axis violations or |u|/|v| > 100 anomalies.
 
-### Scene-like subset and agent token economics
+### Asset subset and report size
 
-To separate props/vehicles from interiors and levels, the final run defines **Scene-like** as a row that reached L1-L4 and has `boundsMaxDimension` between 4 and 120 m. That gives **31 scenes** (the older 28-scene draft is superseded).
+For this section, a scene is a row that reached L1-L4 and has `boundsMaxDimension` between 4 and 120 m. The final run includes **31 scenes**. An earlier draft used 28.
 
-| Scene-like metric | Value |
+| Scene metric | Value |
 |---|---:|
 | Scenes | 31 |
 | Median triangles | 50,912 |
@@ -423,10 +423,10 @@ Across all 61 OK scenes, the median raw report is 3,615 tokens and the compact a
 - The raw JSON and CSV are committed; the report is regenerated with `node scripts/build-fair-report.mjs`.
 - Source models are not redistributed. The runner reads them from `input_files/structured_models` and `input_files/ai_slop`; the assignment file and per-file reports make the analysis reproducible with the same inputs.
 
-## Honest limitations
+## Limitations
 
 - The strict A/B comparison uses `smogport-slot-50x50`, a game-specific 50 x 30 x 50 m contract requiring `SPAWN_`/`ZONE_`. Props, vehicles, and large maps do not fit that contract by design; the fair-class section reassigns them to `game-prop`/`playable-interior`/`playable-level`.
-- Group B is the original "AI slop" folder, not a laboratory-pure AI corpus; it includes marketplace-like assets. `sample (1).glb` is excluded as a byte-identical duplicate.
+- Group B comes from the folder named `AI slop`. It contains AI-generated and marketplace assets, so it is not an AI-only dataset. `sample (1).glb` is excluded as a byte-identical duplicate.
 - The source dataset is not part of the repository, so a third party cannot rerun the exact numbers without obtaining the same files. Raw per-file reports are published for inspection.
 - L3 sampling is capped by `MAX_GEOMETRY_TRIANGLES` (2,000,000) and `MAX_GRID_CELLS` (400,000); L4 heightfield is capped by `MAX_NAV_CELLS` (800,000). A skipped L3/L4 check is an ERROR, not a pass. `playable-level` uses a 0.30 m voxel/step specifically to fit 120 m scenes.
 - Skinned and morph-target geometry is measured in bind/base pose and receives a warning. Vehicle clearance uses a circular footprint; body length, turning radius, and suspension are not simulated.
@@ -440,7 +440,7 @@ npm run build
 npm test
 ```
 
-`npm test` uses real GLB fixtures, the real glTF Validator, and real navcat; only the host free-memory probe is pinned for deterministic CI. The benchmark runner and report generator are in `scripts/`.
+`npm test` uses GLB fixtures, the Khronos glTF Validator, and navcat. CI pins the host free-memory probe. The benchmark runner and report generator are in `scripts/`.
 
 ## License
 

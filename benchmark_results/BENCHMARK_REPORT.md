@@ -1,6 +1,6 @@
-# Walkcheck Benchmark Report
+# Walkcheck benchmark report
 
-Generated: 2026-12-06T11:48:10.133Z
+Generated: 2026-12-07T14:08:10.267Z
 
 - Repository: https://github.com/UTHEEDDIE/walkcheck
 - Git commit: `347d4547970ecfa81f24a55a741f4d64cd05fd11`
@@ -9,26 +9,26 @@ Generated: 2026-12-06T11:48:10.133Z
 - Strict run: `2026-12-06T01:19:32.989Z`; profile `smogport-slot-50x50`
 - Unique Group A/B files: **70**; duplicate excluded: `Group_B/sample (1).glb` (Byte-identical duplicate (1776200 bytes); counting it twice inflates the sample.)
 
-## 1. Executive summary
+## 1. Summary
 
-This report answers two different questions:
+This report compares scene checks under two profile setups:
 
-1. **Fair Class Benchmark** - is a scene ready for the kind of asset it actually is? Each file is checked with `game-prop`, `playable-interior` or `playable-level` from `scripts/benchmark_profiles.json`. General profiles have `requiredNodePrefixes: []`, so a normal room is never punished for lacking Smogport tags.
-2. **Strict Custom Contract** - the same files under `smogport-slot-50x50`. That profile is an example-game contract with `SPAWN_`, reachable `ZONE_`, 50 x 30 x 50 m bounds and a 12 m2 walkable floor. It shows how a project-specific contract rejects unlabelled marketplace scenes; it is not a general quality score.
+1. **Fair-class run.** Each file uses the `game-prop`, `playable-interior` or `playable-level` profile assigned in `scripts/benchmark_profiles.json`. General profiles have `requiredNodePrefixes: []`, so they do not require Smogport gameplay tags.
+2. **Smogport run.** The same files use `smogport-slot-50x50`, an example-game profile that requires `SPAWN_`, a reachable `ZONE_`, 50 x 30 x 50 m bounds and a 12 m2 walkable floor. This measures fit with one project-specific slot. It is not a general quality score.
 
-Under the fair class benchmark, the independent Khronos glTF Validator passes 64/70 files (91.4%), while Walkcheck returns PASS or WARN for 1/70 (1.4%) and REJECT for 69/70 (98.6%).
+The independent Khronos glTF Validator passes 64/70 files (91.4%). Walkcheck returns PASS or WARN for 1/70 (1.4%) and REJECT for 69/70 (98.6%).
 
-9/70 files stop at L0 (invalid file or resource safety limit); 0 crashed or timed out. The PASS/WARN/REJECT totals include those L0 rejects.
+9/70 files stop at L0 because of invalid files or resource limits. 0 checks crashed or timed out. The PASS/WARN/REJECT totals include L0 rejects.
 
-Of those rejects, 63 pass the independent Khronos validator and still fail target-class production checks: budgets, dimensions, ground contact, floor geometry or walkability. The fair benchmark changes the reason for rejection, not the count by lowering thresholds.
+63 rejected files pass the independent Khronos validator but fail checks for their assigned asset profile. These checks cover budgets, dimensions, ground contact, floor geometry and walkability.
 
-No threshold was tuned to reach 100% REJECT. A lower pass rate would be easy to manufacture; the assignment file and the raw reports are published so the number can be reproduced and challenged.
+The assignment file and raw reports are published so readers can inspect the profile choices and reproduce the results.
 
 ## 2. Method
 
-- A fresh `node dist/cli.js check` process per file. One crash or OOM cannot poison the batch.
+- Each file is checked in a fresh `node dist/cli.js check` process. A process failure does not stop checks for later files.
 - The independent `gltf-validator` runs in a separate process and is stored next to the Walkcheck report.
-- Profiles are assigned by intended asset class, not by the dimensions of a possibly broken export. A normalized 1 m AI building is still classified as a building and its scale stays a finding.
+- Profiles are assigned by intended asset class, not by the dimensions of an export. A building with a normalized 1 m scale stays classified as a building, and its scale remains a finding.
 - All general profiles use `requiredNodePrefixes: []`. `SPAWN_`/`ZONE_` are required only by the two `scope: example-game` Smogport profiles.
 - `sample (1).glb` is a byte-identical duplicate of `sample.glb`; it is excluded from statistics, leaving 70 unique Group A/B files.
 - Source scenes are read only. The runner never modifies an input.
@@ -42,7 +42,7 @@ No threshold was tuned to reach 100% REJECT. A lower pass rate would be easy to 
 | `playable-interior` | 21 | Interiors, compact buildings and mansion/house scenes. L0-L4. |
 | `playable-level` | 30 | Cities, streets, large yards, multi-building packs and interiors over 45 m. L0-L4. |
 
-## 3. Fair Class Benchmark
+## 3. Fair-class results
 
 ### Verdicts by assigned profile
 
@@ -58,7 +58,7 @@ No threshold was tuned to reach 100% REJECT. A lower pass rate would be easy to 
 | Group | Files | Validator pass | PASS | WARN | REJECT |
 |---|---:|---:|---:|---:|---:|
 | A - structured | 38 | 34 (89.5%) | 0 | 1 | 37 |
-| B - AI slop | 32 | 30 (93.8%) | 0 | 0 | 32 |
+| B - mixed asset folder | 32 | 30 (93.8%) | 0 | 0 | 32 |
 
 ### Top fair-class rules
 
@@ -91,13 +91,13 @@ No threshold was tuned to reach 100% REJECT. A lower pass rate would be easy to 
 
 Rule counts are finding instances, not files. One file can emit the same rule more than once.
 
-### Files that pass or warn honestly
+### Files with PASS or WARN
 
 | File | Profile | Verdict | Exit | Triangles | VRAM MiB | Key remaining findings |
 |---|---|---|---:|---:|---:|---|
 | city_scene_tokyo.glb | `playable-level` | **WARN** | 0 | 53,071 | 39.96 | L3_FLOOR_EDGE;L1_ALPHA_BLEND_MATERIAL;L1_DOUBLE_SIDED_HEAVY;L1_UV_OUT_OF_RANGE;L2_GROUND_ALIGNMENT;L4_DISCONNECTED_ISLANDS |
 
-## 4. Strict Custom Contract
+## 4. Smogport profile results
 
 The same unique files, without per-file assignment, checked against `smogport-slot-50x50`. This is an example-game contract: `SPAWN_` >= 1, reachable `ZONE_` >= 1, 50 x 30 x 50 m bounds and `minWalkableAreaM2: 12`.
 
@@ -109,7 +109,7 @@ The same unique files, without per-file assignment, checked against `smogport-sl
 | L0 stops | 9 | 12.9% |
 | Crash/timeout | 0 | 0% |
 
-Files that survive the project contract without new tags: 0/70. That is expected: the contract was written for one game and one 50 x 50 m slot. The fair benchmark above is the number to quote for general asset quality.
+Files that pass the project profile: 0/70. The profile covers one game and one 50 x 50 m slot. Use the fair-class results to compare general asset checks.
 
 | Strict rule | Findings |
 |---|---:|
@@ -128,7 +128,7 @@ Files that survive the project contract without new tags: 0/70. That is expected
 
 Rule counts are finding instances, not files.
 
-## 5. Rule behavior exercised by the results
+## 5. Rule checks in this run
 
 - `L1_UV_OUT_OF_RANGE` is REPEAT-aware: tiled UVs above 1.0 on REPEAT samplers are not findings.
 - `L1_DOUBLE_SIDED_HEAVY` measures world-space double-sided area in m2, not local triangle count.
@@ -140,7 +140,7 @@ Rule counts are finding instances, not files.
 
 ## 6. Performance
 
-Slowest fair-class checks:
+Longest fair-class checks:
 
 | File | Profile | Duration ms | Triangles | Size MB |
 |---|---|---:|---:|---:|
@@ -150,7 +150,7 @@ Slowest fair-class checks:
 | digimon_adv_02_steel_city.glb | `playable-level` | 10,175 | 2,970,486 | 162.7 |
 | cyberpunk_city.glb | `playable-level` | 9,741 | 1,257,909 | 156.6 |
 
-## 7. Reproduce
+## 7. Reproduce the results
 
 ```bash
 npm install

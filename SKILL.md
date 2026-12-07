@@ -1,20 +1,20 @@
 ---
 name: walkcheck
-description: Validate game-ready glTF 2.0 scenes locally, get exact node/material/texture repair targets, and rerun after every Blender or Three.js export. Use for .glb/.gltf budgets, scale, pivot, floor holes, navmesh reachability, connector routes, fall traps, or an agent-driven repair loop.
+description: Validate .glb and .gltf scenes locally. Find issues with file structure, budgets, scale, pivots, floors, navigation, and connector routes. Use Walkcheck after Blender or Three.js exports.
 ---
 
-# Walkcheck — Agent Skill
+# Walkcheck agent skill
 
-Walkcheck is a local glTF 2.0 validator. Use it as the verification step in a scene-generation loop. It never uploads files.
+Walkcheck validates glTF 2.0 scenes on the local machine. Use it to check a scene after each export. It does not upload files.
 
-Related references: [`AGENTS.md`](AGENTS.md) for the detailed integration runbook, [`llms.txt`](llms.txt) for a machine-readable index, [`docs/agent-setup.md`](docs/agent-setup.md) for setup.
+Related references: [`AGENTS.md`](AGENTS.md) for the integration guide, [`llms.txt`](llms.txt) for a machine-readable index, and [`docs/agent-setup.md`](docs/agent-setup.md) for setup.
 
 ## The loop
 
 1. `inspect_scene_nodes` (MCP) or the node checklist below to learn names and tags.
 2. `check_scene` / `check --json` after every export.
 3. Read severity, `targets`, `position`, `message`, `hint`.
-4. Fix those exact nodes/materials/textures in Blender or Three.js.
+4. Fix the listed nodes, materials, or textures in Blender or Three.js.
 5. Export again and repeat until exit code `0`.
 
 ## CLI
@@ -54,7 +54,7 @@ The same compact document is written to `report.json` in `--json` mode. `report.
 
 Invalid file paths and unsupported extensions are launch errors (`2`). Malformed glTF content is a scene finding (`1`).
 
-## CI and agent utilities
+## CI and repair tools
 
 ```bash
 walkcheck check scene.glb --format sarif --out ./reports
@@ -64,7 +64,7 @@ walkcheck fix scene.glb --out fixed.glb --safe
 walkcheck skill
 ```
 
-`--format sarif` writes SARIF 2.1.0 and `report.sarif`. `--map` writes a small top-down SVG from the L4 walkable mesh. `fix` is deliberately limited to safe, non-destructive changes (ground alignment, negative scale, orphan textures) and never touches the input file.
+`--format sarif` writes a SARIF 2.1.0 report to `report.sarif`. `--map` writes a top-down SVG from the L4 walkable mesh. `fix` supports ground alignment, negative scale, and unused texture removal. It writes a new file and leaves the input unchanged.
 
 ## Project config
 

@@ -90,7 +90,7 @@ const fairClasses = ['game-prop', 'playable-interior', 'playable-level'].map((pr
 const lines = [];
 const add = (...items) => lines.push(...items);
 
-add('# Walkcheck Benchmark Report');
+add('# Walkcheck benchmark report');
 add('');
 add(`Generated: ${new Date().toISOString()}`);
 add('');
@@ -101,26 +101,26 @@ add(`- Fair run: \`${fair.generatedAt}\``);
 add(`- Strict run: ${strict ? `\`${strict.generatedAt}\`; profile \`${strict.profile}\`` : 'not available at report build time'}`);
 add(`- Unique Group A/B files: **${fairRows.length}**; duplicate excluded: ${duplicateInfo ? `\`${duplicateInfo.key}\` (${duplicateInfo.reason})` : 'none'}`);
 add('');
-add('## 1. Executive summary');
+add('## 1. Summary');
 add('');
-add('This report answers two different questions:');
+add('This report compares scene checks under two profile setups:');
 add('');
-add('1. **Fair Class Benchmark** - is a scene ready for the kind of asset it actually is? Each file is checked with `game-prop`, `playable-interior` or `playable-level` from `scripts/benchmark_profiles.json`. General profiles have `requiredNodePrefixes: []`, so a normal room is never punished for lacking Smogport tags.');
-add('2. **Strict Custom Contract** - the same files under `smogport-slot-50x50`. That profile is an example-game contract with `SPAWN_`, reachable `ZONE_`, 50 x 30 x 50 m bounds and a 12 m2 walkable floor. It shows how a project-specific contract rejects unlabelled marketplace scenes; it is not a general quality score.');
+add('1. **Fair-class run.** Each file uses the `game-prop`, `playable-interior` or `playable-level` profile assigned in `scripts/benchmark_profiles.json`. General profiles have `requiredNodePrefixes: []`, so they do not require Smogport gameplay tags.');
+add('2. **Smogport run.** The same files use `smogport-slot-50x50`, an example-game profile that requires `SPAWN_`, a reachable `ZONE_`, 50 x 30 x 50 m bounds and a 12 m2 walkable floor. This measures fit with one project-specific slot. It is not a general quality score.');
 add('');
-add(`Under the fair class benchmark, the independent Khronos glTF Validator passes ${validatorPass}/${fairRows.length} files (${pct(validatorPass, fairRows.length)}%), while Walkcheck returns PASS or WARN for ${fairConclusive.length}/${fairRows.length} (${pct(fairConclusive.length, fairRows.length)}%) and REJECT for ${fairSummary.REJECT}/${fairRows.length} (${pct(fairSummary.REJECT, fairRows.length)}%).`);
+add(`The independent Khronos glTF Validator passes ${validatorPass}/${fairRows.length} files (${pct(validatorPass, fairRows.length)}%). Walkcheck returns PASS or WARN for ${fairConclusive.length}/${fairRows.length} (${pct(fairConclusive.length, fairRows.length)}%) and REJECT for ${fairSummary.REJECT}/${fairRows.length} (${pct(fairSummary.REJECT, fairRows.length)}%).`);
 add('');
-add(`${fairSummary.L0Stops}/${fairRows.length} files stop at L0 (invalid file or resource safety limit); ${fairSummary.CrashTimeout} crashed or timed out. The PASS/WARN/REJECT totals include those L0 rejects.`);
+add(`${fairSummary.L0Stops}/${fairRows.length} files stop at L0 because of invalid files or resource limits. ${fairSummary.CrashTimeout} checks crashed or timed out. The PASS/WARN/REJECT totals include L0 rejects.`);
 add('');
-add(`Of those rejects, ${validatorCleanRejects} pass the independent Khronos validator and still fail target-class production checks: budgets, dimensions, ground contact, floor geometry or walkability. The fair benchmark changes the reason for rejection, not the count by lowering thresholds.`);
+add(`${validatorCleanRejects} rejected files pass the independent Khronos validator but fail checks for their assigned asset profile. These checks cover budgets, dimensions, ground contact, floor geometry and walkability.`);
 add('');
-add('No threshold was tuned to reach 100% REJECT. A lower pass rate would be easy to manufacture; the assignment file and the raw reports are published so the number can be reproduced and challenged.');
+add('The assignment file and raw reports are published so readers can inspect the profile choices and reproduce the results.');
 add('');
 add('## 2. Method');
 add('');
-add('- A fresh `node dist/cli.js check` process per file. One crash or OOM cannot poison the batch.');
+add('- Each file is checked in a fresh `node dist/cli.js check` process. A process failure does not stop checks for later files.');
 add('- The independent `gltf-validator` runs in a separate process and is stored next to the Walkcheck report.');
-add('- Profiles are assigned by intended asset class, not by the dimensions of a possibly broken export. A normalized 1 m AI building is still classified as a building and its scale stays a finding.');
+add('- Profiles are assigned by intended asset class, not by the dimensions of an export. A building with a normalized 1 m scale stays classified as a building, and its scale remains a finding.');
 add('- All general profiles use `requiredNodePrefixes: []`. `SPAWN_`/`ZONE_` are required only by the two `scope: example-game` Smogport profiles.');
 add(`- \`sample (1).glb\` is a byte-identical duplicate of \`sample.glb\`; it is excluded from statistics, leaving ${fairRows.length} unique Group A/B files.`);
 add('- Source scenes are read only. The runner never modifies an input.');
@@ -134,7 +134,7 @@ for (const [id, policy] of Object.entries(classification.profilePolicy ?? {})) {
   add(`| \`${id}\` | ${fairRows.filter((row) => row.profile === id).length} | ${esc(policy)} |`);
 }
 add('');
-add('## 3. Fair Class Benchmark');
+add('## 3. Fair-class results');
 add('');
 add('### Verdicts by assigned profile');
 add('');
@@ -152,7 +152,7 @@ add('| Group | Files | Validator pass | PASS | WARN | REJECT |');
 add('|---|---:|---:|---:|---:|---:|');
 for (const entry of fairGroups) {
   const validator = count(entry.rows, (row) => row.l0GlTFValidatorPassed);
-  add(`| ${entry.group === 'Group_A' ? 'A - structured' : 'B - AI slop'} | ${entry.rows.length} | ${validator} (${pct(validator, entry.rows.length)}%) | ${entry.PASS} | ${entry.WARN} | ${entry.REJECT} |`);
+  add(`| ${entry.group === 'Group_A' ? 'A - structured' : 'B - mixed asset folder'} | ${entry.rows.length} | ${validator} (${pct(validator, entry.rows.length)}%) | ${entry.PASS} | ${entry.WARN} | ${entry.REJECT} |`);
 }
 add('');
 add('### Top fair-class rules');
@@ -164,7 +164,7 @@ for (const [rule, value] of ruleEntries(fairRows, 'WARN').slice(0, 12)) add(`| W
 add('');
 add('Rule counts are finding instances, not files. One file can emit the same rule more than once.');
 add('');
-add('### Files that pass or warn honestly');
+add('### Files with PASS or WARN');
 add('');
 add('| File | Profile | Verdict | Exit | Triangles | VRAM MiB | Key remaining findings |');
 add('|---|---|---|---:|---:|---:|---|');
@@ -172,7 +172,7 @@ for (const row of fairConclusive.sort((a, b) => a.fileName.localeCompare(b.fileN
   add(`| ${esc(row.fileName)} | \`${row.profile}\` | **${row.walkcheckVerdict}** | ${row.exitCode} | ${fmt(row.triangles, 0)} | ${fmt(row.estimatedVramMB, 2)} | ${esc(row.topWarnRules || row.topErrorRules || 'none')} |`);
 }
 add('');
-add('## 4. Strict Custom Contract');
+add('## 4. Smogport profile results');
 add('');
 if (!strict) {
   add('Strict run is not present yet. Run the benchmark again without `--classification` under `smogport-slot-50x50`.');
@@ -187,7 +187,7 @@ if (!strict) {
   add(`| L0 stops | ${strictSummary.L0Stops} | ${pct(strictSummary.L0Stops, strictRows.length)}% |`);
   add(`| Crash/timeout | ${strictSummary.CrashTimeout} | ${pct(strictSummary.CrashTimeout, strictRows.length)}% |`);
   add('');
-  add(`Files that survive the project contract without new tags: ${strictSummary.PASS}/${strictRows.length}. That is expected: the contract was written for one game and one 50 x 50 m slot. The fair benchmark above is the number to quote for general asset quality.`);
+  add(`Files that pass the project profile: ${strictSummary.PASS}/${strictRows.length}. The profile covers one game and one 50 x 50 m slot. Use the fair-class results to compare general asset checks.`);
   add('');
   add('| Strict rule | Findings |');
   add('|---|---:|');
@@ -196,7 +196,7 @@ if (!strict) {
   add('Rule counts are finding instances, not files.');
 }
 add('');
-add('## 5. Rule behavior exercised by the results');
+add('## 5. Rule checks in this run');
 add('');
 add('- `L1_UV_OUT_OF_RANGE` is REPEAT-aware: tiled UVs above 1.0 on REPEAT samplers are not findings.');
 add('- `L1_DOUBLE_SIDED_HEAVY` measures world-space double-sided area in m2, not local triangle count.');
@@ -209,13 +209,13 @@ add('');
 add('## 6. Performance');
 add('');
 const slowest = [...fairRows].sort((a, b) => b.durationMs - a.durationMs).slice(0, 5);
-add('Slowest fair-class checks:');
+add('Longest fair-class checks:');
 add('');
 add('| File | Profile | Duration ms | Triangles | Size MB |');
 add('|---|---|---:|---:|---:|');
 for (const row of slowest) add(`| ${esc(row.fileName)} | \`${row.profile}\` | ${fmt(row.durationMs, 0)} | ${fmt(row.triangles, 0)} | ${fmt(row.fileSizeMB, 1)} |`);
 add('');
-add('## 7. Reproduce');
+add('## 7. Reproduce the results');
 add('');
 add('```bash');
 add('npm install');

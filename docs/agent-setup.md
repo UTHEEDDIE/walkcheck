@@ -1,6 +1,6 @@
-# Agent Setup
+# Set up Walkcheck for agents
 
-This runbook installs Walkcheck for Claude Code, Codex, Cursor, Blender MCP or any shell-capable agent. All steps are local.
+Use this guide to build and connect Walkcheck to Claude Code, Codex, Cursor, Blender MCP, or another agent with shell access. The steps run locally.
 
 ## 1. Build
 
@@ -18,7 +18,7 @@ node ./dist/cli.js profiles --json
 node ./dist/cli.js check ./test_models/02_room-clear-door.glb --profile playable-interior --json --no-html
 ```
 
-The last command should exit `0` and print compact JSON without `walkableMesh`.
+The last command should exit `0` and print compact JSON without a `walkableMesh` field.
 
 ## 2. Link the binary (optional)
 
@@ -27,7 +27,7 @@ npm link
 walkcheck --version
 ```
 
-This exposes the `walkcheck` binary.
+The `walkcheck` command is then available in the shell.
 
 ## 3. MCP client configuration
 
@@ -94,7 +94,7 @@ Expected: exit `0`, `findings: []`, `totalFindings: 0`, no `walkableMesh`.
 5. Fix the geometry or material.
 6. Export and repeat until `exitCode: 0`.
 
-For a human-viewable artifact, pass `writeHtmlReport: true`; the report is written as `<scene>.walkcheck.html`.
+To create an HTML report for a person to view, set `writeHtmlReport: true`. Walkcheck writes `<scene>.walkcheck.html` next to the scene.
 
 ## 7. Troubleshooting
 

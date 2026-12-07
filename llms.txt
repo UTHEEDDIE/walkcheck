@@ -1,12 +1,12 @@
 # Walkcheck
 
-> Agent-friendly local validation for game-ready glTF 2.0 scenes: CLI, compact JSON, repair targets and a minimal stdio MCP server. No upload, no database, no network MCP. Apache-2.0.
+> Local validation for glTF 2.0 scenes through the CLI or a stdio MCP server. Reports include repair targets. The tool does not upload scenes or use a database or network MCP server. Apache-2.0.
 
-## Repository Map
+## Repository map
 
-- [SKILL.md](SKILL.md): Ready-to-use Agent Skill (`name: walkcheck`) with the repair loop, CLI/MCP commands, exit codes and common fixes
+- [SKILL.md](SKILL.md): Agent Skill (`name: walkcheck`) with the repair loop, CLI/MCP commands, exit codes and common fixes
 - [AGENTS.md](AGENTS.md): Detailed integration guide for Claude Code, Codex, Cursor, Blender MCP and shell agents
-- [docs/agent-setup.md](docs/agent-setup.md): Setup runbook and smoke test
+- [docs/agent-setup.md](docs/agent-setup.md): Setup guide and smoke test
 - [README.md](README.md): Overview, quickstart, CLI/MCP reference, profiles, validation layers and limits
 - [GUIDE.md](GUIDE.md): Human operator guide for the CLI, local server and report package
 - [src/cli.ts](src/cli.ts): `check`, `profiles`, `serve`, `mcp`
@@ -16,9 +16,9 @@
 - [src/profile.ts](src/profile.ts): strict profile parser and profile summaries
 - [src/report-copy.ts](src/report-copy.ts): canonical English finding copy and localization
 - [policy-profiles](policy-profiles): Built-in policy profiles
-- [test_models](test_models): Small deterministic GLB fixtures used by the test suite
+- [test_models](test_models): Small GLB test scenes used by the test suite
 
-## Quick Commands
+## Quick commands
 
 ```bash
 npm install
@@ -32,7 +32,7 @@ node ./dist/cli.js serve ./output --scene ./scene.glb
 
 After linking/installing, replace `node ./dist/cli.js` with `walkcheck`.
 
-## CLI JSON Contract
+## CLI JSON contract
 
 `check --json` emits exactly one JSON document on stdout. Logs go to stderr.
 
@@ -54,7 +54,7 @@ JSON launch error:
 { "error": { "code": "INPUT_UNREADABLE", "message": "The scene file could not be read." } }
 ```
 
-## Finding Targets
+## Finding targets
 
 Every actionable finding may include:
 
@@ -87,9 +87,9 @@ L1 texture/VRAM findings list the heaviest textures. L1 draw-call findings list 
 
 General profiles have `requiredNodePrefixes: []`. Tags: `SPAWN_`, `ZONE_`, `CONNECTOR_`, `COLLISION_`, `DECOR_`, `FOLIAGE_`; the gameplay tags are required only by the example-game Smogport contracts.
 
-## MCP Server (`walkcheck mcp`)
+## MCP server (`walkcheck mcp`)
 
-Local stdio JSON-RPC 2.0, 3 tools:
+The local stdio JSON-RPC server exposes three tools:
 
 1. `list_profiles` — built-in profiles, budgets, agent settings, required tags and naming prefixes.
 2. `check_scene({ filePath, profile?, customProfilePath?, maxFindings?, writeHtmlReport? })` — runs the real analyzer; returns `{ exitCode, report }`; HTML is off by default.
@@ -108,7 +108,7 @@ MCP config:
 }
 ```
 
-## Validation Layers
+## Validation layers
 
 - L0: file/resource safety, Khronos glTF Validator, local containment, memory and size guards.
 - L1: triangles, draw calls, materials, textures, variants, texture size and VRAM estimate.
