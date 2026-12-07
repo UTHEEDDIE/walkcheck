@@ -170,10 +170,14 @@
     </section>
     <section class="section" id="run">
       <div class="container">
-        <div class="section-head"><p class="eyebrow">Run it locally</p><h2>Your scene never leaves the machine.</h2><p>The Pages demo is static and precomputed. The validator itself runs through the CLI or the stdio MCP server.</p></div>
-        <div class="code-block">npm install
+        <div class="section-head"><p class="eyebrow">Run it locally</p><h2>Check your own scene.</h2><p>The Pages demo uses saved reports and does not inspect files. To check a scene, run Walkcheck from a source checkout. Requires Node.js 22.12 or newer.</p></div>
+        <div class="code-block">git clone https://github.com/UTHEEDDIE/walkcheck.git
+cd walkcheck
+npm install
 npm run build
 node dist/cli.js check ./scene.glb --profile playable-interior --out ./output</div>
+        <div class="note"><strong>After the npm release:</strong> run this command after version 0.0.1 is published.</div>
+        <div class="code-block">npx walkcheck@0.0.1 check ./scene.glb --profile playable-interior --out ./output</div>
         <div class="note"><strong>Static demo:</strong> this page does not upload or analyze files. The three reports above were generated locally ahead of time.</div>
       </div>
     </section>

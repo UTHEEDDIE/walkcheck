@@ -23,7 +23,7 @@ function finding(ruleId: string, measured: number | string, limit: number | stri
 
 function report(profile: LoadedProfile, source: string, sourceSha256: string | null, item: Finding, inputLimitMiB: number): AnalysisReport {
   return {
-    version: '0.1.0',
+    version: '0.0.1',
     verdict: 'REJECT',
     source,
     sourceSha256,

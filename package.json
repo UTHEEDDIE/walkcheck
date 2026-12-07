@@ -1,6 +1,6 @@
 {
   "name": "walkcheck",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Agent-friendly local validation for game-ready glTF scenes: CLI, compact JSON, repair targets and stdio MCP",
   "license": "Apache-2.0",

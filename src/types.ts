@@ -271,7 +271,7 @@ export interface CompactAnalysisReport extends Omit<AnalysisReport, 'agentResult
 }
 
 export interface AnalysisReport {
-  version: '0.1.0';
+  version: '0.0.1';
   verdict: 'PASS' | 'WARN' | 'REJECT';
   source: string;
   sourceSha256: string | null;

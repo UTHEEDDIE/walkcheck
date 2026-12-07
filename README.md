@@ -38,12 +38,20 @@ node dist/cli.js profiles --json
 
 Without `--profile` and without `walkcheck.config.json`, the default is **`playable-interior`**. It has no required gameplay tags.
 
-After `npm link` or installation, the `walkcheck` binary is available:
+After `npm link` or a global install, the `walkcheck` command is available:
 
 ```bash
 walkcheck check ./scene.glb --json --no-html
 walkcheck profiles --json
 walkcheck mcp
+```
+
+### Run through npx after the npm release
+
+The npm package is not published yet. Use the commands above to test this checkout. After version `0.0.1` is published, run Walkcheck without cloning the repository:
+
+```bash
+npx walkcheck@0.0.1 check ./scene.glb --profile playable-interior --out ./output
 ```
 
 Agent contract: [`SKILL.md`](SKILL.md). Detailed setup: [`AGENTS.md`](AGENTS.md), [`docs/agent-setup.md`](docs/agent-setup.md), [`llms.txt`](llms.txt).
@@ -317,12 +325,14 @@ Local stdio JSON-RPC; three tools:
 | `check_scene` | Real validation with compact report, findings, targets, remediation; HTML off by default. |
 | `inspect_scene_nodes` | Node names, world sizes, materials, triangle/instance counts, and tags without L4. |
 
+After version `0.0.1` is published to npm, use this MCP client config:
+
 ```json
 {
   "mcpServers": {
     "walkcheck": {
       "command": "npx",
-      "args": ["walkcheck", "mcp"]
+      "args": ["--yes", "walkcheck@0.0.1", "mcp"]
     }
   }
 }

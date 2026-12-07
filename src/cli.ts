@@ -17,7 +17,7 @@ import { DEFAULT_MAX_INPUT_MIB, MAX_CONFIGURED_INPUT_MIB } from './limits.js';
 import { DEFAULT_PROFILE, listBuiltinProfileSummaries } from './profile.js';
 
 const program = new Command();
-const VERSION = '0.1.0';
+const VERSION = '0.0.1';
 
 function reportLaunchError(error: unknown, json: boolean): void {
   const launch = classifyLaunchError(error);

@@ -30,7 +30,7 @@ node ./dist/cli.js mcp
 node ./dist/cli.js serve ./output --scene ./scene.glb
 ```
 
-After linking/installing, replace `node ./dist/cli.js` with `walkcheck`.
+After `npm link` or a global install, replace `node ./dist/cli.js` with `walkcheck`. After version `0.0.1` is published, use `npx walkcheck@0.0.1`.
 
 ## CLI JSON contract
 

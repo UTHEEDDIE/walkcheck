@@ -166,7 +166,7 @@ export async function generateReportHtml(
     </aside>
   </main>
   <div id="telemetry"></div>
-  <footer><span data-copy="verifiedBy">Verified locally by Walkcheck v0.1</span> · <span data-copy="profileLabel">Profile</span>: ${escapeHtml(report.profileName)} · <span data-copy="noUpload">0 bytes uploaded</span></footer>
+  <footer><span data-copy="verifiedBy">Verified locally by Walkcheck v0.0.1</span> · <span data-copy="profileLabel">Profile</span>: ${escapeHtml(report.profileName)} · <span data-copy="noUpload">0 bytes uploaded</span></footer>
   <script id="walkcheck-report-data">window.walkcheckReport=${jsonReport};window.walkcheckScene=${jsonScene};window.walkcheckEmbeddedScene=null;</script>
   <script>${bundle}</script>
 </body>

@@ -23,6 +23,14 @@ node ./dist/cli.js check ./scene.glb --profile playable-interior --out ./output
 
 After `npm link`, use `walkcheck` directly.
 
+## Run through npx after the npm release
+
+The npm package is not published yet. To test this checkout, run `node ./dist/cli.js` as shown above. After version `0.0.1` is published, you can run a scene without cloning the repository:
+
+```bash
+npx walkcheck@0.0.1 check ./scene.glb --profile playable-interior --out ./output
+```
+
 ## CLI
 
 ```bash

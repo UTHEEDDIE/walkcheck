@@ -29,6 +29,10 @@ walkcheck --version
 
 The `walkcheck` command is then available in the shell.
 
+## Prepare the first npm release
+
+The package version is `0.0.1`. The manifest still sets `"private": true`, so npm will refuse to publish it. Remove that field when you are ready to publish.
+
 ## 3. MCP client configuration
 
 For a source checkout:
@@ -44,14 +48,27 @@ For a source checkout:
 }
 ```
 
-For a linked/global install:
+After `npm link` or a global install:
+
+```json
+{
+  "mcpServers": {
+    "walkcheck": {
+      "command": "walkcheck",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+After version `0.0.1` is published to npm, you can use this config instead:
 
 ```json
 {
   "mcpServers": {
     "walkcheck": {
       "command": "npx",
-      "args": ["walkcheck", "mcp"]
+      "args": ["--yes", "walkcheck@0.0.1", "mcp"]
     }
   }
 }

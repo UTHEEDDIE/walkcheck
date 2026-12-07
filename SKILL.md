@@ -20,11 +20,13 @@ Related references: [`AGENTS.md`](AGENTS.md) for the integration guide, [`llms.t
 ## CLI
 
 ```bash
-npx walkcheck profiles --json
-npx walkcheck check ./scene.glb --json --no-html --max-findings 25
-npx walkcheck check ./chair.glb --profile game-prop --json --no-html
-npx walkcheck check ./street.glb --profile playable-level --json --no-html
+node ./dist/cli.js profiles --json
+node ./dist/cli.js check ./scene.glb --json --no-html --max-findings 25
+node ./dist/cli.js check ./chair.glb --profile game-prop --json --no-html
+node ./dist/cli.js check ./street.glb --profile playable-level --json --no-html
 ```
+
+After version `0.0.1` is published to npm, use `npx walkcheck@0.0.1` in place of `node ./dist/cli.js`.
 
 Default profile is `playable-interior`; it has no required `SPAWN_`/`ZONE_` tags.
 Use `game-prop` for furniture, vehicles and static props, `web-commerce` for
@@ -129,18 +131,20 @@ do not.
 - `COLLISION_` keep-through-filter geometry;
 - `DECOR_`, `FOLIAGE_` excluded from navmesh where the profile says so.
 
-Run `npx walkcheck profiles --json` for exact bounds, budgets and tag requirements.
+Run `node ./dist/cli.js profiles --json` for bounds, budgets and tag requirements. After the npm release, use `npx walkcheck@0.0.1 profiles --json`.
 
 ## MCP (local stdio, no network server)
 
 Three compact tools; a clean check adds no INFO or render-mesh payload.
+
+After version `0.0.1` is published to npm, configure the MCP client as follows:
 
 ```json
 {
   "mcpServers": {
     "walkcheck": {
       "command": "npx",
-      "args": ["walkcheck", "mcp"]
+      "args": ["--yes", "walkcheck@0.0.1", "mcp"]
     }
   }
 }

@@ -360,7 +360,7 @@ async function main(): Promise<void> {
     repoRoot: REPO_ROOT,
     tool: {
       name: 'walkcheck',
-      version: '0.1.0',
+      version: '0.0.1',
       gitCommit,
       node: process.version,
       platform: `${platform()} ${release()}`,

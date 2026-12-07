@@ -72,7 +72,7 @@ function toolResult(value: unknown, isError = false) {
 }
 
 export function createMcpServer(): McpServer {
-  const server = new McpServer({ name: 'walkcheck', version: '0.1.0' });
+  const server = new McpServer({ name: 'walkcheck', version: '0.0.1' });
 
   server.registerTool('list_profiles', {
     title: 'List Walkcheck profiles',
