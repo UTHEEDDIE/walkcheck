@@ -4,6 +4,10 @@
 
 # Walkcheck
 
+<p align="center">
+  <img src="walkcheck.jpg" alt="Walkcheck overview" width="100%">
+</p>
+
 **A local CLI and MCP tool for validating glTF 2.0 scenes used by AI agents, web engines, and game pipelines.**
 
 Walkcheck checks file structure, resource budgets, scale, pivots, floors, and capsule reachability. Reports include machine-readable repair targets. Walkcheck does not upload scene files or use a cloud service or database.
