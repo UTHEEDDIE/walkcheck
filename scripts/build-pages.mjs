@@ -181,7 +181,7 @@ function landingPage(built) {
     .card{display:flex;flex-direction:column;min-height:214px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}.card:hover{border-color:#b9c9d7;transform:translateY(-2px);box-shadow:0 12px 28px -20px #0f172a55}
     .card-kicker{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;line-height:1.4}.card h3{font-size:19px;letter-spacing:-.02em;margin:10px 0 7px;color:var(--navy)}.card p{font-size:13px;line-height:1.55;color:#64748b;margin:0 0 18px}.card-credit{display:block;margin:0 0 16px;color:#526174;font-size:10px;font-weight:600}.card-credit a{text-decoration:none}.card-credit a:hover{text-decoration:underline}.card-link{margin-top:auto;color:var(--navy);font-size:11px;font-weight:800}.card-link:after{content:" →"}
     .checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.check{padding:20px;border:1px solid var(--line);border-radius:14px;background:#fbfdff}.check .num{display:block;color:var(--orange);font:800 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace;margin-bottom:14px}.check b{display:block;color:var(--navy);font-size:15px;margin-bottom:6px}.check p{margin:0;color:#64748b;font-size:13px;line-height:1.55}
-    .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.step{padding:20px;border-top:2px solid var(--navy);background:#fff}.step .num{color:var(--blue);font:800 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace}.step h3{font-size:17px;margin:12px 0 7px;color:var(--navy)}.step p{font-size:13px;color:#64748b;margin:0}
+    .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.step{padding:20px;border-top:2px solid var(--navy);background:#fff}.step .num{color:var(--blue);font:800 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace}.step h3{font-size:17px;margin:12px 0 7px;color:var(--navy)}.step p{font-size:13px;color:#64748b;margin:0}
     .benchmark{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding:30px;border-radius:16px;background:var(--navy);color:#eef6fb}
     .benchmark .eyebrow{color:#8fd2f0}.benchmark h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.03em;line-height:1.15;margin:0 0 10px}.benchmark p{margin:0;color:#b9cfdd;font-size:13px;max-width:50ch}.benchmark-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}.benchmark-links a{color:#fff;font-size:13px;font-weight:700;text-underline-offset:3px}.benchmark-links a:hover{color:#a6e2f7}
     .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:14px;border:1px solid #2c5772;border-radius:10px;background:#0b2e47}.stat b{display:block;font-size:26px;line-height:1;letter-spacing:-.04em;color:#fff}.stat span{display:block;margin-top:6px;color:#aec8d7;font-size:10px;line-height:1.3}
@@ -259,11 +259,12 @@ function landingPage(built) {
     </section>
     <section class="section" id="how">
       <div class="container">
-        <div class="section-head"><p class="eyebrow">The loop</p><h2>Inspect. Fix. Re-run.</h2><p>Designed for a local shell or an AI agent: one compact JSON report, repair targets when available, no upload and no database.</p></div>
+        <div class="section-head"><p class="eyebrow">The loop</p><h2>Check raw or optimized.</h2><p>Optimization is optional: if a project needs smaller files or less VRAM, compress a copy with gltfpack, meshoptimizer or glTF Transform, then validate the exact shipping artifact with Walkcheck. Local shell or AI agent, no upload and no database.</p></div>
         <div class="steps">
-          <div class="step"><span class="num">01</span><h3>Check</h3><p>Run the CLI or MCP tool on a scene. The report names the profile and the layer that failed.</p></div>
-          <div class="step"><span class="num">02</span><h3>Read guidance</h3><p>Each finding includes a message and repair hint. Use node, material or texture names, positions and remediation actions when supplied.</p></div>
-          <div class="step"><span class="num">03</span><h3>Re-run</h3><p>Fix in Blender or Three.js, export again, and compare reports with <code>walkcheck diff</code>.</p></div>
+          <div class="step"><span class="num">01</span><h3>Prepare</h3><p>Author the raw scene. If size or VRAM matters, optimize a copy and keep named nodes, materials and extras so gameplay tags survive.</p></div>
+          <div class="step"><span class="num">02</span><h3>Check</h3><p>Run Walkcheck on the raw file or the optimized copy. The report names the profile and the layer that failed.</p></div>
+          <div class="step"><span class="num">03</span><h3>Read guidance</h3><p>Each finding includes a message and repair hint. Use node, material or texture names, positions and remediation actions when supplied.</p></div>
+          <div class="step"><span class="num">04</span><h3>Re-run</h3><p>Fix in Blender or Three.js, check again, and compare reports with <code>walkcheck diff</code>.</p></div>
         </div>
       </div>
     </section>

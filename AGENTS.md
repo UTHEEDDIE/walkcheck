@@ -8,6 +8,8 @@ inspect -> check -> read targets -> fix -> check again
 
 All analysis is local. Walkcheck has no upload, no database and no network MCP server.
 
+Walkcheck validates a scene; it does not require an optimizer. If the project uses gltfpack, meshoptimizer or glTF Transform, validate a copy of the optimized artifact as well as the raw export. See [§3](#3-repair-loop).
+
 ---
 
 ## 1. Connect through MCP (recommended)
@@ -57,7 +59,7 @@ After version `0.0.1` is published to npm, use this MCP client config:
 
 | Tool | Purpose |
 |---|---|
-| `list_profiles` | Exact profile IDs, bounds, budgets, agent settings and `SPAWN_`/`ZONE_`/`COLLISION_`/`DECOR_`/`FOLIAGE_` naming rules. |
+| `list_profiles` | Exact built-in and project profile IDs, `source`, bounds, budgets, agent settings and `SPAWN_`/`ZONE_`/`COLLISION_`/`DECOR_`/`FOLIAGE_` naming rules. |
 | `check_scene` | Runs real glTF validation, metrics, L3 floor probes and L4 navmesh; returns a compact report with findings and repair targets. HTML is off by default. |
 | `inspect_scene_nodes` | Returns node names, world sizes, materials, triangle/instance counts and tags without L4 or HTML. Use before/after editing to understand a scene quickly. |
 
@@ -144,6 +146,7 @@ Invalid input paths and unsupported extensions are launch errors (`2`). Malforme
 3. **Read only actionable fields.** Use `severity`, `ruleId`, `position`, `targets`, `message`, `hint`.
 4. **Select exact objects.** Prefer `targets.nodeNames`, `targets.materialNames`, `targets.textureNames`. If a target list is empty, use `position` and the hint.
 5. **Fix and rerun.** Do not ask for a full HTML report unless a human needs it.
+6. **If the project uses an optimizer, check the optimized copy again.** `walkcheck optimize` wraps gltfpack and preserves named nodes, materials and extras, but simplification and quantization can still close openings or move tags. Validate the optimized file, not only the raw export.
 
 Clean PASS output is intentionally small: `findings: []`, `totalFindings: 0`, `findingsTruncated: false`.
 
@@ -201,7 +204,7 @@ Run `list_profiles` or `walkcheck profiles --json` before generating a scene. Th
 - voxel size, floor-sample step and navmesh build settings;
 - geometry include/exclude prefixes.
 
-The default is `playable-interior`. Use `game-prop` for props, `playable-level` for 10–120 m locations, `web-commerce` for web viewers and `ai-raw-gate` for fresh AI assets. The Smogport profiles are example-game contracts and are never selected implicitly. Unknown profile keys are rejected. Do not guess a profile shape; copy a built-in JSON profile or inherit one through `extends` in `walkcheck.config.json`.
+The default is `playable-interior`. Built-in budgets are starter presets, not universal hardware requirements. Use `walkcheck setup` to create project-specific `walkcheck.config.json`, `walkcheck config` to inspect effective values, and `walkcheck profile create <id> --from <preset>` for a named editable profile. Check `--max-*` flags override matching budgets for one run. The default profile has no required `SPAWN_`/`ZONE_` tags. The Smogport profiles are example-game contracts and are never selected implicitly. Unknown profile/config keys are rejected.
 
 ---
 

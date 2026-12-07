@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { access, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
+import { dirname, extname, resolve } from 'node:path';
 import type {
   AgentType,
   ConnectorProfile,
@@ -548,6 +548,7 @@ export function parsePolicyProfile(value: unknown): PolicyProfile {
 export interface ProfileSummary {
   id: string;
   name: string;
+  source: 'built-in' | 'project';
   scope: PolicyProfile['scope'];
   useCase: string;
   enabledLayers: Array<'L0' | 'L1' | 'L2' | 'L3' | 'L4'>;
@@ -585,49 +586,141 @@ function enabledLayers(profile: PolicyProfile): ProfileSummary['enabledLayers'] 
 export async function listBuiltinProfileSummaries(): Promise<ProfileSummary[]> {
   return Promise.all(builtinProfileNames().map(async (name) => {
     const { profile } = await loadProfile(name);
-    const maxBound = Math.max(profile.boundsMeters.maxX, profile.boundsMeters.maxY, profile.boundsMeters.maxZ);
-    return {
-      id: profile.id,
-      name: profile.name,
-      scope: profile.scope,
-      useCase: profile.useCase,
-      enabledLayers: enabledLayers(profile),
-      boundsRangeMeters: { min: profile.boundsMeters.minLargestDimensionMeters, max: maxBound },
-      requiredNodePrefixes: [...new Set(profile.requiredNodes.map((rule) => rule.prefix))],
-      vramMode: profile.budgets.vramMode ?? 'raw-rgba8',
-      assetType: profile.assetType,
-      checks: profile.checks,
-      boundsMeters: profile.boundsMeters,
-      budgets: profile.budgets,
-      requiredNodes: profile.requiredNodes,
-      agents: profile.agents.map((agent) => ({
-        id: agent.id,
-        name: agent.name,
-        type: agent.type,
-        radius: agent.radius,
-        height: agent.height,
-        maxStepHeight: agent.maxStepHeight,
-        maxSlopeDeg: agent.maxSlopeDeg,
-        minPassageWidth: agent.minPassageWidth,
-        voxel: agent.voxel,
-      })),
-      naming: {
-        spawnPrefix: 'SPAWN_',
-        zonePrefix: 'ZONE_',
-        connectorPrefix: 'CONNECTOR_',
-        includeNodePrefixes: profile.walkabilityConfig.geometry.includeNodePrefixes,
-        excludeNodePrefixes: profile.walkabilityConfig.geometry.excludeNodePrefixes,
-      },
-      ...(profile.pivotNodeName ? { pivotNodeName: profile.pivotNodeName } : {}),
-    };
+    return profileSummary(profile, 'built-in');
   }));
 }
 
-export async function loadProfile(input = DEFAULT_PROFILE): Promise<LoadedProfile> {
+function profileSummary(profile: PolicyProfile, source: ProfileSummary['source']): ProfileSummary {
+  const maxBound = Math.max(profile.boundsMeters.maxX, profile.boundsMeters.maxY, profile.boundsMeters.maxZ);
+  return {
+    id: profile.id,
+    name: profile.name,
+    source,
+    scope: profile.scope,
+    useCase: profile.useCase,
+    enabledLayers: enabledLayers(profile),
+    boundsRangeMeters: { min: profile.boundsMeters.minLargestDimensionMeters, max: maxBound },
+    requiredNodePrefixes: [...new Set(profile.requiredNodes.map((rule) => rule.prefix))],
+    vramMode: profile.budgets.vramMode ?? 'raw-rgba8',
+    assetType: profile.assetType,
+    checks: profile.checks,
+    boundsMeters: profile.boundsMeters,
+    budgets: profile.budgets,
+    requiredNodes: profile.requiredNodes,
+    agents: profile.agents.map((agent) => ({
+      id: agent.id,
+      name: agent.name,
+      type: agent.type,
+      radius: agent.radius,
+      height: agent.height,
+      maxStepHeight: agent.maxStepHeight,
+      maxSlopeDeg: agent.maxSlopeDeg,
+      minPassageWidth: agent.minPassageWidth,
+      voxel: agent.voxel,
+    })),
+    naming: {
+      spawnPrefix: 'SPAWN_',
+      zonePrefix: 'ZONE_',
+      connectorPrefix: 'CONNECTOR_',
+      includeNodePrefixes: profile.walkabilityConfig.geometry.includeNodePrefixes,
+      excludeNodePrefixes: profile.walkabilityConfig.geometry.excludeNodePrefixes,
+    },
+    ...(profile.pivotNodeName ? { pivotNodeName: profile.pivotNodeName } : {}),
+  };
+}
+
+const PROJECT_PROFILE_DIRECTORY = 'walkcheck.profiles';
+const PROFILE_ID_PATTERN = /^[a-z0-9][a-z0-9_-]{0,63}$/i;
+
+async function exists(path: string): Promise<boolean> {
+  try {
+    await access(path);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function resolveProfilePath(input: string): Promise<string> {
   const resolvedInput = LEGACY_PROFILE_ALIASES[input] ?? input;
-  const path = BUILTIN_PROFILES.has(resolvedInput)
-    ? resolve(PROFILE_DIRECTORY, `${resolvedInput}.json`)
-    : resolve(process.cwd(), resolvedInput);
+  if (BUILTIN_PROFILES.has(resolvedInput)) return resolve(PROFILE_DIRECTORY, `${resolvedInput}.json`);
+
+  const explicitPath = resolve(process.cwd(), input);
+  if (extname(input).toLowerCase() === '.json' || /[\\/]/.test(input)) return explicitPath;
+  if (PROFILE_ID_PATTERN.test(input)) {
+    const projectPath = resolve(process.cwd(), PROJECT_PROFILE_DIRECTORY, `${input}.json`);
+    if (await exists(projectPath)) return projectPath;
+  }
+  if (await exists(explicitPath)) return explicitPath;
+  return explicitPath;
+}
+
+export async function listProfileSummaries(): Promise<ProfileSummary[]> {
+  const summaries = await listBuiltinProfileSummaries();
+  const ids = new Set(summaries.map((profile) => profile.id));
+  const directory = resolve(process.cwd(), PROJECT_PROFILE_DIRECTORY);
+  let entries;
+  try {
+    entries = await readdir(directory, { withFileTypes: true });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return summaries;
+    throw new Error(`Could not list project profiles in ${directory}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+
+  for (const entry of entries.filter((item) => item.isFile() && extname(item.name).toLowerCase() === '.json').sort((a, b) => a.name.localeCompare(b.name))) {
+    const filePath = resolve(directory, entry.name);
+    const { profile } = await loadProfile(filePath);
+    const fileId = entry.name.slice(0, -extname(entry.name).length);
+    if (!PROFILE_ID_PATTERN.test(fileId)) throw new Error(`Project profile filename must be a simple profile ID: ${entry.name}`);
+    if (profile.id !== fileId) throw new Error(`Project profile ${entry.name} declares id "${profile.id}"; its id must match the filename.`);
+    if (Object.hasOwn(LEGACY_PROFILE_ALIASES, profile.id)) throw new Error(`Project profile id "${profile.id}" is reserved as a legacy alias.`);
+    if (ids.has(profile.id)) throw new Error(`Duplicate profile id "${profile.id}" in ${entry.name}.`);
+    ids.add(profile.id);
+    summaries.push(profileSummary(profile, 'project'));
+  }
+  return summaries;
+}
+
+export async function createProjectProfile(
+  id: string,
+  from = 'game-prop',
+  options: { outputPath?: string; force?: boolean } = {},
+): Promise<string> {
+  if (!PROFILE_ID_PATTERN.test(id)) throw new Error('Profile id must start with a letter or number and contain only letters, numbers, underscores, or hyphens (maximum 64 characters).');
+  if (BUILTIN_PROFILES.has(id) || Object.hasOwn(LEGACY_PROFILE_ALIASES, id)) {
+    throw new Error(`Profile id "${id}" is reserved by a built-in profile.`);
+  }
+  const sourcePath = await resolveProfilePath(from);
+  const sourceText = await readFile(sourcePath, 'utf8');
+  let source: unknown;
+  try {
+    source = JSON.parse(sourceText);
+  } catch {
+    throw new Error(`Could not read JSON profile: ${sourcePath}`);
+  }
+  const parsedSource = parsePolicyProfile(source);
+  if (!isRecord(source)) throw new Error(`Could not read JSON profile: ${sourcePath}`);
+  const custom = {
+    ...source,
+    id,
+    name: id.replace(/[-_]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()),
+    useCase: `Custom project profile based on ${parsedSource.id}. Edit budgets and bounds for your target.`,
+  };
+  parsePolicyProfile(custom);
+
+  const outputPath = resolve(options.outputPath ?? resolve(process.cwd(), PROJECT_PROFILE_DIRECTORY, `${id}.json`));
+  await mkdir(dirname(outputPath), { recursive: true });
+  try {
+    await writeFile(outputPath, `${JSON.stringify(custom, null, 2)}\n`, options.force ? 'utf8' : { encoding: 'utf8', flag: 'wx' });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'EEXIST') throw new Error(`Profile already exists: ${outputPath}. Use --force to replace it.`);
+    throw error;
+  }
+  return outputPath;
+}
+
+export async function loadProfile(input = DEFAULT_PROFILE): Promise<LoadedProfile> {
+  const path = await resolveProfilePath(input);
   let bytes: Buffer;
   try {
     bytes = await readFile(path);
@@ -636,13 +729,20 @@ export async function loadProfile(input = DEFAULT_PROFILE): Promise<LoadedProfil
   }
   let parsed: unknown;
   try {
-    parsed = JSON.parse(bytes.toString('utf8')) as unknown;
+    parsed = JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, '')) as unknown;
   } catch {
     throw new Error(`Could not read JSON profile: ${path}`);
   }
 
+  const profile = parsePolicyProfile(parsed);
+  const resolvedInput = LEGACY_PROFILE_ALIASES[input] ?? input;
+  if (PROFILE_ID_PATTERN.test(resolvedInput) && !BUILTIN_PROFILES.has(resolvedInput)
+    && path === resolve(process.cwd(), PROJECT_PROFILE_DIRECTORY, `${resolvedInput}.json`)
+    && profile.id !== resolvedInput) {
+    throw new Error(`Project profile ${resolvedInput}.json declares id "${profile.id}"; its id must match the filename.`);
+  }
   return {
-    profile: parsePolicyProfile(parsed),
+    profile,
     sha256: createHash('sha256').update(bytes).digest('hex'),
   };
 }

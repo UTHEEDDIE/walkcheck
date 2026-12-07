@@ -535,6 +535,9 @@ function validatorFindings(result: ValidationResult, json: Record<string, unknow
   for (const [index, issue] of result.issues.messages.entries()) {
     if (issue.code === 'UNUSED_OBJECT' && issue.pointer && instancingAccessorPointers.has(issue.pointer)) continue;
     if (issue.code === 'NODE_EMPTY' && issue.pointer && markerNodePointers.has(issue.pointer)) continue;
+    // gltfpack uses meshoptimizer compression; the Khronos validator reports
+    // this as unsupported even though Walkcheck decodes it before analysis.
+    if (issue.code === 'UNSUPPORTED_EXTENSION' && /'(?:EXT|KHR)_meshopt_compression'/.test(issue.message)) continue;
     const severity: Finding['severity'] = issue.severity === 0
       ? 'ERROR'
       : issue.severity === 1 || issue.code === 'UNSUPPORTED_EXTENSION'

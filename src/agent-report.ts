@@ -1,4 +1,5 @@
 import type { AnalysisReport, CompactAnalysisReport, Finding } from './types.js';
+import { ConfigError } from './config.js';
 
 export const DEFAULT_AGENT_MAX_FINDINGS = 25;
 const LAUNCH_RULES: Record<string, string> = {
@@ -19,6 +20,7 @@ export class AgentLaunchError extends Error {
 
 export function classifyLaunchError(error: unknown): AgentLaunchError {
   if (error instanceof AgentLaunchError) return error;
+  if (error instanceof ConfigError) return new AgentLaunchError('INVALID_ARGUMENT', error.message);
   const message = error instanceof Error ? error.message : String(error);
   if (/profile/i.test(message)) return new AgentLaunchError('PROFILE_ERROR', message);
   if (/--max-input-mib|whole number|integer/i.test(message)) return new AgentLaunchError('INVALID_ARGUMENT', message);

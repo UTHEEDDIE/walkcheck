@@ -21,14 +21,20 @@ Related references: [`AGENTS.md`](AGENTS.md) for the integration guide, [`llms.t
 
 ```bash
 node ./dist/cli.js profiles --json
+node ./dist/cli.js setup
+node ./dist/cli.js config
+node ./dist/cli.js profile create desktop-prop --from game-prop
 node ./dist/cli.js check ./scene.glb --json --no-html --max-findings 25
 node ./dist/cli.js check ./chair.glb --profile game-prop --json --no-html
+node ./dist/cli.js check ./chair.glb --max-triangles 120000 --max-draw-calls 40 --json --no-html
 node ./dist/cli.js check ./street.glb --profile playable-level --json --no-html
+node ./dist/cli.js optimize ./scene.glb --out ./optimized.glb
 ```
 
 After version `0.0.1` is published to npm, use `npx walkcheck@0.0.1` in place of `node ./dist/cli.js`.
 
-Default profile is `playable-interior`; it has no required `SPAWN_`/`ZONE_` tags.
+Default profile is `playable-interior`; it has no required `SPAWN_`/`ZONE_` tags. Built-in profiles are starter presets, not universal hardware budgets. Use `walkcheck setup` to create project-specific values, `walkcheck config` to inspect the effective settings, or pass one-check `--max-*` overrides.
+Optimization is optional. `walkcheck optimize` wraps gltfpack; if the project uses gltfpack or glTF Transform, validate the optimized file as well as the raw export.
 Use `game-prop` for furniture, vehicles and static props, `web-commerce` for
 web product viewers, `playable-level` for 10–120 m locations, and `ai-raw-gate`
 for a strict first pass on fresh AI-generated assets. The Smogport profiles are
@@ -70,21 +76,35 @@ walkcheck skill
 
 ## Project config
 
-Place `walkcheck.config.json` in the project root (or pass `--config`). It can extend a built-in profile, select layers, override budgets/severity and waive intentional exceptions:
+Place `walkcheck.config.json` in the project root (or pass `--config`). It can extend a built-in or project profile, select layers, override `budgets` and `boundsMeters`, set severity and waive intentional exceptions:
 
 ```json
 {
   "extends": "playable-interior",
   "layers": ["L0", "L1", "L2"],
+  "budgets": {
+    "maxTriangles": 180000,
+    "maxTrianglesWarn": 120000,
+    "maxDrawCalls": 96,
+    "maxVramMB": 64,
+    "maxTextureSize": 4096
+  },
+  "boundsMeters": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
   "rules": {
-    "L1_VRAM_BUDGET": { "mode": "compressed-bptc", "maxMB": 64 },
     "L4_REQUIRED_NODES_MISSING": "error"
   },
   "waivers": [{ "rule": "L3_SINGLE_SIDED_WALLS", "node": "Flag_Banner_01" }]
 }
 ```
 
-`off` removes a rule from the verdict, `warn` demotes it, `error` promotes it. Waivers only suppress the matching rule/target, never the whole layer. L3 and L4 are coupled in one walkability pass: include both or neither in `layers`.
+`off` removes a rule from the verdict, `warn` demotes it, `error` promotes it. Waivers only suppress the matching rule/target, never the whole layer. Structural L0 errors are never waived or demoted. L3 and L4 are coupled in one walkability pass: selecting either runs both, so list both in `layers` for explicit full coverage.
 
 ## Finding targets
 
@@ -154,8 +174,8 @@ For a source checkout use `node`, with the absolute path to `dist/cli.js` and `m
 
 Tools:
 
-- `list_profiles` — exact profile IDs, `scope`, `useCase`, enabled layers, bounds, budgets, required tags.
-- `check_scene` — `{ filePath, profile?, customProfilePath?, maxFindings?, writeHtmlReport? }`; returns `{ exitCode, report }` with no render meshes. HTML is off by default. `profile` defaults to `playable-interior`.
+- `list_profiles` — built-in and project profile IDs, `source`, `scope`, `useCase`, enabled layers, bounds, budgets and required tags.
+- `check_scene` — `{ filePath, profile?, customProfilePath?, maxFindings?, writeHtmlReport? }`; returns `{ exitCode, report }` with no render meshes. HTML is off by default. `profile` accepts built-in or project profile IDs and defaults to `playable-interior`.
 - `inspect_scene_nodes` — node names, world sizes, materials, triangle/instance counts and tags without L4.
 
 For Blender MCP: export GLB, call `inspect_scene_nodes` to confirm names, call `check_scene`, edit the returned `targets`, export, repeat. Do not read `report.html` into context.

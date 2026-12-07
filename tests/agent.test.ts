@@ -17,9 +17,10 @@ interface CliResult {
   stderr: string;
 }
 
-function runCli(args: string[]): CliResult {
-  const result = spawnSync(process.execPath, ['--import', pathToFileURL(memoryShim).href, '--import', 'tsx', cli, ...args], {
-    cwd: root,
+function runCli(args: string[], options: { cwd?: string; input?: string } = {}): CliResult {
+  const result = spawnSync(process.execPath, ['--import', pathToFileURL(memoryShim).href, '--import', import.meta.resolve('tsx'), cli, ...args], {
+    cwd: options.cwd ?? root,
+    input: options.input,
     encoding: 'utf8',
     timeout: 120_000,
   });
@@ -78,6 +79,114 @@ async function makeMultiPrimitiveScene(): Promise<Uint8Array> {
 }
 
 describe('agent-facing Walkcheck contract', () => {
+  it('uses one-check budget overrides in the returned and persisted reports', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'walkcheck-cli-budget-'));
+    try {
+      const scene = join(directory, 'multi.glb');
+      const out = join(directory, 'out');
+      writeFileSync(scene, await makeMultiPrimitiveScene());
+      const result = runCli([
+        'check', scene, '--profile', 'game-prop', '--max-triangles', '1',
+        '--max-draw-calls', '1', '--max-vram-mb', '2.5', '--max-texture-size', '8',
+        '--json', '--no-html', '--out', out,
+      ], { cwd: directory });
+      expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(1);
+      const returned = JSON.parse(result.stdout) as { profileBudgets: { maxTriangles: number; maxDrawCalls: number; maxVramMB: number; maxTextureSize: number }; findings: Array<{ ruleId: string; limit: number }> };
+      const persistedText = readFileSync(join(out, 'report.json'), 'utf8');
+      const persisted = JSON.parse(persistedText) as typeof returned;
+      expect(returned.profileBudgets).toMatchObject({ maxTriangles: 1, maxDrawCalls: 1, maxVramMB: 2.5, maxTextureSize: 8 });
+      expect(returned.findings.some((finding) => finding.ruleId === 'L1_DRAW_CALL_BUDGET' && finding.limit === 1)).toBe(true);
+      expect(returned.findings.some((finding) => finding.ruleId === 'L1_TRIANGLE_BUDGET' && finding.limit === 1)).toBe(true);
+      expect(persisted).toEqual(returned);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  }, 120_000);
+
+  it('creates a project profile, lists it, and selects it by ID', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'walkcheck-project-profile-'));
+    try {
+      const scene = join(directory, 'scene.glb');
+      writeFileSync(scene, await makeMultiPrimitiveScene());
+      const created = runCli(['profile', 'create', 'my-prop', '--from', 'game-prop'], { cwd: directory });
+      expect(created.status, `${created.stdout}\n${created.stderr}`).toBe(0);
+      expect(readFileSync(join(directory, 'walkcheck.profiles', 'my-prop.json'), 'utf8')).toContain('"id": "my-prop"');
+
+      const listed = runCli(['profiles', '--json'], { cwd: directory });
+      expect(listed.status, `${listed.stdout}\n${listed.stderr}`).toBe(0);
+      expect((JSON.parse(listed.stdout) as Array<{ id: string; source: string }>).some((item) => item.id === 'my-prop' && item.source === 'project')).toBe(true);
+
+      const checked = runCli(['check', scene, '--profile', 'my-prop', '--json', '--no-html', '--out', join(directory, 'out')], { cwd: directory });
+      expect(checked.status, `${checked.stdout}\n${checked.stderr}`).toBe(0);
+      expect((JSON.parse(checked.stdout) as { profile: string }).profile).toBe('my-prop');
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  }, 120_000);
+
+  it('uses the compressed default ratio when setup switches a raw profile', () => {
+    const directory = mkdtempSync(join(tmpdir(), 'walkcheck-setup-ratio-'));
+    try {
+      const configPath = join(directory, 'walkcheck.config.json');
+      const setup = runCli(['setup', '--profile', 'web-commerce', '--out', configPath], {
+        cwd: directory,
+        input: `${'\n'.repeat(5)}compressed-engine\n${'\n'.repeat(7)}`,
+      });
+      expect(setup.status, `${setup.stdout}\n${setup.stderr}`).toBe(0);
+      const saved = JSON.parse(readFileSync(configPath, 'utf8')) as { budgets: { vramMode: string; textureCompressionRatio: number } };
+      expect(saved.budgets.vramMode).toBe('compressed-engine');
+      expect(saved.budgets.textureCompressionRatio).toBe(4);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  }, 120_000);
+
+  it('creates a project config interactively and shows the effective values', () => {
+    const directory = mkdtempSync(join(tmpdir(), 'walkcheck-setup-'));
+    try {
+      const configPath = join(directory, 'walkcheck.config.json');
+      const setup = runCli(['setup', '--out', configPath], { cwd: directory, input: '\n'.repeat(14) });
+      expect(setup.status, `${setup.stdout}\n${setup.stderr}`).toBe(0);
+      const saved = JSON.parse(readFileSync(configPath, 'utf8')) as { extends: string; budgets: { maxTriangles: number } };
+      expect(saved.extends).toBe('game-prop');
+      expect(saved.budgets.maxTriangles).toBe(50000);
+
+      const shown = runCli(['config', '--config', configPath], { cwd: directory });
+      expect(shown.status).toBe(0);
+      expect((JSON.parse(shown.stdout) as { effectiveProfile: { budgets: { maxTriangles: number } } }).effectiveProfile.budgets.maxTriangles).toBe(50000);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  }, 120_000);
+
+  it('handles a zero-byte scene and empty config with explicit exits and persisted evidence', () => {
+    const directory = mkdtempSync(join(tmpdir(), 'walkcheck-empty-edge-'));
+    try {
+      const scene = join(directory, 'empty.glb');
+      const emptyConfig = join(directory, 'walkcheck.config.json');
+      const sceneOut = join(directory, 'empty-report');
+      writeFileSync(scene, Buffer.alloc(0));
+      const emptyScene = runCli(['check', scene, '--profile', 'game-prop', '--json', '--no-html', '--out', sceneOut], { cwd: directory });
+      expect(emptyScene.status, `${emptyScene.stdout}\n${emptyScene.stderr}`).toBe(1);
+      const sceneReport = JSON.parse(readFileSync(join(sceneOut, 'report.json'), 'utf8')) as { stoppedAt?: string; findings: Array<{ ruleId: string }> };
+      expect(sceneReport.stoppedAt).toBe('L0');
+      expect(sceneReport.findings[0]?.ruleId).toBe('L0_GLB_INVALID_HEADER');
+
+      writeFileSync(emptyConfig, '');
+      const badConfig = runCli(['check', scene, '--config', emptyConfig, '--json', '--no-html', '--out', join(directory, 'must-not-exist')], { cwd: directory });
+      expect(badConfig.status, `${badConfig.stdout}\n${badConfig.stderr}`).toBe(2);
+      expect(JSON.parse(badConfig.stdout)).toMatchObject({ error: { code: 'INVALID_ARGUMENT', message: expect.stringContaining('not valid JSON') } });
+      expect(() => readFileSync(join(directory, 'must-not-exist', 'report.json'))).toThrow();
+
+      rmSync(emptyConfig);
+      const zeroLimit = runCli(['check', scene, '--max-triangles', '0', '--json', '--no-html'], { cwd: directory });
+      expect(zeroLimit.status, `${zeroLimit.stdout}\n${zeroLimit.stderr}`).toBe(2);
+      expect(JSON.parse(zeroLimit.stdout)).toMatchObject({ error: { code: 'INVALID_ARGUMENT' } });
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  }, 120_000);
+
   it('prints only valid compact JSON and returns exit 0 for PASS', () => {
     const directory = mkdtempSync(join(tmpdir(), 'walkcheck-pass-'));
     try {

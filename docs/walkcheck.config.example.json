@@ -1,15 +1,28 @@
 {
   "extends": "playable-interior",
   "layers": ["L0", "L1", "L2", "L3", "L4"],
+  "budgets": {
+    "maxTriangles": 180000,
+    "maxTrianglesWarn": 120000,
+    "maxDrawCalls": 96,
+    "maxVramMB": 64,
+    "maxTextureSize": 4096,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "boundsMeters": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
   "rules": {
     "L4_REQUIRED_NODES_MISSING": "error",
     "L3_SINGLE_SIDED_WALLS": "error",
     "L3_GRID_LIMIT": "error",
-    "L4_GRID_LIMIT": "error",
-    "L1_VRAM_BUDGET": {
-      "mode": "compressed-bptc",
-      "maxMB": 64
-    }
+    "L4_GRID_LIMIT": "error"
   },
   "waivers": [
     {

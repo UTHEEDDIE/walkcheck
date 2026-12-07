@@ -9,7 +9,7 @@
 - [docs/agent-setup.md](docs/agent-setup.md): Setup guide and smoke test
 - [README.md](README.md): Overview, quickstart, CLI/MCP reference, profiles, validation layers and limits
 - [GUIDE.md](GUIDE.md): Human operator guide for the CLI, local server and report package
-- [src/cli.ts](src/cli.ts): `check`, `profiles`, `serve`, `mcp`
+- [src/cli.ts](src/cli.ts): `check`, `optimize`, `setup`, `config`, `profile create`, `profiles`, `serve`, `mcp`
 - [src/mcp.ts](src/mcp.ts): stdio MCP server and direct tool handlers
 - [src/analysis.ts](src/analysis.ts): glTF validation, metrics and report assembly
 - [src/walkability.ts](src/walkability.ts): L3 floor probes and L4 navmesh checks
@@ -26,11 +26,14 @@ npm run build
 
 node ./dist/cli.js profiles --json
 node ./dist/cli.js check ./scene.glb --profile playable-interior --json --no-html --max-findings 25
+node ./dist/cli.js optimize ./scene.glb --out ./optimized.glb
 node ./dist/cli.js mcp
 node ./dist/cli.js serve ./output --scene ./scene.glb
 ```
 
 After `npm link` or a global install, replace `node ./dist/cli.js` with `walkcheck`. After version `0.0.1` is published, use `npx walkcheck@0.0.1`.
+
+Optimization is optional: `optimize` wraps gltfpack and keeps named nodes, materials and extras. If a project uses gltfpack or glTF Transform, validate the optimized artifact as well as the raw scene. Project settings: `setup` writes `walkcheck.config.json`, `config` shows effective values, and `profile create <id> --from <preset>` creates a named project profile.
 
 ## CLI JSON contract
 
@@ -73,7 +76,7 @@ L1 texture/VRAM findings list the heaviest textures. L1 draw-call findings list 
 
 ## Profiles
 
-`profiles --json` returns exact IDs, `scope`, `useCase`, enabled layers, bounds, budgets, required tags, agent settings and naming rules.
+`profiles --json` returns exact IDs, `source` (`built-in` or `project`), `scope`, `useCase`, enabled layers, bounds, budgets, required tags, agent settings and naming rules.
 
 | ID | Scope | Asset | Checks |
 |---|---|---|---|
@@ -91,7 +94,7 @@ General profiles have `requiredNodePrefixes: []`. Tags: `SPAWN_`, `ZONE_`, `CONN
 
 The local stdio JSON-RPC server exposes three tools:
 
-1. `list_profiles` — built-in profiles, budgets, agent settings, required tags and naming prefixes.
+1. `list_profiles` - built-in and project profiles, budgets, agent settings, required tags and naming prefixes.
 2. `check_scene({ filePath, profile?, customProfilePath?, maxFindings?, writeHtmlReport? })` — runs the real analyzer; returns `{ exitCode, report }`; HTML is off by default.
 3. `inspect_scene_nodes({ filePath, maxNodes? })` — node names, world sizes, materials, triangle/instance counts and tags without L4.
 

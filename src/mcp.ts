@@ -14,7 +14,7 @@ import {
   launchErrorFromReport,
 } from './agent-report.js';
 import { inspectSceneNodes, type InspectedScene } from './inspect.js';
-import { DEFAULT_PROFILE, listBuiltinProfileSummaries, type ProfileSummary } from './profile.js';
+import { DEFAULT_PROFILE, listProfileSummaries, type ProfileSummary } from './profile.js';
 import { generateReportHtml } from './report-html.js';
 import type { CompactAnalysisReport } from './types.js';
 
@@ -57,7 +57,7 @@ export async function runCheckSceneTool(params: CheckSceneParams): Promise<Check
 }
 
 export async function runListProfilesTool(): Promise<ProfileSummary[]> {
-  return listBuiltinProfileSummaries();
+  return listProfileSummaries();
 }
 
 export async function runInspectSceneNodesTool(filePath: string, maxNodes = 200): Promise<InspectedScene> {
@@ -76,7 +76,7 @@ export function createMcpServer(): McpServer {
 
   server.registerTool('list_profiles', {
     title: 'List Walkcheck profiles',
-    description: 'List built-in policy profiles with exact IDs, bounds, budgets, agent settings, required node tags and walkability naming prefixes.',
+    description: 'List built-in and project policy profiles with exact IDs, bounds, budgets, agent settings, required node tags and walkability naming prefixes.',
     annotations: { readOnlyHint: true },
   }, async () => {
     try {
@@ -91,7 +91,7 @@ export function createMcpServer(): McpServer {
     description: 'Run real glTF validation, metrics, L3/L4 walkability and return a compact agent report without walkableMesh arrays. Use exitCode 1 to detect REJECT.',
     inputSchema: z.object({
       filePath: z.string().min(1).describe('Absolute or relative path to a .glb or .gltf scene'),
-      profile: z.string().optional().describe(`Built-in profile ID, for example ${DEFAULT_PROFILE}; defaults to ${DEFAULT_PROFILE}`),
+      profile: z.string().optional().describe(`Built-in or project profile ID, for example ${DEFAULT_PROFILE}; defaults to ${DEFAULT_PROFILE}`),
       customProfilePath: z.string().optional().describe('Path to a custom JSON profile; takes precedence over profile'),
       maxFindings: z.number().int().min(1).optional().describe('Maximum findings, default 25'),
       writeHtmlReport: z.boolean().optional().describe('Write a full HTML report next to the scene; default false'),

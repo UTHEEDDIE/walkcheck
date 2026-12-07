@@ -73,7 +73,7 @@ export interface ConnectorProfile {
 export interface PolicyProfile {
   id: string;
   name: string;
-  /** General-purpose profiles are safe defaults; example-game profiles encode a specific project contract. */
+  /** General-purpose profiles are starter presets; example-game profiles encode a specific project contract. */
   scope: ProfileScope;
   useCase: string;
   assetType: AssetType;

@@ -66,6 +66,54 @@ GitHub Pages serves a static demo at **https://utheeddie.github.io/walkcheck/**.
 
 The demo is static and does not upload or analyze files. The validator itself runs locally. The Pages workflow rebuilds `docs/` from the committed `test_models` scenes on every push to `main`; the same files can be generated locally with `npm run pages`. Third-party asset credit: [`test_models/ATTRIBUTION.md`](test_models/ATTRIBUTION.md).
 
+## Optional: optimize, then validate
+
+> "Use gltfpack / meshoptimizer to optimize your geometry and VRAM. Use Walkcheck to make sure your AI agents and artists didn't break the navmesh, leave 15-meter holes in the floor, or forget spawn points before shipping to the game engine."
+
+Optimization is optional. Walkcheck validates any glTF 2.0 scene, raw or compressed. If a project needs smaller downloads or less VRAM, optimize a copy first, then validate the exact artifact that will ship. A common loop:
+
+1. **Author or generate a raw `.glb`.**
+2. **Optionally optimize a copy** with [`gltfpack` / meshoptimizer](https://github.com/zeux/meshoptimizer/tree/master/gltf) or [glTF Transform](https://gltf-transform.dev/): geometry compression, quantization, pruning, optional simplification, KTX2 or WebP textures.
+3. **Validate the final artifact** with Walkcheck. An optimizer can make a scene smaller and faster, but it cannot tell you whether the result still has a navigable floor, reachable `SPAWN_`/`ZONE_` nodes, or whether it meets the required profile and production standards.
+
+Use whichever optimizer fits the project. Neither one is required: the validator works without either, and only the optional `walkcheck optimize` wrapper uses the bundled gltfpack.
+
+`walkcheck optimize` is a small gltfpack wrapper for convenience:
+
+```bash
+walkcheck optimize ./raw.glb --out ./optimized.glb
+walkcheck check ./optimized.glb --profile playable-interior --json --no-html
+```
+
+The wrapper keeps named nodes, named materials and extras (`-kn -km -ke`), so tags such as `SPAWN_`, `ZONE_` and `CONNECTOR_` survive, and uses `-cc` meshopt compression by default. Optional controls:
+
+```bash
+# Simplify to 60% of the source triangle count, then validate.
+walkcheck optimize ./raw.glb --out ./optimized.glb --simplify 0.6
+
+# KTX2 texture compression requires a native gltfpack binary.
+walkcheck optimize ./raw.glb --out ./optimized.glb --textures ktx2 --gltfpack /path/to/gltfpack
+```
+
+Or run an optimizer directly:
+
+```bash
+# gltfpack (MIT): meshopt compression, tags and extras preserved.
+gltfpack -i ./raw.glb -o ./optimized.glb -cc -kn -km -ke
+
+# glTF Transform (MIT): meshopt geometry plus KTX2 textures.
+# KTX2 encoding requires KTX-Software on PATH.
+npx @gltf-transform/cli optimize ./raw.glb ./optimized.glb \
+  --compress meshopt --texture-compress ktx2 \
+  --flatten false --join false --simplify false --palette false
+```
+
+`gltf-transform optimize` merges named nodes and palettes by default. Pass `--flatten false --join false --palette false` when `SPAWN_`/`ZONE_`/`CONNECTOR_` tags and named materials must survive, and keep `--simplify false` unless you have checked the result.
+
+The npm `gltfpack` package is a WebAssembly build and supports geometry optimization, but **not** KTX2/WebP texture compression. Download a native binary from the meshoptimizer releases page for texture modes. Meshopt-compressed geometry (`-cc`) uses `EXT_meshopt_compression`; the engine needs a meshopt decoder, and the Walkcheck report viewer includes one. WebP output uses `EXT_texture_webp`, which current browsers and the report viewer support. KTX2 output requires `KHR_texture_basisu` in the engine; the built-in report viewer does not decode KTX2, so inspect the source scene or use WebP for browser previews. Walkcheck still validates geometry and walkability of KTX2 scenes, but texture metrics may be incomplete and the Khronos validator reports texture-format warnings.
+
+Use simplification with care: it can close small openings, remove thin geometry or collapse named structures. Always run the L3/L4 checks on the optimized result, not only on the raw file. `gltfpack` and `gltf-transform` are MIT-licensed.
+
 ### Exit codes
 
 | Code | Meaning |
@@ -92,8 +140,12 @@ walkcheck check <scene.glb|scene.gltf> [options]
 
 | Flag | Behavior |
 |---|---|
-| `-p, --profile <id|profile.json>` | Built-in ID or custom JSON profile. Default: `playable-interior`. |
+| `-p, --profile <id|profile.json>` | Built-in/project profile ID or custom JSON profile. Default: `playable-interior`. |
 | `--config <file>` | Project config. Default: `./walkcheck.config.json` when present. |
+| `--max-triangles <count>` | Override the triangle budget for this check only. |
+| `--max-draw-calls <count>` | Override the draw-call budget for this check only. |
+| `--max-vram-mb <MiB>` | Override the estimated VRAM budget for this check only. |
+| `--max-texture-size <pixels>` | Override the maximum texture dimension for this check only. |
 | `--out <directory>` | Output directory for reports. Default: `./output`. |
 | `--max-input-mib <MiB>` | Combined scene and external-resource cap. Default: `256`; maximum: `8192`. |
 | `--json` | One compact JSON document on stdout; logs on stderr. |
@@ -120,7 +172,17 @@ walkcheck check <scene.glb|scene.gltf> [options]
 walkcheck profiles --json
 ```
 
-Returns the exact built-in profile IDs plus machine-readable metadata: `id`, `name`, `scope`, `useCase`, `enabledLayers`, `boundsRangeMeters`, `requiredNodePrefixes`, `vramMode`, budgets, agent settings, required nodes and naming prefixes.
+Lists built-in presets and profiles in `./walkcheck.profiles/`. JSON output includes `source` (`built-in` or `project`) and the effective values stored in each profile.
+
+Create an editable project profile from a preset, then select it by ID:
+
+```bash
+walkcheck profile create desktop-prop --from game-prop
+walkcheck profiles
+walkcheck check ./model.glb --profile desktop-prop
+```
+
+`profile create` writes `walkcheck.profiles/desktop-prop.json` and refuses to replace an existing file unless `--force` is passed.
 
 ### `fix`
 
@@ -135,6 +197,31 @@ walkcheck fix <scene.glb> --out <fixed.glb> [--profile <id|profile.json>] [--con
 - unused texture removal (`prune-texture`).
 
 This is deliberately limited. It does not rewrite topology, decimate, invent UVs, or add gameplay tags.
+
+### `optimize`
+
+```bash
+walkcheck optimize <scene.glb|scene.gltf> --out <optimized.glb|optimized.gltf> [options]
+```
+
+Runs a native or WebAssembly `gltfpack` binary on a copy of the scene and prints the compression result. The input is never modified. The command always keeps named nodes, named materials and extras (`-kn -km -ke`) so gameplay tags survive optimization.
+
+| Flag | Behavior |
+|---|---|
+| `--out <file>` | Required optimized output path. |
+| `--textures keep\|ktx2\|webp` | Keep textures (default), or compress with KTX2/BasisU or WebP. Texture modes require a native `gltfpack` binary. |
+| `--simplify <ratio>` | Target triangle/point ratio greater than `0` and less than `1`. |
+| `--gltfpack <path>` | Explicit native `gltfpack` binary path. |
+| `--force` | Overwrite an existing output file. |
+| `--verbose` | Show `gltfpack` statistics. |
+| `--json` | Print a machine-readable result object. |
+
+```bash
+walkcheck optimize ./raw.glb --out ./optimized.glb --json
+walkcheck check ./optimized.glb --profile playable-interior --json --no-html
+```
+
+The npm `gltfpack` dependency is a WebAssembly build and supports geometry optimization, not texture compression. For `--textures ktx2` or `--textures webp`, download a native binary from [meshoptimizer releases](https://github.com/zeux/meshoptimizer/releases) and put it on `PATH` or pass `--gltfpack`.
 
 ### `diff`
 
@@ -158,32 +245,61 @@ walkcheck mcp
 
 ## Project config
 
-Place `walkcheck.config.json` in the project root or pass `--config`. The CLI and MCP `check_scene` use the same loader. Supported keys are only:
+Place `walkcheck.config.json` in the project root or pass `--config`. The CLI and MCP `check_scene` use the same project settings. Run `walkcheck setup` to create the file interactively, or edit the JSON directly. `walkcheck config` prints the resolved profile and the exact values that the next check will use.
 
 | Key | Purpose |
 |---|---|
 | `extends` | Built-in profile ID or path to a custom profile. |
-| `layers` | Selected layers, e.g. `["L0", "L1", "L2"]`. L3 and L4 are coupled: include both or neither. |
+| `layers` | Selected layers, e.g. `["L0", "L1", "L2"]`. L3 and L4 share one walkability pass: selecting either runs both, so include both for full floor and navmesh coverage. |
+| `budgets` | Partial overrides for triangle, draw-call, VRAM and texture-size limits. |
+| `boundsMeters` | Partial overrides for scene size, pivot/ground tolerance and minimum model size. |
 | `rules` | Per-rule severity and budget overrides. |
 | `waivers` | Targeted exceptions by rule and optional node/material. |
+
+L3/L4 require a profile with navigation agents. `game-prop`, `web-commerce` and `ai-raw-gate` do not define agents; use `playable-interior`/`playable-level`, or a project profile created from one of them, when you select L3 or L4.
 
 Example (also in [`docs/walkcheck.config.example.json`](docs/walkcheck.config.example.json)):
 
 ```json
 {
   "extends": "playable-interior",
-  "layers": ["L0", "L1", "L2"],
+  "layers": ["L0", "L1", "L2", "L3", "L4"],
+  "budgets": {
+    "maxTriangles": 180000,
+    "maxTrianglesWarn": 120000,
+    "maxDrawCalls": 96,
+    "maxVramMB": 64,
+    "maxTextureSize": 4096,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "boundsMeters": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
   "rules": {
-    "L1_VRAM_BUDGET": { "mode": "compressed-bptc", "maxMB": 64 },
-    "L1_TRIANGLE_BUDGET": { "max": 120000 }
+    "L4_REQUIRED_NODES_MISSING": "error",
+    "L3_SINGLE_SIDED_WALLS": "error",
+    "L3_GRID_LIMIT": "error",
+    "L4_GRID_LIMIT": "error"
   },
   "waivers": [
-    { "rule": "L3_SINGLE_SIDED_WALLS", "node": "Flag_Banner_01", "reason": "Intentional banner" }
+    {
+      "rule": "L3_SINGLE_SIDED_WALLS",
+      "node": "Flag_Banner_01",
+      "reason": "Intentional double-sided banner; verified in-engine."
+    }
   ]
 }
 ```
 
-`rules` severity accepts `off`, `warn`, or `error`. Budget overrides are validated:
+The numbers above are examples, not recommendations. Choose values for the target engine, platform and scene budget. The project file is the persistent source of truth; `--max-*` flags override matching budgets for one check. If a budget appears in both `budgets` and the matching numeric `rules` field, validation stops with an explicit conflict error. CLI values take precedence over project-file values.
+
+`rules` severity accepts `off`, `warn`, or `error`. Structural L0 errors are never waived or demoted: a config that targets `L0_*`/`GLTF_*` errors leaves the error in place so a malformed scene cannot become PASS. Budget overrides are validated:
 
 - `L1_TRIANGLE_BUDGET.max` and `L1_DRAW_CALL_BUDGET.max`;
 - `L1_VRAM_BUDGET.maxMB`, `.mode` (`raw-rgba8`, `compressed-engine`, `compressed-bptc`), `.ratio`;
@@ -204,7 +320,7 @@ The CLI lazy-loads the analyzer, navcat, HTML renderer and report package. On th
 
 ## Built-in profiles
 
-Default: **`playable-interior`**. Profiles are strict JSON; unknown fields are rejected.
+Default: **`playable-interior`**. Built-in profile budgets are starter presets, not universal hardware limits. Copy a preset with `walkcheck profile create <id> --from <preset>`, or set project-specific budgets in `walkcheck.config.json`. Profiles are strict JSON; unknown fields are rejected.
 
 | ID | Scope | Intended asset | Layers | Bounds (m) | VRAM | Triangles | Required tags |
 |---|---|---|---|---|---|---|---|
@@ -303,7 +419,7 @@ The previous `L1_DOUBLE_SIDED_LARGE` diagnostic is now `L1_DOUBLE_SIDED_HEAVY`.
 | `L4_REQUIRED_NODE_*` / `L4_ZONE_*` / `L4_CONNECTOR_ROUTE_UNREACHABLE` | ERROR/WARN | Reachability, start point, zone landing, and connector route rules. |
 | `L4_NO_WALKABLE_SURFACE`, `L4_NAVMESH_BUILD_FAILED`, `L4_VOXEL_LIMIT` | ERROR | No walkable surface, navmesh build failure, or agent dimensions outside voxel limits. |
 
-L3 and L4 are one coupled walkability pass. Include both in `layers` or neither; `checksPerformed` reports both when they run.
+L3 and L4 are one coupled walkability pass. Selecting either runs both; list both in `layers` to make that explicit. `checksPerformed` reports both when they run.
 
 ## Output formats
 
@@ -325,7 +441,7 @@ Local stdio JSON-RPC; three tools:
 
 | Tool | Purpose |
 |---|---|
-| `list_profiles` | Exact profile IDs, `scope`, `useCase`, layers, bounds, budgets, tags, agents. |
+| `list_profiles` | Exact built-in and project profile IDs, `source`, `scope`, `useCase`, layers, bounds, budgets, tags, agents. |
 | `check_scene` | Real validation with compact report, findings, targets, remediation; HTML off by default. |
 | `inspect_scene_nodes` | Node names, world sizes, materials, triangle/instance counts, and tags without L4. |
 
@@ -362,7 +478,7 @@ For a source checkout use `node` with the absolute path to `dist/cli.js` and `mc
 
 The full generated report is [`benchmark_results/BENCHMARK_REPORT.md`](benchmark_results/BENCHMARK_REPORT.md). Raw data: [`benchmark_raw.json`](benchmark_results/benchmark_raw.json), strict raw: [`benchmark_results_strict/benchmark_raw.json`](benchmark_results_strict/benchmark_raw.json), CSV: [`benchmark_summary.csv`](benchmark_results/benchmark_summary.csv).
 
-**Important scope note:** the final committed run uses **70 unique Group A/B files** (38 A, 32 B) and **78 tests**. The duplicate `sample (1).glb` is excluded. Older drafts that quote 76 files, 71 scenes, or 68 tests are superseded; the figures below are recomputed from the committed raw JSON at code commit `347d454` (evidence commit `981e48f`). The benchmark keeps only scene-analysis evidence. Walkcheck self-test fixtures, contract probes, and repair-loop transcripts are not part of the published dataset.
+**Important scope note:** the final committed run uses **70 unique Group A/B files** (38 A, 32 B). The duplicate `sample (1).glb` is excluded. Older drafts that quote 76 files, 71 scenes, or 68 tests are superseded; the figures below are recomputed from the committed raw JSON at code commit `347d454` (evidence commit `981e48f`). The benchmark keeps only scene-analysis evidence. Walkcheck self-test fixtures, contract probes, and repair-loop transcripts are not part of the published dataset.
 
 ### General profile results
 
@@ -432,7 +548,7 @@ Across all 61 OK scenes, the median raw report is 3,615 tokens and the compact a
 
 ### Reproducibility
 
-- 78/78 tests pass (`npm test`); `npm run build` is clean.
+- 98/98 tests pass (`npm test`); `npm run build` is clean.
 - Each benchmark row stores a fresh Walkcheck report and an independent Khronos validator report under `_runs/`.
 - The raw JSON and CSV are committed; the report is regenerated with `node scripts/build-fair-report.mjs`.
 - Source models are not redistributed. The runner reads them from `input_files/structured_models` and `input_files/ai_slop`; the assignment file and per-file reports make the analysis reproducible with the same inputs.

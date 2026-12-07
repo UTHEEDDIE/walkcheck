@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import TomSelect from 'tom-select';
 import tomSelectCss from 'tom-select/dist/css/tom-select.min.css';
 import type { AnalysisReport, Finding } from './types.js';
@@ -695,6 +696,7 @@ async function renderCurrentScene(): Promise<void> {
     return fileMapForScene.get(clean) ?? fileMapForScene.get(basename) ?? 'about:blank';
   });
   const loader = new GLTFLoader(manager);
+  loader.setMeshoptDecoder(MeshoptDecoder);
   try {
     const prepared = prepareSceneDataForLoader(source, detail);
     releaseCurrentTextures();

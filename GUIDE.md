@@ -35,10 +35,16 @@ npx walkcheck@0.0.1 check ./scene.glb --profile playable-interior --out ./output
 
 ```bash
 walkcheck check <scene> --profile <id|file.json> [options]
+walkcheck optimize <scene> --out <optimized.glb> [options]
 walkcheck profiles [--json]
+walkcheck profile create <id> --from <preset>
+walkcheck setup
+walkcheck config
 walkcheck serve <output-dir> [--scene <scene>] [--no-open]
 walkcheck mcp
 ```
+
+Optional: `optimize` runs gltfpack/meshoptimizer on a copy of a scene. It preserves named nodes, materials and extras and can simplify geometry or compress textures. If the project uses an optimizer such as gltfpack or glTF Transform, validate the optimized result before shipping.
 
 Useful `check` options:
 
@@ -46,6 +52,10 @@ Useful `check` options:
 |---|---|
 | `--out <dir>` | Output directory, default `./output` |
 | `--max-input-mib <N>` | Combined scene/resource cap, 1–8192, default 256 |
+| `--max-triangles <N>` | One-check triangle budget override |
+| `--max-draw-calls <N>` | One-check draw-call budget override |
+| `--max-vram-mb <N>` | One-check estimated VRAM budget override |
+| `--max-texture-size <N>` | One-check texture dimension override |
 | `--json` | One compact JSON document on stdout; logs on stderr |
 | `--no-html` | Do not write `report.html` |
 | `--max-findings <N>` | Cap returned findings; default 25 with `--json` |
@@ -55,7 +65,18 @@ Exit codes: `0` PASS, `1` REJECT/strict WARN, `2` launch error.
 
 ## Profiles
 
-The default profile is `playable-interior`. Built-in profiles:
+The default profile is `playable-interior`. Built-in profiles are starter presets, not universal hardware requirements. `walkcheck profiles` also lists project profiles in `walkcheck.profiles/`.
+
+Create a named profile from a preset, edit its JSON, and select it by ID:
+
+```bash
+walkcheck profile create desktop-prop --from game-prop
+walkcheck check ./model.glb --profile desktop-prop
+```
+
+Run `walkcheck setup` to create `walkcheck.config.json` interactively. `walkcheck config` prints the effective values. The project config can override `budgets` and `boundsMeters`; `--max-*` flags override matching budgets for one check.
+
+Built-in profiles:
 
 - `web-commerce` — single product/showroom asset, L0–L2, raw RGBA8 VRAM;
 - `game-prop` — furniture, vehicle or static prop, L0–L2;
@@ -129,6 +150,7 @@ Open the packaged report with `Open report.bat`; Node.js 22.12+ must be in `PATH
 | `INPUT_UNREADABLE` | Check the path and permissions |
 | `UNSUPPORTED_FORMAT` | Use `.glb` or `.gltf` |
 | `PROFILE_ERROR` | Use an exact built-in ID or validate the custom JSON |
+| `INVALID_ARGUMENT` | Fix the named CLI/config value; the error message identifies the field |
 | Viewer cannot load the scene | Re-run `serve` with `--scene`; check the 512 MiB preview limit |
 | ZIP button returns 404 | Start `serve` with `--scene` |
 | ZIP returns 409 | Re-run analysis; the scene or a resource changed |
