@@ -2,6 +2,49 @@ export type SceneDetail = 'geometry' | 'baseColor' | 'full';
 
 const GLB_MAGIC = 0x46546c67;
 const JSON_CHUNK = 0x4e4f534a;
+const UNLIT_EXTENSION = 'KHR_materials_unlit';
+
+function addFallbackMaterial(
+  root: Record<string, unknown>,
+  materials: unknown[],
+  material: Record<string, unknown>,
+): void {
+  const meshes = Array.isArray(root.meshes) ? root.meshes : [];
+  const unassignedPrimitives: Record<string, unknown>[] = [];
+  for (const mesh of meshes) {
+    if (!mesh || typeof mesh !== 'object') continue;
+    const primitives = (mesh as Record<string, unknown>).primitives;
+    if (!Array.isArray(primitives)) continue;
+    for (const primitive of primitives) {
+      if (!primitive || typeof primitive !== 'object') continue;
+      const record = primitive as Record<string, unknown>;
+      if (typeof record.material !== 'number') unassignedPrimitives.push(record);
+    }
+  }
+  if (unassignedPrimitives.length === 0) return;
+
+  const materialIndex = materials.length;
+  materials.push(material);
+  root.materials = materials;
+  for (const primitive of unassignedPrimitives) primitive.material = materialIndex;
+}
+
+function markMaterialsUnlit(root: Record<string, unknown>, materials: unknown[]): void {
+  let foundMaterial = false;
+  for (const material of materials) {
+    if (!material || typeof material !== 'object' || Array.isArray(material)) continue;
+    const record = material as Record<string, unknown>;
+    const extensions = record.extensions && typeof record.extensions === 'object' && !Array.isArray(record.extensions)
+      ? record.extensions as Record<string, unknown>
+      : {};
+    record.extensions = { ...extensions, [UNLIT_EXTENSION]: {} };
+    foundMaterial = true;
+  }
+  if (!foundMaterial) return;
+
+  const extensionsUsed = Array.isArray(root.extensionsUsed) ? root.extensionsUsed : [];
+  if (!extensionsUsed.includes(UNLIT_EXTENSION)) root.extensionsUsed = [...extensionsUsed, UNLIT_EXTENSION];
+}
 
 function simplifyMaterials(root: Record<string, unknown>, detail: SceneDetail): void {
   if (detail === 'full') return;
@@ -15,6 +58,11 @@ function simplifyMaterials(root: Record<string, unknown>, detail: SceneDetail): 
         doubleSided: true,
       };
       return replacement;
+    });
+    addFallbackMaterial(root, root.materials as unknown[], {
+      name: 'Geometry',
+      pbrMetallicRoughness: { baseColorFactor: [0.68, 0.71, 0.74, 1], metallicFactor: 0, roughnessFactor: 1 },
+      doubleSided: true,
     });
     return;
   }
@@ -46,6 +94,11 @@ function simplifyMaterials(root: Record<string, unknown>, detail: SceneDetail): 
     }
     record.emissiveFactor = [0, 0, 0];
   }
+  addFallbackMaterial(root, materials, {
+    name: 'Base color',
+    pbrMetallicRoughness: { baseColorFactor: [1, 1, 1, 1], metallicFactor: 0, roughnessFactor: 1 },
+  });
+  markMaterialsUnlit(root, materials);
 }
 
 class JsonChunkOverflowError extends Error {}

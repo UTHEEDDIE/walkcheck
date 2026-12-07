@@ -57,18 +57,18 @@ tomSelectThemeStyle.textContent = `
 .language-control .ts-wrapper{width:176px;min-width:176px}
 .detail-control .ts-wrapper{width:min(36vw,205px);min-width:136px}
 .agent-select-label .ts-wrapper{width:140px;min-width:140px}
-.agent-select-label .ts-control{height:30px;min-height:30px;font-size:11px;padding-right:28px!important;padding-left:12px!important}
+.agent-select-label .ts-control{height:30px;min-height:30px;font-size:11px;padding-right:24px!important;padding-left:12px!important}
 .agent-select-label .ts-control:after{right:10px}
-.ts-wrapper.single .ts-control{height:36px;min-height:36px;padding:0 30px 0 12px!important;border:1px solid #344653;border-radius:9px;background:linear-gradient(180deg,#1b2731,#141c23);color:#edf4f8;display:flex;align-items:center;justify-content:flex-start;font:inherit;font-size:11px;line-height:1.2;box-shadow:0 3px 12px #0002;cursor:pointer;overflow:visible}
+.ts-wrapper.single .ts-control{height:36px;min-height:36px;padding:0 24px 0 12px!important;border:1px solid #344653;border-radius:9px;background:linear-gradient(180deg,#1b2731,#141c23);color:#edf4f8;display:flex;align-items:center;justify-content:flex-start;font:inherit;font-size:11px;line-height:1.2;box-shadow:0 3px 12px #0002;cursor:pointer;overflow:visible}
 .ts-wrapper.single .ts-control .item{width:100%;text-align:left;color:#edf4f8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .detail-control .ts-wrapper.single .ts-control,.language-control .ts-wrapper.single .ts-control,.agent-select-label .ts-wrapper.single .ts-control{background:linear-gradient(180deg,#1b2731,#141c23)!important;color:#edf4f8}
 .ts-wrapper.single .ts-control:after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;border-right:1.5px solid #8ba2b0;border-bottom:1.5px solid #8ba2b0;transform:translateY(-65%) rotate(45deg);pointer-events:none}
 .ts-wrapper.single.disabled .ts-control{opacity:.55;cursor:wait}
 .detail-control .ts-wrapper .ts-control{height:30px;min-height:30px;font-size:10px}
 .ts-wrapper.focus .ts-control{border-color:#42ddb0;outline:none}
-.ts-dropdown{z-index:10000;background:#172129;border:1px solid #354854;border-radius:10px;box-shadow:0 16px 42px #000b;color:#edf4f8;margin-top:6px;overflow:hidden;padding:6px;min-width:176px}
-.ts-dropdown .ts-dropdown-content{max-height:min(60vh,420px);overflow-y:auto;scrollbar-gutter:stable}
-.ts-dropdown .option{padding:8px 12px;border-radius:6px;color:#edf4f8;font:inherit;font-size:12px;line-height:1.3;text-align:left;white-space:nowrap}
+.ts-dropdown{z-index:10000;width:100%;min-width:0;box-sizing:border-box;background:#172129;border:1px solid #354854;border-radius:10px;box-shadow:0 16px 42px #000b;color:#edf4f8;margin-top:6px;overflow:hidden;padding:6px}
+.ts-dropdown .ts-dropdown-content{max-height:min(60vh,420px);overflow-y:auto}
+.ts-dropdown .option{padding:8px 12px;border-radius:6px;color:#edf4f8;font:inherit;font-size:12px;line-height:1.3;text-align:left;white-space:normal;overflow-wrap:anywhere}
 .ts-dropdown .option.active{background:#253641;color:#fff}
 .ts-dropdown .option.selected{background:#1d4a3c;color:#9cf4d0}
 @media(max-width:1050px){.detail-control .ts-wrapper{width:min(34vw,190px);min-width:130px}}

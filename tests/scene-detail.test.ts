@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFile } from 'node:fs/promises';
 import { prepareSceneData, prepareSceneDataForLoader, type SceneDetail } from '../src/scene-detail.js';
 
 const sourceDocument = {
@@ -37,8 +38,18 @@ function glbFor(document: unknown): ArrayBuffer {
 
 function documentFromGlb(buffer: ArrayBuffer): Record<string, unknown> {
   const view = new DataView(buffer);
-  const length = view.getUint32(12, true);
-  return JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 20, length)).trim()) as Record<string, unknown>;
+  let offset = 12;
+  while (offset + 8 <= buffer.byteLength) {
+    const length = view.getUint32(offset, true);
+    const type = view.getUint32(offset + 4, true);
+    const start = offset + 8;
+    if (length > buffer.byteLength - start) throw new Error('GLB chunk exceeds the file boundary.');
+    if (type === 0x4e4f534a) {
+      return JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, start, length)).trim()) as Record<string, unknown>;
+    }
+    offset = start + length;
+  }
+  throw new Error('GLB JSON chunk was not found.');
 }
 
 function materialFromGlb(buffer: ArrayBuffer): Record<string, any> {
@@ -71,6 +82,57 @@ describe('progressive scene detail', () => {
     expect(result.extensions.KHR_materials_clearcoat.clearcoatTexture).toBeUndefined();
     expect(result.pbrMetallicRoughness.metallicFactor).toBe(0);
     expect(result.pbrMetallicRoughness.roughnessFactor).toBe(1);
+    expect(result.extensions.KHR_materials_unlit).toEqual({});
+    expect(documentFromGlb(prepareSceneData(glbFor(sourceDocument), 'baseColor') as ArrayBuffer).extensionsUsed).toContain('KHR_materials_unlit');
+  });
+
+  it('uses preview materials for scenes whose primitives have no material assignments', () => {
+    const source = glbFor({
+      asset: { version: '2.0' },
+      meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+    });
+    const geometry = documentFromGlb(prepareSceneData(source, 'geometry') as ArrayBuffer);
+    const baseColor = documentFromGlb(prepareSceneData(source, 'baseColor') as ArrayBuffer);
+    const full = documentFromGlb(prepareSceneData(source, 'full') as ArrayBuffer);
+    const geometryMaterial = (geometry.materials as Record<string, any>[])[0]!;
+    const baseColorMaterial = (baseColor.materials as Record<string, any>[])[0]!;
+    const geometryPrimitive = (geometry.meshes as Record<string, any>[])[0]!.primitives[0];
+    const baseColorPrimitive = (baseColor.meshes as Record<string, any>[])[0]!.primitives[0];
+    const fullPrimitive = (full.meshes as Record<string, any>[])[0]!.primitives[0];
+
+    expect(geometryMaterial.pbrMetallicRoughness.baseColorFactor).toEqual([0.68, 0.71, 0.74, 1]);
+    expect(baseColorMaterial.extensions.KHR_materials_unlit).toEqual({});
+    expect(geometryPrimitive.material).toBe(0);
+    expect(baseColorPrimitive.material).toBe(0);
+    expect(fullPrimitive.material).toBeUndefined();
+  });
+
+  it('produces distinct detail-mode payloads for every published demo scene', async () => {
+    const demos = ['milk-truck', 'room-tight-door', 'street-blocked'];
+    for (const demo of demos) {
+      const html = await readFile(new URL(`../docs/demo/${demo}.html`, import.meta.url), 'utf8');
+      const marker = 'window.walkcheckScene=';
+      const sceneStart = html.indexOf(marker);
+      expect(sceneStart, `${demo} embeds its GLB`).toBeGreaterThanOrEqual(0);
+      const dataStart = sceneStart + marker.length;
+      const dataEnd = html.indexOf(';', dataStart);
+      expect(dataEnd, `${demo} terminates its embedded GLB value`).toBeGreaterThan(dataStart);
+      const base64 = JSON.parse(html.slice(dataStart, dataEnd)) as string;
+      const bytes = Buffer.from(base64, 'base64');
+      const source = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+      const views = (detail: SceneDetail): string => {
+        const document = documentFromGlb(prepareSceneData(source, detail) as ArrayBuffer);
+        const meshes = Array.isArray(document.meshes) ? document.meshes as Record<string, any>[] : [];
+        return JSON.stringify({
+          materials: document.materials ?? [],
+          primitiveMaterials: meshes.flatMap((mesh) => Array.isArray(mesh.primitives)
+            ? mesh.primitives.map((primitive: Record<string, unknown>) => primitive.material ?? null)
+            : []),
+        });
+      };
+      expect(views('geometry'), `${demo}: Geometry only differs from Base color`).not.toBe(views('baseColor'));
+      expect(views('baseColor'), `${demo}: Base color differs from Full materials`).not.toBe(views('full'));
+    }
   });
 
   it('temporarily prepares the retained GLB without duplicating the binary payload and restores every source byte', () => {
