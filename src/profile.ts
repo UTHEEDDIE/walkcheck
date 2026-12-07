@@ -491,6 +491,9 @@ export function parsePolicyProfile(value: unknown): PolicyProfile {
   if (textureCompressionRatio < 1) {
     throw new Error('Profile: budgets.textureCompressionRatio must be at least 1.');
   }
+  if (vramMode === 'raw-rgba8' && textureCompressionRatio !== 1) {
+    throw new Error('Profile: budgets.textureCompressionRatio must be 1 with raw-rgba8.');
+  }
   const maxTriangles = readPositiveNumber(budgets, 'maxTriangles', 'budgets');
   const maxTrianglesWarn = budgets.maxTrianglesWarn === undefined
     ? undefined

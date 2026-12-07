@@ -548,7 +548,7 @@ Across all 61 OK scenes, the median raw report is 3,615 tokens and the compact a
 
 ### Reproducibility
 
-- 98/98 tests pass (`npm test`); `npm run build` is clean.
+- 99/99 tests pass (`npm test`); `npm run build` is clean.
 - Each benchmark row stores a fresh Walkcheck report and an independent Khronos validator report under `_runs/`.
 - The raw JSON and CSV are committed; the report is regenerated with `node scripts/build-fair-report.mjs`.
 - Source models are not redistributed. The runner reads them from `input_files/structured_models` and `input_files/ai_slop`; the assignment file and per-file reports make the analysis reproducible with the same inputs.

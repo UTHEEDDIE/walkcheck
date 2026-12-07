@@ -6,7 +6,7 @@ import { Accessor, Document, NodeIO } from '@gltf-transform/core';
 import { describe, expect, it } from 'vitest';
 import { analyzeSceneBytes } from '../src/analysis.js';
 import { applyConfigToProfile, applyConfigToReport, loadProjectConfig, parseProjectConfig } from '../src/config.js';
-import { loadProfile } from '../src/profile.js';
+import { loadProfile, parsePolicyProfile } from '../src/profile.js';
 
 async function triangleScene(): Promise<Uint8Array> {
   const document = new Document();
@@ -182,6 +182,13 @@ describe('project config overrides', () => {
     const withoutL2 = await loadProfile('smogport-street-slot-50x50');
     applyConfigToProfile(withoutL2.profile, { layers: ['L0', 'L3', 'L4'] });
     expect(withoutL2.profile.checks.connectors).toBe(false);
+  });
+
+  it('rejects a profile with raw VRAM and a compression ratio', () => {
+    const source = JSON.parse(readFileSync(fileURLToPath(new URL('../policy-profiles/game-prop.json', import.meta.url)), 'utf8')) as Record<string, any>;
+    source.budgets.vramMode = 'raw-rgba8';
+    source.budgets.textureCompressionRatio = 4;
+    expect(() => parsePolicyProfile(source)).toThrow('must be 1 with raw-rgba8');
   });
 
   it('accepts a UTF-8 BOM in a custom profile', async () => {
