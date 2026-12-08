@@ -65,8 +65,6 @@ function escapeHtml(value) {
 function demoStyles() {
   return `<style id="walkcheck-demo-mode">
     #download-report, label.file-button[for="scene-files"], #scene-files, .source-note { display: none !important; }
-    .demo-home { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 7px 9px; border: 1px solid #39434c; background: #11161b; color: #22c98a; font: 700 10px/1 "SFMono-Regular", Consolas, monospace; letter-spacing: .04em; text-decoration: none; }
-    .demo-home:hover { border-color: #22c98a; background: #0d211b; color: #f0f3f5; }
     a.brand { text-decoration: none; }
     .demo-credit { margin: 0 0 12px; color: #91a1ac; font: 11px/1.5 "SFMono-Regular", Consolas, monospace; }
     .demo-credit a { color: #45c8e8; text-decoration: none; }
@@ -95,7 +93,6 @@ async function writeDemo(demo, generateReportHtml) {
   html = html.replace('<span>WALKCHECK <i class="brand-kind">/ REPORT</i></span>', '<span>WALKCHECK <i class="brand-kind">/ REPORT DEMO</i></span>');
   html = html.replace('<div class="brand">', '<a class="brand" href="../index.html" title="Back to all demos">');
   html = html.replace('</span></div>\n    <div class="head-right">', '</span></a>\n    <div class="head-right">');
-  html = html.replace('<div class="summary">', '<div class="summary"><a class="demo-home" href="../index.html">← All demos</a>');
   if (demo.credit) {
     const credit = `<p class="demo-credit">${escapeHtml(demo.credit)} · <a href="${escapeHtml(demo.creditUrl)}" target="_blank" rel="noreferrer">asset source</a></p>`;
     html = html.replace('<p class="signature-row">', `${credit}<p class="signature-row">`);

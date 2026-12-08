@@ -17,6 +17,7 @@ export const UI_LANGUAGES = [
 export type UiLanguage = (typeof UI_LANGUAGES)[number]['code'];
 
 const en = {
+  reportActions: 'Actions',
   fitScene: 'Fit scene',
   language: 'Interface language', agent: 'Agent', xrayOn: 'X-Ray On', xrayOff: 'X-Ray Off', xrayUnavailable: 'X-Ray unavailable',
   exportPng: 'Export X-Ray Card (PNG)', recordWebm: 'Record 5s Orbit/Probe (WebM)', loadScene: 'Load scene', downloadReport: 'Download ZIP', reportPackageError: 'Could not create the report ZIP: {error}',
@@ -53,6 +54,7 @@ type UiCopy = Partial<Record<UiCopyKey, string>>;
 export const UI_COPY: Record<UiLanguage, UiCopy> = {
   en,
   ru: {
+    reportActions: 'Действия',
     fitScene: 'Вписать всю сцену',
     language: 'Язык интерфейса', agent: 'Агент', xrayOn: 'X-Ray включён', xrayOff: 'X-Ray выключен', xrayUnavailable: 'X-Ray недоступен',
     exportPng: 'Экспорт карточки X-Ray (PNG)', recordWebm: 'Записать обзор и проверку (WebM)', loadScene: 'Загрузить сцену', downloadReport: 'Скачать ZIP', reportPackageError: 'Не удалось создать ZIP-отчёт: {error}',

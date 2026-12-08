@@ -27,6 +27,7 @@ const findingsList = document.querySelector<HTMLDivElement>('#findings')!;
 const details = document.querySelector<HTMLDivElement>('#details')!;
 const statusLine = document.querySelector<HTMLDivElement>('#load-status')!;
 const sourceNote = document.querySelector<HTMLSpanElement>('#source-note')!;
+const reportActionsMenu = document.querySelector<HTMLDetailsElement>('#report-actions');
 const fileInput = document.querySelector<HTMLInputElement>('#scene-files')!;
 const canvasHost = document.querySelector<HTMLDivElement>('#canvas-host')!;
 const agentSelector = document.querySelector<HTMLSelectElement>('#agent-select');
@@ -38,6 +39,12 @@ let language: UiLanguage = 'en';
 let statusKey = 'noEmbedded';
 let statusValues: Record<string, string | number> = {};
 let selectedFindingIndex: number | null = null;
+
+reportActionsMenu?.addEventListener('click', (event) => {
+  if (event.target instanceof Element && event.target.closest('.action-menu-list button')) {
+    reportActionsMenu.open = false;
+  }
+});
 let sceneSource: ArrayBuffer | string | null = null;
 let sceneFileMap: Map<string, string> | undefined;
 let sceneObjectUrls: string[] = [];
@@ -182,11 +189,13 @@ const markerMeshes: THREE.Mesh[] = [];
 let currentModel: THREE.Object3D | null = null;
 let xray: THREE.Mesh | null = null;
 let sceneMatchesReport = true;
+let renderedSceneMatchesReport = false;
 let overlayEnabled = true;
 let currentSceneScale = Math.max(...(report.metrics?.boundsMeters.size ?? [4, 3, 4]), 1);
 const agentOverlays = new Map<string, THREE.Mesh>();
 let slotBox: THREE.Box3Helper | null = null;
 let slotBounds: THREE.Box3 | null = null;
+let slotBoundsVisible = false;
 let currentFocus: { fromPosition: THREE.Vector3; fromTarget: THREE.Vector3; toPosition: THREE.Vector3; toTarget: THREE.Vector3; start: number } | null = null;
 let recordingStartedAt = 0;
 let recordingStartPosition: THREE.Vector3 | null = null;
@@ -277,11 +286,7 @@ function updateTelemetry(): void {
 
 function selectAgentOverlay(agentId: string): void {
   xray = agentOverlays.get(agentId) ?? null;
-  for (const [id, mesh] of agentOverlays) mesh.visible = id === agentId && sceneMatchesReport && overlayEnabled;
-  const toggle = document.querySelector<HTMLButtonElement>('#toggle-xray')!;
-  toggle.disabled = !xray || !sceneMatchesReport;
-  toggle.classList.toggle('active', Boolean(xray?.visible));
-  toggle.textContent = !xray || !sceneMatchesReport ? tr('xrayUnavailable') : xray.visible ? tr('xrayOn') : tr('xrayOff');
+  syncReportSceneVisibility();
   const agent = agentResults.find((item) => item.id === agentId);
   if (agent) {
     const walkable = document.querySelector<HTMLElement>('#metric-walkable');
@@ -297,17 +302,38 @@ function selectAgentOverlay(agentId: string): void {
 
 function setSceneMatchesReport(matches: boolean): void {
   sceneMatchesReport = matches;
-  markerGroup.visible = matches;
-  if (slotBox) slotBox.visible = matches;
-  for (const mesh of agentOverlays.values()) mesh.visible = matches && overlayEnabled && mesh === xray;
-  const toggle = document.querySelector<HTMLButtonElement>('#toggle-xray');
-  if (toggle) {
-    toggle.disabled = !xray || !matches;
-    toggle.classList.toggle('active', Boolean(xray?.visible));
-    toggle.textContent = !xray || !matches ? tr('xrayUnavailable') : xray.visible ? tr('xrayOn') : tr('xrayOff');
-  }
+  syncReportSceneVisibility();
   refreshSceneLoadIndicators();
   invalidate();
+}
+
+function reportSceneVisible(): boolean {
+  return Boolean(currentModel?.visible && renderedSceneMatchesReport && sceneMatchesReport);
+}
+
+function syncReportSceneVisibility(): void {
+  const visible = reportSceneVisible();
+  gridGroup.visible = Boolean(currentModel?.visible);
+  markerGroup.visible = visible;
+  if (slotBox) slotBox.visible = visible && slotBoundsVisible;
+  for (const mesh of agentOverlays.values()) mesh.visible = visible && overlayEnabled && mesh === xray;
+  const toggle = document.querySelector<HTMLButtonElement>('#toggle-xray');
+  if (toggle) {
+    toggle.disabled = !xray || !visible;
+    toggle.classList.toggle('active', Boolean(xray?.visible));
+    toggle.textContent = !xray || !visible ? tr('xrayUnavailable') : xray.visible ? tr('xrayOn') : tr('xrayOff');
+  }
+  const exportButton = document.querySelector<HTMLButtonElement>('#export-png');
+  const recordButton = document.querySelector<HTMLButtonElement>('#record-webm');
+  const fitSceneButton = document.querySelector<HTMLButtonElement>('#fit-scene');
+  const fitSlotButton = document.querySelector<HTMLButtonElement>('#fit-slot');
+  if (exportButton) exportButton.disabled = !currentModel;
+  if (recordButton) recordButton.disabled = !currentModel;
+  if (fitSceneButton) fitSceneButton.disabled = !currentModel;
+  if (fitSlotButton) {
+    fitSlotButton.disabled = !currentModel || !visible || !slotBounds || report.assetType === 'prop';
+    fitSlotButton.setAttribute('aria-pressed', String(visible && slotBoundsVisible));
+  }
 }
 
 function markerPosition(finding: Finding): THREE.Vector3 {
@@ -447,7 +473,7 @@ function applyLanguage(nextLanguage: UiLanguage): void {
   });
   languageSelector.setAttribute('aria-label', tr('language'));
   detailSelector.setAttribute('aria-label', tr('renderDetail'));
-  document.querySelector<HTMLButtonElement>('#toggle-xray')!.textContent = !xray || !sceneMatchesReport
+  document.querySelector<HTMLButtonElement>('#toggle-xray')!.textContent = !xray || !reportSceneVisible()
     ? tr('xrayUnavailable')
     : xray.visible ? tr('xrayOn') : tr('xrayOff');
   if (agentSelector) {
@@ -509,10 +535,12 @@ function updateGroundGrid(bounds: THREE.Box3 | null): void {
   }
   const size = bounds?.getSize(new THREE.Vector3()) ?? new THREE.Vector3(4, 3, 4);
   const horizontalSpan = Math.max(size.x, size.z, 1);
-  const gridSize = Math.min(Math.max(horizontalSpan * 1.6, 4), 10_000_000);
+  const gridSize = Math.min(Math.max(horizontalSpan * 1.8, 10), 10_000_000);
   const divisions = THREE.MathUtils.clamp(Math.ceil(gridSize / Math.max(horizontalSpan / 40, 0.25)), 16, 256);
   gridHelper = new THREE.GridHelper(gridSize, divisions, 0x46515d, 0x2c343e);
-  gridHelper.position.set(0, bounds ? bounds.min.y : 0, 0);
+  const floorOffset = Math.max(horizontalSpan * 0.001, 0.01);
+  const center = bounds?.getCenter(new THREE.Vector3()) ?? new THREE.Vector3();
+  gridHelper.position.set(center.x, bounds ? bounds.min.y - floorOffset : -0.01, center.z);
   gridGroup.add(gridHelper);
 }
 
@@ -531,24 +559,40 @@ function updateCameraClipping(): void {
   const distance = Math.max(camera.position.distanceTo(controls.target), 0.001);
   const radius = Math.max(currentSceneScale * 0.5, 0.5);
   camera.near = Math.max(Math.min(distance, radius) * 0.0005, 0.001);
-  camera.far = Math.max(distance + radius * 3 + 10, camera.near + 10);
+  let far = distance + radius * 3 + 10;
+  if (slotBoundsVisible && slotBounds) {
+    const box = slotBounds.clone().translate(displayGroup.position);
+    for (const x of [box.min.x, box.max.x]) {
+      for (const y of [box.min.y, box.max.y]) {
+        for (const z of [box.min.z, box.max.z]) {
+          far = Math.max(far, camera.position.distanceTo(new THREE.Vector3(x, y, z)) * 1.05 + 1);
+        }
+      }
+    }
+  }
+  camera.far = Math.max(far, camera.near + 10);
   camera.updateProjectionMatrix();
 }
 
 function fitCamera(object?: THREE.Object3D): void {
   let box = object ? new THREE.Box3().setFromObject(object) : new THREE.Box3();
   if (!object && currentModel) box = new THREE.Box3().setFromObject(currentModel);
+  const focusGround = Boolean(currentModel && finiteBox(box));
   if (!finiteBox(box)) {
-    const reportBounds = sceneMatchesReport ? reportBoundsBox() : null;
+    const reportBounds = currentModel && sceneMatchesReport ? reportBoundsBox() : null;
     box = reportBounds?.applyMatrix4(displayGroup.matrixWorld) ?? new THREE.Box3();
   }
-  fitCameraBounds(box);
+  fitCameraBounds(box, 1.18, focusGround);
 }
 
-function fitCameraBounds(input: THREE.Box3, distanceScale = 1.18): void {
+function fitCameraBounds(input: THREE.Box3, distanceScale = 1.18, focusGround = false): void {
   const box = finiteBox(input) ? input.clone() : new THREE.Box3();
   if (!finiteBox(box)) box.setFromCenterAndSize(new THREE.Vector3(), new THREE.Vector3(4, 3, 4));
   const center = box.getCenter(new THREE.Vector3());
+  if (focusGround) {
+    const size = box.getSize(new THREE.Vector3());
+    center.y = box.min.y - Math.max(Math.max(size.x, size.z, 1) * 0.001, 0.01);
+  }
   const sphere = box.getBoundingSphere(new THREE.Sphere());
   sphere.radius = Math.max(sphere.radius, 0.5);
   const aspect = Math.max(camera.aspect || canvasHost.clientWidth / Math.max(canvasHost.clientHeight, 1), 0.1);
@@ -623,7 +667,7 @@ function buildOverlays(): void {
 }
 
 function focusOn(position: THREE.Vector3): void {
-  if (!sceneMatchesReport) return;
+  if (!reportSceneVisible()) return;
   const displayPosition = displayGroup.localToWorld(position.clone());
   const currentOffset = camera.position.clone().sub(controls.target);
   if (currentOffset.length() < sceneScale() * 0.12) currentOffset.set(1, 0.8, 1);
@@ -801,6 +845,7 @@ async function renderCurrentScene(): Promise<void> {
       }
       displayGroup.position.set(0, 0, 0);
       currentModel = gltf.scene;
+      currentModel.visible = true;
       currentModel.traverse((object) => {
         if (object instanceof THREE.Mesh) {
           object.castShadow = true;
@@ -810,6 +855,8 @@ async function renderCurrentScene(): Promise<void> {
       sceneGroup.add(currentModel);
       const loadedBounds = new THREE.Box3().setFromObject(currentModel);
       setDisplayBounds(finiteBox(loadedBounds) ? loadedBounds : sceneMatchesReport ? reportBoundsBox() : null);
+      renderedSceneMatchesReport = sceneMatchesReport;
+      syncReportSceneVisibility();
       canvasHost.querySelector('.viewer-empty')?.remove();
       invalidate();
       fitCamera(currentModel);
@@ -1018,6 +1065,8 @@ function acceptFiles(files: FileList | File[]): void {
   cancelActiveLoad();
   const generation = ++parseGeneration;
   revokeSceneFiles();
+  if (currentModel) currentModel.visible = false;
+  renderedSceneMatchesReport = false;
   setSceneMatchesReport(false);
   sceneSource = null;
   sceneFileMap = undefined;
@@ -1076,6 +1125,8 @@ function acceptFiles(files: FileList | File[]): void {
 
 async function loadServedScene(): Promise<void> {
   cancelActiveLoad();
+  if (currentModel) currentModel.visible = false;
+  renderedSceneMatchesReport = false;
   setSceneMatchesReport(false);
   const generation = ++parseGeneration;
   sceneIntegrityDisplay = null;
@@ -1165,7 +1216,7 @@ renderer.domElement.addEventListener('click', (event) => {
 });
 
 document.querySelector<HTMLButtonElement>('#toggle-xray')!.addEventListener('click', (event) => {
-  if (!xray || !sceneMatchesReport) return;
+  if (!xray || !reportSceneVisible()) return;
   overlayEnabled = !overlayEnabled;
   for (const mesh of agentOverlays.values()) mesh.visible = overlayEnabled && mesh === xray;
   (event.currentTarget as HTMLButtonElement).classList.toggle('active', overlayEnabled);
@@ -1173,10 +1224,20 @@ document.querySelector<HTMLButtonElement>('#toggle-xray')!.addEventListener('cli
   invalidate();
 });
 
-document.querySelector<HTMLButtonElement>('#fit-scene')?.addEventListener('click', () => fitCamera());
+document.querySelector<HTMLButtonElement>('#fit-scene')?.addEventListener('click', () => {
+  if (currentModel) {
+    slotBoundsVisible = false;
+    syncReportSceneVisibility();
+    fitCamera();
+  }
+});
 
 document.querySelector<HTMLButtonElement>('#fit-slot')?.addEventListener('click', () => {
-  if (slotBounds && sceneMatchesReport) fitCameraBounds(slotBounds.clone().translate(displayGroup.position), 1.18);
+  if (slotBounds && reportSceneVisible()) {
+    slotBoundsVisible = true;
+    syncReportSceneVisibility();
+    fitCameraBounds(slotBounds.clone().translate(displayGroup.position), 1.18);
+  }
 });
 document.querySelector<HTMLButtonElement>('#choose-scene')?.addEventListener('click', () => fileInput.click());
 
@@ -1213,10 +1274,12 @@ function bindTomSelectKeyboard(control: TomSelect | null): void {
 for (const control of [languageTomSelect, detailTomSelect, agentTomSelect]) bindTomSelectKeyboard(control);
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
+  if (reportActionsMenu?.open) reportActionsMenu.open = false;
   for (const control of [languageTomSelect, detailTomSelect, agentTomSelect]) control?.close();
 }, true);
 document.addEventListener('pointerdown', (event) => {
   const target = event.target as Node;
+  if (reportActionsMenu?.open && !reportActionsMenu.contains(target)) reportActionsMenu.open = false;
   for (const control of [languageTomSelect, detailTomSelect, agentTomSelect]) {
     if (!control?.isOpen) continue;
     if (control.wrapper.contains(target) || control.dropdown.contains(target)) continue;
@@ -1245,6 +1308,7 @@ downloadReportButton?.addEventListener('click', (event) => {
 if (new URLSearchParams(window.location.search).get('package') === '1') downloadReportButton?.remove();
 
 document.querySelector<HTMLButtonElement>('#export-png')!.addEventListener('click', () => {
+  if (!currentModel) return;
   const source = renderer.domElement;
   const output = document.createElement('canvas');
   const bannerHeight = 82;
@@ -1292,6 +1356,7 @@ document.querySelector<HTMLButtonElement>('#export-png')!.addEventListener('clic
 });
 
 document.querySelector<HTMLButtonElement>('#record-webm')!.addEventListener('click', () => {
+  if (!currentModel) return;
   const canvas = renderer.domElement as HTMLCanvasElement & { captureStream?: (fps?: number) => MediaStream };
   if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
     setStatus('webmUnavailable');
@@ -1392,10 +1457,11 @@ function animate(time: number): void {
 }
 
 renderFindingRows();
-setDisplayBounds(reportBoundsBox());
+setDisplayBounds(null);
 buildMarkers();
 updateTelemetry();
 buildOverlays();
+syncReportSceneVisibility();
 applyLanguage('en');
 fitCamera();
 invalidate();

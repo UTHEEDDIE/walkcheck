@@ -137,7 +137,11 @@ describe('Walkcheck Stage 3', () => {
     expect(html).toContain('walkcheck-report.zip');
     expect(html).toContain('preparingReportPackage');
     expect(html).toContain('scrollbar-gutter:stable');
-    expect(html).toContain('min-height:42px;max-height:22vh');
+    expect(html).toContain('#findings{min-height:132px}');
+    expect(html).toContain('#details:has(h3){flex:0 1 24vh;min-height:112px;max-height:24vh}');
+    expect(html).toContain('#details:not(:has(h3)){flex:0 0 auto;min-height:54px;max-height:80px}');
+    expect(html).toContain('grid-template-columns:repeat(3,minmax(0,1fr))');
+    expect(html).toMatch(/<div class="summary-heading"><h1 id="source-name">[\s\S]*?<\/h1><span class="verdict [^"]+" id="verdict">[^<]+<\/span><\/div>/);
     expect(html).toMatch(/<select id="language-select"[^>]*>/);
     expect(html).toMatch(/\.language-select\{[^}]*appearance:none/i);
     expect(html).not.toMatch(/\.language-select\{[^}]*appearance:auto/i);
