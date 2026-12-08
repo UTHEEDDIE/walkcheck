@@ -118,7 +118,9 @@ h1 { max-width: 9ch; margin-bottom: 20px; font-size: clamp(48px, 5.3vw, 78px); f
 .scene-fallback[data-scene="truck"] .fallback-truck { display: inline; }
 .scene-stage.webgl-ready .scene-fallback { display: none; }
 .split-curtain { position: absolute; z-index: 3; top: 0; bottom: 0; left: 54%; width: 1px; pointer-events: none; background: var(--cyan); box-shadow: 0 0 10px #45c8e888; }
-.split-curtain span { position: absolute; top: 50%; left: 50%; width: 20px; height: 38px; transform: translate(-50%, -50%); border: 1px solid var(--cyan); background: #101820e8; }
+.split-handle { position: absolute; z-index: 5; top: 50%; left: 54%; width: 20px; height: 38px; transform: translate(-50%, -50%); border: 1px solid var(--cyan); background: #101820e8; cursor: grab; touch-action: none; user-select: none; }
+.split-handle:active, .split-handle.is-dragging { cursor: grabbing; }
+.split-handle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .scene-hud { position: absolute; z-index: 4; left: 11px; right: 11px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #c4cdd2; font-size: 9px; pointer-events: none; text-shadow: 0 1px 3px #000; }
 .scene-hud-top { top: 10px; }
 .scene-hud-bottom { bottom: 10px; color: #b8c2c8; }
@@ -136,7 +138,7 @@ h1 { max-width: 9ch; margin-bottom: 20px; font-size: clamp(48px, 5.3vw, 78px); f
 .scene-error { position: absolute; z-index: 8; inset: auto 10px 38px; padding: 8px; border: 1px solid var(--warn); background: #11161bed; color: #f8d35a; font: 10px/1.4 monospace; }
 .inspector-controls { min-height: 39px; display: flex; align-items: center; gap: 12px; padding: 4px 10px; border-top: 1px solid #303a42; }
 .split-control { flex: 1; display: flex; align-items: center; gap: 9px; color: #aeb8bf; font-size: 8px; white-space: nowrap; }
-.split-control input { width: min(100%, 170px); min-width: 55px; height: 18px; margin: 0; accent-color: var(--cyan); cursor: ew-resize; }
+.split-control input { width: min(100%, 170px); min-width: 55px; height: 18px; margin: 0; accent-color: var(--cyan); cursor: default; }
 .inspector-toggle { min-height: 25px; padding: 0 8px; border: 1px solid #44515a; background: transparent; color: #d6dfe4; cursor: pointer; font-size: 8px; white-space: nowrap; }
 .inspector-toggle:hover, .inspector-toggle:focus-visible { border-color: var(--cyan); color: var(--cyan); }
 .inspector-toggle[aria-pressed="false"] { color: #839099; }

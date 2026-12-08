@@ -105,11 +105,17 @@ function refreshSceneLoadIndicators(): void {
     : sceneFileBytes > 0 ? `${sceneFileName} · ${formatSceneFileSize(sceneFileBytes)}` : '';
 
   if (!sceneIntegrityDisplay || (statusKey !== 'sceneReady' && statusKey !== 'sceneResourcesFailed')) return;
-  statusLine.classList.toggle('integrity-warning', sceneIntegrityDisplay.incomplete);
+  statusLine.classList.toggle('integrity-warning', sceneIntegrityDisplay.incomplete || Boolean(loadedSceneInfo && !sceneMatchesReport));
   const fileInfo = loadedSceneInfo ? ` · ${tr('sceneFileInfo', { name: loadedSceneInfo.name, size: loadedSceneInfo.size })}` : '';
   statusLine.textContent = `${tr(statusKey as UiCopyKey, statusValues)}${fileInfo} · ${tr('sceneParts', sceneIntegrityDisplay.values)}`;
   if (sceneIntegrityDisplay.sceneVariants > 1) statusLine.textContent += ` · ${tr('sceneVariants', { count: sceneIntegrityDisplay.sceneVariants })}`;
   if (sceneIntegrityDisplay.incomplete) statusLine.textContent += ` · ${tr('sceneIncomplete')}`;
+  if (loadedSceneInfo && !sceneMatchesReport) {
+    statusLine.textContent += ` · Preview only; report data is for ${report.source}. Analysis overlays are hidden.`;
+    statusLine.title = statusLine.textContent;
+  } else {
+    statusLine.title = '';
+  }
 }
 
 function setProgress(value: number | null, visible: boolean): void {
@@ -161,17 +167,23 @@ scene.add(new THREE.HemisphereLight(0xddeeff, 0x242a32, 2.1));
 const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
 keyLight.position.set(6, 10, 5);
 scene.add(keyLight);
-scene.add(new THREE.GridHelper(100, 100, 0x46515d, 0x2c343e));
-
+const displayGroup = new THREE.Group();
+scene.add(displayGroup);
+const gridGroup = new THREE.Group();
+displayGroup.add(gridGroup);
+let gridHelper: THREE.GridHelper | null = null;
 const sceneGroup = new THREE.Group();
-scene.add(sceneGroup);
+displayGroup.add(sceneGroup);
 const markerGroup = new THREE.Group();
-scene.add(markerGroup);
+displayGroup.add(markerGroup);
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 const markerMeshes: THREE.Mesh[] = [];
 let currentModel: THREE.Object3D | null = null;
 let xray: THREE.Mesh | null = null;
+let sceneMatchesReport = true;
+let overlayEnabled = true;
+let currentSceneScale = Math.max(...(report.metrics?.boundsMeters.size ?? [4, 3, 4]), 1);
 const agentOverlays = new Map<string, THREE.Mesh>();
 let slotBox: THREE.Box3Helper | null = null;
 let slotBounds: THREE.Box3 | null = null;
@@ -194,7 +206,10 @@ function invalidate(): void {
   renderRequested = true;
   if (renderFrame === null) renderFrame = requestAnimationFrame(animate);
 }
-controls.addEventListener('change', invalidate);
+controls.addEventListener('change', () => {
+  updateCameraClipping();
+  invalidate();
+});
 
 const verdictClass = report.verdict.toLowerCase();
 document.querySelector<HTMLElement>('#verdict')!.textContent = report.verdict;
@@ -261,12 +276,12 @@ function updateTelemetry(): void {
 }
 
 function selectAgentOverlay(agentId: string): void {
-  for (const [id, mesh] of agentOverlays) mesh.visible = id === agentId;
   xray = agentOverlays.get(agentId) ?? null;
+  for (const [id, mesh] of agentOverlays) mesh.visible = id === agentId && sceneMatchesReport && overlayEnabled;
   const toggle = document.querySelector<HTMLButtonElement>('#toggle-xray')!;
-  toggle.disabled = !xray;
+  toggle.disabled = !xray || !sceneMatchesReport;
   toggle.classList.toggle('active', Boolean(xray?.visible));
-  toggle.textContent = !xray ? tr('xrayUnavailable') : xray.visible ? tr('xrayOn') : tr('xrayOff');
+  toggle.textContent = !xray || !sceneMatchesReport ? tr('xrayUnavailable') : xray.visible ? tr('xrayOn') : tr('xrayOff');
   const agent = agentResults.find((item) => item.id === agentId);
   if (agent) {
     const walkable = document.querySelector<HTMLElement>('#metric-walkable');
@@ -277,6 +292,21 @@ function selectAgentOverlay(agentId: string): void {
     if (polygons) polygons.textContent = agent.metrics.navmeshPolygons?.toLocaleString() ?? '—';
   }
   updateTelemetry();
+  invalidate();
+}
+
+function setSceneMatchesReport(matches: boolean): void {
+  sceneMatchesReport = matches;
+  markerGroup.visible = matches;
+  if (slotBox) slotBox.visible = matches;
+  for (const mesh of agentOverlays.values()) mesh.visible = matches && overlayEnabled && mesh === xray;
+  const toggle = document.querySelector<HTMLButtonElement>('#toggle-xray');
+  if (toggle) {
+    toggle.disabled = !xray || !matches;
+    toggle.classList.toggle('active', Boolean(xray?.visible));
+    toggle.textContent = !xray || !matches ? tr('xrayUnavailable') : xray.visible ? tr('xrayOn') : tr('xrayOff');
+  }
+  refreshSceneLoadIndicators();
   invalidate();
 }
 
@@ -354,6 +384,12 @@ function selectFinding(index: number): void {
   document.querySelectorAll<HTMLElement>('.finding-row').forEach((row) => row.classList.remove('selected'));
   document.querySelector<HTMLElement>(`[data-finding="${index}"]`)?.classList.add('selected');
   renderFindingDetails(index);
+  if (window.matchMedia('(max-width: 800px)').matches) {
+    requestAnimationFrame(() => details.scrollIntoView({
+      block: 'nearest',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    }));
+  }
   if (finding.severity === 'INFO') showTemporaryInfoMarker(index);
   else removeTemporaryInfoMarker();
   const position = markerPosition(finding);
@@ -411,7 +447,7 @@ function applyLanguage(nextLanguage: UiLanguage): void {
   });
   languageSelector.setAttribute('aria-label', tr('language'));
   detailSelector.setAttribute('aria-label', tr('renderDetail'));
-  document.querySelector<HTMLButtonElement>('#toggle-xray')!.textContent = !xray
+  document.querySelector<HTMLButtonElement>('#toggle-xray')!.textContent = !xray || !sceneMatchesReport
     ? tr('xrayUnavailable')
     : xray.visible ? tr('xrayOn') : tr('xrayOff');
   if (agentSelector) {
@@ -448,35 +484,84 @@ function applyLanguage(nextLanguage: UiLanguage): void {
 }
 
 function sceneScale(): number {
-  const size = report.metrics?.boundsMeters.size;
-  return size ? Math.max(size[0], size[1], size[2], 1) : 1;
+  return currentSceneScale;
+}
+
+function finiteBox(box: THREE.Box3): boolean {
+  return !box.isEmpty()
+    && [box.min.x, box.min.y, box.min.z, box.max.x, box.max.y, box.max.z].every(Number.isFinite)
+    && box.min.x <= box.max.x && box.min.y <= box.max.y && box.min.z <= box.max.z;
+}
+
+function reportBoundsBox(): THREE.Box3 | null {
+  const bounds = report.metrics?.boundsMeters;
+  if (!bounds || ![...bounds.min, ...bounds.max].every(Number.isFinite)) return null;
+  const box = new THREE.Box3(new THREE.Vector3(...bounds.min), new THREE.Vector3(...bounds.max));
+  return finiteBox(box) ? box : null;
+}
+
+function updateGroundGrid(bounds: THREE.Box3 | null): void {
+  if (gridHelper) {
+    gridGroup.remove(gridHelper);
+    gridHelper.geometry.dispose();
+    const materials = Array.isArray(gridHelper.material) ? gridHelper.material : [gridHelper.material];
+    materials.forEach((material) => material.dispose());
+  }
+  const size = bounds?.getSize(new THREE.Vector3()) ?? new THREE.Vector3(4, 3, 4);
+  const horizontalSpan = Math.max(size.x, size.z, 1);
+  const gridSize = Math.min(Math.max(horizontalSpan * 1.6, 4), 10_000_000);
+  const divisions = THREE.MathUtils.clamp(Math.ceil(gridSize / Math.max(horizontalSpan / 40, 0.25)), 16, 256);
+  gridHelper = new THREE.GridHelper(gridSize, divisions, 0x46515d, 0x2c343e);
+  gridHelper.position.set(0, bounds ? bounds.min.y : 0, 0);
+  gridGroup.add(gridHelper);
+}
+
+function setDisplayBounds(bounds: THREE.Box3 | null): void {
+  const validBounds = bounds && finiteBox(bounds) ? bounds.clone() : null;
+  const center = validBounds?.getCenter(new THREE.Vector3()) ?? new THREE.Vector3();
+  currentSceneScale = validBounds
+    ? Math.max(...validBounds.getSize(new THREE.Vector3()).toArray(), 1)
+    : Math.max(...(report.metrics?.boundsMeters.size ?? [4, 3, 4]), 1);
+  displayGroup.position.copy(center).negate();
+  displayGroup.updateMatrixWorld(true);
+  updateGroundGrid(validBounds);
+}
+
+function updateCameraClipping(): void {
+  const distance = Math.max(camera.position.distanceTo(controls.target), 0.001);
+  const radius = Math.max(currentSceneScale * 0.5, 0.5);
+  camera.near = Math.max(Math.min(distance, radius) * 0.0005, 0.001);
+  camera.far = Math.max(distance + radius * 3 + 10, camera.near + 10);
+  camera.updateProjectionMatrix();
 }
 
 function fitCamera(object?: THREE.Object3D): void {
   let box = object ? new THREE.Box3().setFromObject(object) : new THREE.Box3();
   if (!object && currentModel) box = new THREE.Box3().setFromObject(currentModel);
-  // Default framing uses the analyzed scene bounds, never the slot bounds.
-  if (box.isEmpty() && report.metrics) {
-    box = new THREE.Box3(new THREE.Vector3(...report.metrics.boundsMeters.min), new THREE.Vector3(...report.metrics.boundsMeters.max));
+  if (!finiteBox(box)) {
+    const reportBounds = sceneMatchesReport ? reportBoundsBox() : null;
+    box = reportBounds?.applyMatrix4(displayGroup.matrixWorld) ?? new THREE.Box3();
   }
   fitCameraBounds(box);
 }
 
-function fitCameraBounds(input: THREE.Box3, distanceScale = 0.88): void {
-  const box = input.clone();
-  if (box.isEmpty()) box.setFromCenterAndSize(new THREE.Vector3(), new THREE.Vector3(4, 3, 4));
+function fitCameraBounds(input: THREE.Box3, distanceScale = 1.18): void {
+  const box = finiteBox(input) ? input.clone() : new THREE.Box3();
+  if (!finiteBox(box)) box.setFromCenterAndSize(new THREE.Vector3(), new THREE.Vector3(4, 3, 4));
   const center = box.getCenter(new THREE.Vector3());
   const sphere = box.getBoundingSphere(new THREE.Sphere());
+  sphere.radius = Math.max(sphere.radius, 0.5);
   const aspect = Math.max(camera.aspect || canvasHost.clientWidth / Math.max(canvasHost.clientHeight, 1), 0.1);
   const verticalHalfFov = THREE.MathUtils.degToRad(camera.fov / 2);
   const horizontalHalfFov = Math.atan(Math.tan(verticalHalfFov) * aspect);
   const limitingHalfFov = Math.min(verticalHalfFov, horizontalHalfFov);
-  const distance = Math.max(sphere.radius / Math.sin(limitingHalfFov) * distanceScale, 3);
+  const distance = Math.max(sphere.radius / Math.sin(limitingHalfFov) * distanceScale, 2);
   controls.target.copy(center);
   camera.position.copy(center).add(new THREE.Vector3(0.75, 0.56, 1).normalize().multiplyScalar(distance));
-  camera.near = Math.max((distance - sphere.radius * 1.5) / 100, 0.005);
-  camera.far = distance + sphere.radius * 4 + 10;
-  camera.updateProjectionMatrix();
+  controls.minDistance = 0.01;
+  controls.maxDistance = Math.max(distance * 1000, 1000);
+  currentSceneScale = Math.max(sphere.radius * 2, 1);
+  updateCameraClipping();
   controls.update();
   invalidate();
 }
@@ -500,8 +585,8 @@ function buildOverlays(): void {
       depthTest: false,
     }));
     mesh.renderOrder = 10;
-    mesh.visible = agentOverlays.size === 0;
-    scene.add(mesh);
+    mesh.visible = false;
+    displayGroup.add(mesh);
     agentOverlays.set(agent.id, mesh);
   }
   const firstRenderedId = agentOverlays.keys().next().value as string | undefined;
@@ -533,11 +618,13 @@ function buildOverlays(): void {
     );
     slotBounds = box;
     slotBox = new THREE.Box3Helper(box, fits ? 0x37d996 : 0xff465d);
-    scene.add(slotBox);
+    displayGroup.add(slotBox);
   }
 }
 
 function focusOn(position: THREE.Vector3): void {
+  if (!sceneMatchesReport) return;
+  const displayPosition = displayGroup.localToWorld(position.clone());
   const currentOffset = camera.position.clone().sub(controls.target);
   if (currentOffset.length() < sceneScale() * 0.12) currentOffset.set(1, 0.8, 1);
   const distance = Math.max(currentOffset.length(), sceneScale() * 0.22, 1.5);
@@ -545,8 +632,8 @@ function focusOn(position: THREE.Vector3): void {
   currentFocus = {
     fromPosition: camera.position.clone(),
     fromTarget: controls.target.clone(),
-    toPosition: position.clone().add(currentOffset),
-    toTarget: position.clone(),
+    toPosition: displayPosition.clone().add(currentOffset),
+    toTarget: displayPosition,
     start: performance.now(),
   };
   invalidate();
@@ -712,6 +799,7 @@ async function renderCurrentScene(): Promise<void> {
         sceneGroup.remove(currentModel);
         disposeModel(currentModel);
       }
+      displayGroup.position.set(0, 0, 0);
       currentModel = gltf.scene;
       currentModel.traverse((object) => {
         if (object instanceof THREE.Mesh) {
@@ -720,6 +808,8 @@ async function renderCurrentScene(): Promise<void> {
         }
       });
       sceneGroup.add(currentModel);
+      const loadedBounds = new THREE.Box3().setFromObject(currentModel);
+      setDisplayBounds(finiteBox(loadedBounds) ? loadedBounds : sceneMatchesReport ? reportBoundsBox() : null);
       canvasHost.querySelector('.viewer-empty')?.remove();
       invalidate();
       fitCamera(currentModel);
@@ -870,6 +960,54 @@ function makeSceneFileMap(uris: string[], files: File[]): Map<string, string> {
   return fileMap;
 }
 
+function normalizedResourcePath(path: string): string {
+  let clean = path.split(/[?#]/, 1)[0] ?? path;
+  try { clean = decodeURIComponent(clean); } catch { /* Preserve undecodable file names. */ }
+  return clean.replace(/\\/g, '/').replace(/^\.\//, '').toLowerCase();
+}
+
+function matchingResourceFile(uri: string, modelFile: File, files: File[]): File | null {
+  const wanted = normalizedResourcePath(uri);
+  const basename = wanted.split('/').pop() ?? wanted;
+  const candidates = files.filter((file) => file !== modelFile);
+  const exact = candidates.filter((file) => {
+    const relative = (file as File & { webkitRelativePath?: string }).webkitRelativePath || file.name;
+    const normalized = normalizedResourcePath(relative).replace(/^[^/]+\//, '');
+    return normalized === wanted;
+  });
+  if (exact.length === 1) return exact[0] ?? null;
+  if (exact.length > 1) return null;
+  const byName = candidates.filter((file) => normalizedResourcePath(file.name) === basename);
+  return byName.length === 1 ? byName[0] ?? null : null;
+}
+
+async function sha256Hex(bytes: Uint8Array): Promise<string> {
+  const input = new Uint8Array(bytes.byteLength);
+  input.set(bytes);
+  const digest = await crypto.subtle.digest('SHA-256', input.buffer);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+async function reportSourceMatches(
+  name: string,
+  bytes: Uint8Array,
+  readResource?: (uri: string) => Promise<Uint8Array | null>,
+): Promise<boolean> {
+  const expectedName = report.source.split(/[\\/]/).pop()?.toLowerCase();
+  if (!expectedName || name.split(/[\\/]/).pop()?.toLowerCase() !== expectedName || !report.sourceSha256) return false;
+  try {
+    if (await sha256Hex(bytes) !== report.sourceSha256.toLowerCase()) return false;
+    for (const resource of report.sourceResources ?? []) {
+      const resourceBytes = await readResource?.(resource.uri);
+      if (!resourceBytes || resourceBytes.byteLength !== resource.size) return false;
+      if (await sha256Hex(resourceBytes) !== resource.sha256.toLowerCase()) return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function acceptFiles(files: FileList | File[]): void {
   const list = Array.from(files);
   const modelFile = list.find((file) => /\.(glb|gltf)$/i.test(file.name));
@@ -880,6 +1018,7 @@ function acceptFiles(files: FileList | File[]): void {
   cancelActiveLoad();
   const generation = ++parseGeneration;
   revokeSceneFiles();
+  setSceneMatchesReport(false);
   sceneSource = null;
   sceneFileMap = undefined;
   sceneIntegrityDisplay = null;
@@ -907,6 +1046,12 @@ function acceptFiles(files: FileList | File[]): void {
       const bytes = await readStream(reader, modelFile.size, modelFile.name, generation);
       if (generation !== parseGeneration) return;
       if (!bytes.byteLength) throw new Error('The selected scene file is empty.');
+      const matchesReport = await reportSourceMatches(modelFile.name, bytes, async (uri) => {
+        const file = matchingResourceFile(uri, modelFile, list);
+        return file ? new Uint8Array(await file.arrayBuffer()) : null;
+      });
+      if (generation !== parseGeneration) return;
+      setSceneMatchesReport(matchesReport);
       if (/\.glb$/i.test(modelFile.name)) {
         const uriMap = makeSceneFileMap(externalUrisFromGlb(bytes), resourceFiles);
         setSceneSource(bytes.buffer as ArrayBuffer, uriMap.size ? uriMap : undefined, generation);
@@ -931,6 +1076,7 @@ function acceptFiles(files: FileList | File[]): void {
 
 async function loadServedScene(): Promise<void> {
   cancelActiveLoad();
+  setSceneMatchesReport(false);
   const generation = ++parseGeneration;
   sceneIntegrityDisplay = null;
   loadedSceneInfo = null;
@@ -947,9 +1093,18 @@ async function loadServedScene(): Promise<void> {
     if (total > MAX_BROWSER_PREVIEW_BYTES) throw new Error('The interactive browser preview is limited to 512 MiB. Analysis and ZIP packaging are separate and can use a higher configured limit.');
     if (!response.body) throw new Error('The local scene response has no readable body.');
     const bytes = await readStream(response.body.getReader(), total, report.source, generation);
-    if (activeFetchController === controller) activeFetchController = null;
     if (generation !== parseGeneration) return;
     if (!bytes.byteLength) throw new Error('The local scene response was empty.');
+    const matchesReport = await reportSourceMatches(report.source, bytes, async (uri) => {
+      const url = makeServedSceneFileMap([uri]).get(uri);
+      if (!url) return null;
+      const resourceResponse = await fetch(url, { cache: 'no-store', signal: controller.signal });
+      if (!resourceResponse.ok) return null;
+      return new Uint8Array(await resourceResponse.arrayBuffer());
+    });
+    if (activeFetchController === controller) activeFetchController = null;
+    if (generation !== parseGeneration) return;
+    setSceneMatchesReport(matchesReport);
     sceneFileBytes = bytes.byteLength;
     if (isGltf) {
       const source = new TextDecoder().decode(bytes);
@@ -1010,17 +1165,18 @@ renderer.domElement.addEventListener('click', (event) => {
 });
 
 document.querySelector<HTMLButtonElement>('#toggle-xray')!.addEventListener('click', (event) => {
-  if (!xray) return;
-  xray.visible = !xray.visible;
-  (event.currentTarget as HTMLButtonElement).classList.toggle('active', xray.visible);
-  (event.currentTarget as HTMLButtonElement).textContent = xray.visible ? tr('xrayOn') : tr('xrayOff');
+  if (!xray || !sceneMatchesReport) return;
+  overlayEnabled = !overlayEnabled;
+  for (const mesh of agentOverlays.values()) mesh.visible = overlayEnabled && mesh === xray;
+  (event.currentTarget as HTMLButtonElement).classList.toggle('active', overlayEnabled);
+  (event.currentTarget as HTMLButtonElement).textContent = overlayEnabled ? tr('xrayOn') : tr('xrayOff');
   invalidate();
 });
 
 document.querySelector<HTMLButtonElement>('#fit-scene')?.addEventListener('click', () => fitCamera());
 
 document.querySelector<HTMLButtonElement>('#fit-slot')?.addEventListener('click', () => {
-  if (slotBounds) fitCameraBounds(slotBounds, 1.18);
+  if (slotBounds && sceneMatchesReport) fitCameraBounds(slotBounds.clone().translate(displayGroup.position), 1.18);
 });
 document.querySelector<HTMLButtonElement>('#choose-scene')?.addEventListener('click', () => fileInput.click());
 
@@ -1236,6 +1392,7 @@ function animate(time: number): void {
 }
 
 renderFindingRows();
+setDisplayBounds(reportBoundsBox());
 buildMarkers();
 updateTelemetry();
 buildOverlays();

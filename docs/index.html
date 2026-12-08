@@ -118,7 +118,8 @@
                   <text x="175" y="110" fill="#a5b5c2" font-family="monospace" font-size="12">CESIUM MILK TRUCK / PASS</text>
                 </g>
               </svg>
-              <div class="split-curtain" id="split-curtain" aria-hidden="true"><span></span></div>
+              <div class="split-curtain" id="split-curtain" aria-hidden="true"></div>
+              <span class="split-handle" id="split-handle" role="slider" tabindex="0" aria-label="X-ray split position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="54" aria-valuetext="54 percent"></span>
               <div class="scene-hud scene-hud-top mono"><span id="scene-profile">PROFILE / SMOGPORT SLOT</span><span id="scene-verdict" class="verdict reject">REJECT</span></div>
               <div class="scene-hud scene-hud-bottom mono"><span id="scene-coords">X +12.60 · Y +0.10 · Z −0.01</span><span id="scene-node">NODE / CONNECTOR_EAST</span></div>
               <span class="view-label view-label-left mono">SHADED / GLTF</span>
@@ -129,7 +130,7 @@
             <div class="inspector-controls">
               <label class="split-control mono" for="split-range">
                 <span>X-RAY SPLIT</span>
-                <input id="split-range" type="range" min="18" max="82" value="54" aria-label="X-ray split position" aria-valuetext="54 percent">
+                <input id="split-range" type="range" min="0" max="100" value="54" aria-label="X-ray split position" aria-valuetext="54 percent">
                 <span>DRAG / ARROWS</span>
               </label>
               <button class="inspector-toggle mono" id="inspector-toggle" type="button" aria-pressed="true">INSPECTOR: ON</button>

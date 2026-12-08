@@ -421,9 +421,11 @@ const stage = $("#scene-viewport");
 const canvas = $("#scene-canvas");
 const splitInput = $("#split-range");
 const splitCurtain = $("#split-curtain");
+const splitHandle = $("#split-handle");
 const inspectorToggle = $("#inspector-toggle");
 let activeScene = "street";
 let splitX = Number(splitInput.value) / 100;
+let splitDragPointer = null;
 let inspectEnabled = true;
 let renderer = null;
 let camera = null;
@@ -696,20 +698,64 @@ function frame(timestamp) {
 }
 
 function setSplit(value) {
-  const percent = Math.max(18, Math.min(82, Number(value)));
+  const numeric = Number(value);
+  const percent = Number.isFinite(numeric) ? Math.max(0, Math.min(100, numeric)) : 54;
   splitX = percent / 100;
   splitInput.value = String(percent);
   splitInput.setAttribute("aria-valuetext", percent + " percent");
+  splitHandle.setAttribute("aria-valuenow", String(percent));
+  splitHandle.setAttribute("aria-valuetext", percent + " percent");
   splitCurtain.style.left = percent + "%";
+  const stageWidth = stage.getBoundingClientRect().width;
+  const inset = Math.min(10, stageWidth / 2);
+  splitHandle.style.left = Math.max(inset, Math.min(stageWidth - inset, stageWidth * splitX)) + "px";
   renderScene();
 }
 splitInput.addEventListener("input", () => setSplit(splitInput.value));
+setSplit(splitInput.value);
+splitHandle.addEventListener("pointerdown", (event) => {
+  if (!inspectEnabled || event.button > 0) return;
+  event.preventDefault();
+  event.stopPropagation();
+  splitDragPointer = event.pointerId;
+  splitHandle.classList.add("is-dragging");
+  splitHandle.focus();
+  splitHandle.setPointerCapture(event.pointerId);
+});
+splitHandle.addEventListener("pointermove", (event) => {
+  if (splitDragPointer !== event.pointerId) return;
+  const bounds = stage.getBoundingClientRect();
+  setSplit(((event.clientX - bounds.left) / Math.max(1, bounds.width)) * 100);
+});
+function releaseSplitPointer(event) {
+  if (splitDragPointer !== event.pointerId) return;
+  splitDragPointer = null;
+  splitHandle.classList.remove("is-dragging");
+}
+splitHandle.addEventListener("pointerup", releaseSplitPointer);
+splitHandle.addEventListener("pointercancel", releaseSplitPointer);
+splitHandle.addEventListener("lostpointercapture", releaseSplitPointer);
+splitHandle.addEventListener("keydown", (event) => {
+  const step = event.shiftKey ? 10 : 1;
+  const current = Number(splitInput.value);
+  const next = event.key === "ArrowLeft" || event.key === "ArrowDown" ? current - step
+    : event.key === "ArrowRight" || event.key === "ArrowUp" ? current + step
+      : event.key === "Home" ? 0
+        : event.key === "End" ? 100 : null;
+  if (next === null) return;
+  event.preventDefault();
+  event.stopPropagation();
+  setSplit(next);
+});
 inspectorToggle.addEventListener("click", () => {
   inspectEnabled = !inspectEnabled;
   inspectorToggle.setAttribute("aria-pressed", String(inspectEnabled));
   inspectorToggle.textContent = "INSPECTOR: " + (inspectEnabled ? "ON" : "OFF");
   splitInput.disabled = !inspectEnabled;
   splitCurtain.style.opacity = inspectEnabled ? "1" : ".3";
+  splitHandle.style.opacity = inspectEnabled ? "1" : ".3";
+  splitHandle.setAttribute("aria-disabled", String(!inspectEnabled));
+  splitHandle.tabIndex = inspectEnabled ? 0 : -1;
   renderScene();
 });
 $$(".scene-tab").forEach((button) => button.addEventListener("click", () => setScene(button.dataset.scene)));
@@ -722,6 +768,7 @@ stage.addEventListener("pointerdown", (event) => {
   stage.style.cursor = "grabbing";
 });
 stage.addEventListener("pointermove", (event) => {
+  if (splitDragPointer === event.pointerId) return;
   const bounds = stage.getBoundingClientRect();
   if (dragPointer && dragPointer.id === event.pointerId) {
     const dx = event.clientX - dragPointer.x;

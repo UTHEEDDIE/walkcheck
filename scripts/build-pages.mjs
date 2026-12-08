@@ -65,18 +65,12 @@ function escapeHtml(value) {
 function demoStyles() {
   return `<style id="walkcheck-demo-mode">
     #download-report, label.file-button[for="scene-files"], #scene-files, .source-note { display: none !important; }
-    .demo-home { display: inline-flex; align-items: center; gap: 5px; margin: 0 0 9px; padding: 4px 9px; border: 1px solid #2d9c76; border-radius: 999px; background: #123528; color: #9cf4d0; font: 700 10px/1 "Segoe UI", Arial, sans-serif; letter-spacing: .02em; text-decoration: none; }
-    .demo-home:hover { border-color: #4edca5; background: #174633; color: #dffff2; }
-    .demo-credit { margin: 0 0 9px; color: #7f94a3; font: 600 10px/1.4 "Segoe UI", Arial, sans-serif; }
-    .demo-credit a { color: #8fd2f0; text-decoration: none; }
-    .demo-credit a:hover { text-decoration: underline; }
+    .demo-home { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 7px 9px; border: 1px solid #39434c; background: #11161b; color: #22c98a; font: 700 10px/1 "SFMono-Regular", Consolas, monospace; letter-spacing: .04em; text-decoration: none; }
+    .demo-home:hover { border-color: #22c98a; background: #0d211b; color: #f0f3f5; }
     a.brand { text-decoration: none; }
-    .agent-select-label { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #c2d0d9; white-space: nowrap; }
-    .agent-select-label select { height: 30px; padding: 0 8px; border: 1px solid #344653; border-radius: 8px; background: #1b2731; color: #edf4f8; font: inherit; font-size: 11px; }
-    @media (max-width: 1500px) {
-      .toolbar { flex-wrap: wrap; overflow: visible; max-height: none; }
-      .source-note { display: none; }
-    }
+    .demo-credit { margin: 0 0 12px; color: #91a1ac; font: 11px/1.5 "SFMono-Regular", Consolas, monospace; }
+    .demo-credit a { color: #45c8e8; text-decoration: none; }
+    .demo-credit a:hover { color: #f0f3f5; text-decoration: underline; text-underline-offset: 3px; }
   </style>`;
 }
 
@@ -98,7 +92,7 @@ async function analyzeDemo(demo, tempDirectory) {
 async function writeDemo(demo, generateReportHtml) {
   let html = await generateReportHtml(demo.report, new Uint8Array(demo.sceneBytes));
   html = html.replace('</head>', `${demoStyles()}</head>`);
-  html = html.replace('<span>3D Game-Ready Walkcheck</span>', '<span>3D Game-Ready Walkcheck · demo</span>');
+  html = html.replace('<span>WALKCHECK <i class="brand-kind">/ REPORT</i></span>', '<span>WALKCHECK <i class="brand-kind">/ REPORT DEMO</i></span>');
   html = html.replace('<div class="brand">', '<a class="brand" href="../index.html" title="Back to all demos">');
   html = html.replace('</span></div>\n    <div class="head-right">', '</span></a>\n    <div class="head-right">');
   html = html.replace('<div class="summary">', '<div class="summary"><a class="demo-home" href="../index.html">← All demos</a>');
