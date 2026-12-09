@@ -17,8 +17,9 @@ const INLINE_CODE = /`+/g;
 
 const LABEL_KEYS = new Set([
   'nodeName', 'nodeNames', 'materialName', 'materialNames', 'textureName', 'textureNames',
-  'resourceNames', 'targetNodes', 'targetMaterials', 'targetTextures', 'targetResources',
-  'name', 'mesh', 'path', 'filePath', 'uri', 'source', 'profile', 'profileName', 'ruleId',
+  'imageName', 'imageNames', 'resourceNames', 'targetNodes', 'targetMaterials', 'targetTextures',
+  'targetResources', 'targetImages', 'name', 'mesh', 'path', 'filePath', 'uri', 'source',
+  'profile', 'profileName', 'ruleId',
 ]);
 const PROSE_KEYS = new Set(['message', 'hint', 'note', 'description', 'useCase']);
 

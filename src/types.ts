@@ -142,6 +142,8 @@ export interface FindingTargets {
   textureNames?: string[];
   /** Indexed orphan resources. Labels look like `mesh[2] table`, `material[4] wood`, `accessor[7] POSITION`. */
   resourceNames?: string[];
+  /** Orphan image slots. glTF Transform represents an image as a Texture, so an image label may share an index with its texture. */
+  imageNames?: string[];
   /** World-space bounds for the named nodes, strongest outlier first. */
   nodeBounds?: Array<{
     name: string;

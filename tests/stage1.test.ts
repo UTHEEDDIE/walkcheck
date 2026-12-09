@@ -553,6 +553,7 @@ describe('Walkcheck Stage 1', () => {
     expect(finding?.targets?.materialNames?.some((name) => name.includes('material[') && name.includes('orphan-material'))).toBe(true);
     expect(finding?.targets?.textureNames?.some((name) => name.includes('texture[') && name.includes('orphan-texture'))).toBe(true);
     expect(finding?.targets?.textureNames?.some((name) => name.includes('(image['))).toBe(true);
+    expect(finding?.targets?.imageNames?.some((name) => name.startsWith('image['))).toBe(true);
     expect(finding?.targets?.resourceNames?.some((name) => name.includes('accessor[') && name.includes('orphan-positions'))).toBe(true);
     expect(finding?.remediation?.action).toBe('prune_resources');
     expect(Array.isArray(finding?.remediation?.targetResources)).toBe(true);

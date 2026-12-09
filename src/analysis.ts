@@ -1562,6 +1562,10 @@ function checkOrphans(document: Document, findings: Finding[]): void {
       return `texture[${index}] ${texture.getName() || texture.getURI() || '(unnamed texture)'}${imageSuffix}`;
     }).slice(0, 10);
     const accessorTargets = unusedAccessors.map((accessor) => `accessor[${accessorNames.indexOf(accessor)}] ${accessor.getName() || '(unnamed accessor)'}`).slice(0, 10);
+    const imageTargets = unusedTextures
+      .filter((texture) => Boolean(texture.getImage()))
+      .map((texture) => `image[${textureNames.indexOf(texture)}] ${texture.getName() || texture.getURI() || '(unnamed image)'}`)
+      .slice(0, 10);
     findings.push(makeFinding(
       'L1_ORPHAN_RESOURCE', 'L1', 'WARN', total, 0,
       `Found ${unusedMeshes.length} unused mesh(es), ${unusedMaterials.length} unused material(s), ${unusedTextures.length} unused texture(s) and ${unusedAccessors.length} unused accessor(s) outside the active scene graph.`,
@@ -1570,7 +1574,8 @@ function checkOrphans(document: Document, findings: Finding[]): void {
         nodeNames: meshTargets,
         materialNames: materialTargets,
         textureNames: textureTargets,
-        resourceNames: [...meshTargets, ...materialTargets, ...textureTargets, ...accessorTargets],
+        resourceNames: [...meshTargets, ...materialTargets, ...textureTargets, ...accessorTargets, ...imageTargets],
+        ...(imageTargets.length > 0 ? { imageNames: imageTargets } : {}),
       },
     ));
   }
@@ -1746,6 +1751,7 @@ function attachRemediations(findings: Finding[], metrics: SceneMetrics, profile:
           targetNodes: nodeNames ?? [],
           targetMaterials: materialNames ?? [],
           ...(finding.targets?.resourceNames?.length ? { targetResources: finding.targets.resourceNames } : {}),
+          ...(finding.targets?.imageNames?.length ? { targetImages: finding.targets.imageNames } : {}),
         };
         break;
       case 'L3_FLOOR_HOLE':
