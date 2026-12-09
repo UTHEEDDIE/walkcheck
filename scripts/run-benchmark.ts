@@ -110,6 +110,15 @@ interface BenchmarkRow {
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
+/** Keep committed benchmark evidence free of local user names and absolute paths. */
+function publicPath(value: string | null): string | null {
+  if (!value) return null;
+  const absolute = resolve(value);
+  const rel = relative(REPO_ROOT, absolute);
+  if (rel && !rel.startsWith('..') && !rel.startsWith(`..${sep}`)) return rel.split(sep).join('/');
+  return basename(absolute);
+}
+
 function parseArgs(argv: string[]): Options {
   const defaults: Options = {
     groupA: resolve(REPO_ROOT, 'input_files', 'structured_models'),
@@ -358,7 +367,7 @@ async function main(): Promise<void> {
   const metadata = {
     schemaVersion: 1,
     generatedAt: new Date().toISOString(),
-    repoRoot: REPO_ROOT,
+    repoRoot: '.',
     tool: {
       name: 'walkcheck',
       version: packageVersion,
@@ -370,16 +379,24 @@ async function main(): Promise<void> {
       totalMemoryMB: Math.round(totalmem() / 1024 / 1024),
     },
     profile: options.profile,
-    classification: options.classification,
+    classification: publicPath(options.classification),
     excludedFromStats: [...excludedKeys],
     command: process.argv.join(' '),
-    options,
+    options: {
+      ...options,
+      groupA: publicPath(options.groupA),
+      groupB: publicPath(options.groupB),
+      edgeDir: publicPath(options.edgeDir),
+      cleanDir: publicPath(options.cleanDir),
+      classification: publicPath(options.classification),
+      outDir: publicPath(options.outDir),
+    },
     environment: {
       WALKCHECK_MEMORY_HEADROOM_MB: process.env.WALKCHECK_MEMORY_HEADROOM_MB ?? null,
       WALKCHECK_WORKING_SET_MULTIPLIER: process.env.WALKCHECK_WORKING_SET_MULTIPLIER ?? null,
     },
-    runDir,
-    groups: Object.fromEntries(groups.map((group) => [group.id, group.directory])),
+    runDir: publicPath(runDir),
+    groups: Object.fromEntries(groups.map((group) => [group.id, publicPath(group.directory)])),
     results: previousResults,
     edgeCases: [] as string[],
   };
@@ -662,8 +679,8 @@ async function main(): Promise<void> {
         suspiciousFlag: suspect.join(';'),
         outOfProfileBounds,
         targetCoverage: coverage,
-        agentReportPath: join(agentDir, 'report.json'),
-        validatorReportPath: validatorStdout,
+        agentReportPath: publicPath(join(agentDir, 'report.json'))!,
+        validatorReportPath: publicPath(validatorStdout)!,
         notes: notes.join(' | '),
       };
 

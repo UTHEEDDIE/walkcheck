@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-12-09T16:19:26.318Z",
-  "repoRoot": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck",
+  "repoRoot": ".",
   "tool": {
     "name": "walkcheck",
     "version": "0.1.0",
@@ -15,15 +15,15 @@
   "profile": "playable-interior",
   "classification": null,
   "excludedFromStats": [],
-  "command": "C:\\Program Files\\nodejs\\node.exe C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\scripts\\run-benchmark.ts --a C:\\Users\\magno\\AppData\\Local\\Temp\\wc-empty-a --b C:\\Users\\magno\\AppData\\Local\\Temp\\wc-empty-b --clean-dir benchmark_controls --out benchmark_results_controls --max-findings 1000",
+  "command": "C:\\Program Files\\nodejs\\node.exe scripts\\run-benchmark.ts --a <temp>/wc-empty-a --b <temp>/wc-empty-b --clean-dir benchmark_controls --out benchmark_results_controls --max-findings 1000",
   "options": {
-    "groupA": "C:\\Users\\magno\\AppData\\Local\\Temp\\wc-empty-a",
-    "groupB": "C:\\Users\\magno\\AppData\\Local\\Temp\\wc-empty-b",
+    "groupA": "<temp>/wc-empty-a",
+    "groupB": "<temp>/wc-empty-b",
     "edgeDir": null,
-    "cleanDir": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_controls",
+    "cleanDir": "benchmark_controls",
     "profile": "playable-interior",
     "classification": null,
-    "outDir": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls",
+    "outDir": "benchmark_results_controls",
     "timeoutMs": 1200000,
     "validatorTimeoutMs": 300000,
     "maxFindings": 1000,
@@ -34,11 +34,11 @@
     "WALKCHECK_MEMORY_HEADROOM_MB": null,
     "WALKCHECK_WORKING_SET_MULTIPLIER": null
   },
-  "runDir": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z",
+  "runDir": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z",
   "groups": {
-    "Clean_Control": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_controls",
-    "Group_A": "C:\\Users\\magno\\AppData\\Local\\Temp\\wc-empty-a",
-    "Group_B": "C:\\Users\\magno\\AppData\\Local\\Temp\\wc-empty-b"
+    "Clean_Control": "benchmark_controls",
+    "Group_A": "<temp>/wc-empty-a",
+    "Group_B": "<temp>/wc-empty-b"
   },
   "results": [
     {
@@ -101,8 +101,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\001_AntiqueCamera\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\001_AntiqueCamera\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\001_AntiqueCamera\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\001_AntiqueCamera\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -164,8 +164,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\002_Avocado\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\002_Avocado\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\002_Avocado\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\002_Avocado\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -227,8 +227,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\003_BarramundiFish\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\003_BarramundiFish\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\003_BarramundiFish\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\003_BarramundiFish\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -290,8 +290,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\004_BoomBox\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\004_BoomBox\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\004_BoomBox\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\004_BoomBox\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -353,8 +353,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\005_ChairDamaskPurplegold\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\005_ChairDamaskPurplegold\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\005_ChairDamaskPurplegold\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\005_ChairDamaskPurplegold\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -414,8 +414,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\006_CommercialRefrigerator\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\006_CommercialRefrigerator\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\006_CommercialRefrigerator\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\006_CommercialRefrigerator\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -477,8 +477,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\007_Corset\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\007_Corset\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\007_Corset\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\007_Corset\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -540,8 +540,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\008_DamagedHelmet\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\008_DamagedHelmet\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\008_DamagedHelmet\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\008_DamagedHelmet\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -601,8 +601,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\009_Duck\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\009_Duck\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\009_Duck\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\009_Duck\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -664,8 +664,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\010_GlamVelvetSofa\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\010_GlamVelvetSofa\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\010_GlamVelvetSofa\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\010_GlamVelvetSofa\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -725,8 +725,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\011_Lantern\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\011_Lantern\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\011_Lantern\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\011_Lantern\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -786,8 +786,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\012_MetalRoughSpheres\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\012_MetalRoughSpheres\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\012_MetalRoughSpheres\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\012_MetalRoughSpheres\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -849,8 +849,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\013_SheenChair\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\013_SheenChair\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\013_SheenChair\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\013_SheenChair\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -912,8 +912,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\014_ToyCar\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\014_ToyCar\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\014_ToyCar\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\014_ToyCar\\validator.stdout.json",
       "notes": ""
     },
     {
@@ -975,8 +975,8 @@
         "singleSidedTotal": 0,
         "singleSidedWithTargets": 0
       },
-      "agentReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\015_WaterBottle\\agent\\report.json",
-      "validatorReportPath": "C:\\Users\\magno\\OneDrive\\Desktop\\Игра\\Smogport\\walkcheck\\benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\015_WaterBottle\\validator.stdout.json",
+      "agentReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\015_WaterBottle\\agent\\report.json",
+      "validatorReportPath": "benchmark_results_controls\\_runs\\2026-12-09T16-19-26-165Z\\Clean_Control\\015_WaterBottle\\validator.stdout.json",
       "notes": ""
     }
   ],
