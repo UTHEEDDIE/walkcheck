@@ -354,13 +354,14 @@ async function main(): Promise<void> {
     const result = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: REPO_ROOT, encoding: 'utf8', windowsHide: true });
     return result.status === 0 ? result.stdout.trim() : null;
   })();
+  const packageVersion = JSON.parse(await readFile(resolve(REPO_ROOT, 'package.json'), 'utf8')).version as string;
   const metadata = {
     schemaVersion: 1,
     generatedAt: new Date().toISOString(),
     repoRoot: REPO_ROOT,
     tool: {
       name: 'walkcheck',
-      version: '0.0.1',
+      version: packageVersion,
       gitCommit,
       node: process.version,
       platform: `${platform()} ${release()}`,

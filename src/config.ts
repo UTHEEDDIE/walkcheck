@@ -54,9 +54,16 @@ const BOUNDS_KEYS = new Set([
 const RULE_ALIASES: Record<string, string> = {
   L1_DOUBLE_SIDED_LARGE: 'L1_DOUBLE_SIDED_HEAVY',
 };
+const warnedRuleAliases = new Set<string>();
 
 export function normalizeRuleId(rule: string): string {
   return RULE_ALIASES[rule] ?? rule;
+}
+
+function warnRuleAlias(rule: string): void {
+  if (!Object.hasOwn(RULE_ALIASES, rule) || warnedRuleAliases.has(rule)) return;
+  warnedRuleAliases.add(rule);
+  process.stderr.write(`walkcheck: config rule ${rule} is deprecated; use ${RULE_ALIASES[rule]}. The old name is accepted for one minor release.\n`);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -178,6 +185,7 @@ function parseProjectConfigValue(value: unknown): ProjectConfig {
   }
   const budgets = (value.budgets ?? {}) as Record<string, unknown>;
   const rules = (value.rules ?? {}) as Record<string, RuleSeverity | RuleOverride>;
+  for (const rule of Object.keys(rules)) warnRuleAlias(rule);
   const duplicateBudget = [
     ['maxTriangles', 'L1_TRIANGLE_BUDGET', 'max'],
     ['maxDrawCalls', 'L1_DRAW_CALL_BUDGET', 'max'],

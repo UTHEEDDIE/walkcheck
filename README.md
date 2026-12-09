@@ -385,7 +385,7 @@ The previous `L1_DOUBLE_SIDED_LARGE` diagnostic is now `L1_DOUBLE_SIDED_HEAVY`.
 
 | Rule | Severity | What it catches |
 |---|---|---|
-| `L2_BOUNDS_X` / `L2_BOUNDS_Y` / `L2_BOUNDS_Z` | ERROR | Scene size exceeds the profile axis limit; `targets.nodeBounds` lists up to three largest contributing mesh nodes with path, world min/max and center, sorted by axis size. |
+| `L2_BOUNDS_X` / `L2_BOUNDS_Y` / `L2_BOUNDS_Z` | ERROR | Scene size exceeds the profile axis limit; `targets.nodeBounds` lists up to five largest contributing mesh nodes with path, world min/max and center, sorted by axis size. |
 | `L2_BOUNDS_OUTLIER` | WARN | A small number of distant nodes inflate compact bounds; `targets.nodeBounds` lists the strongest outliers with path and world bounds. |
 | `L2_SCALE_ANOMALY` | ERROR if below a nonzero minimum; WARN if absurdly large | Largest dimension below `minLargestDimensionMeters` or above `100 x` the profile maximum. `game-prop` and `web-commerce` set the lower bound to `0`, so a barrel or chair is never failed by this rule. |
 | `L2_GROUND_ALIGNMENT` | WARN/ERROR by offset | Bottom is not at Y=0; `remediation.action = "translate_root"` carries the exact Y delta. |

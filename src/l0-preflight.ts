@@ -108,6 +108,13 @@ export async function preflightL0(
           if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
             return report(loaded, sourceName, sha256(bytes), finding('L0_GLTF_INVALID_JSON', info.size, 'JSON object root', 'The .gltf JSON root must be an object.', 'Fix the JSON structure and re-export.'), maxInputMiB);
           }
+          const asset = (parsed as Record<string, unknown>).asset;
+          const version = asset && typeof asset === 'object' && !Array.isArray(asset)
+            ? (asset as Record<string, unknown>).version
+            : undefined;
+          if (version !== '2.0') {
+            return report(loaded, sourceName, sha256(bytes), finding('L0_GLTF_INVALID_JSON', info.size, 'asset.version "2.0"', 'The .gltf file does not declare glTF asset.version 2.0.', 'Re-export the scene as glTF 2.0.'), maxInputMiB);
+          }
         } catch (error) {
           return report(loaded, sourceName, sha256(bytes), finding('L0_GLTF_INVALID_JSON', info.size, 'valid JSON object', `The .gltf JSON could not be parsed: ${error instanceof Error ? error.message : String(error)}`, 'Open the .gltf in a JSON editor and fix the syntax before re-exporting.'), maxInputMiB);
         }
@@ -120,10 +127,10 @@ export async function preflightL0(
 
   const handle = await open(absolute, 'r');
   try {
-    const header = Buffer.alloc(12);
-    const read = await handle.read(header, 0, 12, 0);
+    const header = Buffer.alloc(20);
+    const read = await handle.read(header, 0, 20, 0);
     const bytes = header.subarray(0, read.bytesRead);
-    if (bytes.length < 12 || bytes.readUInt32LE(0) !== 0x46546c67) {
+    if (bytes.length < 20 || bytes.readUInt32LE(0) !== 0x46546c67) {
       return report(loaded, sourceName, await hashFile(absolute), finding('L0_GLB_INVALID_HEADER', info.size, '>= 20 bytes and magic "glTF" version 2', `The GLB header is invalid (${info.size} bytes). An empty, truncated or non-GLB file has no parseable glTF JSON chunk.`, 'Export the file again as GLB 2.0.'), maxInputMiB);
     }
     if (bytes.readUInt32LE(4) !== 2) {
@@ -131,6 +138,11 @@ export async function preflightL0(
     }
     if (bytes.readUInt32LE(8) !== info.size) {
       return report(loaded, sourceName, await hashFile(absolute), finding('L0_GLB_LENGTH_MISMATCH', info.size, bytes.readUInt32LE(8), 'The GLB header length does not match the actual file size.', 'Truncated download or bad exporter; re-export and verify the file size.'), maxInputMiB);
+    }
+    const chunkLength = bytes.readUInt32LE(12);
+    const chunkType = bytes.readUInt32LE(16);
+    if (chunkType !== 0x4e4f534a || chunkLength < 2 || 20 + chunkLength > info.size) {
+      return report(loaded, sourceName, await hashFile(absolute), finding('L0_GLB_CHUNK', info.size, 'complete JSON chunk type 0x4E4F534A immediately after the header', 'The GLB header is valid, but the first chunk is not a complete glTF JSON chunk.', 'Re-export the GLB; do not truncate the file or change chunk order.'), maxInputMiB);
     }
   } finally {
     await handle.close();

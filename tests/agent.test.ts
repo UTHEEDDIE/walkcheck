@@ -350,7 +350,7 @@ describe('agent-facing Walkcheck contract', () => {
     const directory = mkdtempSync(join(tmpdir(), 'walkcheck-error-'));
     try {
       const result = runCli([
-        'check', join(directory, 'missing.glb'), '--profile', 'indie-interior',
+        'check', join(directory, 'missing.glb'), '--profile', 'playable-interior',
         '--json', '--no-html', '--out', join(directory, 'out'),
       ]);
       expect(result.status).toBe(2);

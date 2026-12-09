@@ -1556,7 +1556,11 @@ function checkOrphans(document: Document, findings: Finding[]): void {
     const accessorNames = root.listAccessors();
     const meshTargets = unusedMeshes.map((mesh) => `mesh[${meshNames.indexOf(mesh)}] ${mesh.getName() || '(unnamed mesh)'}`).slice(0, 10);
     const materialTargets = unusedMaterials.map((material) => `material[${materialNames.indexOf(material)}] ${material.getName() || '(unnamed material)'}`).slice(0, 10);
-    const textureTargets = unusedTextures.map((texture) => `texture[${textureNames.indexOf(texture)}] ${texture.getName() || texture.getURI() || '(unnamed texture)'}`).slice(0, 10);
+    const textureTargets = unusedTextures.map((texture) => {
+      const index = textureNames.indexOf(texture);
+      const imageSuffix = texture.getImage() ? ` (image[${index}])` : '';
+      return `texture[${index}] ${texture.getName() || texture.getURI() || '(unnamed texture)'}${imageSuffix}`;
+    }).slice(0, 10);
     const accessorTargets = unusedAccessors.map((accessor) => `accessor[${accessorNames.indexOf(accessor)}] ${accessor.getName() || '(unnamed accessor)'}`).slice(0, 10);
     findings.push(makeFinding(
       'L1_ORPHAN_RESOURCE', 'L1', 'WARN', total, 0,
@@ -2370,7 +2374,7 @@ function largestNodesOnAxis(document: Document, axis: 0 | 1 | 2): Array<{
   }
   return sizes
     .sort((a, b) => b.size - a.size || a.name.localeCompare(b.name))
-    .slice(0, 3);
+    .slice(0, 5);
 }
 
 function checkBounds(document: Document, metrics: SceneMetrics, profile: PolicyProfile, findings: Finding[]): void {

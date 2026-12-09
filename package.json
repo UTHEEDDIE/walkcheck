@@ -29,15 +29,11 @@
   "files": [
     "dist",
     "policy-profiles",
-    "examples/custom",
+    "examples",
     "SKILL.md",
-    "AGENTS.md",
-    "GUIDE.md",
     "README.md",
     "LICENSE",
-    "NOTICE",
-    "assets/walkcheck-logo.svg",
-    "assets/walkcheck-logo.png"
+    "NOTICE"
   ],
   "publishConfig": {
     "access": "public",

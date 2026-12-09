@@ -1,4 +1,7 @@
 import { deflateSync } from 'node:zlib';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { Accessor, Document, NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS, EXTMeshGPUInstancing, KHRMaterialsClearcoat, KHRMeshQuantization } from '@gltf-transform/extensions';
 import { describe, expect, it } from 'vitest';
@@ -549,6 +552,7 @@ describe('Walkcheck Stage 1', () => {
     expect(finding?.targets?.nodeNames?.some((name) => name.includes('mesh[') && name.includes('orphan-mesh'))).toBe(true);
     expect(finding?.targets?.materialNames?.some((name) => name.includes('material[') && name.includes('orphan-material'))).toBe(true);
     expect(finding?.targets?.textureNames?.some((name) => name.includes('texture[') && name.includes('orphan-texture'))).toBe(true);
+    expect(finding?.targets?.textureNames?.some((name) => name.includes('(image['))).toBe(true);
     expect(finding?.targets?.resourceNames?.some((name) => name.includes('accessor[') && name.includes('orphan-positions'))).toBe(true);
     expect(finding?.remediation?.action).toBe('prune_resources');
     expect(Array.isArray(finding?.remediation?.targetResources)).toBe(true);
@@ -588,6 +592,28 @@ describe('Walkcheck Stage 1', () => {
     const emptyMs = performance.now() - emptyStart;
     expect(empty?.findings[0]?.ruleId).toBe('L0_GLB_INVALID_HEADER');
     expect(emptyMs).toBeLessThan(80);
+
+    const directory = mkdtempSync(join(tmpdir(), 'walkcheck-preflight-'));
+    try {
+      const badChunk = join(directory, 'bad-chunk.glb');
+      const chunkBytes = Buffer.alloc(24);
+      chunkBytes.writeUInt32LE(0x46546c67, 0);
+      chunkBytes.writeUInt32LE(2, 4);
+      chunkBytes.writeUInt32LE(24, 8);
+      chunkBytes.writeUInt32LE(4, 12);
+      chunkBytes.writeUInt32LE(0x004e4942, 16);
+      writeFileSync(badChunk, chunkBytes);
+      const chunkReport = await preflightL0(badChunk, 'game-prop');
+      expect(chunkReport?.findings[0]?.ruleId).toBe('L0_GLB_CHUNK');
+
+      const badVersion = join(directory, 'bad-version.gltf');
+      writeFileSync(badVersion, JSON.stringify({ asset: { version: '1.0' } }));
+      const versionReport = await preflightL0(badVersion, 'game-prop');
+      expect(versionReport?.findings[0]?.ruleId).toBe('L0_GLTF_INVALID_JSON');
+      expect(versionReport?.findings[0]?.limit).toContain('asset.version');
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
   });
 
   it('loads compression decoders only for extensions the scene declares', async () => {

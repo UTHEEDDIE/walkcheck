@@ -30,6 +30,14 @@ const LEGACY_PROFILE_ALIASES: Record<string, string> = {
   'indie-interior': 'playable-interior',
   'webgl-room': 'web-commerce',
 };
+const warnedProfileAliases = new Set<string>();
+
+function warnProfileAlias(input: string): void {
+  const target = LEGACY_PROFILE_ALIASES[input];
+  if (!target || warnedProfileAliases.has(input)) return;
+  warnedProfileAliases.add(input);
+  process.stderr.write(`walkcheck: profile ${input} is deprecated; use ${target}. The old name is accepted for one minor release.\n`);
+}
 export const DEFAULT_PROFILE = 'playable-interior';
 const PROFILE_DIRECTORY = fileURLToPath(new URL('../policy-profiles/', import.meta.url));
 const DEFAULT_VOXEL: VoxelProfile = { cellSize: 0.1, cellHeight: 0.1 };
@@ -649,6 +657,7 @@ async function exists(path: string): Promise<boolean> {
 }
 
 async function resolveProfilePath(input: string): Promise<string> {
+  warnProfileAlias(input);
   const resolvedInput = LEGACY_PROFILE_ALIASES[input] ?? input;
   if (BUILTIN_PROFILES.has(resolvedInput)) return resolve(PROFILE_DIRECTORY, `${resolvedInput}.json`);
   if (Object.hasOwn(EXAMPLE_PROFILE_PATHS, resolvedInput)) return resolve(PROFILE_DIRECTORY, EXAMPLE_PROFILE_PATHS[resolvedInput]!);
