@@ -24,6 +24,8 @@ const CSV_PATH = join(OUT, 'benchmark_summary.csv');
 
 const fair = JSON.parse(await readFile(FAIR_PATH, 'utf8'));
 const strict = existsSync(STRICT_PATH) ? JSON.parse(await readFile(STRICT_PATH, 'utf8')) : null;
+const CONTROLS_PATH = join(OUT, 'clean_controls_raw.json');
+const controls = existsSync(CONTROLS_PATH) ? JSON.parse(await readFile(CONTROLS_PATH, 'utf8')) : null;
 const classification = JSON.parse(await readFile(CLASS_PATH, 'utf8'));
 
 const unique = (rows) => rows.filter((row) => row.group === 'Group_A' || row.group === 'Group_B');
@@ -75,6 +77,8 @@ const strictRows = strict ? withoutDuplicates(unique(strict.results ?? [])) : []
 const duplicateInfo = classification.excludeFromStats?.[0];
 const fairSummary = verdictCounts(fairRows);
 const strictSummary = verdictCounts(strictRows);
+const controlRows = controls?.results ?? [];
+const controlSummary = verdictCounts(controlRows);
 const validatorPass = count(fairRows, (row) => row.l0GlTFValidatorPassed);
 const validatorCleanRejects = fairRows.filter((row) => row.l0GlTFValidatorPassed && row.walkcheckVerdict === 'REJECT').length;
 const fairConclusive = fairRows.filter((row) => row.walkcheckVerdict === 'PASS' || row.walkcheckVerdict === 'WARN');
@@ -99,6 +103,7 @@ add(`- Git commit: \`${fair.tool?.gitCommit ?? 'unknown'}\``);
 add(`- Node: \`${fair.tool?.node ?? 'unknown'}\`; CPU: ${fair.tool?.cpu ?? 'unknown'}; RAM: ${fmt(fair.tool?.totalMemoryMB, 0)} MB`);
 add(`- Fair run: \`${fair.generatedAt}\``);
 add(`- Strict run: ${strict ? `\`${strict.generatedAt}\`; profile \`${strict.profile}\`` : 'not available at report build time'}`);
+add(`- Clean controls: ${controls ? `\`${controls.generatedAt}\`; ${controlRows.length} Khronos PBR assets` : 'not available at report build time'}`);
 add(`- Unique Group A/B files: **${fairRows.length}**; duplicate excluded: ${duplicateInfo ? `\`${duplicateInfo.key}\` (${duplicateInfo.reason})` : 'none'}`);
 add('');
 add('## 1. Summary');
@@ -116,6 +121,20 @@ add(`${validatorCleanRejects} rejected files pass the independent Khronos valida
 add('');
 add('The assignment file and raw reports are published so readers can inspect the profile choices and reproduce the results.');
 add('');
+if (controlRows.length > 0) {
+  add('### Clean PBR controls');
+  add('');
+  add(`A separate current-commit run checks ${controlRows.length} licensed Khronos glTF Sample Assets under \`benchmark_controls/reference-profile.json\`, a benchmark-only L0-L2 profile that disables pivot/ground alignment for reference scans. All control findings stay in the control report; they are not mixed into the A/B percentages above.`);
+  add('');
+  add('| Controls | Validator pass | PASS | WARN | REJECT | L0 stops | Crash/timeout | Median ms |');
+  add('|---|---:|---:|---:|---:|---:|---:|---:|');
+  add(`| ${controlRows.length} | ${count(controlRows, (row) => row.l0GlTFValidatorPassed)} | ${controlSummary.PASS} | ${controlSummary.WARN} | ${controlSummary.REJECT} | ${controlSummary.L0Stops} | ${controlSummary.CrashTimeout} | ${fmt(median(controlRows.map((row) => row.durationMs)), 0)} |`);
+  add('');
+  for (const row of controlRows) {
+    add(`- \`${esc(row.fileName)}\`: **${row.walkcheckVerdict}**, ${fmt(row.triangles, 0)} triangles, ${fmt(row.durationMs, 0)} ms${row.topWarnRules ? `; warnings: ${esc(row.topWarnRules)}` : ''}`);
+  }
+  add('');
+}
 add('## 2. Method');
 add('');
 add('- Each file is checked in a fresh `node dist/cli.js check` process. A process failure does not stop checks for later files.');

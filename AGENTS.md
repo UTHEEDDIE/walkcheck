@@ -42,14 +42,14 @@ After `npm link` or a global install, start the server with:
 walkcheck mcp
 ```
 
-After version `0.0.1` is published to npm, use this MCP client config:
+After version `0.1.0` is published to npm, use this MCP client config:
 
 ```json
 {
   "mcpServers": {
     "walkcheck": {
       "command": "npx",
-      "args": ["--yes", "walkcheck@0.0.1", "mcp"]
+      "args": ["--yes", "walkcheck@0.1.0", "mcp"]
     }
   }
 }

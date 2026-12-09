@@ -253,7 +253,8 @@ h2 { margin-bottom: 0; font-size: clamp(35px, 4vw, 56px); font-weight: 620; line
 .bench-cell[data-outcome="warn"] { --cell-color: var(--warn); }
 .bench-cell[data-outcome="pass"] { --cell-color: var(--pass); }
 .bench-cell:hover, .bench-cell:focus-visible { z-index: 2; outline: 2px solid #fff; outline-offset: 2px; filter: brightness(1.25); }
-.clean-controls { display: flex; align-items: center; gap: 16px; padding: 10px 12px; border: 1px dashed #47535b; color: #9daab2; }
+.clean-controls { display: block; padding: 10px 12px; border: 1px dashed #47535b; color: #9daab2; }
+.clean-controls .matrix-group-head { margin-bottom: 10px; }
 .clean-controls > span { color: #c5cdd1; font-size: 9px; }
 .clean-controls p { margin: 0; color: #89969f; font-size: 10px; }
 .bench-tooltip { position: fixed; z-index: 60; right: 18px; bottom: 18px; width: min(335px, calc(100vw - 24px)); padding: 12px; border: 1px solid #67b9d8; background: #0b0d10f5; box-shadow: 0 8px 28px #0009; color: #dfe7ea; pointer-events: none; }

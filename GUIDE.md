@@ -25,10 +25,10 @@ After `npm link`, use `walkcheck` directly.
 
 ## Run through npx after the npm release
 
-The npm package is not published yet. To test this checkout, run `node ./dist/cli.js` as shown above. After version `0.0.1` is published, you can run a scene without cloning the repository:
+The npm package is not published yet. To test this checkout, run `node ./dist/cli.js` as shown above. After version `0.1.0` is published, you can run a scene without cloning the repository:
 
 ```bash
-npx walkcheck@0.0.1 check ./scene.glb --profile playable-interior --out ./output
+npx walkcheck@0.1.0 check ./scene.glb --profile playable-interior --out ./output
 ```
 
 ## CLI
@@ -83,8 +83,8 @@ Built-in profiles:
 - `playable-interior` — room/interior/compact building, L0–L4, no required tags;
 - `playable-level` — street/city block/large map, L0–L4, 10–120 m;
 - `ai-raw-gate` — strict first pass on fresh AI-generated assets, L0–L2;
-- `smogport-slot-50x50` — example-game city slot with `SPAWN_`/`ZONE_`;
-- `smogport-street-slot-50x50` — example-game street slot with pedestrian/vehicle routes.
+- `smogport-slot-50x50` — example-game city slot with `SPAWN_`/`ZONE_` (in `examples/custom/`, not a default);
+- `smogport-street-slot-50x50` — example-game street slot with pedestrian/vehicle routes (in `examples/custom/`, not a default).
 
 Legacy IDs `prop-asset`, `indie-interior` and `webgl-room` resolve as aliases. Copy a built-in JSON profile or use `extends` in `walkcheck.config.json` to customize bounds, budgets, layers, severities and waivers. Unknown fields are rejected so typos do not disappear silently.
 
@@ -125,7 +125,7 @@ Viewer features:
 - PNG X-Ray card and 5-second WebM orbit recording;
 - ZIP download from the local server.
 
-The server binds `127.0.0.1:4173`, verifies scene/resource hashes, blocks external scene URLs and validates the `Host` header. The browser preview is limited to 512 MiB.
+The server binds `127.0.1.0:4173`, verifies scene/resource hashes, blocks external scene URLs and validates the `Host` header. The browser preview is limited to 512 MiB.
 
 ## ZIP package
 

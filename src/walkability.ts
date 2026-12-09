@@ -167,22 +167,26 @@ function hasIncludedAncestor(node: Node, profile: PolicyProfile): boolean {
 
 function triangulate(primitive: Primitive, vertexCount: number): number[] {
   const indexArray = primitive.getIndices()?.getArray();
-  const source = indexArray ? Array.from(indexArray) : Array.from({ length: vertexCount }, (_, index) => index);
+  const sourceLength = indexArray?.length ?? vertexCount;
+  const sourceAt = (index: number): number => (indexArray ? Number(indexArray[index]) : index);
   const triangles: number[] = [];
   switch (primitive.getMode()) {
     case 4:
-      for (let index = 0; index + 2 < source.length; index += 3) {
-        triangles.push(source[index], source[index + 1], source[index + 2]);
+      triangles.length = Math.floor(sourceLength / 3) * 3;
+      for (let index = 0; index + 2 < sourceLength; index += 3) {
+        triangles[index] = sourceAt(index);
+        triangles[index + 1] = sourceAt(index + 1);
+        triangles[index + 2] = sourceAt(index + 2);
       }
       break;
     case 5:
-      for (let index = 2; index < source.length; index += 1) {
-        if (index % 2 === 0) triangles.push(source[index - 2], source[index - 1], source[index]);
-        else triangles.push(source[index - 1], source[index - 2], source[index]);
+      for (let index = 2; index < sourceLength; index += 1) {
+        if (index % 2 === 0) triangles.push(sourceAt(index - 2), sourceAt(index - 1), sourceAt(index));
+        else triangles.push(sourceAt(index - 1), sourceAt(index - 2), sourceAt(index));
       }
       break;
     case 6:
-      for (let index = 2; index < source.length; index += 1) triangles.push(source[0], source[index - 1], source[index]);
+      for (let index = 2; index < sourceLength; index += 1) triangles.push(sourceAt(0), sourceAt(index - 1), sourceAt(index));
       break;
     default:
       break;
@@ -229,18 +233,26 @@ function extractSceneGeometry(document: Document, profile: PolicyProfile): Scene
     const nodeTriangles = Math.floor(localIndices.length / 3);
     if (nodeTriangles === 0) continue;
     for (const matrix of worldInstanceMatrices(node)) {
-      const worldPositions: number[] = [];
+      const e = matrix.elements;
+      const worldPositions = new Float32Array(localPositions.length);
       const localMin: Vec3 = [Infinity, Infinity, Infinity];
       const localMax: Vec3 = [-Infinity, -Infinity, -Infinity];
       for (let index = 0; index < localPositions.length; index += 3) {
-        const point = new Vector3(localPositions[index], localPositions[index + 1], localPositions[index + 2]).applyMatrix4(matrix);
-        worldPositions.push(point.x, point.y, point.z);
-        localMin[0] = Math.min(localMin[0], point.x);
-        localMin[1] = Math.min(localMin[1], point.y);
-        localMin[2] = Math.min(localMin[2], point.z);
-        localMax[0] = Math.max(localMax[0], point.x);
-        localMax[1] = Math.max(localMax[1], point.y);
-        localMax[2] = Math.max(localMax[2], point.z);
+        const x = localPositions[index]!;
+        const y = localPositions[index + 1]!;
+        const z = localPositions[index + 2]!;
+        const wx = e[0]! * x + e[4]! * y + e[8]! * z + e[12]!;
+        const wy = e[1]! * x + e[5]! * y + e[9]! * z + e[13]!;
+        const wz = e[2]! * x + e[6]! * y + e[10]! * z + e[14]!;
+        worldPositions[index] = wx;
+        worldPositions[index + 1] = wy;
+        worldPositions[index + 2] = wz;
+        if (wx < localMin[0]) localMin[0] = wx;
+        if (wy < localMin[1]) localMin[1] = wy;
+        if (wz < localMin[2]) localMin[2] = wz;
+        if (wx > localMax[0]) localMax[0] = wx;
+        if (wy > localMax[1]) localMax[1] = wy;
+        if (wz > localMax[2]) localMax[2] = wz;
       }
       const dimensions = localMax.map((value, axis) => Math.max(0, value - localMin[axis]));
       const largestDimension = Math.max(...dimensions);

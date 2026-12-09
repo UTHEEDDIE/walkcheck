@@ -4,8 +4,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Accessor, Document, NodeIO } from '@gltf-transform/core';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { describe, expect, it } from 'vitest';
-import { runCheckSceneTool, runInspectSceneNodesTool, runListProfilesTool } from '../src/mcp.js';
+import { createMcpServer, runCheckSceneTool, runInspectSceneNodesTool, runListProfilesTool } from '../src/mcp.js';
+import { loadProfile } from '../src/profile.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const cli = join(root, 'src', 'cli.ts');
@@ -187,6 +190,28 @@ describe('agent-facing Walkcheck contract', () => {
     }
   }, 120_000);
 
+  it('advertises JSON Schema 2020-12 on the MCP tools/list contract', async () => {
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    const server = createMcpServer();
+    await server.connect(serverTransport);
+    const client = new Client({ name: 'walkcheck-test', version: '1.0.0' });
+    await client.connect(clientTransport);
+    try {
+      const { tools } = await client.listTools();
+      expect(tools.map((tool) => tool.name).sort()).toEqual(['check_scene', 'inspect_scene_nodes', 'list_profiles']);
+      for (const tool of tools) {
+        expect(tool.inputSchema).toMatchObject({
+          $schema: 'https://json-schema.org/draft/2020-12/schema',
+          type: 'object',
+        });
+      }
+      expect(tools.find((tool) => tool.name === 'check_scene')?.inputSchema.required).toEqual(['filePath']);
+    } finally {
+      await client.close();
+      await server.close();
+    }
+  }, 30_000);
+
   it('prints only valid compact JSON and returns exit 0 for PASS', () => {
     const directory = mkdtempSync(join(tmpdir(), 'walkcheck-pass-'));
     try {
@@ -356,7 +381,10 @@ describe('agent-facing Walkcheck contract', () => {
     expect(interior?.scope).toBe('general');
     expect(interior?.requiredNodePrefixes).toEqual([]);
     expect(interior?.enabledLayers).toEqual(['L0', 'L1', 'L2', 'L3', 'L4']);
-    expect(profiles.find((profile) => profile.id === 'smogport-slot-50x50')?.scope).toBe('example-game');
+    // Example-game contracts live in examples/custom and are not advertised as
+    // open-source defaults. They remain loadable by explicit ID for compatibility.
+    expect(profiles.some((profile) => profile.id === 'smogport-slot-50x50')).toBe(false);
+    expect((await loadProfile('smogport-slot-50x50')).profile.scope).toBe('example-game');
     const inspected = await runInspectSceneNodesTool('test_models/02_room-clear-door.glb');
     expect(inspected.tags.spawn).toContain('SPAWN_entry');
     expect(inspected.tags.zone).toContain('ZONE_back');

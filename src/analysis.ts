@@ -40,29 +40,47 @@ const GLB_JSON_CHUNK = 0x4e4f534a;
 const GLB_BIN_CHUNK = 0x004e4942;
 const MAX_GLB_BYTES = 0xffffffff;
 const MAX_GPU_INSTANCES = 250_000;
+const DOUBLE_SIDED_AREA_M2 = 2;
+const UV_CLAMP_TOLERANCE = 1e-3;
+const UV_ANOMALY_LIMIT = 100;
 const requireFromHere = createRequire(import.meta.url);
-let decoderDependenciesPromise: Promise<Record<string, unknown>> | null = null;
+let dracoDecoderPromise: Promise<unknown> | null = null;
+let meshoptDecoderPromise: Promise<unknown> | null = null;
 
-export function decoderDependencies(): Promise<Record<string, unknown>> {
-  decoderDependenciesPromise ??= (async () => {
-    const dependencies: Record<string, unknown> = {};
-    try {
+function needsDecoder(extensionsUsed: readonly string[] | undefined, ...names: string[]): boolean {
+  if (!extensionsUsed) return true;
+  return names.some((name) => extensionsUsed.includes(name));
+}
+
+export async function decoderDependencies(extensionsUsed?: readonly string[]): Promise<Record<string, unknown>> {
+  const dependencies: Record<string, unknown> = {};
+  if (needsDecoder(extensionsUsed, 'KHR_draco_mesh_compression')) {
+    dracoDecoderPromise ??= (async () => {
       const draco3d = requireFromHere('draco3d') as { createDecoderModule: () => Promise<unknown> };
-      dependencies['draco3d.decoder'] = await draco3d.createDecoderModule();
+      return draco3d.createDecoderModule();
+    })();
+    try {
+      dependencies['draco3d.decoder'] = await dracoDecoderPromise;
     } catch {
       // The reader will report a specific missing-dependency error only when a
       // Draco-compressed asset actually needs the decoder.
+      dracoDecoderPromise = null;
     }
-    try {
+  }
+  if (needsDecoder(extensionsUsed, 'EXT_meshopt_compression', 'KHR_meshopt_compression')) {
+    meshoptDecoderPromise ??= (async () => {
       const { MeshoptDecoder } = await import('meshoptimizer');
       await MeshoptDecoder.ready;
-      dependencies['meshopt.decoder'] = MeshoptDecoder;
+      return MeshoptDecoder;
+    })();
+    try {
+      dependencies['meshopt.decoder'] = await meshoptDecoderPromise;
     } catch {
-      // Same for EXT_meshopt_compression.
+      // Same for meshopt compression.
+      meshoptDecoderPromise = null;
     }
-    return dependencies;
-  })();
-  return decoderDependenciesPromise;
+  }
+  return dependencies;
 }
 
 interface PreflightResult {
@@ -206,7 +224,7 @@ function makeReport(
       ? 'WARN'
       : 'PASS';
   return {
-    version: '0.0.1',
+    version: '0.1.0',
     verdict,
     source,
     sourceSha256,
@@ -783,7 +801,11 @@ export async function analyzeSceneBytes(
   let document: Document;
   try {
     const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
-    io.registerDependencies(await decoderDependencies());
+    const declaredExtensions = [
+      ...asArray(checked.json.extensionsUsed),
+      ...asArray(checked.json.extensionsRequired),
+    ].filter((value): value is string => typeof value === 'string');
+    io.registerDependencies(await decoderDependencies(declaredExtensions));
     const resources = Object.fromEntries(
       [...checked.externalResources].map(([uri, resource]) => [uri, resource as unknown as Uint8Array<ArrayBuffer>]),
     );
@@ -983,19 +1005,25 @@ function collectMetrics(document: Document, findings: Finding[], reportPerforman
       if (!positions) continue;
       hasPositions = true;
       for (const instanceMatrix of worldInstanceMatrices(node)) {
+        const e = instanceMatrix.elements;
         for (let index = 0; index + 2 < positions.length; index += 3) {
-          if (!Number.isFinite(positions[index]) || !Number.isFinite(positions[index + 1]) || !Number.isFinite(positions[index + 2])) {
+          const x = Number(positions[index]);
+          const y = Number(positions[index + 1]);
+          const z = Number(positions[index + 2]);
+          if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) {
             invalidPositionCount += 1;
             invalidPositionNodes.add(nodeName);
             continue;
           }
-          const point = new Vector3(positions[index], positions[index + 1], positions[index + 2]).applyMatrix4(instanceMatrix);
-          min[0] = Math.min(min[0], point.x);
-          min[1] = Math.min(min[1], point.y);
-          min[2] = Math.min(min[2], point.z);
-          max[0] = Math.max(max[0], point.x);
-          max[1] = Math.max(max[1], point.y);
-          max[2] = Math.max(max[2], point.z);
+          const wx = e[0] * x + e[4] * y + e[8] * z + e[12];
+          const wy = e[1] * x + e[5] * y + e[9] * z + e[13];
+          const wz = e[2] * x + e[6] * y + e[10] * z + e[14];
+          if (wx < min[0]) min[0] = wx;
+          if (wy < min[1]) min[1] = wy;
+          if (wz < min[2]) min[2] = wz;
+          if (wx > max[0]) max[0] = wx;
+          if (wy > max[1]) max[1] = wy;
+          if (wz > max[2]) max[2] = wz;
         }
       }
     }
@@ -1127,7 +1155,12 @@ function materialExtensionTextures(material: Material): Texture[] {
         if (!/^get.+Texture$/.test(name)) continue;
         const getter = (extension as unknown as Record<string, unknown>)[name];
         if (typeof getter !== 'function') continue;
-        const value: unknown = getter.call(extension);
+        let value: unknown;
+        try {
+          value = getter.call(extension);
+        } catch {
+          continue;
+        }
         if (value && typeof value === 'object' && 'getSize' in value) textures.push(value as Texture);
       }
     }
@@ -1165,122 +1198,246 @@ function checkNegativeScale(document: Document, findings: Finding[]): void {
 }
 
 /**
- * One pass over materialized primitives replaces three separate walks:
- * degenerate-triangle detection, UV range checks and double-sided world area.
- * Positions, indices and UVs are decoded once per primitive.
+ * One cached scan per Primitive replaces repeated walks for shared meshes.
+ * Positions, indices, UV range and degenerate triangles do not depend on the
+ * node instance, so a mesh used by 40 nodes is decoded once. World-space
+ * double-sided area still depends on each node matrix and is measured per node.
  */
+interface PrimitiveHealth {
+  triangles: number;
+  positionsLoaded: boolean;
+  positions: ArrayLike<number> | null;
+  indices: ArrayLike<number> | undefined;
+  missingUv?: boolean;
+  uvOutside?: boolean;
+  degenerate?: number;
+}
+
+function materialTextureInfos(material: Material): Array<{ getWrapS(): number; getWrapT(): number; getTexCoord?(): number }> {
+  const infos: Array<{ getWrapS(): number; getWrapT(): number; getTexCoord?(): number }> = [
+    material.getBaseColorTextureInfo(),
+    material.getMetallicRoughnessTextureInfo(),
+    material.getNormalTextureInfo(),
+    material.getOcclusionTextureInfo(),
+    material.getEmissiveTextureInfo(),
+  ].filter((info): info is NonNullable<typeof info> => Boolean(info));
+  for (const extension of material.listExtensions()) {
+    for (let prototype: object | null = Object.getPrototypeOf(extension); prototype && prototype !== Object.prototype; prototype = Object.getPrototypeOf(prototype)) {
+      for (const name of Object.getOwnPropertyNames(prototype)) {
+        if (!/^get.+TextureInfo$/.test(name)) continue;
+        const getter = (extension as unknown as Record<string, unknown>)[name];
+        if (typeof getter !== 'function') continue;
+        let value: unknown;
+        try {
+          value = getter.call(extension);
+        } catch {
+          continue;
+        }
+        if (value && typeof value === 'object' && 'getWrapS' in value && 'getWrapT' in value) {
+          infos.push(value as { getWrapS(): number; getWrapT(): number; getTexCoord?(): number });
+        }
+      }
+    }
+  }
+  return infos;
+}
+
+function triangleWorldArea(positions: ArrayLike<number>, ia: number, ib: number, ic: number, elements: ArrayLike<number>): number {
+  const ax = Number(positions[ia]);
+  const ay = Number(positions[ia + 1]);
+  const az = Number(positions[ia + 2]);
+  const bx = Number(positions[ib]);
+  const by = Number(positions[ib + 1]);
+  const bz = Number(positions[ib + 2]);
+  const cx = Number(positions[ic]);
+  const cy = Number(positions[ic + 1]);
+  const cz = Number(positions[ic + 2]);
+  if (!Number.isFinite(ax) || !Number.isFinite(ay) || !Number.isFinite(az)
+    || !Number.isFinite(bx) || !Number.isFinite(by) || !Number.isFinite(bz)
+    || !Number.isFinite(cx) || !Number.isFinite(cy) || !Number.isFinite(cz)) return 0;
+  const wax = elements[0]! * ax + elements[4]! * ay + elements[8]! * az + elements[12]!;
+  const way = elements[1]! * ax + elements[5]! * ay + elements[9]! * az + elements[13]!;
+  const waz = elements[2]! * ax + elements[6]! * ay + elements[10]! * az + elements[14]!;
+  const wbx = elements[0]! * bx + elements[4]! * by + elements[8]! * bz + elements[12]!;
+  const wby = elements[1]! * bx + elements[5]! * by + elements[9]! * bz + elements[13]!;
+  const wbz = elements[2]! * bx + elements[6]! * by + elements[10]! * bz + elements[14]!;
+  const wcx = elements[0]! * cx + elements[4]! * cy + elements[8]! * cz + elements[12]!;
+  const wcy = elements[1]! * cx + elements[5]! * cy + elements[9]! * cz + elements[13]!;
+  const wcz = elements[2]! * cx + elements[6]! * cy + elements[10]! * cz + elements[14]!;
+  const abx = wbx - wax;
+  const aby = wby - way;
+  const abz = wbz - waz;
+  const acx = wcx - wax;
+  const acy = wcy - way;
+  const acz = wcz - waz;
+  const crossX = aby * acz - abz * acy;
+  const crossY = abz * acx - abx * acz;
+  const crossZ = abx * acy - aby * acx;
+  return Math.hypot(crossX, crossY, crossZ) * 0.5;
+}
+
 function checkMaterialAndGeometryHealth(document: Document, findings: Finding[], reportMaterialRules: boolean, reportDegenerate: boolean): void {
   const missingUv = new Map<string, Set<string>>();
   const uvOutOfRange = new Map<string, Set<string>>();
   const alphaBlend = new Map<string, Set<string>>();
-  const doubleSided = new Map<string, Set<string>>();
+  const doubleSided = new Map<string, { area: number; materials: Set<string> }>();
   const degenerateByNode = new Map<string, number>();
+  const cache = new WeakMap<Primitive, PrimitiveHealth>();
   let doubleSidedArea = 0;
   const add = (map: Map<string, Set<string>>, node: string, material: string): void => {
     const set = map.get(node) ?? new Set<string>();
     set.add(material);
     map.set(node, set);
   };
+  const health = (primitive: Primitive): PrimitiveHealth => {
+    let entry = cache.get(primitive);
+    if (!entry) {
+      entry = {
+        triangles: countTriangles(primitive),
+        positionsLoaded: false,
+        positions: null,
+        indices: primitive.getIndices()?.getArray() ?? undefined,
+      };
+      cache.set(primitive, entry);
+    }
+    return entry;
+  };
   for (const node of activeSceneNodes(document)) {
     const mesh = node.getMesh();
     if (!mesh) continue;
     const nodeName = node.getName() || '(unnamed mesh node)';
+    const instances = instanceCount(node);
     for (const primitive of mesh.listPrimitives()) {
       const material = primitive.getMaterial();
       const materialName = material?.getName() || '(default material)';
-      const positions = decodedAccessorArray(primitive.getAttribute('POSITION'));
-      const indices = primitive.getIndices()?.getArray();
-      const triangles = countTriangles(primitive);
-      const scanLimit = Math.min(triangles, 1_000_000);
+      const primitiveHealth = health(primitive);
+      const triangles = primitiveHealth.triangles;
 
       if (material) {
         const textured = [material.getBaseColorTexture(), material.getMetallicRoughnessTexture(), material.getNormalTexture(),
           material.getOcclusionTexture(), material.getEmissiveTexture(), ...materialExtensionTextures(material)].some(Boolean);
-        const uv = primitive.getAttribute('TEXCOORD_0');
-        if (textured && !uv) add(missingUv, nodeName, materialName);
-        if (uv) {
-          const textureInfos = [
-            material.getBaseColorTextureInfo(),
-            material.getMetallicRoughnessTextureInfo(),
-            material.getNormalTextureInfo(),
-            material.getOcclusionTextureInfo(),
-            material.getEmissiveTextureInfo(),
-          ].filter((info): info is NonNullable<typeof info> => Boolean(info));
-          // Tiled floors, walls and roofs legitimately leave [0,1] when the
-          // sampler is REPEAT. Only CLAMP_TO_EDGE is a contract trap; a huge
-          // |u| or |v| value is treated as an exporter anomaly regardless.
-          const clampS = textureInfos.some((info) => info.getWrapS() === 33071);
-          const clampT = textureInfos.some((info) => info.getWrapT() === 33071);
-          const values = decodedAccessorArray(uv);
-          if (values) {
-            const elementSize = Math.max(2, uv.getElementSize());
-            let outside = false;
-            for (let index = 0; index + 1 < values.length; index += elementSize) {
-              const u = Number(values[index]);
-              const v = Number(values[index + 1]);
-              if (!Number.isFinite(u) || !Number.isFinite(v)
-                || (clampS && (u < -0.0001 || u > 1.0001))
-                || (clampT && (v < -0.0001 || v > 1.0001))
-                || Math.abs(u) > 100 || Math.abs(v) > 100) {
-                outside = true;
-                break;
-              }
+        if (primitiveHealth.missingUv === undefined) {
+          if (!textured) {
+            primitiveHealth.missingUv = false;
+            primitiveHealth.uvOutside = false;
+          } else {
+            const textureInfos = materialTextureInfos(material);
+            const uvSets = new Set<string>();
+            for (const info of textureInfos) {
+              const set = typeof info.getTexCoord === 'function' ? Math.max(0, Number(info.getTexCoord()) || 0) : 0;
+              uvSets.add(`TEXCOORD_${set}`);
             }
-            if (outside) add(uvOutOfRange, nodeName, materialName);
+            if (uvSets.size === 0) uvSets.add('TEXCOORD_0');
+            let missing = false;
+            let outside = false;
+            for (const semantic of uvSets) {
+              const uv = primitive.getAttribute(semantic);
+              if (!uv) {
+                missing = true;
+                continue;
+              }
+              const infosForSet = textureInfos.filter((info) => {
+                const set = typeof info.getTexCoord === 'function' ? Math.max(0, Number(info.getTexCoord()) || 0) : 0;
+                return `TEXCOORD_${set}` === semantic;
+              });
+              // Tiled floors, walls and roofs legitimately leave [0,1] when the
+              // sampler is REPEAT. Only CLAMP_TO_EDGE is a contract trap; a huge
+              // |u| or |v| value is treated as an exporter anomaly regardless.
+              const clampS = infosForSet.some((info) => info.getWrapS() === 33071);
+              const clampT = infosForSet.some((info) => info.getWrapT() === 33071);
+              const values = decodedAccessorArray(uv);
+              if (!values) continue;
+              const elementSize = Math.max(2, uv.getElementSize());
+              for (let index = 0; index + 1 < values.length; index += elementSize) {
+                const u = Number(values[index]);
+                const v = Number(values[index + 1]);
+                if (!Number.isFinite(u) || !Number.isFinite(v)
+                  || (clampS && (u < -UV_CLAMP_TOLERANCE || u > 1 + UV_CLAMP_TOLERANCE))
+                  || (clampT && (v < -UV_CLAMP_TOLERANCE || v > 1 + UV_CLAMP_TOLERANCE))
+                  || Math.abs(u) > UV_ANOMALY_LIMIT || Math.abs(v) > UV_ANOMALY_LIMIT) {
+                  outside = true;
+                  break;
+                }
+              }
+              if (outside) break;
+            }
+            primitiveHealth.missingUv = missing;
+            primitiveHealth.uvOutside = outside;
           }
         }
-        if (reportMaterialRules && material.getAlphaMode() === 'BLEND' && triangles * instanceCount(node) >= 500) {
+        if (primitiveHealth.missingUv) add(missingUv, nodeName, materialName);
+        if (primitiveHealth.uvOutside) add(uvOutOfRange, nodeName, materialName);
+        if (reportMaterialRules && material.getAlphaMode() === 'BLEND' && triangles * instances >= 500) {
           add(alphaBlend, nodeName, materialName);
         }
       }
 
       const doubleSidedMaterial = reportMaterialRules && material?.getDoubleSided() === true;
-      const needTrianglePass = Boolean(positions) && triangles > 0 && (reportDegenerate || doubleSidedMaterial);
-      if (!positions || !needTrianglePass) continue;
-      let degenerate = 0;
-      let worldArea = 0;
-      const matrices = doubleSidedMaterial ? [...worldInstanceMatrices(node)] : [];
-      for (let triangle = 0; triangle < scanLimit; triangle += 1) {
-        const local = primitiveTriangleIndices(primitive, triangle, indices ?? undefined);
-        if (!local) continue;
-        const ia = local[0] * 3;
-        const ib = local[1] * 3;
-        const ic = local[2] * 3;
-        const ax = Number(positions[ia]);
-        const ay = Number(positions[ia + 1]);
-        const az = Number(positions[ia + 2]);
-        const bx = Number(positions[ib]);
-        const by = Number(positions[ib + 1]);
-        const bz = Number(positions[ib + 2]);
-        const cx = Number(positions[ic]);
-        const cy = Number(positions[ic + 1]);
-        const cz = Number(positions[ic + 2]);
-        const abx = bx - ax;
-        const aby = by - ay;
-        const abz = bz - az;
-        const acx = cx - ax;
-        const acy = cy - ay;
-        const acz = cz - az;
-        const crossX = aby * acz - abz * acy;
-        const crossY = abz * acx - abx * acz;
-        const crossZ = abx * acy - aby * acx;
-        const finite = Number.isFinite(ax) && Number.isFinite(ay) && Number.isFinite(az)
-          && Number.isFinite(bx) && Number.isFinite(by) && Number.isFinite(bz)
-          && Number.isFinite(cx) && Number.isFinite(cy) && Number.isFinite(cz);
-        if (reportDegenerate && (!finite || crossX * crossX + crossY * crossY + crossZ * crossZ <= 1e-24)) degenerate += 1;
-        if (doubleSidedMaterial && finite) {
-          for (const matrix of matrices) {
-            const wa = new Vector3(ax, ay, az).applyMatrix4(matrix);
-            const wb = new Vector3(bx, by, bz).applyMatrix4(matrix);
-            const wc = new Vector3(cx, cy, cz).applyMatrix4(matrix);
-            worldArea += wb.clone().sub(wa).cross(wc.clone().sub(wa)).length() * 0.5;
+      if (reportDegenerate && triangles > 0 && primitiveHealth.degenerate === undefined) {
+        if (!primitiveHealth.positionsLoaded) {
+          primitiveHealth.positions = decodedAccessorArray(primitive.getAttribute('POSITION'));
+          primitiveHealth.positionsLoaded = true;
+        }
+        primitiveHealth.degenerate = 0;
+        if (primitiveHealth.positions) {
+          const scanLimit = Math.min(triangles, 1_000_000);
+          for (let triangle = 0; triangle < scanLimit; triangle += 1) {
+            const local = primitiveTriangleIndices(primitive, triangle, primitiveHealth.indices);
+            if (!local) continue;
+            const ia = local[0] * 3;
+            const ib = local[1] * 3;
+            const ic = local[2] * 3;
+            const ax = Number(primitiveHealth.positions[ia]);
+            const ay = Number(primitiveHealth.positions[ia + 1]);
+            const az = Number(primitiveHealth.positions[ia + 2]);
+            const bx = Number(primitiveHealth.positions[ib]);
+            const by = Number(primitiveHealth.positions[ib + 1]);
+            const bz = Number(primitiveHealth.positions[ib + 2]);
+            const cx = Number(primitiveHealth.positions[ic]);
+            const cy = Number(primitiveHealth.positions[ic + 1]);
+            const cz = Number(primitiveHealth.positions[ic + 2]);
+            const abx = bx - ax;
+            const aby = by - ay;
+            const abz = bz - az;
+            const acx = cx - ax;
+            const acy = cy - ay;
+            const acz = cz - az;
+            const crossX = aby * acz - abz * acy;
+            const crossY = abz * acx - abx * acz;
+            const crossZ = abx * acy - aby * acx;
+            const finite = Number.isFinite(ax) && Number.isFinite(ay) && Number.isFinite(az)
+              && Number.isFinite(bx) && Number.isFinite(by) && Number.isFinite(bz)
+              && Number.isFinite(cx) && Number.isFinite(cy) && Number.isFinite(cz);
+            if (!finite || crossX * crossX + crossY * crossY + crossZ * crossZ <= 1e-24) primitiveHealth.degenerate += 1;
           }
         }
       }
-      if (reportDegenerate && degenerate > 0) degenerateByNode.set(nodeName, (degenerateByNode.get(nodeName) ?? 0) + degenerate * instanceCount(node));
-      if (doubleSidedMaterial && worldArea > 0) {
-        doubleSidedArea += worldArea;
-        if (worldArea >= 10) add(doubleSided, nodeName, materialName);
+      if (reportDegenerate && primitiveHealth.degenerate) {
+        degenerateByNode.set(nodeName, (degenerateByNode.get(nodeName) ?? 0) + primitiveHealth.degenerate * instances);
+      }
+
+      if (!doubleSidedMaterial || triangles <= 0) continue;
+      if (!primitiveHealth.positionsLoaded) {
+        primitiveHealth.positions = decodedAccessorArray(primitive.getAttribute('POSITION'));
+        primitiveHealth.positionsLoaded = true;
+      }
+      if (!primitiveHealth.positions) continue;
+      let nodeArea = 0;
+      const scanLimit = Math.min(triangles, 1_000_000);
+      for (const instanceMatrix of worldInstanceMatrices(node)) {
+        const elements = instanceMatrix.elements;
+        for (let triangle = 0; triangle < scanLimit; triangle += 1) {
+          const local = primitiveTriangleIndices(primitive, triangle, primitiveHealth.indices);
+          if (!local) continue;
+          nodeArea += triangleWorldArea(primitiveHealth.positions, local[0] * 3, local[1] * 3, local[2] * 3, elements);
+        }
+      }
+      if (nodeArea > 0) {
+        doubleSidedArea += nodeArea;
+        const entry = doubleSided.get(nodeName) ?? { area: 0, materials: new Set<string>() };
+        entry.area += nodeArea;
+        entry.materials.add(materialName);
+        doubleSided.set(nodeName, entry);
       }
     }
   }
@@ -1314,59 +1471,102 @@ function checkMaterialAndGeometryHealth(document: Document, findings: Finding[],
   push(alphaBlend, 'L1_ALPHA_BLEND_MATERIAL', 'WARN',
     'Large primitives use ALPHA_MODE_BLEND, which can break depth sorting and mobile compatibility.',
     'Use OPAQUE or MASK for opaque architecture; keep BLEND for glass and foliage only.');
-  if (doubleSided.size > 0) {
+  if (doubleSided.size > 0 && doubleSidedArea > DOUBLE_SIDED_AREA_M2) {
+    const ordered = [...doubleSided.entries()].sort((a, b) => b[1].area - a[1].area);
     findings.push(makeFinding(
-      'L1_DOUBLE_SIDED_HEAVY', 'L1', 'WARN', roundEvidence(doubleSidedArea), 10,
+      'L1_DOUBLE_SIDED_HEAVY', 'L1', 'WARN', roundEvidence(doubleSidedArea), DOUBLE_SIDED_AREA_M2,
       `Double-sided surfaces total ${roundEvidence(doubleSidedArea)} m² of world-space area; doubled fragment work can hide inverted normals.`,
       'Disable doubleSided after fixing winding; keep it only for intentional thin cards or foliage.',
       {
-        nodeNames: [...doubleSided.keys()].slice(0, 10),
-        materialNames: [...new Set([...doubleSided.values()].flatMap((set) => [...set]))].slice(0, 10),
+        nodeNames: ordered.map(([nodeName]) => nodeName).slice(0, 10),
+        materialNames: [...new Set(ordered.flatMap(([, entry]) => [...entry.materials]))].slice(0, 10),
       },
     ));
   }
 }
 
 function checkOrphans(document: Document, findings: Finding[]): void {
+  const root = document.getRoot();
   const activeMeshes = new Set(activeSceneNodes(document).map((node) => node.getMesh()).filter((mesh): mesh is NonNullable<typeof mesh> => Boolean(mesh)));
-  const unusedMeshes = document.getRoot().listMeshes().filter((mesh) => !activeMeshes.has(mesh));
+  const unusedMeshes = root.listMeshes().filter((mesh) => !activeMeshes.has(mesh));
   // Only materials and textures reachable from the active scene are "used".
   // A material on an orphaned mesh is itself prunable, and its textures are
   // reported as orphan textures rather than silently counted as used.
   const usedMaterials = new Set<Material>();
-  for (const mesh of activeMeshes) {
-    for (const primitive of mesh.listPrimitives()) {
-      const material = primitive.getMaterial();
-      if (material) usedMaterials.add(material);
-      const variants = primitive.getExtension<MappingList>('KHR_materials_variants');
-      if (variants && 'listMappings' in variants) {
-        for (const mapping of variants.listMappings()) {
-          const variantMaterial = mapping.getMaterial();
-          if (variantMaterial) usedMaterials.add(variantMaterial);
+  const usedAccessors = new Set<Accessor>();
+  const collectAccessor = (accessor: Accessor | null): void => {
+    if (accessor) usedAccessors.add(accessor);
+  };
+  const collectPrimitive = (primitive: Primitive): void => {
+    for (const accessor of primitive.listAttributes()) collectAccessor(accessor);
+    collectAccessor(primitive.getIndices());
+    for (const target of primitive.listTargets()) {
+      for (const semantic of ['POSITION', 'NORMAL', 'TANGENT']) collectAccessor(target.getAttribute(semantic));
+    }
+  };
+  for (const node of activeSceneNodes(document)) {
+    const mesh = node.getMesh();
+    if (mesh) {
+      for (const primitive of mesh.listPrimitives()) {
+        collectPrimitive(primitive);
+        const material = primitive.getMaterial();
+        if (material) usedMaterials.add(material);
+        const variants = primitive.getExtension<MappingList>('KHR_materials_variants');
+        if (variants && 'listMappings' in variants) {
+          for (const mapping of variants.listMappings()) {
+            const variantMaterial = mapping.getMaterial();
+            if (variantMaterial) usedMaterials.add(variantMaterial);
+          }
         }
       }
     }
+    const skin = node.getSkin();
+    if (skin) {
+      collectAccessor(skin.getInverseBindMatrices());
+      for (const joint of skin.listJoints()) {
+        const jointSkin = joint.getSkin();
+        if (jointSkin && jointSkin !== skin) collectAccessor(jointSkin.getInverseBindMatrices());
+      }
+    }
+    const instancing = node.getExtension('EXT_mesh_gpu_instancing');
+    if (instancing && 'listAttributes' in instancing && typeof instancing.listAttributes === 'function') {
+      for (const accessor of instancing.listAttributes()) collectAccessor(accessor);
+    }
   }
-  const unusedMaterials = document.getRoot().listMaterials().filter((material) => !usedMaterials.has(material));
+  for (const animation of root.listAnimations()) {
+    for (const sampler of animation.listSamplers()) {
+      collectAccessor(sampler.getInput());
+      collectAccessor(sampler.getOutput());
+    }
+  }
+  const unusedMaterials = root.listMaterials().filter((material) => !usedMaterials.has(material));
   const usedTextures = new Set<Texture>();
   for (const material of usedMaterials) {
     for (const texture of [material.getBaseColorTexture(), material.getMetallicRoughnessTexture(), material.getNormalTexture(), material.getOcclusionTexture(), material.getEmissiveTexture(), ...materialExtensionTextures(material)]) {
       if (texture) usedTextures.add(texture);
     }
   }
-  const unusedTextures = document.getRoot().listTextures().filter((texture) => !usedTextures.has(texture));
-  if (unusedMeshes.length + unusedMaterials.length + unusedTextures.length > 0) {
-    const meshNames = document.getRoot().listMeshes();
-    const materialNames = document.getRoot().listMaterials();
-    const textureNames = document.getRoot().listTextures();
+  const unusedTextures = root.listTextures().filter((texture) => !usedTextures.has(texture));
+  const unusedAccessors = root.listAccessors().filter((accessor) => !usedAccessors.has(accessor));
+  const total = unusedMeshes.length + unusedMaterials.length + unusedTextures.length + unusedAccessors.length;
+  if (total > 0) {
+    const meshNames = root.listMeshes();
+    const materialNames = root.listMaterials();
+    const textureNames = root.listTextures();
+    const accessorNames = root.listAccessors();
+    const meshTargets = unusedMeshes.map((mesh) => `mesh[${meshNames.indexOf(mesh)}] ${mesh.getName() || '(unnamed mesh)'}`).slice(0, 10);
+    const materialTargets = unusedMaterials.map((material) => `material[${materialNames.indexOf(material)}] ${material.getName() || '(unnamed material)'}`).slice(0, 10);
+    const textureTargets = unusedTextures.map((texture) => `texture[${textureNames.indexOf(texture)}] ${texture.getName() || texture.getURI() || '(unnamed texture)'}`).slice(0, 10);
+    const accessorTargets = unusedAccessors.map((accessor) => `accessor[${accessorNames.indexOf(accessor)}] ${accessor.getName() || '(unnamed accessor)'}`).slice(0, 10);
     findings.push(makeFinding(
-      'L1_ORPHAN_RESOURCE', 'L1', 'WARN', unusedMeshes.length + unusedMaterials.length + unusedTextures.length, 0,
-      `Found ${unusedMeshes.length} unused mesh(es), ${unusedMaterials.length} unused material(s) and ${unusedTextures.length} unused texture(s) outside the active scene graph.`,
+      'L1_ORPHAN_RESOURCE', 'L1', 'WARN', total, 0,
+      `Found ${unusedMeshes.length} unused mesh(es), ${unusedMaterials.length} unused material(s), ${unusedTextures.length} unused texture(s) and ${unusedAccessors.length} unused accessor(s) outside the active scene graph.`,
       'Run a prune pass before shipping; orphan resources inflate download size and GPU upload.',
       {
-        nodeNames: unusedMeshes.map((mesh) => `mesh[${meshNames.indexOf(mesh)}] ${mesh.getName() || '(unnamed mesh)'}`),
-        materialNames: unusedMaterials.map((material) => `material[${materialNames.indexOf(material)}] ${material.getName() || '(unnamed material)'}`),
-        textureNames: unusedTextures.map((texture) => `texture[${textureNames.indexOf(texture)}] ${texture.getName() || texture.getURI() || '(unnamed texture)'}`),
+        nodeNames: meshTargets,
+        materialNames: materialTargets,
+        textureNames: textureTargets,
+        resourceNames: [...meshTargets, ...materialTargets, ...textureTargets, ...accessorTargets],
       },
     ));
   }
@@ -1536,7 +1736,13 @@ function attachRemediations(findings: Finding[], metrics: SceneMetrics, profile:
         if (nodeNames?.length) remediation = { action: 'repair_geometry', targetNodes: nodeNames };
         break;
       case 'L1_ORPHAN_RESOURCE':
-        remediation = { action: 'prune_resources', targetTextures: textureNames ?? [], targetNodes: nodeNames ?? [], targetMaterials: materialNames ?? [] };
+        remediation = {
+          action: 'prune_resources',
+          targetTextures: textureNames ?? [],
+          targetNodes: nodeNames ?? [],
+          targetMaterials: materialNames ?? [],
+          ...(finding.targets?.resourceNames?.length ? { targetResources: finding.targets.resourceNames } : {}),
+        };
         break;
       case 'L3_FLOOR_HOLE':
         remediation = { action: 'close_opening', position: finding.position ?? null, areaM2: numeric(finding.measured) };
@@ -2105,8 +2311,34 @@ function checkSingleSidedWalls(document: Document, findings: Finding[]): void {
   findings.push(finding);
 }
 
-function largestNodesOnAxis(document: Document, axis: 0 | 1 | 2): Array<{ name: string; size: number }> {
-  const sizes: Array<{ name: string; size: number }> = [];
+function nodePath(node: Node): string {
+  const parts: string[] = [];
+  let cursor: Node | null = node;
+  while (cursor) {
+    parts.push(cursor.getName() || '(unnamed)');
+    cursor = cursor.getParentNode();
+  }
+  return parts.reverse().join('/');
+}
+
+function largestNodesOnAxis(document: Document, axis: 0 | 1 | 2): Array<{
+  name: string;
+  path: string;
+  size: number;
+  min: [number, number, number];
+  max: [number, number, number];
+  position: [number, number, number];
+  boundsSize: [number, number, number];
+}> {
+  const sizes: Array<{
+    name: string;
+    path: string;
+    size: number;
+    min: [number, number, number];
+    max: [number, number, number];
+    position: [number, number, number];
+    boundsSize: [number, number, number];
+  }> = [];
   for (const node of activeSceneNodes(document)) {
     const mesh = node.getMesh();
     if (!mesh) continue;
@@ -2118,7 +2350,23 @@ function largestNodesOnAxis(document: Document, axis: 0 | 1 | 2): Array<{ name: 
       for (const matrix of worldInstanceMatrices(node)) includeWorldBounds(bounds, transformBounds(local, matrix));
     }
     if (!Number.isFinite(bounds.min[axis]) || !Number.isFinite(bounds.max[axis])) continue;
-    sizes.push({ name: node.getName() || '(unnamed mesh node)', size: bounds.max[axis] - bounds.min[axis] });
+    sizes.push({
+      name: node.getName() || '(unnamed mesh node)',
+      path: nodePath(node),
+      size: bounds.max[axis] - bounds.min[axis],
+      min: [round(bounds.min[0]), round(bounds.min[1]), round(bounds.min[2])],
+      max: [round(bounds.max[0]), round(bounds.max[1]), round(bounds.max[2])],
+      position: [
+        round((bounds.min[0] + bounds.max[0]) / 2),
+        round((bounds.min[1] + bounds.max[1]) / 2),
+        round((bounds.min[2] + bounds.max[2]) / 2),
+      ],
+      boundsSize: [
+        round(bounds.max[0] - bounds.min[0]),
+        round(bounds.max[1] - bounds.min[1]),
+        round(bounds.max[2] - bounds.min[2]),
+      ],
+    });
   }
   return sizes
     .sort((a, b) => b.size - a.size || a.name.localeCompare(b.name))
@@ -2155,8 +2403,18 @@ function checkBounds(document: Document, metrics: SceneMetrics, profile: PolicyP
         findings.push(makeFinding(
           `L2_BOUNDS_${axis.name}`, 'L2', 'ERROR', roundEvidence(measured), axis.limit,
           `Scene size on axis ${axis.name} exceeds the allowed bound.`,
-          `Reduce the scene on axis ${axis.name} or choose a profile with larger bounds. Largest nodes on this axis: ${largest.map((node) => `${node.name} (${round(node.size)} m)`).join(', ')}.`,
-          largest.length > 0 ? { nodeNames: largest.map((node) => node.name) } : undefined,
+          `Reduce the scene on axis ${axis.name} or choose a profile with larger bounds. Largest nodes on this axis: ${largest.map((node) => `${node.name} (${round(node.size)} m, bbox [${node.min.join(', ')}]–[${node.max.join(', ')}])`).join(', ')}.`,
+          largest.length > 0 ? {
+            nodeNames: largest.map((node) => node.name),
+            nodeBounds: largest.map((node) => ({
+              name: node.name,
+              path: node.path,
+              min: node.min,
+              max: node.max,
+              position: node.position,
+              size: node.boundsSize,
+            })),
+          } : undefined,
         ));
       }
     }
@@ -2242,6 +2500,7 @@ function checkBoundsOutliers(document: Document, metrics: SceneMetrics, findings
   const samples: [number[], number[], number[]] = [[], [], []];
   const nodeBounds: Array<{
     name: string;
+    path: string;
     triangles: number;
     min: [number, number, number];
     max: [number, number, number];
@@ -2254,6 +2513,7 @@ function checkBoundsOutliers(document: Document, metrics: SceneMetrics, findings
     if (!mesh) continue;
     const nodeBoundsEntry = {
       name: node.getName() || '(unnamed mesh node)',
+      path: nodePath(node),
       triangles: 0,
       min: [Infinity, Infinity, Infinity] as [number, number, number],
       max: [-Infinity, -Infinity, -Infinity] as [number, number, number],
@@ -2350,10 +2610,30 @@ function checkBoundsOutliers(document: Document, metrics: SceneMetrics, findings
     round((first.min[1] + first.max[1]) / 2),
     round((first.min[2] + first.max[2]) / 2),
   ];
-  findings.push(makeFinding(
+  const finding = makeFinding(
     'L2_BOUNDS_OUTLIER', 'L2', 'WARN', candidates.length, '0 nodes outside the compact geometry bounds',
     'A small part of the geometry expands the overall scene bounds well beyond its compact center.',
     `Outlier nodes: ${candidates.map(describe).join('; ')}. More than 90% of sampled triangle centers form a compact region.`,
-  ));
-  findings.at(-1)!.position = location;
+    {
+      nodeNames: candidates.map((node) => node.name),
+      nodeBounds: candidates.map((node) => ({
+        name: node.name,
+        path: node.path,
+        min: [round(node.min[0]), round(node.min[1]), round(node.min[2])],
+        max: [round(node.max[0]), round(node.max[1]), round(node.max[2])],
+        position: [
+          round((node.min[0] + node.max[0]) / 2),
+          round((node.min[1] + node.max[1]) / 2),
+          round((node.min[2] + node.max[2]) / 2),
+        ],
+        size: [
+          round(node.max[0] - node.min[0]),
+          round(node.max[1] - node.min[1]),
+          round(node.max[2] - node.min[2]),
+        ],
+      })),
+    },
+  );
+  finding.position = location;
+  findings.push(finding);
 }

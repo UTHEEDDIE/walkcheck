@@ -1,7 +1,6 @@
 {
   "name": "walkcheck",
-  "version": "0.0.1",
-  "private": true,
+  "version": "0.1.0",
   "description": "Agent-friendly local validation for game-ready glTF scenes: CLI, compact JSON, repair targets and stdio MCP",
   "license": "Apache-2.0",
   "author": "UTHEEDDIE",
@@ -27,12 +26,32 @@
   "bin": {
     "walkcheck": "dist/cli.js"
   },
+  "files": [
+    "dist",
+    "policy-profiles",
+    "examples/custom",
+    "SKILL.md",
+    "AGENTS.md",
+    "GUIDE.md",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "assets/walkcheck-logo.svg",
+    "assets/walkcheck-logo.png"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "provenance": true
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "walkcheck": "node dist/cli.js",
     "mcp": "node dist/cli.js mcp",
     "profiles": "node dist/cli.js profiles --json",
     "pages": "node scripts/build-pages.mjs",
+    "controls:fetch": "node scripts/fetch-clean-controls.mjs",
+    "controls:verify": "node scripts/fetch-clean-controls.mjs --verify-only",
     "test": "vitest run",
     "demo:models": "vitest run test_models/create_demo_models.test.ts"
   },

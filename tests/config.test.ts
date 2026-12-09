@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { Accessor, Document, NodeIO } from '@gltf-transform/core';
 import { describe, expect, it } from 'vitest';
 import { analyzeSceneBytes } from '../src/analysis.js';
-import { applyConfigToProfile, applyConfigToReport, loadProjectConfig, parseProjectConfig } from '../src/config.js';
+import { applyConfigToProfile, applyConfigToReport, loadProjectConfig, normalizeRuleId, parseProjectConfig } from '../src/config.js';
 import { loadProfile, parsePolicyProfile } from '../src/profile.js';
 
 async function triangleScene(): Promise<Uint8Array> {
@@ -99,6 +99,29 @@ describe('project config overrides', () => {
     expect(parseProjectConfig({ rules: { L1_VRAM_BUDGET: { mode: 'raw-rgba8', ratio: 1 } } })).toBeTruthy();
     expect(() => parseProjectConfig({ layers: [] })).toThrow('cannot be empty');
     expect(() => parseProjectConfig({ layers: ['L0', 'L0'] })).toThrow('duplicate');
+  });
+
+  it('keeps L1_DOUBLE_SIDED_LARGE as a working config alias', () => {
+    expect(normalizeRuleId('L1_DOUBLE_SIDED_LARGE')).toBe('L1_DOUBLE_SIDED_HEAVY');
+    const report = {
+      version: '0.1.0',
+      verdict: 'WARN',
+      source: 'alias.glb',
+      sourceSha256: null,
+      profile: 'game-prop',
+      profileName: 'Game prop',
+      profileSha256: 'x',
+      assetType: 'prop',
+      checksPerformed: ['L0', 'L1'],
+      profileBounds: { maxX: 20, maxY: 20, maxZ: 20, maxPivotOffsetMeters: 0.05, maxGroundOffsetMeters: 0.05, minLargestDimensionMeters: 0 },
+      profileBudgets: { maxTriangles: 50000, maxDrawCalls: 16, maxVramMB: 32, maxTextureSize: 2048 },
+      metrics: null,
+      findings: [{ ruleId: 'L1_DOUBLE_SIDED_HEAVY', layer: 'L1', severity: 'WARN', measured: 3, limit: 2, message: 'm', hint: 'h' }],
+      agentResults: [],
+    } as const;
+    const updated = applyConfigToReport(structuredClone(report) as never, { rules: { L1_DOUBLE_SIDED_LARGE: 'off' } });
+    expect(updated.findings).toEqual([]);
+    expect(updated.verdict).toBe('PASS');
   });
 
   it('applies a ratio-only VRAM rule and rejects it for raw texture estimates', async () => {

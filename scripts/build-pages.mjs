@@ -125,8 +125,9 @@ try {
   const built = [];
   for (const demo of analyzed) built.push(await writeDemo(demo, generateReportHtml));
 const benchmark = JSON.parse(await readFile(resolve(ROOT, 'benchmark_results', 'benchmark_raw.json'), 'utf8'));
-const benchmarkRows = benchmark.results.map((row) => {
-  const group = row.group === 'Group_A' ? 'A' : row.group === 'Group_B' ? 'B' : null;
+const controls = JSON.parse(await readFile(resolve(ROOT, 'benchmark_results', 'clean_controls_raw.json'), 'utf8'));
+const benchmarkRows = [...benchmark.results, ...controls.results].map((row) => {
+  const group = row.group === 'Group_A' ? 'A' : row.group === 'Group_B' ? 'B' : row.group === 'Clean_Control' ? 'C' : null;
   const outcome = row.stoppedAt === 'L0' ? 'l0'
     : row.walkcheckVerdict === 'PASS' ? 'pass'
       : row.walkcheckVerdict === 'WARN' ? 'warn'

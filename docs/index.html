@@ -120,7 +120,7 @@
               </svg>
               <div class="split-curtain" id="split-curtain" aria-hidden="true"></div>
               <span class="split-handle" id="split-handle" role="slider" tabindex="0" aria-label="X-ray split position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="54" aria-valuetext="54 percent"></span>
-              <div class="scene-hud scene-hud-top mono"><span id="scene-profile">PROFILE / SMOGPORT SLOT</span><span id="scene-verdict" class="verdict reject">REJECT</span></div>
+              <div class="scene-hud scene-hud-top mono"><span id="scene-profile">PROFILE / EXAMPLE STREET SLOT</span><span id="scene-verdict" class="verdict reject">REJECT</span></div>
               <div class="scene-hud scene-hud-bottom mono"><span id="scene-coords">X +12.60 · Y +0.10 · Z −0.01</span><span id="scene-node">NODE / CONNECTOR_EAST</span></div>
               <span class="view-label view-label-left mono">SHADED / GLTF</span>
               <span class="view-label view-label-right mono">X-RAY / L4</span>
@@ -233,7 +233,7 @@
             <p class="eyebrow">AGENT OUTPUT CONTRACT</p>
             <h3>Keep the signal.<br>Drop the bulk.</h3>
             <p>Both views use the same Walkcheck report fields. The compact view keeps verdicts, actionable findings, targets and repair hints.</p>
-            <div class="token-note mono"><span>70 FILE MEDIAN</span><b id="json-size">Loading measured sizes…</b></div>
+            <div class="token-note mono"><span>70 A/B + 15 CONTROL FILES</span><b id="json-size">RAW 3,037 · COMPACT 2,746 TOKENS</b></div>
           </div>
           <div class="json-console col-8">
             <div class="console-head">
@@ -243,7 +243,7 @@
               </div>
               <button type="button" class="copy-button mono" id="json-copy" disabled>COPY JSON</button>
             </div>
-            <pre class="json-code mono" id="json-code" role="tabpanel" aria-labelledby="json-tab-raw" tabindex="0"><code>Loading a real precomputed report sample…</code></pre>
+            <pre class="json-code mono" id="json-code" role="tabpanel" aria-labelledby="json-tab-raw" tabindex="0"><code>{"version":"0.0.1","verdict":"REJECT","profile":"playable-interior","findings":[{"ruleId":"L4_ZONE_UNREACHABLE","layer":"L4","severity":"ERROR","position":[7,0,2],"targets":{"nodeNames":["ZONE_back"]},"message":"A zone cannot be reached from the start point.","hint":"Check passages, stairs, height changes, and surface continuity."}],"totalFindings":1,"findingsTruncated":false}</code></pre>
             <div class="console-foot mono"><span id="json-view-label">FULL REPORT SHAPE</span><span id="copy-status" role="status" aria-live="polite">READY</span></div>
           </div>
         </div>
@@ -258,7 +258,7 @@
             <h2>One cell.<br>One tested file.</h2>
           </div>
           <div class="benchmark-lede col-5">
-            <p>Final fair-class run: 70 unique files. The Khronos validator and Walkcheck answer different questions; the matrix keeps each file inspectable.</p>
+            <p>Fair-class run: 70 unique A/B files plus 15 licensed Khronos PBR controls. The Khronos validator and Walkcheck answer different questions; the matrix keeps each file inspectable.</p>
             <div class="benchmark-links mono">
               <a href="https://github.com/UTHEEDDIE/walkcheck/blob/main/benchmark_results/BENCHMARK_REPORT.md" target="_blank" rel="noopener noreferrer">REPORT ↗</a>
               <a href="https://github.com/UTHEEDDIE/walkcheck/blob/main/benchmark_results/benchmark_raw.json" target="_blank" rel="noopener noreferrer">RAW JSON ↗</a>
@@ -267,9 +267,9 @@
           </div>
         </div>
         <div class="metric-strip grid12" aria-label="Benchmark summary">
-          <div class="metric-cell col-4"><span class="metric-value" id="stat-khronos">91.4%</span><span class="metric-label">KHRONOS PASS <small id="stat-khronos-count">64 / 70</small></span></div>
-          <div class="metric-cell col-4"><span class="metric-value reject-text" id="stat-reject">98.6%</span><span class="metric-label">WALKCHECK REJECT <small id="stat-reject-count">69 / 70</small></span></div>
-          <div class="metric-cell col-4"><span class="metric-value warn-text" id="stat-l0">12.9%</span><span class="metric-label">STOPPED AT L0 <small id="stat-l0-count">9 / 70</small></span></div>
+          <div class="metric-cell col-4"><span class="metric-value" id="stat-khronos">92.9%</span><span class="metric-label">KHRONOS PASS <small id="stat-khronos-count">79 / 85</small></span></div>
+          <div class="metric-cell col-4"><span class="metric-value reject-text" id="stat-reject">81.2%</span><span class="metric-label">WALKCHECK REJECT <small id="stat-reject-count">69 / 85</small></span></div>
+          <div class="metric-cell col-4"><span class="metric-value warn-text" id="stat-l0">10.6%</span><span class="metric-label">STOPPED AT L0 <small id="stat-l0-count">9 / 85</small></span></div>
         </div>
         <div class="matrix-toolbar">
           <div class="matrix-legend mono" aria-label="Matrix legend">
@@ -279,10 +279,10 @@
             <span><i class="swatch swatch-warn"></i>WARN</span>
           </div>
           <div class="matrix-filters" role="group" aria-label="Filter benchmark files">
-            <button type="button" class="matrix-filter is-active" data-filter="all" aria-pressed="true" id="matrix-all-count">ALL 70</button>
+            <button type="button" class="matrix-filter is-active" data-filter="all" aria-pressed="true" id="matrix-all-count">ALL 85</button>
             <button type="button" class="matrix-filter" data-filter="A" aria-pressed="false">GROUP A</button>
             <button type="button" class="matrix-filter" data-filter="B" aria-pressed="false">GROUP B</button>
-            <button type="button" class="matrix-filter" data-filter="C" aria-pressed="false">CLEAN 00</button>
+            <button type="button" class="matrix-filter" data-filter="C" aria-pressed="false">CLEAN 15</button>
           </div>
         </div>
         <div class="grid12 matrix-groups" id="benchmark-groups" aria-busy="true">
@@ -295,8 +295,8 @@
             <div class="matrix-grid" id="matrix-B" role="grid" aria-label="Group B benchmark results"></div>
           </section>
           <section class="clean-controls col-12" id="benchmark-group-C" aria-label="Clean controls">
-            <span class="mono">CLEAN CONTROLS</span>
-            <p>No clean-control files were included in the published 70-file run.</p>
+            <div class="matrix-group-head"><h3 id="group-C-title">CLEAN CONTROLS <span>KHRONOS PBR SAMPLES</span></h3><span class="mono" id="group-C-count">15 FILES</span></div>
+            <div class="matrix-grid" id="matrix-C" role="grid" aria-label="Clean control benchmark results"></div>
           </section>
         </div>
         <div class="bench-tooltip mono" id="bench-tooltip" role="status" aria-live="polite" hidden>
@@ -308,7 +308,7 @@
           </div>
           <p><span>PRIMARY FINDING</span><b id="tooltip-rule">—</b></p>
         </div>
-        <p class="matrix-note mono" id="benchmark-status" aria-live="polite">CELL DATA: 70 FILES · VALUES FROM COMMITTED BENCHMARK RAW JSON</p>
+        <p class="matrix-note mono" id="benchmark-status" aria-live="polite">CELL DATA: 85 FILES · 70 A/B ROWS FROM COMMITTED RAW JSON · 15 CONTROLS FROM CURRENT RUN</p>
       </div>
     </section>
 
@@ -357,7 +357,6 @@
               <button type="button" class="profile-option is-active" data-profile="game-prop" aria-pressed="true">GAME-PROP</button>
               <button type="button" class="profile-option" data-profile="playable-interior" aria-pressed="false">PLAYABLE-INTERIOR</button>
               <button type="button" class="profile-option" data-profile="playable-level" aria-pressed="false">PLAYABLE-LEVEL</button>
-              <button type="button" class="profile-option" data-profile="smogport-slot-50x50" aria-pressed="false">SMOGPORT SLOT 50×50</button>
             </div>
             <div class="profile-summary" id="profile-summary" aria-live="polite">
               <p>Small static props. Performance, scale and pivot checks.</p>

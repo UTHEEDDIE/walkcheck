@@ -1,0 +1,26 @@
+{
+  "id": "reference-pbr",
+  "name": "Reference PBR control",
+  "scope": "general",
+  "useCase": "Benchmark-only control profile for Khronos glTF Sample Assets. It keeps L0 validation, budgets, scale and material health checks, but intentionally disables pivot/ground alignment because those reference scans are not authored as game props.",
+  "assetType": "prop",
+  "checks": { "performance": true, "scale": true, "pivot": false, "walkability": false, "connectors": false },
+  "requiredNodes": [],
+  "boundsMeters": {
+    "maxX": 50,
+    "maxY": 50,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0
+  },
+  "budgets": {
+    "maxTriangles": 1000000,
+    "maxDrawCalls": 128,
+    "maxVramMB": 256,
+    "maxTextureSize": 4096,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "agents": []
+}

@@ -212,11 +212,6 @@ const profiles = {
     summary: "Large streets, yards and multi-building levels. Full navigation checks.",
     limits: "350K TRI · 150 DRAWS · 128 MB VRAM · 120 × 80 × 120 m",
   },
-  "smogport-slot-50x50": {
-    layers: ["L0", "L1", "L2", "L3", "L4"],
-    summary: "Smogport example-game contract. Requires gameplay markers and a connected route.",
-    limits: "150K TRI · 80 DRAWS · 48 MB VRAM · 50 × 30 × 50 m · SPAWN / ZONE",
-  },
 };
 function selectProfile(id) {
   const profile = profiles[id] || profiles["game-prop"];
@@ -236,8 +231,8 @@ bindCopy($("#install-copy"), () => $$("#install-commands > span").map((command) 
 
 const benchmarkRows = [];
 const benchmarkStatus = $("#benchmark-status");
-const groupContainers = { A: $("#matrix-A"), B: $("#matrix-B") };
-const groupSections = { A: $("#benchmark-group-A"), B: $("#benchmark-group-B") };
+const groupContainers = { A: $("#matrix-A"), B: $("#matrix-B"), C: $("#matrix-C") };
+const groupSections = { A: $("#benchmark-group-A"), B: $("#benchmark-group-B"), C: $("#benchmark-group-C") };
 const tooltip = $("#bench-tooltip");
 let activeTooltipCell = null;
 const outcomeText = {
@@ -283,7 +278,7 @@ function validateBenchmarkRows(rows) {
   if (!Array.isArray(rows) || rows.length === 0) throw new Error("expected a non-empty array");
   rows.forEach((row, index) => {
     if (!row || typeof row !== "object" || Array.isArray(row)) throw new Error("row " + (index + 1) + " is not an object");
-    if (!new Set(["A", "B"]).has(row.g)) throw new Error("row " + (index + 1) + " has an unknown group");
+    if (!new Set(["A", "B", "C"]).has(row.g)) throw new Error("row " + (index + 1) + " has an unknown group");
     if (typeof row.f !== "string" || !row.f.trim()) throw new Error("row " + (index + 1) + " has no file name");
     if (typeof row.p !== "string" || !row.p.trim()) throw new Error("row " + (index + 1) + " has no profile");
     if (!outcomes.has(row.v)) throw new Error("row " + (index + 1) + " has an unknown verdict");
@@ -299,7 +294,7 @@ function validateBenchmarkRows(rows) {
 }
 
 function renderBenchmark(rows) {
-  for (const group of ["A", "B"]) groupContainers[group].replaceChildren();
+  for (const group of ["A", "B", "C"]) groupContainers[group].replaceChildren();
   benchmarkRows.length = 0;
   for (const source of rows) {
     const group = source.g;
@@ -328,7 +323,7 @@ function renderBenchmark(rows) {
       if (!button.matches(":hover") && activeTooltipCell === button) hideBenchmarkTooltip();
     });
   }
-  for (const group of ["A", "B"]) {
+  for (const group of ["A", "B", "C"]) {
     const count = benchmarkRows.filter((row) => row.g === group).length;
     $("#group-" + group + "-count").textContent = count + " FILES";
     groupSections[group].hidden = count === 0;
@@ -348,7 +343,7 @@ function renderBenchmark(rows) {
   $("#stat-l0-count").textContent = l0Stops + " / " + total;
   $("#matrix-all-count").textContent = "ALL " + total;
   $("#benchmark-groups").setAttribute("aria-busy", "false");
-  benchmarkStatus.textContent = "CELL DATA: " + benchmarkRows.length + " FILES · VALUES FROM COMMITTED BENCHMARK RAW JSON";
+  benchmarkStatus.textContent = "CELL DATA: " + benchmarkRows.length + " FILES · 70 A/B ROWS FROM COMMITTED RAW JSON · 15 CONTROLS FROM CURRENT RUN";
 }
 
 fetch("assets/benchmark-data.json")
@@ -372,11 +367,14 @@ $$(".matrix-filter").forEach((filter) => {
     });
     const showA = selected === "all" || selected === "A";
     const showB = selected === "all" || selected === "B";
+    const showC = selected === "all" || selected === "C";
     groupSections.A.hidden = !showA || !groupSections.A.querySelector(".bench-cell");
     groupSections.B.hidden = !showB || !groupSections.B.querySelector(".bench-cell");
-    $("#benchmark-group-C").hidden = selected !== "C";
-    if (selected === "C") benchmarkStatus.textContent = "NO CLEAN-CONTROL FILES WERE INCLUDED IN THIS PUBLISHED 70-FILE RUN";
-    else if (benchmarkRows.length) benchmarkStatus.textContent = "FILTER: " + (selected === "all" ? "ALL GROUPS" : "GROUP " + selected) + " · DATA FROM COMMITTED BENCHMARK RAW JSON";
+    groupSections.C.hidden = !showC || !groupSections.C.querySelector(".bench-cell");
+    if (benchmarkRows.length) {
+      const label = selected === "all" ? "ALL GROUPS" : selected === "C" ? "CLEAN CONTROLS" : "GROUP " + selected;
+      benchmarkStatus.textContent = "FILTER: " + label + " · 70 A/B ROWS FROM COMMITTED RAW JSON · 15 CONTROLS FROM CURRENT RUN";
+    }
   });
 });
 
@@ -413,7 +411,7 @@ $$(".cad-grid").forEach((surface) => {
 });
 
 const sceneSpecs = {
-  street: { title: "Blocked street slot", profile: "SMOGPORT-STREET-SLOT-50X50", verdict: "REJECT", status: "reject", target: [0, 0.8, 0], radius: 34, yaw: .82, pitch: .52, node: "CONNECTOR_EAST", start: [-14, 0, 0] },
+  street: { title: "Blocked street slot", profile: "EXAMPLE STREET SLOT", verdict: "REJECT", status: "reject", target: [0, 0.8, 0], radius: 34, yaw: .82, pitch: .52, node: "CONNECTOR_EAST", start: [-14, 0, 0] },
   room: { title: "Tight doorway", profile: "PLAYABLE-INTERIOR", verdict: "REJECT", status: "reject", target: [0, 1.1, 0], radius: 15, yaw: .86, pitch: .55, node: "ZONE_BACK", start: [-4, 0, 2] },
   truck: { title: "Cesium milk truck", profile: "GAME-PROP", verdict: "PASS", status: "pass", target: [0, .8, 0], radius: 11, yaw: .72, pitch: .48, node: "ASSET_ROOT", start: [-2.7, 0, 1.5] },
 };

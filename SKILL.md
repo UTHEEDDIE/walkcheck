@@ -31,7 +31,7 @@ node ./dist/cli.js check ./street.glb --profile playable-level --json --no-html
 node ./dist/cli.js optimize ./scene.glb --out ./optimized.glb
 ```
 
-After version `0.0.1` is published to npm, use `npx walkcheck@0.0.1` in place of `node ./dist/cli.js`.
+After version `0.1.0` is published to npm, use `npx walkcheck@0.1.0` in place of `node ./dist/cli.js`.
 
 Default profile is `playable-interior`; it has no required `SPAWN_`/`ZONE_` tags. Built-in profiles are starter presets, not universal hardware budgets. Use `walkcheck setup` to create project-specific values, `walkcheck config` to inspect the effective settings, or pass one-check `--max-*` overrides.
 Optimization is optional. `walkcheck optimize` wraps gltfpack; if the project uses gltfpack or glTF Transform, validate the optimized file as well as the raw export.
@@ -126,7 +126,7 @@ Actionable findings also carry a structured `remediation` object, for example `{
 | `L1_TRIANGLE_BUDGET` | decimate the largest meshes |
 | `L1_UV_OUT_OF_RANGE` | set the sampler to REPEAT for tiling, or keep UVs in [0,1] for CLAMP_TO_EDGE |
 | `L1_DOUBLE_SIDED_HEAVY` | disable doubleSided on the listed materials after fixing winding |
-| `L1_ORPHAN_RESOURCE` | run the prune pass; targets include mesh/material/texture indices |
+| `L1_ORPHAN_RESOURCE` | run the prune pass; targets include mesh/material/texture/accessor indices |
 | `L2_DETACHED_CLUSTERS` | delete or move the listed stray node instances |
 | `L2_BOUNDS_*`, `L2_SCALE_ANOMALY` | fix export scale or dimensions; inspect the listed largest nodes |
 | `L2_NORMALIZED_AI_SCALE` | confirm units; rescale an AI asset from its normalized envelope to real meters |
@@ -151,20 +151,20 @@ do not.
 - `COLLISION_` keep-through-filter geometry;
 - `DECOR_`, `FOLIAGE_` excluded from navmesh where the profile says so.
 
-Run `node ./dist/cli.js profiles --json` for bounds, budgets and tag requirements. After the npm release, use `npx walkcheck@0.0.1 profiles --json`.
+Run `node ./dist/cli.js profiles --json` for bounds, budgets and tag requirements. After the npm release, use `npx walkcheck@0.1.0 profiles --json`.
 
 ## MCP (local stdio, no network server)
 
 Three compact tools; a clean check adds no INFO or render-mesh payload.
 
-After version `0.0.1` is published to npm, configure the MCP client as follows:
+After version `0.1.0` is published to npm, configure the MCP client as follows:
 
 ```json
 {
   "mcpServers": {
     "walkcheck": {
       "command": "npx",
-      "args": ["--yes", "walkcheck@0.0.1", "mcp"]
+      "args": ["--yes", "walkcheck@0.1.0", "mcp"]
     }
   }
 }

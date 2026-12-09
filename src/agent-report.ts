@@ -1,5 +1,6 @@
 import type { AnalysisReport, CompactAnalysisReport, Finding } from './types.js';
 import { ConfigError } from './config.js';
+import { sanitizeForAgent, sanitizeUntrustedText } from './sanitize.js';
 
 export const DEFAULT_AGENT_MAX_FINDINGS = 25;
 const LAUNCH_RULES: Record<string, string> = {
@@ -43,10 +44,10 @@ export function launchErrorFromReport(report: AnalysisReport): AgentLaunchError 
  */
 export function makeMinimalMarkdownReport(report: AnalysisReport): string {
   const lines = [
-    `# Walkcheck report: ${report.source}`,
+    `# Walkcheck report: ${sanitizeUntrustedText(report.source, 160)}`,
     '',
     `- Verdict: **${report.verdict}**`,
-    `- Profile: \`${report.profile}\` (${report.profileName})`,
+    `- Profile: \`${sanitizeUntrustedText(report.profile, 64)}\` (${sanitizeUntrustedText(report.profileName, 96)})`,
     `- Layers: ${report.checksPerformed.join(', ')}`,
     `- Source SHA-256: ${report.sourceSha256 ?? '-'}`,
     '',
@@ -55,7 +56,14 @@ export function makeMinimalMarkdownReport(report: AnalysisReport): string {
   ];
   if (report.findings.length === 0) lines.push('No findings.');
   for (const finding of report.findings) {
-    lines.push(`### ${finding.severity} ${finding.ruleId}`, '', finding.message, '', `Fix: ${finding.hint}`, '');
+    lines.push(
+      `### ${finding.severity} ${sanitizeUntrustedText(finding.ruleId, 96)}`,
+      '',
+      sanitizeUntrustedText(finding.message, 2000),
+      '',
+      `Fix: ${sanitizeUntrustedText(finding.hint, 2000)}`,
+      '',
+    );
   }
   return `${lines.join('\n')}\n`;
 }
@@ -79,13 +87,13 @@ export function compactAgentReport(report: AnalysisReport, maxFindings = DEFAULT
   const findings = actionable.slice(0, limit).map(trimFinding);
   const agentResults = report.agentResults?.map(({ walkableMesh: _walkableMesh, ...agent }) => agent);
   const { walkableMesh: _walkableMesh, agentResults: _agentResults, ...rest } = report;
-  return {
+  return sanitizeForAgent({
     ...rest,
     findings,
     ...(agentResults ? { agentResults } : {}),
     totalFindings,
     findingsTruncated: findings.length < totalFindings,
-  };
+  });
 }
 
 export function agentErrorPayload(error: unknown): { error: { code: string; message: string } } {

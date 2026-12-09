@@ -31,7 +31,7 @@ The `walkcheck` command is then available in the shell.
 
 ## Prepare the first npm release
 
-The package version is `0.0.1`. The manifest still sets `"private": true`, so npm will refuse to publish it. Remove that field when you are ready to publish.
+The package version is `0.1.0`. Publishing is stage-only through npm Trusted Publishing (OIDC) from a signed `v*` tag and a protected `npm-release` environment; there is no long-lived npm token in this repository.
 
 ## 3. MCP client configuration
 
@@ -61,14 +61,14 @@ After `npm link` or a global install:
 }
 ```
 
-After version `0.0.1` is published to npm, you can use this config instead:
+After version `0.1.0` is published to npm, you can use this config instead:
 
 ```json
 {
   "mcpServers": {
     "walkcheck": {
       "command": "npx",
-      "args": ["--yes", "walkcheck@0.0.1", "mcp"]
+      "args": ["--yes", "walkcheck@0.1.0", "mcp"]
     }
   }
 }

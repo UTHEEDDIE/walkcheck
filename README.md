@@ -52,10 +52,10 @@ walkcheck mcp
 
 ### Run through npx after the npm release
 
-The npm package is not published yet. Use the commands above to test this checkout. After version `0.0.1` is published, run Walkcheck without cloning the repository:
+The npm package is not published yet. Use the commands above to test this checkout. After version `0.1.0` is published, run Walkcheck without cloning the repository:
 
 ```bash
-npx walkcheck@0.0.1 check ./scene.glb --profile playable-interior --out ./output
+npx walkcheck@0.1.0 check ./scene.glb --profile playable-interior --out ./output
 ```
 
 Agent contract: [`SKILL.md`](SKILL.md). Detailed setup: [`AGENTS.md`](AGENTS.md), [`docs/agent-setup.md`](docs/agent-setup.md), [`llms.txt`](llms.txt).
@@ -324,13 +324,18 @@ Default: **`playable-interior`**. Built-in profile budgets are starter presets, 
 
 | ID | Scope | Intended asset | Layers | Bounds (m) | VRAM | Triangles | Required tags |
 |---|---|---|---|---|---|---|---|
-| `web-commerce` | general | Web product/showroom | L0-L2 | 0.05-10 | 64 MiB raw RGBA8 | 100,000 | none |
-| `game-prop` | general | Prop, furniture, vehicle | L0-L2 | 0.1-20 | 32 MiB compressed | 50,000 (WARN at 30,000) | none |
+| `web-commerce` | general | Web product/showroom | L0-L2 | 0-10 | 64 MiB raw RGBA8 | 100,000 | none |
+| `game-prop` | general | Prop, furniture, vehicle | L0-L2 | 0-20 | 32 MiB compressed | 50,000 (WARN at 30,000) | none |
 | `playable-interior` | general | Room/interior/compact building | L0-L4 | 4-50 | 48 MiB compressed | 150,000 | none |
 | `playable-level` | general | Yard/street/city block/large map | L0-L4 | 10-120 | 128 MiB compressed | 350,000 | none |
 | `ai-raw-gate` | general | Fresh AI scan before cleanup | L0-L2 | 0.05-20 | 32 MiB compressed | 50,000 | none |
-| `smogport-slot-50x50` | example-game | Griftport/Smogport city slot | L0-L4 | 4-50 | 48 MiB compressed | 150,000 | `SPAWN_ >= 1`, reachable `ZONE_ >= 1` |
-| `smogport-street-slot-50x50` | example-game | Griftport/Smogport street | L0-L4 | 4-50 | 48 MiB compressed | 150,000 | `SPAWN_`, `ZONE_`, connector routes |
+
+Example-game contracts live in [`examples/custom/`](examples/custom/) and are not listed as open-source defaults. They remain loadable by explicit ID for one release with a stderr warning, but production projects should copy them into `walkcheck.profiles/<id>.json`:
+
+| ID | Intended asset | Layers | Bounds (m) | Required tags |
+|---|---|---|---|---|
+| `smogport-slot-50x50` | Griftport/Smogport city slot | L0-L4 | 4-50 | `SPAWN_ >= 1`, reachable `ZONE_ >= 1` |
+| `smogport-street-slot-50x50` | Griftport/Smogport street | L0-L4 | 4-50 | `SPAWN_`, `ZONE_`, connector routes |
 
 Legacy IDs are aliases, not separate built-ins:
 
@@ -366,9 +371,9 @@ Legacy IDs are aliases, not separate built-ins:
 | `L1_VRAM_BUDGET` | ERROR | Estimated VRAM over budget. `compressed-engine` is an approximation (default 4:1); reports include raw RGBA8 and compressed breakdown. |
 | `L1_TEXTURE_SIZE` | ERROR | Texture dimension over `maxTextureSize`; targets list texture names/indexes. |
 | `L1_TEXTURE_SIZE_UNKNOWN` | WARN | Image dimensions could not be determined. |
-| `L1_ORPHAN_RESOURCE` | WARN | Unused meshes, materials, and textures; targets carry indices (`mesh[i]`, `material[i]`, `texture[i]`) and `remediation.action = "prune_resources"`. |
-| `L1_DOUBLE_SIDED_HEAVY` | WARN | Double-sided surfaces accumulating at least 10 m2 of world-space area on a node/material; measured in m2, not triangle percentage. |
-| `L1_UV_OUT_OF_RANGE` | WARN | UVs outside [0,1] on a CLAMP_TO_EDGE axis, or exporter anomalies with absolute U/V over 100. REPEAT-tiled UVs above 1.0 are accepted. |
+| `L1_ORPHAN_RESOURCE` | WARN | Unused meshes, materials, textures, and accessors; targets carry indices (`mesh[i]`, `material[i]`, `texture[i]`, `accessor[i]`) plus `targets.resourceNames` and `remediation.action = "prune_resources"`. |
+| `L1_DOUBLE_SIDED_HEAVY` | WARN | Double-sided surfaces totaling more than 2 m2 of world-space area across the scene; measured in m2 with node matrices, not local triangle percentage. |
+| `L1_UV_OUT_OF_RANGE` | WARN | UVs outside [0,1] on a CLAMP_TO_EDGE axis (1e-3 tolerance), or exporter anomalies with absolute U/V over 100. REPEAT-tiled UVs above 1.0 are accepted. |
 | `L1_ALPHA_BLEND_MATERIAL` | WARN | Large primitives (>= 500 triangles) using `BLEND`. |
 | `L1_TEXTURE_NPOT` | WARN | Non-power-of-two texture dimensions. |
 | `L1_TEXEL_DENSITY` | WARN | A 2048+ texture on a scene smaller than 2 m; likely wasted texel density. |
@@ -380,9 +385,9 @@ The previous `L1_DOUBLE_SIDED_LARGE` diagnostic is now `L1_DOUBLE_SIDED_HEAVY`.
 
 | Rule | Severity | What it catches |
 |---|---|---|
-| `L2_BOUNDS_X` / `L2_BOUNDS_Y` / `L2_BOUNDS_Z` | ERROR | Scene size exceeds the profile axis limit; targets list up to three largest contributing mesh nodes. |
-| `L2_BOUNDS_OUTLIER` | WARN | A small number of distant nodes inflate compact bounds; the hint lists nodes and coordinates. |
-| `L2_SCALE_ANOMALY` | ERROR if below minimum; WARN if absurdly large | Largest dimension below `minLargestDimensionMeters` (AI-normalized assets) or above `100 x` the profile maximum. |
+| `L2_BOUNDS_X` / `L2_BOUNDS_Y` / `L2_BOUNDS_Z` | ERROR | Scene size exceeds the profile axis limit; `targets.nodeBounds` lists up to three largest contributing mesh nodes with path, world min/max and center, sorted by axis size. |
+| `L2_BOUNDS_OUTLIER` | WARN | A small number of distant nodes inflate compact bounds; `targets.nodeBounds` lists the strongest outliers with path and world bounds. |
+| `L2_SCALE_ANOMALY` | ERROR if below a nonzero minimum; WARN if absurdly large | Largest dimension below `minLargestDimensionMeters` or above `100 x` the profile maximum. `game-prop` and `web-commerce` set the lower bound to `0`, so a barrel or chair is never failed by this rule. |
 | `L2_GROUND_ALIGNMENT` | WARN/ERROR by offset | Bottom is not at Y=0; `remediation.action = "translate_root"` carries the exact Y delta. |
 | `L2_NEGATIVE_SCALE` | ERROR | Negative world-matrix determinant, which flips normals/winding. |
 | `L2_DEGENERATE_TRIANGLES` | WARN | Zero-area or non-finite triangles. |
@@ -445,14 +450,14 @@ Local stdio JSON-RPC; three tools:
 | `check_scene` | Real validation with compact report, findings, targets, remediation; HTML off by default. |
 | `inspect_scene_nodes` | Node names, world sizes, materials, triangle/instance counts, and tags without L4. |
 
-After version `0.0.1` is published to npm, use this MCP client config:
+After version `0.1.0` is published to npm, use this MCP client config:
 
 ```json
 {
   "mcpServers": {
     "walkcheck": {
       "command": "npx",
-      "args": ["--yes", "walkcheck@0.0.1", "mcp"]
+      "args": ["--yes", "walkcheck@0.1.0", "mcp"]
     }
   }
 }
@@ -474,11 +479,15 @@ For a source checkout use `node` with the absolute path to `dist/cli.js` and `mc
 
 `profile` defaults to `playable-interior`. `customProfilePath` takes precedence. Project config `extends` wins when no explicit profile is passed. The MCP process reads `walkcheck.config.json` from its working directory, same as the CLI.
 
+MCP tool schemas use JSON Schema 2020-12 (`$schema: "https://json-schema.org/draft/2020-12/schema"`), the MCP SEP-1613 default. Before any compact JSON or MCP response leaves the process, every string taken from a scene is stripped of control characters, newlines, Markdown/XML tags and prompt-role prefixes, then truncated (96 characters for labels, 2000 for prose). `asset.extras` is never forwarded.
+
 ## Benchmark: fair profiles and the Smogport profile
 
 The full generated report is [`benchmark_results/BENCHMARK_REPORT.md`](benchmark_results/BENCHMARK_REPORT.md). Raw data: [`benchmark_raw.json`](benchmark_results/benchmark_raw.json), strict raw: [`benchmark_results_strict/benchmark_raw.json`](benchmark_results_strict/benchmark_raw.json), CSV: [`benchmark_summary.csv`](benchmark_results/benchmark_summary.csv).
 
 **Important scope note:** the final committed run uses **70 unique Group A/B files** (38 A, 32 B). The duplicate `sample (1).glb` is excluded. Older drafts that quote 76 files, 71 scenes, or 68 tests are superseded; the figures below are recomputed from the committed raw JSON at code commit `347d454` (evidence commit `981e48f`). The benchmark keeps only scene-analysis evidence. Walkcheck self-test fixtures, contract probes, and repair-loop transcripts are not part of the published dataset.
+
+A second, current-commit run adds **15 licensed Khronos glTF Sample Assets** as clean controls (`benchmark_results/clean_controls_raw.json`, inputs in `benchmark_controls/`). All 15 exit 0: 4 PASS and 11 WARN, with 0 REJECT. The control run uses `benchmark_controls/reference-profile.json`, a benchmark-only L0-L2 profile that disables pivot/ground alignment because those reference scans are not authored as grounded game props; budgets, scale, texture and material checks stay enabled. This is the honest control for "does a healthy textured PBR asset survive the gate?" without pretending a Khronos turntable scan is a game-ready prop.
 
 ### General profile results
 

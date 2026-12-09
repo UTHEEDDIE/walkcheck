@@ -1,0 +1,276 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "optimized.glb",
+  "sourceSha256": "31064af32652673f32b4ad4fa408d1620e555ff0e13ecf619669bb7e862188b6",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "playable-interior",
+  "profileName": "Playable interior",
+  "profileSha256": "90ea233b25fb5dc93ad173ad4a13364ae689dcb58cbc0cb519293533a8097ea1",
+  "assetType": "building",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 87058,
+    "drawCalls": 14,
+    "uniqueMaterials": 11,
+    "uniqueTextures": 0,
+    "maxTextureSize": 0,
+    "textureVramMB": 0,
+    "textureVramRawMB": 0,
+    "textureBreakdown": [],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "(unnamed mesh node)",
+        "materialNames": [
+          "standardSurface13",
+          "standardSurface14",
+          "standardSurface17",
+          "standardSurface18",
+          "standardSurface19",
+          "standardSurface2",
+          "standardSurface3",
+          "standardSurface4",
+          "standardSurface5",
+          "standardSurface6",
+          "standardSurface7"
+        ],
+        "primitives": 14
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "standardSurface17",
+        "primitives": 2
+      },
+      {
+        "materialName": "standardSurface19",
+        "primitives": 2
+      },
+      {
+        "materialName": "standardSurface2",
+        "primitives": 2
+      },
+      {
+        "materialName": "standardSurface13",
+        "primitives": 1
+      },
+      {
+        "materialName": "standardSurface14",
+        "primitives": 1
+      },
+      {
+        "materialName": "standardSurface18",
+        "primitives": 1
+      },
+      {
+        "materialName": "standardSurface3",
+        "primitives": 1
+      },
+      {
+        "materialName": "standardSurface4",
+        "primitives": 1
+      },
+      {
+        "materialName": "standardSurface5",
+        "primitives": 1
+      },
+      {
+        "materialName": "standardSurface6",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "(unnamed mesh node)",
+        "triangles": 87058,
+        "primitives": 14,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 1.19,
+    "estimatedVramMB": 1.19,
+    "boundsMeters": {
+      "min": [
+        -2.62,
+        -1.33,
+        -17.69
+      ],
+      "max": [
+        2.62,
+        1.82,
+        3.81
+      ],
+      "size": [
+        5.24,
+        3.15,
+        21.5
+      ]
+    },
+    "activeNodes": 42,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 100,
+    "rawHorizontalAreaM2": 108.03,
+    "navmeshAreaM2": 70.02,
+    "mainConnectedAreaM2": 70.02,
+    "navmeshPolygons": 22,
+    "stackedVoxelColumns": 198,
+    "maxLayersPerColumn": 2,
+    "navInputTriangles": 87058,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0.15,
+    "surfaceSampleCells": 5040
+  },
+  "findings": [
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": -1.3303,
+      "limit": 0.25,
+      "message": "The scene bottom is 1.3303 m below Y = 0.",
+      "hint": "Suggested root offset: translate root by +1.3303 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": 1.3303
+      }
+    },
+    {
+      "ruleId": "L2_DEGENERATE_TRIANGLES",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": 301,
+      "limit": 0,
+      "message": "Found 301 zero-area or non-finite triangle(s) across 1 mesh node(s).",
+      "hint": "Remove degenerate faces and duplicate vertices before export; they waste triangles and can break normals/tangents.",
+      "targets": {
+        "nodeNames": [
+          "(unnamed mesh node)"
+        ]
+      },
+      "remediation": {
+        "action": "remove_degenerate_triangles",
+        "targetNodes": [
+          "(unnamed mesh node)"
+        ]
+      }
+    },
+    {
+      "ruleId": "L1_ALPHA_BLEND_MATERIAL",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 1,
+      "limit": "material/UV contract",
+      "message": "Large primitives use ALPHA_MODE_BLEND, which can break depth sorting and mobile compatibility.",
+      "hint": "Use OPAQUE or MASK for opaque architecture; keep BLEND for glass and foliage only.",
+      "targets": {
+        "nodeNames": [
+          "(unnamed mesh node)"
+        ],
+        "materialNames": [
+          "standardSurface5"
+        ]
+      },
+      "remediation": {
+        "action": "set_material_opaque",
+        "targetMaterials": [
+          "standardSurface5"
+        ]
+      }
+    },
+    {
+      "ruleId": "L1_DOUBLE_SIDED_HEAVY",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 447.3253,
+      "limit": 2,
+      "message": "Double-sided surfaces total 447.3253 m² of world-space area; doubled fragment work can hide inverted normals.",
+      "hint": "Disable doubleSided after fixing winding; keep it only for intentional thin cards or foliage.",
+      "targets": {
+        "nodeNames": [
+          "(unnamed mesh node)"
+        ],
+        "materialNames": [
+          "standardSurface2",
+          "standardSurface5",
+          "standardSurface14",
+          "standardSurface7",
+          "standardSurface6",
+          "standardSurface13",
+          "standardSurface3",
+          "standardSurface4",
+          "standardSurface18",
+          "standardSurface17"
+        ]
+      },
+      "remediation": {
+        "action": "disable_double_sided",
+        "targetMaterials": [
+          "standardSurface2",
+          "standardSurface5",
+          "standardSurface14",
+          "standardSurface7",
+          "standardSurface6",
+          "standardSurface13",
+          "standardSurface3",
+          "standardSurface4",
+          "standardSurface18",
+          "standardSurface17"
+        ]
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 100,
+        "rawHorizontalAreaM2": 108.03,
+        "navmeshAreaM2": 70.02,
+        "mainConnectedAreaM2": 70.02,
+        "navmeshPolygons": 22,
+        "stackedVoxelColumns": 198,
+        "maxLayersPerColumn": 2,
+        "navInputTriangles": 87058,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.15,
+        "surfaceSampleCells": 5040
+      }
+    }
+  ],
+  "totalFindings": 4,
+  "findingsTruncated": false
+}

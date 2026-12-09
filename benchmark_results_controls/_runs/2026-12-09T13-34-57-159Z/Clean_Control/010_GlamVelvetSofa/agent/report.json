@@ -1,0 +1,151 @@
+{
+  "version": "0.0.1",
+  "verdict": "WARN",
+  "source": "GlamVelvetSofa.glb",
+  "sourceSha256": "67202c74a1a33377771f162dc7fad612a6c9bd51ee15124c488e9851d9ac5266",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "reference-pbr",
+  "profileName": "Reference PBR control",
+  "profileSha256": "04abf044492f004517cbc955f8fd5a2a90129b1d458ea06360fcc9316a9ac8a5",
+  "assetType": "prop",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 50,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0
+  },
+  "profileBudgets": {
+    "maxTriangles": 1000000,
+    "maxDrawCalls": 128,
+    "maxVramMB": 256,
+    "maxTextureSize": 4096,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 4196,
+    "drawCalls": 3,
+    "uniqueMaterials": 7,
+    "uniqueTextures": 2,
+    "maxTextureSize": 1024,
+    "textureVramMB": 2.66,
+    "textureVramRawMB": 10.64,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 1,
+        "name": "Texture 2",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "GlamVelvetSofa_fabric",
+        "materialNames": [
+          "GlamVelvetSofa_fabric_navy"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "GlamVelvetSofa_feet",
+        "materialNames": [
+          "GlamVelvetSofa_feet"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "GlamVelvetSofa_legs",
+        "materialNames": [
+          "GlamVelvetSofa_legs"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "GlamVelvetSofa_fabric_navy",
+        "primitives": 1
+      },
+      {
+        "materialName": "GlamVelvetSofa_feet",
+        "primitives": 1
+      },
+      {
+        "materialName": "GlamVelvetSofa_legs",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "GlamVelvetSofa_fabric",
+        "triangles": 3242,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "GlamVelvetSofa_feet",
+        "triangles": 648,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "GlamVelvetSofa_legs",
+        "triangles": 306,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0.12,
+    "estimatedVramMB": 2.78,
+    "boundsMeters": {
+      "min": [
+        -1.11,
+        0,
+        -0.63
+      ],
+      "max": [
+        1.07,
+        0.79,
+        0.4
+      ],
+      "size": [
+        2.19,
+        0.79,
+        1.02
+      ]
+    },
+    "activeNodes": 4
+  },
+  "findings": [
+    {
+      "ruleId": "GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "layer": "L0",
+      "severity": "WARN",
+      "measured": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "limit": "valid glTF 2.0 structure",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "hint": "Open /meshes/1/primitives/0/material in the glTF JSON and review this validator finding."
+    }
+  ],
+  "agentResults": [],
+  "totalFindings": 1,
+  "findingsTruncated": false
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Fair-class benchmark assignment for 70 unique Group A/B scenes (71 files including the byte-identical duplicate). Every file gets the profile that matches its intended use, not the Smogport slot contract. The duplicate sample (1).glb is excluded from statistics so unique files = 70.",
+  "description": "Fair-class benchmark assignment for 70 unique Group A/B scenes. Every file gets the profile that matches its intended use, not the Smogport slot contract. The byte-identical sample (1).glb duplicate was deleted from the input set.",
   "profilePolicy": {
     "game-prop": "Vehicles, furniture, single scans and static props. L0-L2 only.",
     "playable-interior": "Interiors, compact buildings and mansion/house scenes. L0-L4.",

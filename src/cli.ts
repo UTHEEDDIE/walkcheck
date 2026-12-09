@@ -30,7 +30,7 @@ import {
 } from './profile.js';
 
 const program = new Command();
-const VERSION = '0.0.1';
+const VERSION = '0.1.0';
 
 function reportLaunchError(error: unknown, json: boolean): void {
   const launch = classifyLaunchError(error);

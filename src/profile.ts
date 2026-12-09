@@ -20,11 +20,11 @@ const GENERAL_PROFILES = [
   'playable-level',
   'ai-raw-gate',
 ] as const;
-const EXAMPLE_GAME_PROFILES = [
-  'smogport-slot-50x50',
-  'smogport-street-slot-50x50',
-] as const;
-const BUILTIN_PROFILES = new Set<string>([...GENERAL_PROFILES, ...EXAMPLE_GAME_PROFILES]);
+const EXAMPLE_PROFILE_PATHS: Record<string, string> = {
+  'smogport-slot-50x50': '../examples/custom/smogport-slot-50x50.json',
+  'smogport-street-slot-50x50': '../examples/custom/smogport-street-slot-50x50.json',
+};
+const BUILTIN_PROFILES = new Set<string>(GENERAL_PROFILES);
 const LEGACY_PROFILE_ALIASES: Record<string, string> = {
   'prop-asset': 'game-prop',
   'indie-interior': 'playable-interior',
@@ -578,6 +578,10 @@ export function builtinProfileNames(): string[] {
   return [...BUILTIN_PROFILES];
 }
 
+export function exampleProfileNames(): string[] {
+  return Object.keys(EXAMPLE_PROFILE_PATHS);
+}
+
 function enabledLayers(profile: PolicyProfile): ProfileSummary['enabledLayers'] {
   const layers: ProfileSummary['enabledLayers'] = ['L0'];
   if (profile.checks.performance) layers.push('L1');
@@ -647,6 +651,7 @@ async function exists(path: string): Promise<boolean> {
 async function resolveProfilePath(input: string): Promise<string> {
   const resolvedInput = LEGACY_PROFILE_ALIASES[input] ?? input;
   if (BUILTIN_PROFILES.has(resolvedInput)) return resolve(PROFILE_DIRECTORY, `${resolvedInput}.json`);
+  if (Object.hasOwn(EXAMPLE_PROFILE_PATHS, resolvedInput)) return resolve(PROFILE_DIRECTORY, EXAMPLE_PROFILE_PATHS[resolvedInput]!);
 
   const explicitPath = resolve(process.cwd(), input);
   if (extname(input).toLowerCase() === '.json' || /[\\/]/.test(input)) return explicitPath;
@@ -661,6 +666,7 @@ async function resolveProfilePath(input: string): Promise<string> {
 export async function listProfileSummaries(): Promise<ProfileSummary[]> {
   const summaries = await listBuiltinProfileSummaries();
   const ids = new Set(summaries.map((profile) => profile.id));
+  for (const id of exampleProfileNames()) ids.add(id);
   const directory = resolve(process.cwd(), PROJECT_PROFILE_DIRECTORY);
   let entries;
   try {
@@ -690,8 +696,8 @@ export async function createProjectProfile(
   options: { outputPath?: string; force?: boolean } = {},
 ): Promise<string> {
   if (!PROFILE_ID_PATTERN.test(id)) throw new Error('Profile id must start with a letter or number and contain only letters, numbers, underscores, or hyphens (maximum 64 characters).');
-  if (BUILTIN_PROFILES.has(id) || Object.hasOwn(LEGACY_PROFILE_ALIASES, id)) {
-    throw new Error(`Profile id "${id}" is reserved by a built-in profile.`);
+  if (BUILTIN_PROFILES.has(id) || Object.hasOwn(EXAMPLE_PROFILE_PATHS, id) || Object.hasOwn(LEGACY_PROFILE_ALIASES, id)) {
+    throw new Error(`Profile id "${id}" is reserved by a built-in or example profile.`);
   }
   const sourcePath = await resolveProfilePath(from);
   const sourceText = await readFile(sourcePath, 'utf8');
@@ -724,6 +730,10 @@ export async function createProjectProfile(
 
 export async function loadProfile(input = DEFAULT_PROFILE): Promise<LoadedProfile> {
   const path = await resolveProfilePath(input);
+  const resolvedInput = LEGACY_PROFILE_ALIASES[input] ?? input;
+  if (Object.hasOwn(EXAMPLE_PROFILE_PATHS, resolvedInput)) {
+    process.stderr.write(`walkcheck: profile ${resolvedInput} is an example-game contract in examples/custom; create a project profile for production use.\n`);
+  }
   let bytes: Buffer;
   try {
     bytes = await readFile(path);
@@ -738,8 +748,8 @@ export async function loadProfile(input = DEFAULT_PROFILE): Promise<LoadedProfil
   }
 
   const profile = parsePolicyProfile(parsed);
-  const resolvedInput = LEGACY_PROFILE_ALIASES[input] ?? input;
   if (PROFILE_ID_PATTERN.test(resolvedInput) && !BUILTIN_PROFILES.has(resolvedInput)
+    && !Object.hasOwn(EXAMPLE_PROFILE_PATHS, resolvedInput)
     && path === resolve(process.cwd(), PROJECT_PROFILE_DIRECTORY, `${resolvedInput}.json`)
     && profile.id !== resolvedInput) {
     throw new Error(`Project profile ${resolvedInput}.json declares id "${profile.id}"; its id must match the filename.`);

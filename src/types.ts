@@ -140,6 +140,17 @@ export interface FindingTargets {
   materialNames?: string[];
   /** Texture labels include index, resolution, and estimated RGBA8 cost. */
   textureNames?: string[];
+  /** Indexed orphan resources. Labels look like `mesh[2] table`, `material[4] wood`, `accessor[7] POSITION`. */
+  resourceNames?: string[];
+  /** World-space bounds for the named nodes, strongest outlier first. */
+  nodeBounds?: Array<{
+    name: string;
+    path?: string;
+    min: [number, number, number];
+    max: [number, number, number];
+    position: [number, number, number];
+    size?: [number, number, number];
+  }>;
 }
 
 export type RemediationAction =
@@ -271,7 +282,7 @@ export interface CompactAnalysisReport extends Omit<AnalysisReport, 'agentResult
 }
 
 export interface AnalysisReport {
-  version: '0.0.1';
+  version: '0.1.0';
   verdict: 'PASS' | 'WARN' | 'REJECT';
   source: string;
   sourceSha256: string | null;

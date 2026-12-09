@@ -4,6 +4,7 @@ import { Matrix4, Vector3 } from 'three';
 import { decodedAccessorArray } from './accessors.js';
 import { decoderDependencies } from './analysis.js';
 import { instanceCount, worldInstanceMatrices } from './instances.js';
+import { sanitizeForAgent } from './sanitize.js';
 
 export interface InspectedNode {
   name: string;
@@ -175,7 +176,7 @@ export async function inspectSceneNodes(filePath: string, maxNodes = 200): Promi
     note = 'World bounds are measured in bind pose.';
   }
   const limited = maxNodes > 0 ? meshes.slice(0, maxNodes) : meshes;
-  return {
+  return sanitizeForAgent({
     filePath,
     nodes: nodes.length,
     meshNodes: meshes.length,
@@ -185,5 +186,5 @@ export async function inspectSceneNodes(filePath: string, maxNodes = 200): Promi
     tags: { spawn, zone, connector, decor, foliage, collision },
     meshes: limited,
     note,
-  };
+  });
 }

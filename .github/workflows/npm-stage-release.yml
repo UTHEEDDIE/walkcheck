@@ -1,0 +1,60 @@
+name: Stage npm release
+
+# Never publish from main. A signed v* tag is the only trigger, the job waits
+# for the protected npm-release environment, and npm Trusted Publishing (OIDC)
+# stages the tarball for a manual 2FA approval on npmjs.com.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: npm-stage
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    environment:
+      name: npm-release
+      url: https://www.npmjs.com/package/walkcheck
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.14.0
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - name: Require npm with stage-publish support
+        run: |
+          npm install --global npm@^11.15.0
+          node --version
+          npm --version
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - name: Verify signed tag matches package version
+        shell: bash
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$tag" != "$version" ]; then
+            echo "Tag $tag does not match package version $version" >&2
+            exit 1
+          fi
+
+      - name: Inspect the tarball before approval
+        run: npm pack --dry-run
+
+      - name: Stage publish through OIDC provenance
+        run: npm stage publish --provenance --access public

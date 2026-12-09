@@ -51,12 +51,20 @@ const BOUNDS_KEYS = new Set([
   'maxX', 'maxY', 'maxZ', 'maxPivotOffsetMeters',
   'maxGroundOffsetMeters', 'minLargestDimensionMeters',
 ]);
+const RULE_ALIASES: Record<string, string> = {
+  L1_DOUBLE_SIDED_LARGE: 'L1_DOUBLE_SIDED_HEAVY',
+};
+
+export function normalizeRuleId(rule: string): string {
+  return RULE_ALIASES[rule] ?? rule;
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 function validateRuleOverride(rule: string, raw: unknown): void {
+  const canonicalRule = normalizeRuleId(rule);
   const override = typeof raw === 'string' ? { severity: raw } : raw;
   if (!isRecord(override)) {
     throw new Error(`config.rules.${rule} must be a severity string or an object.`);
@@ -80,20 +88,20 @@ function validateRuleOverride(rule: string, raw: unknown): void {
   const maxMB = numeric('maxMB');
   const maxDim = numeric('maxDim');
   const ratio = numeric('ratio');
-  if (max !== undefined && !TRIANGLE_OR_DRAW_RULES.has(rule)) {
+  if (max !== undefined && !TRIANGLE_OR_DRAW_RULES.has(canonicalRule)) {
     throw new Error(`config.rules.${rule}.max only applies to L1_TRIANGLE_BUDGET or L1_DRAW_CALL_BUDGET.`);
   }
-  if (maxMB !== undefined && !VRAM_RULES.has(rule)) {
+  if (maxMB !== undefined && !VRAM_RULES.has(canonicalRule)) {
     throw new Error(`config.rules.${rule}.maxMB only applies to L1_VRAM_BUDGET.`);
   }
-  if (maxDim !== undefined && !TEXTURE_RULES.has(rule)) {
+  if (maxDim !== undefined && !TEXTURE_RULES.has(canonicalRule)) {
     throw new Error(`config.rules.${rule}.maxDim only applies to L1_TEXTURE_SIZE.`);
   }
-  if (ratio !== undefined && !VRAM_RULES.has(rule)) {
+  if (ratio !== undefined && !VRAM_RULES.has(canonicalRule)) {
     throw new Error(`config.rules.${rule}.ratio only applies to L1_VRAM_BUDGET.`);
   }
   if (override.mode !== undefined) {
-    if (!VRAM_RULES.has(rule)) throw new Error(`config.rules.${rule}.mode only applies to L1_VRAM_BUDGET.`);
+    if (!VRAM_RULES.has(canonicalRule)) throw new Error(`config.rules.${rule}.mode only applies to L1_VRAM_BUDGET.`);
     if (typeof override.mode !== 'string' || !VRAM_MODES.has(override.mode)) {
       throw new Error(`config.rules.${rule}.mode must be raw-rgba8, compressed-engine, or compressed-bptc.`);
     }
@@ -273,7 +281,8 @@ export function applyConfigToProfile(profile: PolicyProfile, config: ProjectConf
     throw new ConfigError('config.budgets.textureCompressionRatio requires a compressed VRAM mode.');
   }
   Object.assign(profile.boundsMeters, config.boundsMeters ?? {});
-  for (const [rule, raw] of Object.entries(config.rules ?? {})) {
+  for (const [rawRule, raw] of Object.entries(config.rules ?? {})) {
+    const rule = normalizeRuleId(rawRule);
     const ruleConfig: RuleOverride = typeof raw === 'string' ? { severity: raw } : raw;
     if (rule === 'L1_TRIANGLE_BUDGET' && ruleConfig.max !== undefined) profile.budgets.maxTriangles = ruleConfig.max;
     if (rule === 'L1_DRAW_CALL_BUDGET' && ruleConfig.max !== undefined) profile.budgets.maxDrawCalls = ruleConfig.max;
@@ -342,7 +351,7 @@ export function withCommandLineBudgetOverrides(
 }
 
 function waiverMatches(finding: Finding, waiver: Waiver): boolean {
-  if (finding.ruleId !== waiver.rule) return false;
+  if (normalizeRuleId(finding.ruleId) !== normalizeRuleId(waiver.rule)) return false;
   const nodeNames = finding.targets?.nodeNames ?? [];
   const materialNames = finding.targets?.materialNames ?? [];
   if (waiver.node && !nodeNames.some((name) => name === waiver.node || name.includes(waiver.node!))) return false;
@@ -353,6 +362,10 @@ function waiverMatches(finding: Finding, waiver: Waiver): boolean {
 export function applyConfigToReport(report: AnalysisReport, config: ProjectConfig | null): AnalysisReport {
   if (!config) return report;
   const waivers = config.waivers ?? [];
+  const normalizedRules = new Map<string, RuleSeverity | RuleOverride>();
+  for (const [rule, override] of Object.entries(config.rules ?? {})) {
+    normalizedRules.set(normalizeRuleId(rule), override);
+  }
   let waived = 0;
   const kept: Finding[] = [];
   for (const finding of report.findings) {
@@ -363,7 +376,9 @@ export function applyConfigToReport(report: AnalysisReport, config: ProjectConfi
       waived += 1;
       continue;
     }
-    const override = protectedL0 ? undefined : config.rules?.[finding.ruleId];
+    const override = protectedL0
+      ? undefined
+      : config.rules?.[finding.ruleId] ?? normalizedRules.get(normalizeRuleId(finding.ruleId));
     const severity = typeof override === 'string' ? override : override?.severity;
     if (severity === 'off') continue;
     if (severity === 'warn' || severity === 'error') finding.severity = severity === 'error' ? 'ERROR' : 'WARN';

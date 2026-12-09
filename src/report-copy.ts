@@ -405,8 +405,8 @@ export function findingCopy(finding: Finding, language: ReportLanguage): Copy {
   if (exact) return { ...exact, ...(language !== 'ru' && entry.limit ? { limit: entry.limit } : {}) };
   if (finding.ruleId.startsWith('L2_BOUNDS_')) {
     return language === 'ru'
-      ? { message: 'Размеры объекта выходят за границы профиля.', hint: 'Уменьшите объект или выберите профиль с подходящими размерами.' }
-      : { message: 'The asset dimensions exceed the profile bounds.', hint: 'Reduce the asset size or choose a profile with matching bounds.' };
+      ? { message: 'Размеры объекта выходят за границы профиля.', hint: finding.hint || 'Уменьшите объект или выберите профиль с подходящими размерами.' }
+      : { message: 'The asset dimensions exceed the profile bounds.', hint: finding.hint || 'Reduce the asset size or choose a profile with matching bounds.' };
   }
   // Preserve validator and extension-specific diagnostics verbatim. Replacing
   // an unknown rule with a generic sentence silently drops the actual cause.

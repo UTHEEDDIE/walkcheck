@@ -1,0 +1,192 @@
+{
+  "version": "0.0.1",
+  "verdict": "WARN",
+  "source": "SheenChair.glb",
+  "sourceSha256": "f0af2a2b102d28d540236306ae19f8fb36842df76bd38cf76f063f9bd2853399",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "reference-pbr",
+  "profileName": "Reference PBR control",
+  "profileSha256": "04abf044492f004517cbc955f8fd5a2a90129b1d458ea06360fcc9316a9ac8a5",
+  "assetType": "prop",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 50,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0
+  },
+  "profileBudgets": {
+    "maxTriangles": 1000000,
+    "maxDrawCalls": 128,
+    "maxVramMB": 256,
+    "maxTextureSize": 4096,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 39936,
+    "drawCalls": 4,
+    "uniqueMaterials": 6,
+    "uniqueTextures": 7,
+    "maxTextureSize": 1024,
+    "textureVramMB": 3.66,
+    "textureVramRawMB": 14.63,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 5,
+        "name": "Texture 6",
+        "width": 1024,
+        "height": 512,
+        "rgba8MB": 2.66,
+        "compressedApproxMB": 0.67
+      },
+      {
+        "index": 1,
+        "name": "Texture 2",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 2,
+        "name": "Texture 3",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 3,
+        "name": "Texture 4",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "SheenChair_fabric",
+        "materialNames": [
+          "fabric Mystere Mango Velvet"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "SheenChair_label",
+        "materialNames": [
+          "label"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "SheenChair_metal",
+        "materialNames": [
+          "metal"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "SheenChair_wood",
+        "materialNames": [
+          "wood Brown"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "fabric Mystere Mango Velvet",
+        "primitives": 1
+      },
+      {
+        "materialName": "label",
+        "primitives": 1
+      },
+      {
+        "materialName": "metal",
+        "primitives": 1
+      },
+      {
+        "materialName": "wood Brown",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "SheenChair_fabric",
+        "triangles": 26176,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "SheenChair_wood",
+        "triangles": 9792,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "SheenChair_metal",
+        "triangles": 3840,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "SheenChair_label",
+        "triangles": 128,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 1.09,
+    "estimatedVramMB": 4.74,
+    "boundsMeters": {
+      "min": [
+        -0.41,
+        0,
+        -0.28
+      ],
+      "max": [
+        0.41,
+        0.69,
+        0.29
+      ],
+      "size": [
+        0.83,
+        0.69,
+        0.57
+      ]
+    },
+    "activeNodes": 4
+  },
+  "findings": [
+    {
+      "ruleId": "GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "layer": "L0",
+      "severity": "WARN",
+      "measured": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "limit": "valid glTF 2.0 structure",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "hint": "Open /meshes/0/primitives/0/material in the glTF JSON and review this validator finding."
+    }
+  ],
+  "agentResults": [],
+  "totalFindings": 1,
+  "findingsTruncated": false
+}

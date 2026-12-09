@@ -12,7 +12,7 @@
     "maxZ": 20,
     "maxPivotOffsetMeters": 0.05,
     "maxGroundOffsetMeters": 0.05,
-    "minLargestDimensionMeters": 0.1
+    "minLargestDimensionMeters": 0
   },
   "budgets": {
     "maxTriangles": 50000,

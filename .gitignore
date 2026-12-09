@@ -14,3 +14,5 @@ coverage/
 .vite/
 .vitest-cache/
 *.log
+# Clean-control binaries are fetched from the pinned Khronos manifest.
+benchmark_controls/*.glb

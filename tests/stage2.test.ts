@@ -247,6 +247,12 @@ describe('Walkcheck Stage 2', () => {
     expect(outlier?.severity).toBe('WARN');
     expect(outlier?.hint).toContain('BACKGROUND_orphan');
     expect(outlier?.position?.[2]).toBe(14);
+    expect(outlier?.targets?.nodeNames).toContain('BACKGROUND_orphan');
+    expect(outlier?.targets?.nodeBounds?.[0]).toMatchObject({
+      name: 'BACKGROUND_orphan',
+      path: 'BACKGROUND_orphan',
+    });
+    expect(outlier?.targets?.nodeBounds?.[0]?.position[2]).toBe(14);
   }, 30_000);
 
   it('finds a geometric 1 by 1 m floor opening by ray sampling', async () => {

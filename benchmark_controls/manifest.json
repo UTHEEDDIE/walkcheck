@@ -1,0 +1,107 @@
+[
+  {
+    "file": "AntiqueCamera.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "ae89695479ad997f09ebea8060a5ad01312ad8fe7ffb92f73b4e895109feecd2"
+  },
+  {
+    "file": "Avocado.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4"
+  },
+  {
+    "file": "BarramundiFish.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "ecc3bafb6b00f2c8b810863c388e3768a7b7ea0d0335e8cb8c574c266e571f4a"
+  },
+  {
+    "file": "BoomBox.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "f8b918445ebdd006768232205a62f5182d2208ca57f84c6ccc084943c0bc8f15"
+  },
+  {
+    "file": "ChairDamaskPurplegold.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "9862ff753f25ca6738bf5924afbfde01b794fae73db3f94bcd8cdc7cc570d9bb"
+  },
+  {
+    "file": "CommercialRefrigerator.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "ef8da8b144e650c277ac953e6d9e50ac1689ff1ee88c2c5bd9551ae8bccb6065"
+  },
+  {
+    "file": "Corset.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "9582c0dc0dee813be77f60e6ddf7213987c7e11497bf3cc66fd7b18957ae0d26"
+  },
+  {
+    "file": "DamagedHelmet.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "a1e3b04de97b11de564ce6e53b95f02954a297f0008183ac63a4f5974f6b32d8"
+  },
+  {
+    "file": "Duck.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "65bf938f54d6073e619e76e007820bbf980cdc3dc0daec0d94830ffc4ae54ab5"
+  },
+  {
+    "file": "GlamVelvetSofa.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "67202c74a1a33377771f162dc7fad612a6c9bd51ee15124c488e9851d9ac5266"
+  },
+  {
+    "file": "Lantern.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "a79458c4b02d695187a952f23a63b8bf278e7bc3d316a3c2a314f2d6974181f1"
+  },
+  {
+    "file": "MetalRoughSpheres.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "450c05557b0823a10835e32c05caf77a7b175eba94516555c1c9bb084f563f01"
+  },
+  {
+    "file": "SheenChair.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "f0af2a2b102d28d540236306ae19f8fb36842df76bd38cf76f063f9bd2853399"
+  },
+  {
+    "file": "ToyCar.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "01a60862de55cd4b9f3acfab0b0def86451800f9c42467fcd61052c16cb9838c"
+  },
+  {
+    "file": "WaterBottle.glb",
+    "profile": "benchmark_controls/reference-profile.json",
+    "credit": "Khronos glTF Sample Assets",
+    "license": "CC BY 4.0",
+    "sha256": "b337e526fd6a162013c2984aeec163f5fbb4f717252724dfc3f3458bd51df94b"
+  }
+]

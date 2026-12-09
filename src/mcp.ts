@@ -2,6 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { basename, dirname, extname, resolve } from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import { analyzeSceneFile } from './analysis.js';
 import { applyConfigToReport, loadProjectConfig } from './config.js';
@@ -16,7 +17,25 @@ import {
 import { inspectSceneNodes, type InspectedScene } from './inspect.js';
 import { DEFAULT_PROFILE, listProfileSummaries, type ProfileSummary } from './profile.js';
 import { generateReportHtml } from './report-html.js';
+import { sanitizeForAgent } from './sanitize.js';
 import type { CompactAnalysisReport } from './types.js';
+
+const CheckSceneInput = z.object({
+  filePath: z.string().min(1).describe('Absolute or relative path to a .glb or .gltf scene'),
+  profile: z.string().optional().describe(`Built-in or project profile ID, for example ${DEFAULT_PROFILE}; defaults to ${DEFAULT_PROFILE}`),
+  customProfilePath: z.string().optional().describe('Path to a custom JSON profile; takes precedence over profile'),
+  maxFindings: z.number().int().min(1).optional().describe('Maximum findings, default 25'),
+  writeHtmlReport: z.boolean().optional().describe('Write a full HTML report next to the scene; default false'),
+});
+const InspectSceneInput = z.object({
+  filePath: z.string().min(1).describe('Absolute or relative path to a .glb or .gltf scene'),
+  maxNodes: z.number().int().min(1).optional().describe('Maximum mesh nodes to return, default 200'),
+});
+const EmptyInput = z.object({});
+
+function jsonSchema2020(schema: z.ZodType): Record<string, unknown> {
+  return z.toJSONSchema(schema, { target: 'draft-2020-12' }) as Record<string, unknown>;
+}
 
 export interface CheckSceneParams {
   filePath: string;
@@ -66,13 +85,13 @@ export async function runInspectSceneNodesTool(filePath: string, maxNodes = 200)
 
 function toolResult(value: unknown, isError = false) {
   return {
-    content: [{ type: 'text' as const, text: JSON.stringify(value) }],
+    content: [{ type: 'text' as const, text: JSON.stringify(sanitizeForAgent(value)) }],
     ...(isError ? { isError: true } : {}),
   };
 }
 
 export function createMcpServer(): McpServer {
-  const server = new McpServer({ name: 'walkcheck', version: '0.0.1' });
+  const server = new McpServer({ name: 'walkcheck', version: '0.1.0' });
 
   server.registerTool('list_profiles', {
     title: 'List Walkcheck profiles',
@@ -89,13 +108,7 @@ export function createMcpServer(): McpServer {
   server.registerTool('check_scene', {
     title: 'Check a glTF scene',
     description: 'Run real glTF validation, metrics, L3/L4 walkability and return a compact agent report without walkableMesh arrays. Use exitCode 1 to detect REJECT.',
-    inputSchema: z.object({
-      filePath: z.string().min(1).describe('Absolute or relative path to a .glb or .gltf scene'),
-      profile: z.string().optional().describe(`Built-in or project profile ID, for example ${DEFAULT_PROFILE}; defaults to ${DEFAULT_PROFILE}`),
-      customProfilePath: z.string().optional().describe('Path to a custom JSON profile; takes precedence over profile'),
-      maxFindings: z.number().int().min(1).optional().describe('Maximum findings, default 25'),
-      writeHtmlReport: z.boolean().optional().describe('Write a full HTML report next to the scene; default false'),
-    }),
+    inputSchema: CheckSceneInput,
     annotations: { readOnlyHint: false },
   }, async (args) => {
     const result = await runCheckSceneTool(args);
@@ -105,10 +118,7 @@ export function createMcpServer(): McpServer {
   server.registerTool('inspect_scene_nodes', {
     title: 'Inspect scene node tree',
     description: 'Read node names, world sizes, materials, triangle/instance counts and SPAWN_/ZONE_/CONNECTOR_/DECOR_ tags without building a navmesh or HTML report.',
-    inputSchema: z.object({
-      filePath: z.string().min(1).describe('Absolute or relative path to a .glb or .gltf scene'),
-      maxNodes: z.number().int().min(1).optional().describe('Maximum mesh nodes to return, default 200'),
-    }),
+    inputSchema: InspectSceneInput,
     annotations: { readOnlyHint: true },
   }, async (args) => {
     try {
@@ -117,6 +127,36 @@ export function createMcpServer(): McpServer {
       return toolResult(agentErrorPayload(classifyLaunchError(error)), true);
     }
   });
+
+  // The SDK's high-level registerTool still converts Zod to draft-07 by
+  // default. MCP SEP-1613 moved the default dialect to JSON Schema 2020-12, so
+  // advertise the same valid schemas explicitly while keeping SDK-side input
+  // validation from the Zod objects above.
+  server.server.setRequestHandler(ListToolsRequestSchema, () => ({
+    tools: [
+      {
+        name: 'list_profiles',
+        title: 'List Walkcheck profiles',
+        description: 'List built-in and project policy profiles with exact IDs, bounds, budgets, agent settings, required node tags and walkability naming prefixes.',
+        inputSchema: jsonSchema2020(EmptyInput),
+        annotations: { readOnlyHint: true },
+      },
+      {
+        name: 'check_scene',
+        title: 'Check a glTF scene',
+        description: 'Run real glTF validation, metrics, L3/L4 walkability and return a compact agent report without walkableMesh arrays. Use exitCode 1 to detect REJECT.',
+        inputSchema: jsonSchema2020(CheckSceneInput),
+        annotations: { readOnlyHint: false },
+      },
+      {
+        name: 'inspect_scene_nodes',
+        title: 'Inspect scene node tree',
+        description: 'Read node names, world sizes, materials, triangle/instance counts and SPAWN_/ZONE_/CONNECTOR_/DECOR_ tags without building a navmesh or HTML report.',
+        inputSchema: jsonSchema2020(InspectSceneInput),
+        annotations: { readOnlyHint: true },
+      },
+    ],
+  }));
 
   return server;
 }

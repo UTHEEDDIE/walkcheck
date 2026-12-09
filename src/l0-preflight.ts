@@ -5,7 +5,7 @@ import { extname, resolve } from 'node:path';
 import type { AnalysisReport, Finding, LoadedProfile } from './types.js';
 import { applyConfigToProfile, type ProjectConfig } from './config.js';
 import { loadProfile } from './profile.js';
-import { canonicalFinding } from './report-copy.js';
+import { sanitizeForAgent } from './sanitize.js';
 
 function sha256(bytes: Uint8Array): string {
   return createHash('sha256').update(bytes).digest('hex');
@@ -23,7 +23,7 @@ function finding(ruleId: string, measured: number | string, limit: number | stri
 
 function report(profile: LoadedProfile, source: string, sourceSha256: string | null, item: Finding, inputLimitMiB: number): AnalysisReport {
   return {
-    version: '0.0.1',
+    version: '0.1.0',
     verdict: 'REJECT',
     source,
     sourceSha256,
@@ -36,7 +36,7 @@ function report(profile: LoadedProfile, source: string, sourceSha256: string | n
     profileBounds: profile.profile.boundsMeters,
     profileBudgets: profile.profile.budgets,
     metrics: null,
-    findings: [canonicalFinding(item)],
+    findings: [sanitizeForAgent(item)],
     agentResults: [],
     stoppedAt: 'L0',
   };
@@ -73,6 +73,29 @@ export async function preflightL0(
   if (info.size > maxInputBytes) {
     return report(loaded, sourceName, null, finding('L0_FILE_TOO_LARGE', info.size, maxInputBytes, `The file exceeds the configured ${maxInputMiB} MiB limit and will not be read.`, 'Increase the scene limit only when the computer has enough free memory.'), maxInputMiB);
   }
+  const memoryStop = (): AnalysisReport | null => {
+    // Header validation owns empty/truncated files; they need no working set.
+    if (info.size < 20) return null;
+    const headroomMiB = (() => {
+      const parsed = Number(process.env.WALKCHECK_MEMORY_HEADROOM_MB);
+      return Number.isFinite(parsed) && parsed > 0 ? parsed : 384;
+    })();
+    const workingSetMultiplier = (() => {
+      const parsed = Number(process.env.WALKCHECK_WORKING_SET_MULTIPLIER);
+      return Number.isFinite(parsed) && parsed > 0 ? parsed : 3;
+    })();
+    const availableBytes = typeof process.availableMemory === 'function' ? process.availableMemory() : 0;
+    if (!Number.isFinite(availableBytes) || availableBytes <= 0) return null;
+    const estimatedBytes = info.size * workingSetMultiplier + headroomMiB * 1024 * 1024;
+    if (estimatedBytes <= availableBytes) return null;
+    return report(loaded, sourceName, null, finding(
+      'L0_MEMORY_BUDGET',
+      Math.ceil(estimatedBytes / 1024 / 1024),
+      Math.floor(availableBytes / 1024 / 1024),
+      `The scene needs about ${Math.ceil(estimatedBytes / 1024 / 1024)} MiB of estimated working memory, but only ${Math.floor(availableBytes / 1024 / 1024)} MiB is available. It will not be read.`,
+      'Close other applications or reduce the actual scene data; lowering the input limit does not create memory.',
+    ), maxInputMiB);
+  };
   if (extension === '.gltf') {
     // Small .gltf can be validated cheaply; large valid files fall through to
     // the full analyzer, which handles external resources and heap budgets.
@@ -92,7 +115,7 @@ export async function preflightL0(
         await handle.close();
       }
     }
-    return null;
+    return memoryStop();
   }
 
   const handle = await open(absolute, 'r');
@@ -112,5 +135,5 @@ export async function preflightL0(
   } finally {
     await handle.close();
   }
-  return null;
+  return memoryStop();
 }
