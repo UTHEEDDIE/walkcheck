@@ -1,13 +1,13 @@
 # Walkcheck benchmark report
 
-Generated: 2026-12-09T16:02:05.176Z
+Generated: 2026-12-09T16:20:19.776Z
 
 - Repository: https://github.com/UTHEEDDIE/walkcheck
-- Git commit: `eef48f2173281baf83ae6fc2d7b4a6e086a79e76`
+- Git commit: `41418dfe1e115466480619fd76bfc980be669f19`
 - Node: `v22.14.0`; CPU: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz; RAM: 8,072 MB
-- Fair run: `2026-12-09T15:48:37.270Z`
+- Fair run: `2026-12-09T16:06:47.431Z`
 - Strict run: `2026-12-06T01:19:32.989Z`; profile `smogport-slot-50x50`
-- Clean controls: `2026-12-09T16:01:23.659Z`; 15 Khronos PBR assets
+- Clean controls: `2026-12-09T16:19:26.318Z`; 15 Khronos PBR assets
 - Unique Group A/B files: **70**; duplicate excluded: none
 
 ## 1. Summary
@@ -31,23 +31,23 @@ A separate current-commit run checks 15 licensed Khronos glTF Sample Assets unde
 
 | Controls | Validator pass | PASS | WARN | REJECT | L0 stops | Crash/timeout | Median ms |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 15 | 15 | 4 | 11 | 0 | 0 | 0 | 945 |
+| 15 | 15 | 4 | 11 | 0 | 0 | 0 | 1,243 |
 
-- `AntiqueCamera.glb`: **WARN**, 20,066 triangles, 1,054 ms; warnings: GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE;L2_DEGENERATE_TRIANGLES
-- `Avocado.glb`: **WARN**, 682 triangles, 821 ms; warnings: L1_TEXEL_DENSITY
-- `BarramundiFish.glb`: **WARN**, 3,864 triangles, 889 ms; warnings: L1_TEXEL_DENSITY
-- `BoomBox.glb`: **WARN**, 6,036 triangles, 845 ms; warnings: L1_TEXEL_DENSITY
-- `ChairDamaskPurplegold.glb`: **WARN**, 9,984 triangles, 945 ms; warnings: GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
-- `CommercialRefrigerator.glb`: **PASS**, 208,679 triangles, 2,269 ms
-- `Corset.glb`: **WARN**, 18,324 triangles, 904 ms; warnings: L1_TEXEL_DENSITY
-- `DamagedHelmet.glb`: **WARN**, 15,452 triangles, 897 ms; warnings: GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
-- `Duck.glb`: **PASS**, 4,212 triangles, 845 ms
-- `GlamVelvetSofa.glb`: **WARN**, 4,196 triangles, 803 ms; warnings: GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
-- `Lantern.glb`: **PASS**, 5,394 triangles, 1,131 ms
-- `MetalRoughSpheres.glb`: **PASS**, 501,776 triangles, 2,798 ms
-- `SheenChair.glb`: **WARN**, 39,936 triangles, 1,019 ms; warnings: GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
-- `ToyCar.glb`: **WARN**, 108,936 triangles, 1,865 ms; warnings: GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
-- `WaterBottle.glb`: **WARN**, 4,510 triangles, 989 ms; warnings: L1_TEXEL_DENSITY
+- `AntiqueCamera.glb`: **WARN**, 20,066 triangles, 1,060 ms; warnings: GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE;L2_DEGENERATE_TRIANGLES
+- `Avocado.glb`: **WARN**, 682 triangles, 794 ms; warnings: L1_TEXEL_DENSITY
+- `BarramundiFish.glb`: **WARN**, 3,864 triangles, 869 ms; warnings: L1_TEXEL_DENSITY
+- `BoomBox.glb`: **WARN**, 6,036 triangles, 1,082 ms; warnings: L1_TEXEL_DENSITY
+- `ChairDamaskPurplegold.glb`: **WARN**, 9,984 triangles, 1,368 ms; warnings: GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
+- `CommercialRefrigerator.glb`: **PASS**, 208,679 triangles, 2,024 ms
+- `Corset.glb`: **WARN**, 18,324 triangles, 1,278 ms; warnings: L1_TEXEL_DENSITY
+- `DamagedHelmet.glb`: **WARN**, 15,452 triangles, 1,423 ms; warnings: GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
+- `Duck.glb`: **PASS**, 4,212 triangles, 958 ms
+- `GlamVelvetSofa.glb`: **WARN**, 4,196 triangles, 1,243 ms; warnings: GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
+- `Lantern.glb`: **PASS**, 5,394 triangles, 1,510 ms
+- `MetalRoughSpheres.glb`: **PASS**, 501,776 triangles, 4,270 ms
+- `SheenChair.glb`: **WARN**, 39,936 triangles, 1,215 ms; warnings: GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
+- `ToyCar.glb`: **WARN**, 108,936 triangles, 1,794 ms; warnings: GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
+- `WaterBottle.glb`: **WARN**, 4,510 triangles, 1,146 ms; warnings: L1_TEXEL_DENSITY
 
 ## 2. Method
 
@@ -73,10 +73,10 @@ A separate current-commit run checks 15 licensed Khronos glTF Sample Assets unde
 
 | Profile | Files | Validator pass | PASS | WARN | REJECT | L0 stops | Crash/timeout | Median ms | p95 ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `game-prop` | 19 | 18 (94.7%) | 0 | 0 | 19 | 3 | 0 | 2,028 | 8,187 |
-| `playable-interior` | 21 | 20 (95.2%) | 0 | 0 | 21 | 2 | 0 | 3,023 | 8,598 |
-| `playable-level` | 30 | 26 (86.7%) | 0 | 1 | 29 | 4 | 0 | 4,639 | 23,834 |
-| **All** | **70** | **64 (91.4%)** | **0** | **1** | **69** | **9** | **0** | **3,016** | **13,301** |
+| `game-prop` | 19 | 18 (94.7%) | 0 | 0 | 19 | 3 | 0 | 2,202 | 6,329 |
+| `playable-interior` | 21 | 20 (95.2%) | 0 | 0 | 21 | 2 | 0 | 2,856 | 8,199 |
+| `playable-level` | 30 | 26 (86.7%) | 0 | 1 | 29 | 4 | 0 | 4,532 | 24,093 |
+| **All** | **70** | **64 (91.4%)** | **0** | **1** | **69** | **9** | **0** | **2,966** | **13,964** |
 
 ### Group A vs Group B
 
@@ -169,11 +169,11 @@ Longest fair-class checks:
 
 | File | Profile | Duration ms | Triangles | Size MB |
 |---|---|---:|---:|---:|
-| postwar_city_-_exterior_scene.glb | `playable-level` | 27,166 | 166,600 | 110.8 |
-| asia_building.glb | `playable-level` | 23,834 | 14,336 | 2.9 |
-| interior_15__minimalist_panoramic_viem.glb | `playable-level` | 13,490 | 12,471 | 28.7 |
-| pack_-_low_poly_-_15_building.glb | `playable-level` | 13,301 | 85,313 | 15.5 |
-| digimon_adv_02_steel_city.glb | `playable-level` | 13,289 | 2,970,486 | 162.7 |
+| postwar_city_-_exterior_scene.glb | `playable-level` | 28,721 | 166,600 | 110.8 |
+| asia_building.glb | `playable-level` | 24,093 | 14,336 | 2.9 |
+| digimon_adv_02_steel_city.glb | `playable-level` | 14,389 | 2,970,486 | 162.7 |
+| pack_-_low_poly_-_15_building.glb | `playable-level` | 13,964 | 85,313 | 15.5 |
+| interior_15__minimalist_panoramic_viem.glb | `playable-level` | 13,874 | 12,471 | 28.7 |
 
 ## 7. Reproduce the results
 

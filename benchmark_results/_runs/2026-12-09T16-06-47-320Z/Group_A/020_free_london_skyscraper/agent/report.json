@@ -1,0 +1,47 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "free_london_skyscraper.glb",
+  "sourceSha256": "f873b1447db97dd3029a3b4588318f60157f3c22152a2c0561399ca326bff4a2",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "playable-level",
+  "profileName": "Playable level",
+  "profileSha256": "23c0743e682035f3318bb3a74b68c019049eb9350d5c41eb0b83fbc069953457",
+  "assetType": "outdoor",
+  "checksPerformed": [
+    "L0"
+  ],
+  "profileBounds": {
+    "maxX": 120,
+    "maxY": 80,
+    "maxZ": 120,
+    "maxPivotOffsetMeters": 1,
+    "maxGroundOffsetMeters": 0.5,
+    "minLargestDimensionMeters": 10
+  },
+  "profileBudgets": {
+    "maxTriangles": 350000,
+    "maxDrawCalls": 150,
+    "maxVramMB": 128,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": null,
+  "findings": [
+    {
+      "ruleId": "GLTF_MESH_PRIMITIVE_NO_TANGENT_SPACE",
+      "layer": "L0",
+      "severity": "ERROR",
+      "measured": 4,
+      "limit": "valid glTF 2.0 structure",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it and the material does not contain a normal map to generate it. (repeated 4 times).",
+      "hint": "Review up to five affected glTF JSON paths: /meshes/44/primitives/0/material, /meshes/45/primitives/0/material, /meshes/46/primitives/0/material, /meshes/50/primitives/0/material."
+    }
+  ],
+  "stoppedAt": "L0",
+  "agentResults": [],
+  "totalFindings": 1,
+  "findingsTruncated": false
+}

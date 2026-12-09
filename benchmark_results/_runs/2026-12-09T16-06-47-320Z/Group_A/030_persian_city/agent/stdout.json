@@ -1,0 +1,931 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "persian_city.glb",
+  "sourceSha256": "3cca4d2bb52f67c03fc72c1db1ccffd7c5636515daac6253faa6778935c2c433",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "playable-level",
+  "profileName": "Playable level",
+  "profileSha256": "23c0743e682035f3318bb3a74b68c019049eb9350d5c41eb0b83fbc069953457",
+  "assetType": "outdoor",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 120,
+    "maxY": 80,
+    "maxZ": 120,
+    "maxPivotOffsetMeters": 1,
+    "maxGroundOffsetMeters": 0.5,
+    "minLargestDimensionMeters": 10
+  },
+  "profileBudgets": {
+    "maxTriangles": 350000,
+    "maxDrawCalls": 150,
+    "maxVramMB": 128,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 736772,
+    "drawCalls": 160,
+    "uniqueMaterials": 9,
+    "uniqueTextures": 9,
+    "maxTextureSize": 2048,
+    "textureVramMB": 5.16,
+    "textureVramRawMB": 20.64,
+    "textureBreakdown": [
+      {
+        "index": 8,
+        "name": "Texture 9",
+        "width": 2048,
+        "height": 1024,
+        "rgba8MB": 10.64,
+        "compressedApproxMB": 2.66
+      },
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 1024,
+        "height": 512,
+        "rgba8MB": 2.66,
+        "compressedApproxMB": 0.67
+      },
+      {
+        "index": 2,
+        "name": "Texture 3",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 3,
+        "name": "Texture 4",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 5,
+        "name": "Texture 6",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Object_10",
+        "materialNames": [
+          "Fencing_Lattice_Natural"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_100",
+        "materialNames": [
+          "PlanksNew0037_17_S_1"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_101",
+        "materialNames": [
+          "PlanksNew0037_17_S_1"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_102",
+        "materialNames": [
+          "PlanksNew0037_17_S_1"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_103",
+        "materialNames": [
+          "PlanksNew0037_17_S_1"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_104",
+        "materialNames": [
+          "PlanksNew0037_17_S_1"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_105",
+        "materialNames": [
+          "PlanksNew0037_17_S_1"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_106",
+        "materialNames": [
+          "PlanksNew0037_17_S_1"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_107",
+        "materialNames": [
+          "PlanksNew0037_17_S_1"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_108",
+        "materialNames": [
+          "PlanksNew0037_17_S_1"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "PlanksNew0037_17_S_1",
+        "primitives": 41
+      },
+      {
+        "materialName": "PlanksOld0002_5_S_1",
+        "primitives": 38
+      },
+      {
+        "materialName": "LoamWalls0045_4_S_1",
+        "primitives": 35
+      },
+      {
+        "materialName": "LoamWalls0012_2_S_1_1",
+        "primitives": 24
+      },
+      {
+        "materialName": "LoamWalls0014_S_1",
+        "primitives": 9
+      },
+      {
+        "materialName": "Fencing_Lattice_Natural",
+        "primitives": 5
+      },
+      {
+        "materialName": "LoamWalls0029_S_1",
+        "primitives": 5
+      },
+      {
+        "materialName": "BrickOldSharp0184_1_S_1",
+        "primitives": 2
+      },
+      {
+        "materialName": "dubai_desert_aerial_view_3230306",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Object_144",
+        "triangles": 6658,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_119",
+        "triangles": 6133,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_104",
+        "triangles": 6068,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_103",
+        "triangles": 6051,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_108",
+        "triangles": 5944,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_115",
+        "triangles": 5944,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_110",
+        "triangles": 5930,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_114",
+        "triangles": 5930,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_122",
+        "triangles": 5908,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_116",
+        "triangles": 5893,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 42.45,
+    "estimatedVramMB": 47.61,
+    "boundsMeters": {
+      "min": [
+        -2655.87,
+        -111,
+        -3572.25
+      ],
+      "max": [
+        4141.5,
+        885.47,
+        3030.25
+      ],
+      "size": [
+        6797.37,
+        996.47,
+        6602.5
+      ]
+    },
+    "activeNodes": 163,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 0,
+    "rawHorizontalAreaM2": 80594773.67,
+    "navmeshAreaM2": 0,
+    "mainConnectedAreaM2": 0,
+    "navmeshPolygons": 0,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 0,
+    "navInputTriangles": 736772,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0,
+    "surfaceSampleCells": 0
+  },
+  "findings": [
+    {
+      "ruleId": "L1_TRIANGLE_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 736772,
+      "limit": 350000,
+      "message": "Triangle count exceeds the profile budget.",
+      "hint": "Decimate the heaviest mesh nodes listed in targets. Top nodes: Object_144 (6,658 tris), Object_119 (6,133 tris), Object_104 (6,068 tris), Object_103 (6,051 tris), Object_108 (5,944 tris).",
+      "targets": {
+        "nodeNames": [
+          "Object_144",
+          "Object_119",
+          "Object_104",
+          "Object_103",
+          "Object_108"
+        ]
+      },
+      "remediation": {
+        "action": "decimate",
+        "targetNodes": [
+          "Object_144",
+          "Object_119",
+          "Object_104",
+          "Object_103",
+          "Object_108",
+          "Object_115",
+          "Object_110",
+          "Object_114",
+          "Object_122",
+          "Object_116"
+        ],
+        "current": 736772,
+        "limit": 350000,
+        "targetRatio": 0.48
+      }
+    },
+    {
+      "ruleId": "L1_DRAW_CALL_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 160,
+      "limit": 150,
+      "message": "Draw calls exceed the profile budget.",
+      "hint": "Merge primitives on the listed nodes and materials. Top nodes: Object_10 (1 primitives), Object_100 (1 primitives), Object_101 (1 primitives), Object_102 (1 primitives), Object_103 (1 primitives). Top materials by primitive count: PlanksNew0037_17_S_1 (41), PlanksOld0002_5_S_1 (38), LoamWalls0045_4_S_1 (35), LoamWalls0012_2_S_1_1 (24), LoamWalls0014_S_1 (9). Merge enough groups to save at least 10 draw calls.",
+      "targets": {
+        "nodeNames": [
+          "Object_10",
+          "Object_100",
+          "Object_101",
+          "Object_102",
+          "Object_103"
+        ],
+        "materialNames": [
+          "PlanksNew0037_17_S_1",
+          "PlanksOld0002_5_S_1",
+          "LoamWalls0045_4_S_1",
+          "LoamWalls0012_2_S_1_1",
+          "LoamWalls0014_S_1",
+          "Fencing_Lattice_Natural",
+          "LoamWalls0029_S_1",
+          "BrickOldSharp0184_1_S_1",
+          "dubai_desert_aerial_view_3230306"
+        ]
+      },
+      "remediation": {
+        "action": "merge_primitives",
+        "targetNodes": [
+          "Object_10",
+          "Object_100",
+          "Object_101",
+          "Object_102",
+          "Object_103"
+        ],
+        "targetMaterials": [
+          "PlanksNew0037_17_S_1",
+          "PlanksOld0002_5_S_1",
+          "LoamWalls0045_4_S_1",
+          "LoamWalls0012_2_S_1_1",
+          "LoamWalls0014_S_1",
+          "Fencing_Lattice_Natural",
+          "LoamWalls0029_S_1",
+          "BrickOldSharp0184_1_S_1",
+          "dubai_desert_aerial_view_3230306"
+        ],
+        "current": 160,
+        "limit": 150,
+        "mergeAtLeast": 10
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_X",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 6797.3701,
+      "limit": 120,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the scene on axis X or choose a profile with larger bounds. Largest nodes on this axis: Object_3 (6797.37 m, bbox [-2655.87, -111, -3572.25]–[4141.5, -6, 3030.25]), Object_4 (5602.16 m, bbox [-1978.68, -6, -3212.16]–[3623.48, 713.42, 2373.94]), Object_42 (5602.16 m, bbox [-1978.68, -6, -3212.16]–[3623.48, 776.72, 1829.64]), Object_127 (5593.89 m, bbox [-1969, 13.29, -3134.55]–[3624.89, 838.13, 1548.5]), Object_5 (5510.86 m, bbox [-1928.45, -6, -3114.53]–[3582.41, 299.75, 1591.09]).",
+      "targets": {
+        "nodeNames": [
+          "Object_3",
+          "Object_4",
+          "Object_42",
+          "Object_127",
+          "Object_5"
+        ],
+        "nodeBounds": [
+          {
+            "name": "Object_3",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_3",
+            "min": [
+              -2655.87,
+              -111,
+              -3572.25
+            ],
+            "max": [
+              4141.5,
+              -6,
+              3030.25
+            ],
+            "position": [
+              742.81,
+              -58.5,
+              -271
+            ],
+            "size": [
+              6797.37,
+              105,
+              6602.5
+            ]
+          },
+          {
+            "name": "Object_4",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_4",
+            "min": [
+              -1978.68,
+              -6,
+              -3212.16
+            ],
+            "max": [
+              3623.48,
+              713.42,
+              2373.94
+            ],
+            "position": [
+              822.4,
+              353.71,
+              -419.11
+            ],
+            "size": [
+              5602.16,
+              719.42,
+              5586.1
+            ]
+          },
+          {
+            "name": "Object_42",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_42",
+            "min": [
+              -1978.68,
+              -6,
+              -3212.16
+            ],
+            "max": [
+              3623.48,
+              776.72,
+              1829.64
+            ],
+            "position": [
+              822.4,
+              385.36,
+              -691.26
+            ],
+            "size": [
+              5602.16,
+              782.72,
+              5041.8
+            ]
+          },
+          {
+            "name": "Object_127",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_127",
+            "min": [
+              -1969,
+              13.29,
+              -3134.55
+            ],
+            "max": [
+              3624.89,
+              838.13,
+              1548.5
+            ],
+            "position": [
+              827.94,
+              425.71,
+              -793.02
+            ],
+            "size": [
+              5593.89,
+              824.83,
+              4683.05
+            ]
+          },
+          {
+            "name": "Object_5",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_5",
+            "min": [
+              -1928.45,
+              -6,
+              -3114.53
+            ],
+            "max": [
+              3582.41,
+              299.75,
+              1591.09
+            ],
+            "position": [
+              826.98,
+              146.88,
+              -761.72
+            ],
+            "size": [
+              5510.86,
+              305.75,
+              4705.62
+            ]
+          }
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "x",
+        "current": 6797.3701,
+        "limit": 120
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_Y",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 996.474,
+      "limit": 80,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the scene on axis Y or choose a profile with larger bounds. Largest nodes on this axis: Object_87 (866.44 m, bbox [-1841.7, -6, -3102.1]–[3502.13, 860.44, 2341.26]), Object_43 (856.35 m, bbox [-1443.12, 29.12, -2810.99]–[3286.22, 885.47, 1767.37]), Object_41 (853.6 m, bbox [-1863.4, -6, -2766.56]–[3525.46, 847.6, 2354.68]), Object_31 (852.72 m, bbox [-1273.51, -6, -3034.54]–[3428.84, 846.72, 1906.23]), Object_29 (852.72 m, bbox [-1773.02, -6, -2779.38]–[3149.85, 846.72, 1681.13]).",
+      "targets": {
+        "nodeNames": [
+          "Object_87",
+          "Object_43",
+          "Object_41",
+          "Object_31",
+          "Object_29"
+        ],
+        "nodeBounds": [
+          {
+            "name": "Object_87",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_87",
+            "min": [
+              -1841.7,
+              -6,
+              -3102.1
+            ],
+            "max": [
+              3502.13,
+              860.44,
+              2341.26
+            ],
+            "position": [
+              830.21,
+              427.22,
+              -380.42
+            ],
+            "size": [
+              5343.83,
+              866.44,
+              5443.36
+            ]
+          },
+          {
+            "name": "Object_43",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_43",
+            "min": [
+              -1443.12,
+              29.12,
+              -2810.99
+            ],
+            "max": [
+              3286.22,
+              885.47,
+              1767.37
+            ],
+            "position": [
+              921.55,
+              457.3,
+              -521.81
+            ],
+            "size": [
+              4729.34,
+              856.35,
+              4578.36
+            ]
+          },
+          {
+            "name": "Object_41",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_41",
+            "min": [
+              -1863.4,
+              -6,
+              -2766.56
+            ],
+            "max": [
+              3525.46,
+              847.6,
+              2354.68
+            ],
+            "position": [
+              831.03,
+              420.8,
+              -205.94
+            ],
+            "size": [
+              5388.86,
+              853.6,
+              5121.24
+            ]
+          },
+          {
+            "name": "Object_31",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_31",
+            "min": [
+              -1273.51,
+              -6,
+              -3034.54
+            ],
+            "max": [
+              3428.84,
+              846.72,
+              1906.23
+            ],
+            "position": [
+              1077.66,
+              420.36,
+              -564.16
+            ],
+            "size": [
+              4702.35,
+              852.72,
+              4940.77
+            ]
+          },
+          {
+            "name": "Object_29",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_29",
+            "min": [
+              -1773.02,
+              -6,
+              -2779.38
+            ],
+            "max": [
+              3149.85,
+              846.72,
+              1681.13
+            ],
+            "position": [
+              688.42,
+              420.36,
+              -549.12
+            ],
+            "size": [
+              4922.87,
+              852.72,
+              4460.51
+            ]
+          }
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "y",
+        "current": 996.474,
+        "limit": 80
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_Z",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 6602.5,
+      "limit": 120,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the scene on axis Z or choose a profile with larger bounds. Largest nodes on this axis: Object_3 (6602.5 m, bbox [-2655.87, -111, -3572.25]–[4141.5, -6, 3030.25]), Object_4 (5586.1 m, bbox [-1978.68, -6, -3212.16]–[3623.48, 713.42, 2373.94]), Object_121 (5505.97 m, bbox [-1507.68, 12.98, -3208.54]–[3147.91, 680.28, 2297.43]), Object_49 (5478.59 m, bbox [-1863.4, 60.12, -3123.91]–[3525.46, 847.6, 2354.68]), Object_39 (5460.29 m, bbox [-1832.11, -6, -3098.43]–[3290.66, 839.16, 2361.86]).",
+      "targets": {
+        "nodeNames": [
+          "Object_3",
+          "Object_4",
+          "Object_121",
+          "Object_49",
+          "Object_39"
+        ],
+        "nodeBounds": [
+          {
+            "name": "Object_3",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_3",
+            "min": [
+              -2655.87,
+              -111,
+              -3572.25
+            ],
+            "max": [
+              4141.5,
+              -6,
+              3030.25
+            ],
+            "position": [
+              742.81,
+              -58.5,
+              -271
+            ],
+            "size": [
+              6797.37,
+              105,
+              6602.5
+            ]
+          },
+          {
+            "name": "Object_4",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_4",
+            "min": [
+              -1978.68,
+              -6,
+              -3212.16
+            ],
+            "max": [
+              3623.48,
+              713.42,
+              2373.94
+            ],
+            "position": [
+              822.4,
+              353.71,
+              -419.11
+            ],
+            "size": [
+              5602.16,
+              719.42,
+              5586.1
+            ]
+          },
+          {
+            "name": "Object_121",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_121",
+            "min": [
+              -1507.68,
+              12.98,
+              -3208.54
+            ],
+            "max": [
+              3147.91,
+              680.28,
+              2297.43
+            ],
+            "position": [
+              820.12,
+              346.63,
+              -455.56
+            ],
+            "size": [
+              4655.59,
+              667.3,
+              5505.97
+            ]
+          },
+          {
+            "name": "Object_49",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_49",
+            "min": [
+              -1863.4,
+              60.12,
+              -3123.91
+            ],
+            "max": [
+              3525.46,
+              847.6,
+              2354.68
+            ],
+            "position": [
+              831.03,
+              453.86,
+              -384.62
+            ],
+            "size": [
+              5388.86,
+              787.47,
+              5478.59
+            ]
+          },
+          {
+            "name": "Object_39",
+            "path": "Sketchfab_model/Arabic+City.obj.cleaner.gles/Object_2/Object_39",
+            "min": [
+              -1832.11,
+              -6,
+              -3098.43
+            ],
+            "max": [
+              3290.66,
+              839.16,
+              2361.86
+            ],
+            "position": [
+              729.28,
+              416.58,
+              -368.28
+            ],
+            "size": [
+              5122.77,
+              845.16,
+              5460.29
+            ]
+          }
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "z",
+        "current": 6602.5,
+        "limit": 120
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": -111,
+      "limit": 0.5,
+      "message": "The scene bottom is 111 m below Y = 0.",
+      "hint": "Suggested root offset: translate root by +111 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": 111
+      }
+    },
+    {
+      "ruleId": "L3_GRID_LIMIT",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": 498679922,
+      "limit": 400000,
+      "message": "Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed.",
+      "hint": "Use a larger voxel step or split the scene into sections; do not treat a skipped L3 check as a pass.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L4_GRID_LIMIT",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 498679922,
+      "limit": 800000,
+      "message": "Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
+      "hint": "Increase cellSize or split the scene into sections; do not treat a skipped L4 check as a pass.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L1_DOUBLE_SIDED_HEAVY",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 227886169.9065,
+      "limit": 2,
+      "message": "Double-sided surfaces total 227886169.9065 m² of world-space area; doubled fragment work can hide inverted normals.",
+      "hint": "Disable doubleSided after fixing winding; keep it only for intentional thin cards or foliage.",
+      "targets": {
+        "nodeNames": [
+          "Object_3",
+          "Object_5",
+          "Object_4",
+          "Object_42",
+          "Object_39",
+          "Object_80",
+          "Object_48",
+          "Object_34",
+          "Object_36",
+          "Object_50"
+        ],
+        "materialNames": [
+          "dubai_desert_aerial_view_3230306",
+          "BrickOldSharp0184_1_S_1",
+          "LoamWalls0014_S_1",
+          "LoamWalls0045_4_S_1",
+          "LoamWalls0029_S_1",
+          "LoamWalls0012_2_S_1_1",
+          "PlanksOld0002_5_S_1",
+          "Fencing_Lattice_Natural",
+          "PlanksNew0037_17_S_1"
+        ]
+      },
+      "remediation": {
+        "action": "disable_double_sided",
+        "targetMaterials": [
+          "dubai_desert_aerial_view_3230306",
+          "BrickOldSharp0184_1_S_1",
+          "LoamWalls0014_S_1",
+          "LoamWalls0045_4_S_1",
+          "LoamWalls0029_S_1",
+          "LoamWalls0012_2_S_1_1",
+          "PlanksOld0002_5_S_1",
+          "Fencing_Lattice_Natural",
+          "PlanksNew0037_17_S_1"
+        ]
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 0,
+        "rawHorizontalAreaM2": 80594773.67,
+        "navmeshAreaM2": 0,
+        "mainConnectedAreaM2": 0,
+        "navmeshPolygons": 0,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 0,
+        "navInputTriangles": 736772,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0,
+        "surfaceSampleCells": 0
+      }
+    }
+  ],
+  "totalFindings": 9,
+  "findingsTruncated": false
+}
