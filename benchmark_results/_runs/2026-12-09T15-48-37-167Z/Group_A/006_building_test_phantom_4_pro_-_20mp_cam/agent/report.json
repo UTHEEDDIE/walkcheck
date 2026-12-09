@@ -1,0 +1,269 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "building_test_phantom_4_pro_-_20mp_cam.glb",
+  "sourceSha256": "08495c2c55197191ed82d6402c0e3d2a2d2ac36afe61c039cdf1b1d206e480ff",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "playable-interior",
+  "profileName": "Playable interior",
+  "profileSha256": "90ea233b25fb5dc93ad173ad4a13364ae689dcb58cbc0cb519293533a8097ea1",
+  "assetType": "building",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 1000000,
+    "drawCalls": 12,
+    "uniqueMaterials": 1,
+    "uniqueTextures": 1,
+    "maxTextureSize": 8192,
+    "textureVramMB": 85.12,
+    "textureVramRawMB": 340.48,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 8192,
+        "height": 8192,
+        "rgba8MB": 340.48,
+        "compressedApproxMB": 85.12
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "mesh_out_node_texture_material_0",
+        "materialNames": [
+          "texture_material"
+        ],
+        "primitives": 12
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "texture_material",
+        "primitives": 12
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "mesh_out_node_texture_material_0",
+        "triangles": 1000000,
+        "primitives": 12,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 33.54,
+    "estimatedVramMB": 118.66,
+    "boundsMeters": {
+      "min": [
+        8.33,
+        28.47,
+        8.33
+      ],
+      "max": [
+        8.58,
+        28.51,
+        8.51
+      ],
+      "size": [
+        0.25,
+        0.04,
+        0.18
+      ]
+    },
+    "activeNodes": 16,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 0,
+    "rawHorizontalAreaM2": 0.03,
+    "navmeshAreaM2": 0,
+    "mainConnectedAreaM2": 0,
+    "navmeshPolygons": 0,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 0,
+    "navInputTriangles": 1000000,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0.15,
+    "surfaceSampleCells": 4
+  },
+  "findings": [
+    {
+      "ruleId": "L1_TRIANGLE_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 1000000,
+      "limit": 150000,
+      "message": "Triangle count exceeds the profile budget.",
+      "hint": "Decimate the heaviest mesh nodes listed in targets. Top nodes: mesh_out_node_texture_material_0 (1,000,000 tris).",
+      "targets": {
+        "nodeNames": [
+          "mesh_out_node_texture_material_0"
+        ]
+      },
+      "remediation": {
+        "action": "decimate",
+        "targetNodes": [
+          "mesh_out_node_texture_material_0"
+        ],
+        "current": 1000000,
+        "limit": 150000,
+        "targetRatio": 0.15
+      }
+    },
+    {
+      "ruleId": "L1_VRAM_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 118.661,
+      "limit": 48,
+      "message": "Estimated runtime VRAM exceeds the profile budget.",
+      "hint": "Reduce texture sizes, texture count, or vertex and index data. Texture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation): - Texture 1 [texture 0], 8192×8192: 340.48 MiB raw RGBA8; about 85.12 MiB effective",
+      "targets": {
+        "textureNames": [
+          "Texture 1 [texture 0] 8192x8192 340.48 MiB"
+        ],
+        "nodeNames": [
+          "mesh_out_node_texture_material_0"
+        ]
+      },
+      "remediation": {
+        "action": "reduce_vram",
+        "targetTextures": [
+          "Texture 1 [texture 0] 8192x8192 340.48 MiB"
+        ],
+        "targetNodes": [
+          "mesh_out_node_texture_material_0"
+        ],
+        "current": 118.661,
+        "limit": 48,
+        "mode": "compressed-engine"
+      }
+    },
+    {
+      "ruleId": "L1_TEXTURE_SIZE",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 8192,
+      "limit": 2048,
+      "message": "A texture exceeds the maximum size allowed by the profile.",
+      "hint": "Resize or re-export the texture within the profile limit. Texture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation): - Texture 1 [texture 0], 8192×8192: 340.48 MiB raw RGBA8; about 85.12 MiB effective",
+      "targets": {
+        "textureNames": [
+          "Texture 1 [texture 0] 8192x8192 340.48 MiB"
+        ]
+      },
+      "remediation": {
+        "action": "resize_texture",
+        "targets": [
+          "Texture 1 [texture 0] 8192x8192 340.48 MiB"
+        ],
+        "maxDim": 2048
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 28.4672,
+      "limit": 0.25,
+      "message": "The scene bottom is 28.4672 m above Y = 0.",
+      "hint": "Suggested root offset: translate root by -28.4672 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": -28.4672
+      }
+    },
+    {
+      "ruleId": "L2_SCALE_ANOMALY",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 0.2495,
+      "limit": "expected dimensions around 4-5000 m",
+      "message": "The asset scale is outside the expected range.",
+      "hint": "Check the source units and export scale."
+    },
+    {
+      "ruleId": "L4_NAVMESH_EMPTY",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 0,
+      "limit": "> 0 connected polygons",
+      "message": "No connected navigation mesh remains for the configured agent.",
+      "hint": "Widen passages, raise low ceilings, and check floor orientation.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L1_TEXEL_DENSITY",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 32827.7809,
+      "limit": "px per meter",
+      "message": "A 8192px texture is used on a 0.25m object; texel density is likely wasted.",
+      "hint": "Use a smaller texture for small props, or split the texture budget toward the actual gameplay footprint.",
+      "targets": {
+        "textureNames": [
+          "Texture 1 8192x8192"
+        ]
+      },
+      "remediation": {
+        "action": "resize_texture",
+        "targets": [
+          "Texture 1 8192x8192"
+        ],
+        "maxDim": 1024,
+        "note": "reduce texel density for small object"
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 0,
+        "rawHorizontalAreaM2": 0.03,
+        "navmeshAreaM2": 0,
+        "mainConnectedAreaM2": 0,
+        "navmeshPolygons": 0,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 0,
+        "navInputTriangles": 1000000,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0.15,
+        "surfaceSampleCells": 4
+      }
+    }
+  ],
+  "totalFindings": 7,
+  "findingsTruncated": false
+}

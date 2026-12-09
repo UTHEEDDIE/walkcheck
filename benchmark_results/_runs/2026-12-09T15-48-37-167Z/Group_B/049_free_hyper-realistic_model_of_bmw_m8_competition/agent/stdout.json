@@ -1,0 +1,514 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "free_hyper-realistic_model_of_bmw_m8_competition.glb",
+  "sourceSha256": "201bf372c32fbec96e7287a1ad9acaed5a9ef65a4924e30e02e66c96cb8c6b59",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "game-prop",
+  "profileName": "Game prop",
+  "profileSha256": "15a73eda63d55aa9659b67f39683ed0167eb0a5bb91315588375d9d530e47776",
+  "assetType": "prop",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2"
+  ],
+  "profileBounds": {
+    "maxX": 20,
+    "maxY": 20,
+    "maxZ": 20,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0
+  },
+  "profileBudgets": {
+    "maxTriangles": 50000,
+    "maxTrianglesWarn": 30000,
+    "maxDrawCalls": 16,
+    "maxVramMB": 32,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 1190862,
+    "drawCalls": 55,
+    "uniqueMaterials": 26,
+    "uniqueTextures": 24,
+    "maxTextureSize": 2048,
+    "textureVramMB": 14.71,
+    "textureVramRawMB": 58.85,
+    "textureBreakdown": [
+      {
+        "index": 21,
+        "name": "Texture 22",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 23,
+        "name": "Texture 24",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 22,
+        "name": "Texture 23",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      },
+      {
+        "index": 2,
+        "name": "Texture 3",
+        "width": 512,
+        "height": 512,
+        "rgba8MB": 1.33,
+        "compressedApproxMB": 0.33
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Object_48_rim.001_0",
+        "materialNames": [
+          "rim.001"
+        ],
+        "primitives": 2
+      },
+      {
+        "nodeName": "Object_50_rim.001_0",
+        "materialNames": [
+          "rim.001"
+        ],
+        "primitives": 2
+      },
+      {
+        "nodeName": "Object_52_rim.001_0",
+        "materialNames": [
+          "rim.001"
+        ],
+        "primitives": 2
+      },
+      {
+        "nodeName": "Object_54_rim.001_0",
+        "materialNames": [
+          "rim.001"
+        ],
+        "primitives": 2
+      },
+      {
+        "nodeName": "Object_10_BMW_M8RewardRecycled_2020Grille5A_Material_0",
+        "materialNames": [
+          "BMW_M8RewardRecycled_2020Grille5A_Material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_11_BMW_M8RewardRecycled_2020Grille6A_Material_0",
+        "materialNames": [
+          "BMW_M8RewardRecycled_2020Grille6A_Material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_12_BMW_M8RewardRecycled_2020SeatBelt_Material_0",
+        "materialNames": [
+          "BMW_M8RewardRecycled_2020SeatBelt_Material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_13_BMW_M8RewardRecycled_2020WindowInside_Material_0",
+        "materialNames": [
+          "BMW_M8RewardRecycled_2020WindowInside_Material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_14_BMW_M8RewardRecycled_2020InteriorColourZoneA_Material_0",
+        "materialNames": [
+          "BMW_M8RewardRecycled_2020InteriorColourZoneA_Material"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_15_redlight_0",
+        "materialNames": [
+          "redlight"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "rim.001",
+        "primitives": 12
+      },
+      {
+        "materialName": "BMW_M8RewardRecycled_2020Paint_Material",
+        "primitives": 8
+      },
+      {
+        "materialName": "BMW_M8RewardRecycled_2020Carbon1_Material",
+        "primitives": 5
+      },
+      {
+        "materialName": "BMW_M8RewardRecycled_2020Coloured_Material",
+        "primitives": 5
+      },
+      {
+        "materialName": "BMW_M8RewardRecycled_2020Base_Material",
+        "primitives": 2
+      },
+      {
+        "materialName": "BMW_M8RewardRecycled_2020EngineA_Material",
+        "primitives": 2
+      },
+      {
+        "materialName": "BMW_M8RewardRecycled_2020InteriorA_Material",
+        "primitives": 2
+      },
+      {
+        "materialName": "badge.001",
+        "primitives": 1
+      },
+      {
+        "materialName": "BMW_M8RewardRecycled_2020BadgeB_Material",
+        "primitives": 1
+      },
+      {
+        "materialName": "BMW_M8RewardRecycled_2020Grille2A_Material",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Object_48_rim.001_0",
+        "triangles": 121241,
+        "primitives": 2,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_50_rim.001_0",
+        "triangles": 121241,
+        "primitives": 2,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_52_rim.001_0",
+        "triangles": 121241,
+        "primitives": 2,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_54_rim.001_0",
+        "triangles": 121241,
+        "primitives": 2,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_29_BMW_M8RewardRecycled_2020Coloured_Material_0",
+        "triangles": 73728,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_49_rim.001_0",
+        "triangles": 58119,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_51_rim.001_0",
+        "triangles": 58119,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_53_rim.001_0",
+        "triangles": 58119,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_55_rim.001_0",
+        "triangles": 58119,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_36_BMW_M8RewardRecycled_2020InteriorA_Material_0",
+        "triangles": 47394,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 38.54,
+    "estimatedVramMB": 53.25,
+    "boundsMeters": {
+      "min": [
+        -1.08,
+        -0.11,
+        -2.5
+      ],
+      "max": [
+        1.08,
+        1.22,
+        2.48
+      ],
+      "size": [
+        2.16,
+        1.34,
+        4.98
+      ]
+    },
+    "activeNodes": 111
+  },
+  "findings": [
+    {
+      "ruleId": "L1_TRIANGLE_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 1190862,
+      "limit": 50000,
+      "message": "Triangle count exceeds the profile budget.",
+      "hint": "Decimate the heaviest mesh nodes listed in targets. Top nodes: Object_48_rim.001_0 (121,241 tris), Object_50_rim.001_0 (121,241 tris), Object_52_rim.001_0 (121,241 tris), Object_54_rim.001_0 (121,241 tris), Object_29_BMW_M8RewardRecycled_2020Coloured_Material_0 (73,728 tris).",
+      "targets": {
+        "nodeNames": [
+          "Object_48_rim.001_0",
+          "Object_50_rim.001_0",
+          "Object_52_rim.001_0",
+          "Object_54_rim.001_0",
+          "Object_29_BMW_M8RewardRecycled_2020Coloured_Material_0"
+        ]
+      },
+      "remediation": {
+        "action": "decimate",
+        "targetNodes": [
+          "Object_48_rim.001_0",
+          "Object_50_rim.001_0",
+          "Object_52_rim.001_0",
+          "Object_54_rim.001_0",
+          "Object_29_BMW_M8RewardRecycled_2020Coloured_Material_0",
+          "Object_49_rim.001_0",
+          "Object_51_rim.001_0",
+          "Object_53_rim.001_0",
+          "Object_55_rim.001_0",
+          "Object_36_BMW_M8RewardRecycled_2020InteriorA_Material_0"
+        ],
+        "current": 1190862,
+        "limit": 50000,
+        "targetRatio": 0.04
+      }
+    },
+    {
+      "ruleId": "L1_DRAW_CALL_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 55,
+      "limit": 16,
+      "message": "Draw calls exceed the profile budget.",
+      "hint": "Merge primitives on the listed nodes and materials. Top nodes: Object_48_rim.001_0 (2 primitives), Object_50_rim.001_0 (2 primitives), Object_52_rim.001_0 (2 primitives), Object_54_rim.001_0 (2 primitives), Object_10_BMW_M8RewardRecycled_2020Grille5A_Material_0 (1 primitives). Top materials by primitive count: rim.001 (12), BMW_M8RewardRecycled_2020Paint_Material (8), BMW_M8RewardRecycled_2020Carbon1_Material (5), BMW_M8RewardRecycled_2020Coloured_Material (5), BMW_M8RewardRecycled_2020Base_Material (2). Merge enough groups to save at least 39 draw calls.",
+      "targets": {
+        "nodeNames": [
+          "Object_48_rim.001_0",
+          "Object_50_rim.001_0",
+          "Object_52_rim.001_0",
+          "Object_54_rim.001_0",
+          "Object_10_BMW_M8RewardRecycled_2020Grille5A_Material_0"
+        ],
+        "materialNames": [
+          "rim.001",
+          "BMW_M8RewardRecycled_2020Paint_Material",
+          "BMW_M8RewardRecycled_2020Carbon1_Material",
+          "BMW_M8RewardRecycled_2020Coloured_Material",
+          "BMW_M8RewardRecycled_2020Base_Material",
+          "BMW_M8RewardRecycled_2020EngineA_Material",
+          "BMW_M8RewardRecycled_2020InteriorA_Material",
+          "badge.001",
+          "BMW_M8RewardRecycled_2020BadgeB_Material",
+          "BMW_M8RewardRecycled_2020Grille2A_Material"
+        ]
+      },
+      "remediation": {
+        "action": "merge_primitives",
+        "targetNodes": [
+          "Object_48_rim.001_0",
+          "Object_50_rim.001_0",
+          "Object_52_rim.001_0",
+          "Object_54_rim.001_0",
+          "Object_10_BMW_M8RewardRecycled_2020Grille5A_Material_0"
+        ],
+        "targetMaterials": [
+          "rim.001",
+          "BMW_M8RewardRecycled_2020Paint_Material",
+          "BMW_M8RewardRecycled_2020Carbon1_Material",
+          "BMW_M8RewardRecycled_2020Coloured_Material",
+          "BMW_M8RewardRecycled_2020Base_Material",
+          "BMW_M8RewardRecycled_2020EngineA_Material",
+          "BMW_M8RewardRecycled_2020InteriorA_Material",
+          "badge.001",
+          "BMW_M8RewardRecycled_2020BadgeB_Material",
+          "BMW_M8RewardRecycled_2020Grille2A_Material"
+        ],
+        "current": 55,
+        "limit": 16,
+        "mergeAtLeast": 39
+      }
+    },
+    {
+      "ruleId": "L1_VRAM_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 53.2512,
+      "limit": 32,
+      "message": "Estimated runtime VRAM exceeds the profile budget.",
+      "hint": "Reduce texture sizes, texture count, or vertex and index data. Texture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation): - Texture 22 [texture 21], 2048×2048: 21.28 MiB raw RGBA8; about 5.32 MiB effective - Texture 24 [texture 23], 2048×2048: 21.28 MiB raw RGBA8; about 5.32 MiB effective - Texture 23 [texture 22], 1024×1024: 5.32 MiB raw RGBA8; about 1.33 MiB effective - Texture 1 [texture 0], 512×512: 1.33 MiB raw RGBA8; about 0.33 MiB effective - Texture 3 [texture 2], 512×512: 1.33 MiB raw RGBA8; about 0.33 MiB effective",
+      "targets": {
+        "textureNames": [
+          "Texture 22 [texture 21] 2048x2048 21.28 MiB",
+          "Texture 24 [texture 23] 2048x2048 21.28 MiB",
+          "Texture 23 [texture 22] 1024x1024 5.32 MiB",
+          "Texture 1 [texture 0] 512x512 1.33 MiB",
+          "Texture 3 [texture 2] 512x512 1.33 MiB"
+        ],
+        "nodeNames": [
+          "Object_48_rim.001_0",
+          "Object_50_rim.001_0",
+          "Object_52_rim.001_0",
+          "Object_54_rim.001_0",
+          "Object_29_BMW_M8RewardRecycled_2020Coloured_Material_0"
+        ]
+      },
+      "remediation": {
+        "action": "reduce_vram",
+        "targetTextures": [
+          "Texture 22 [texture 21] 2048x2048 21.28 MiB",
+          "Texture 24 [texture 23] 2048x2048 21.28 MiB",
+          "Texture 23 [texture 22] 1024x1024 5.32 MiB",
+          "Texture 1 [texture 0] 512x512 1.33 MiB",
+          "Texture 3 [texture 2] 512x512 1.33 MiB"
+        ],
+        "targetNodes": [
+          "Object_48_rim.001_0",
+          "Object_50_rim.001_0",
+          "Object_52_rim.001_0",
+          "Object_54_rim.001_0",
+          "Object_29_BMW_M8RewardRecycled_2020Coloured_Material_0"
+        ],
+        "current": 53.2512,
+        "limit": 32,
+        "mode": "compressed-engine"
+      }
+    },
+    {
+      "ruleId": "L1_ALPHA_BLEND_MATERIAL",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 1,
+      "limit": "material/UV contract",
+      "message": "Large primitives use ALPHA_MODE_BLEND, which can break depth sorting and mobile compatibility.",
+      "hint": "Use OPAQUE or MASK for opaque architecture; keep BLEND for glass and foliage only.",
+      "targets": {
+        "nodeNames": [
+          "Object_45_BMW_M8RewardRecycled_2020Window_Material_0"
+        ],
+        "materialNames": [
+          "BMW_M8RewardRecycled_2020Window_Material"
+        ]
+      },
+      "remediation": {
+        "action": "set_material_opaque",
+        "targetMaterials": [
+          "BMW_M8RewardRecycled_2020Window_Material"
+        ]
+      }
+    },
+    {
+      "ruleId": "L1_DOUBLE_SIDED_HEAVY",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 102.2576,
+      "limit": 2,
+      "message": "Double-sided surfaces total 102.2576 m² of world-space area; doubled fragment work can hide inverted normals.",
+      "hint": "Disable doubleSided after fixing winding; keep it only for intentional thin cards or foliage.",
+      "targets": {
+        "nodeNames": [
+          "Object_36_BMW_M8RewardRecycled_2020InteriorA_Material_0",
+          "Object_5_BMW_M8RewardRecycled_2020Base_Material_0",
+          "Object_33_BMW_M8RewardRecycled_2020EngineA_Material_0",
+          "Object_39_BMW_M8RewardRecycled_2020Paint_Material_0",
+          "Object_40_BMW_M8RewardRecycled_2020Paint_Material_0",
+          "Object_26_BMW_M8RewardRecycled_2020Coloured_Material_0",
+          "Object_45_BMW_M8RewardRecycled_2020Window_Material_0",
+          "Object_23_BMW_M8RewardRecycled_2020Carbon1_Material_0",
+          "Object_57_tire.001_0",
+          "Object_22_BMW_M8RewardRecycled_2020Carbon1_Material_0"
+        ],
+        "materialNames": [
+          "BMW_M8RewardRecycled_2020InteriorA_Material",
+          "BMW_M8RewardRecycled_2020Base_Material",
+          "BMW_M8RewardRecycled_2020EngineA_Material",
+          "BMW_M8RewardRecycled_2020Paint_Material",
+          "BMW_M8RewardRecycled_2020Coloured_Material",
+          "BMW_M8RewardRecycled_2020Window_Material",
+          "BMW_M8RewardRecycled_2020Carbon1_Material",
+          "tire.001",
+          "BMW_M8RewardRecycled_2020LightA_Material",
+          "rim.001"
+        ]
+      },
+      "remediation": {
+        "action": "disable_double_sided",
+        "targetMaterials": [
+          "BMW_M8RewardRecycled_2020InteriorA_Material",
+          "BMW_M8RewardRecycled_2020Base_Material",
+          "BMW_M8RewardRecycled_2020EngineA_Material",
+          "BMW_M8RewardRecycled_2020Paint_Material",
+          "BMW_M8RewardRecycled_2020Coloured_Material",
+          "BMW_M8RewardRecycled_2020Window_Material",
+          "BMW_M8RewardRecycled_2020Carbon1_Material",
+          "tire.001",
+          "BMW_M8RewardRecycled_2020LightA_Material",
+          "rim.001"
+        ]
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": -0.1142,
+      "limit": 0.05,
+      "message": "The scene bottom is 0.1142 m below Y = 0.",
+      "hint": "Suggested root offset: translate root by +0.1142 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": 0.1142
+      }
+    }
+  ],
+  "agentResults": [],
+  "totalFindings": 6,
+  "findingsTruncated": false
+}

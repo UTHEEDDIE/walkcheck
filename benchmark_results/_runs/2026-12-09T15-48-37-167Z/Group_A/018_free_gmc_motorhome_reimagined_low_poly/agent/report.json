@@ -1,0 +1,443 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "free_gmc_motorhome_reimagined_low_poly.glb",
+  "sourceSha256": "74579f798acd3b278c12d55d7497472d8f2ad1b39c0cc6f806d41a0be432a5ff",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "game-prop",
+  "profileName": "Game prop",
+  "profileSha256": "15a73eda63d55aa9659b67f39683ed0167eb0a5bb91315588375d9d530e47776",
+  "assetType": "prop",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2"
+  ],
+  "profileBounds": {
+    "maxX": 20,
+    "maxY": 20,
+    "maxZ": 20,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0
+  },
+  "profileBudgets": {
+    "maxTriangles": 50000,
+    "maxTrianglesWarn": 30000,
+    "maxDrawCalls": 16,
+    "maxVramMB": 32,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 43400,
+    "drawCalls": 11,
+    "uniqueMaterials": 4,
+    "uniqueTextures": 8,
+    "maxTextureSize": 4096,
+    "textureVramMB": 138.32,
+    "textureVramRawMB": 553.28,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 4096,
+        "height": 4096,
+        "rgba8MB": 85.12,
+        "compressedApproxMB": 21.28
+      },
+      {
+        "index": 1,
+        "name": "Texture 2",
+        "width": 4096,
+        "height": 4096,
+        "rgba8MB": 85.12,
+        "compressedApproxMB": 21.28
+      },
+      {
+        "index": 2,
+        "name": "Texture 3",
+        "width": 4096,
+        "height": 4096,
+        "rgba8MB": 85.12,
+        "compressedApproxMB": 21.28
+      },
+      {
+        "index": 3,
+        "name": "Texture 4",
+        "width": 4096,
+        "height": 4096,
+        "rgba8MB": 85.12,
+        "compressedApproxMB": 21.28
+      },
+      {
+        "index": 4,
+        "name": "Texture 5",
+        "width": 4096,
+        "height": 4096,
+        "rgba8MB": 85.12,
+        "compressedApproxMB": 21.28
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Object_10",
+        "materialNames": [
+          "interior"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_12",
+        "materialNames": [
+          "interior"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_14",
+        "materialNames": [
+          "interior"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_16",
+        "materialNames": [
+          "clay"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_18",
+        "materialNames": [
+          "clay.001"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_20",
+        "materialNames": [
+          "clay.001"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_22",
+        "materialNames": [
+          "clay.001"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_24",
+        "materialNames": [
+          "windows"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_4",
+        "materialNames": [
+          "interior"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Object_6",
+        "materialNames": [
+          "interior"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "interior",
+        "primitives": 6
+      },
+      {
+        "materialName": "clay.001",
+        "primitives": 3
+      },
+      {
+        "materialName": "clay",
+        "primitives": 1
+      },
+      {
+        "materialName": "windows",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Object_16",
+        "triangles": 20347,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_10",
+        "triangles": 3927,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_14",
+        "triangles": 3580,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_8",
+        "triangles": 3580,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_18",
+        "triangles": 3360,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_20",
+        "triangles": 3360,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_22",
+        "triangles": 3360,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_4",
+        "triangles": 1282,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_24",
+        "triangles": 528,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Object_12",
+        "triangles": 38,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 1.55,
+    "estimatedVramMB": 139.87,
+    "boundsMeters": {
+      "min": [
+        -1.58,
+        -1.4,
+        -4.75
+      ],
+      "max": [
+        1.62,
+        1.78,
+        4.54
+      ],
+      "size": [
+        3.21,
+        3.18,
+        9.29
+      ]
+    },
+    "activeNodes": 25
+  },
+  "findings": [
+    {
+      "ruleId": "L1_VRAM_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 139.8717,
+      "limit": 32,
+      "message": "Estimated runtime VRAM exceeds the profile budget.",
+      "hint": "Reduce texture sizes, texture count, or vertex and index data. Texture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation): - Texture 1 [texture 0], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective - Texture 2 [texture 1], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective - Texture 3 [texture 2], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective - Texture 4 [texture 3], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective - Texture 5 [texture 4], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective",
+      "targets": {
+        "textureNames": [
+          "Texture 1 [texture 0] 4096x4096 85.12 MiB",
+          "Texture 2 [texture 1] 4096x4096 85.12 MiB",
+          "Texture 3 [texture 2] 4096x4096 85.12 MiB",
+          "Texture 4 [texture 3] 4096x4096 85.12 MiB",
+          "Texture 5 [texture 4] 4096x4096 85.12 MiB"
+        ],
+        "nodeNames": [
+          "Object_16",
+          "Object_10",
+          "Object_14",
+          "Object_8",
+          "Object_18"
+        ]
+      },
+      "remediation": {
+        "action": "reduce_vram",
+        "targetTextures": [
+          "Texture 1 [texture 0] 4096x4096 85.12 MiB",
+          "Texture 2 [texture 1] 4096x4096 85.12 MiB",
+          "Texture 3 [texture 2] 4096x4096 85.12 MiB",
+          "Texture 4 [texture 3] 4096x4096 85.12 MiB",
+          "Texture 5 [texture 4] 4096x4096 85.12 MiB"
+        ],
+        "targetNodes": [
+          "Object_16",
+          "Object_10",
+          "Object_14",
+          "Object_8",
+          "Object_18"
+        ],
+        "current": 139.8717,
+        "limit": 32,
+        "mode": "compressed-engine"
+      }
+    },
+    {
+      "ruleId": "L1_TEXTURE_SIZE",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 4096,
+      "limit": 2048,
+      "message": "A texture exceeds the maximum size allowed by the profile.",
+      "hint": "Resize or re-export the texture within the profile limit. Texture breakdown (RGBA8 plus mip levels; effective VRAM mode: compressed-engine, 4:1 approximation): - Texture 1 [texture 0], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective - Texture 2 [texture 1], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective - Texture 3 [texture 2], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective - Texture 4 [texture 3], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective - Texture 5 [texture 4], 4096×4096: 85.12 MiB raw RGBA8; about 21.28 MiB effective",
+      "targets": {
+        "textureNames": [
+          "Texture 1 [texture 0] 4096x4096 85.12 MiB",
+          "Texture 2 [texture 1] 4096x4096 85.12 MiB",
+          "Texture 3 [texture 2] 4096x4096 85.12 MiB",
+          "Texture 4 [texture 3] 4096x4096 85.12 MiB",
+          "Texture 5 [texture 4] 4096x4096 85.12 MiB"
+        ]
+      },
+      "remediation": {
+        "action": "resize_texture",
+        "targets": [
+          "Texture 1 [texture 0] 4096x4096 85.12 MiB",
+          "Texture 2 [texture 1] 4096x4096 85.12 MiB",
+          "Texture 3 [texture 2] 4096x4096 85.12 MiB",
+          "Texture 4 [texture 3] 4096x4096 85.12 MiB",
+          "Texture 5 [texture 4] 4096x4096 85.12 MiB"
+        ],
+        "maxDim": 2048
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": -1.4026,
+      "limit": 0.05,
+      "message": "The scene bottom is 1.4026 m below Y = 0.",
+      "hint": "Suggested root offset: translate root by +1.4026 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "Sketchfab_model"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": 1.4026
+      }
+    },
+    {
+      "ruleId": "L1_TRIANGLE_BUDGET",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 43400,
+      "limit": 30000,
+      "message": "Triangle count exceeds the profile budget.",
+      "hint": "Plan a decimation pass before the asset grows past 50,000 triangles. Top nodes: Object_16 (20,347 tris), Object_10 (3,927 tris), Object_14 (3,580 tris), Object_8 (3,580 tris), Object_18 (3,360 tris).",
+      "targets": {
+        "nodeNames": [
+          "Object_16",
+          "Object_10",
+          "Object_14",
+          "Object_8",
+          "Object_18"
+        ]
+      },
+      "remediation": {
+        "action": "decimate",
+        "targetNodes": [
+          "Object_16"
+        ],
+        "current": 43400,
+        "limit": 30000,
+        "targetRatio": 0.69
+      }
+    },
+    {
+      "ruleId": "L1_ALPHA_BLEND_MATERIAL",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 1,
+      "limit": "material/UV contract",
+      "message": "Large primitives use ALPHA_MODE_BLEND, which can break depth sorting and mobile compatibility.",
+      "hint": "Use OPAQUE or MASK for opaque architecture; keep BLEND for glass and foliage only.",
+      "targets": {
+        "nodeNames": [
+          "Object_24"
+        ],
+        "materialNames": [
+          "windows"
+        ]
+      },
+      "remediation": {
+        "action": "set_material_opaque",
+        "targetMaterials": [
+          "windows"
+        ]
+      }
+    },
+    {
+      "ruleId": "L1_DOUBLE_SIDED_HEAVY",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 221.8681,
+      "limit": 2,
+      "message": "Double-sided surfaces total 221.8681 m² of world-space area; doubled fragment work can hide inverted normals.",
+      "hint": "Disable doubleSided after fixing winding; keep it only for intentional thin cards or foliage.",
+      "targets": {
+        "nodeNames": [
+          "Object_16",
+          "Object_10",
+          "Object_24",
+          "Object_20",
+          "Object_22",
+          "Object_18",
+          "Object_14",
+          "Object_8",
+          "Object_6",
+          "Object_12"
+        ],
+        "materialNames": [
+          "clay",
+          "interior",
+          "windows",
+          "clay.001"
+        ]
+      },
+      "remediation": {
+        "action": "disable_double_sided",
+        "targetMaterials": [
+          "clay",
+          "interior",
+          "windows",
+          "clay.001"
+        ]
+      }
+    }
+  ],
+  "agentResults": [],
+  "totalFindings": 6,
+  "findingsTruncated": false
+}

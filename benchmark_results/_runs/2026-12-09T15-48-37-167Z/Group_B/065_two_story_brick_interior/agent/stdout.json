@@ -1,0 +1,440 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "two_story_brick_interior.glb",
+  "sourceSha256": "befd5fef0627ea5fe765fd6ae1e3bab3dab61829117a5bf802db23acf7b4788b",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "playable-interior",
+  "profileName": "Playable interior",
+  "profileSha256": "90ea233b25fb5dc93ad173ad4a13364ae689dcb58cbc0cb519293533a8097ea1",
+  "assetType": "building",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 30,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.25,
+    "maxGroundOffsetMeters": 0.25,
+    "minLargestDimensionMeters": 4
+  },
+  "profileBudgets": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 80,
+    "maxVramMB": 48,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 50912,
+    "drawCalls": 14,
+    "uniqueMaterials": 14,
+    "uniqueTextures": 0,
+    "maxTextureSize": 0,
+    "textureVramMB": 0,
+    "textureVramRawMB": 0,
+    "textureBreakdown": [],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "Two_Story_Brick_Interior_black",
+        "materialNames": [
+          "black"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_brass",
+        "materialNames": [
+          "brass"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_brick",
+        "materialNames": [
+          "brick"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_brick_light",
+        "materialNames": [
+          "brick light"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_concrete",
+        "materialNames": [
+          "concrete"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_glass",
+        "materialNames": [
+          "glass"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_glass_warm",
+        "materialNames": [
+          "glass warm"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_mortar",
+        "materialNames": [
+          "mortar"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_steel",
+        "materialNames": [
+          "steel"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_stone",
+        "materialNames": [
+          "stone"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "black",
+        "primitives": 1
+      },
+      {
+        "materialName": "brass",
+        "primitives": 1
+      },
+      {
+        "materialName": "brick",
+        "primitives": 1
+      },
+      {
+        "materialName": "brick light",
+        "primitives": 1
+      },
+      {
+        "materialName": "concrete",
+        "primitives": 1
+      },
+      {
+        "materialName": "glass",
+        "primitives": 1
+      },
+      {
+        "materialName": "glass warm",
+        "primitives": 1
+      },
+      {
+        "materialName": "mortar",
+        "primitives": 1
+      },
+      {
+        "materialName": "steel",
+        "primitives": 1
+      },
+      {
+        "materialName": "stone",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "Two_Story_Brick_Interior_brick",
+        "triangles": 34680,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_brick_light",
+        "triangles": 8688,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_tile",
+        "triangles": 4284,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_wood_dark",
+        "triangles": 864,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_stone",
+        "triangles": 792,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_wood",
+        "triangles": 516,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_glass_warm",
+        "triangles": 320,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_wood_light",
+        "triangles": 252,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_black",
+        "triangles": 168,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Two_Story_Brick_Interior_glass",
+        "triangles": 144,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0.97,
+    "estimatedVramMB": 0.97,
+    "boundsMeters": {
+      "min": [
+        -7.36,
+        -0.31,
+        -6.26
+      ],
+      "max": [
+        7.36,
+        6.51,
+        6.15
+      ],
+      "size": [
+        14.72,
+        6.82,
+        12.41
+      ]
+    },
+    "activeNodes": 14,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 66.78,
+    "rawHorizontalAreaM2": 710.11,
+    "navmeshAreaM2": 174.68,
+    "mainConnectedAreaM2": 116.65,
+    "navmeshPolygons": 39,
+    "stackedVoxelColumns": 4042,
+    "maxLayersPerColumn": 3,
+    "navInputTriangles": 50900,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 1,
+    "surfaceSampleStepMeters": 0.15,
+    "surfaceSampleCells": 8217
+  },
+  "findings": [
+    {
+      "ruleId": "L3_SINGLE_SIDED_WALLS",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": "4 node(s); 133.12 / 203.29 m² sampled open",
+      "limit": "< 10% reverse-side rays entering open space for each node",
+      "message": "Found 4 large vertical single-sided mesh node(s) with open space behind their reverse faces.",
+      "hint": "Add thickness or a back face, enable double-sided rendering where appropriate, or confirm that the surface should be visible from only one side. Affected nodes (up to 5): Two_Story_Brick_Interior_tile: 96% exposed (84.1 / 87.61 m²), node center [-0.2, 1.62, 0], sample points [-5.05, 0.01, -0.62], [-6.28, 0.03, -0.58], [4.94, 0.01, -5.5], [4.94, 0.03, -4.72], [5.2, 0.01, -4.72]; Two_Story_Brick_Interior_concrete: 100% exposed (29.41 / 29.41 m²), node center [0, 1.44, 0], sample points [-2.27, 2.96, -5.45], [-2.27, 3.08, 0.55], [2.27, 2.96, 0.55], [2.27, 3.08, -5.45], [-2.42, -0.21, -6.15]; Two_Story_Brick_Interior_stone: 25.24% exposed (17.41 / 68.99 m²), node center [0, 3.22, 0], sample points [5.2, 2.67, -5.5], [-7.26, 3.89, -5.6], [-7.26, 3.97, -5.8], [-7.05, 3.89, -6.01], [-7.05, 3.97, -5.39]; Two_Story_Brick_Interior_wood_light: 12.74% exposed (2.2 / 17.29 m²), node center [1.89, 2.25, 1.87], sample points [-2.55, 0.25, 4.31], [-2.55, 0.3, 4.17], [-1.23, 0.25, 4.17], [-1.23, 0.3, 4.31], [-0.33, 2.15, 1.16].",
+      "position": [
+        -0.2,
+        1.62,
+        0
+      ],
+      "targets": {
+        "nodeNames": [
+          "Two_Story_Brick_Interior_tile",
+          "Two_Story_Brick_Interior_concrete",
+          "Two_Story_Brick_Interior_stone",
+          "Two_Story_Brick_Interior_wood_light"
+        ],
+        "materialNames": [
+          "tile",
+          "concrete",
+          "stone",
+          "wood light"
+        ]
+      },
+      "remediation": {
+        "action": "add_thickness_or_backfaces",
+        "targetNodes": [
+          "Two_Story_Brick_Interior_tile",
+          "Two_Story_Brick_Interior_concrete",
+          "Two_Story_Brick_Interior_stone",
+          "Two_Story_Brick_Interior_wood_light"
+        ],
+        "targetMaterials": [
+          "tile",
+          "concrete",
+          "stone",
+          "wood light"
+        ]
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": -0.31,
+      "limit": 0.25,
+      "message": "The scene bottom is 0.31 m below Y = 0.",
+      "hint": "Suggested root offset: translate root by +0.31 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "Two_Story_Brick_Interior_brick",
+          "Two_Story_Brick_Interior_brick_light",
+          "Two_Story_Brick_Interior_mortar",
+          "Two_Story_Brick_Interior_stone",
+          "Two_Story_Brick_Interior_concrete"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": 0.31
+      }
+    },
+    {
+      "ruleId": "L4_SMALL_GEOMETRY_CULLED",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 1,
+      "limit": "unculled small geometry instances",
+      "message": "Some small meshes were excluded from the navigation mesh by profile size thresholds.",
+      "hint": "Review the filtered-instance metric; include important blockers or lower the geometry thresholds.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "3 edge(s); 7.05 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        -3.64,
+        3.35,
+        0.59
+      ],
+      "targets": {
+        "nodeNames": [
+          "Two_Story_Brick_Interior_brick"
+        ]
+      },
+      "message": "Found 3 unguarded edge segment(s) on an elevated walkable surface, 7.05 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          -3.64,
+          3.35,
+          0.59
+        ],
+        "targetNodes": [
+          "Two_Story_Brick_Interior_brick"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_FLOOR_EDGE",
+      "layer": "L3",
+      "severity": "WARN",
+      "measured": "1 edge(s); 0.6 m total",
+      "limit": "continuous edge with a protective barrier",
+      "position": [
+        1.34,
+        3.22,
+        0.71
+      ],
+      "targets": {
+        "nodeNames": [
+          "Two_Story_Brick_Interior_brick_light"
+        ]
+      },
+      "message": "Found 1 unguarded edge segment(s) on an elevated walkable surface, 0.6 m total.",
+      "hint": "Add a wall or railing along the group, or confirm that the open edge is an intentional gameplay area. Top 5 longest groups are reported; per-cell segments are aggregated.",
+      "agentId": "pedestrian",
+      "remediation": {
+        "action": "add_guardrail",
+        "position": [
+          1.34,
+          3.22,
+          0.71
+        ],
+        "targetNodes": [
+          "Two_Story_Brick_Interior_brick_light"
+        ]
+      }
+    },
+    {
+      "ruleId": "L4_DISCONNECTED_ISLANDS",
+      "layer": "L4",
+      "severity": "WARN",
+      "measured": 2,
+      "limit": "1 connected walkable component",
+      "position": [
+        -0.0038582683393631025,
+        0.09104927912801405,
+        0.053880328548967175
+      ],
+      "message": "The agent-valid navigation mesh contains multiple disconnected walkable islands.",
+      "hint": "Check door openings, floor continuity, and whether separate areas should be connected. Nearest component centers: [0, 0.09, 0.05] (116.65 m²) and [-0.21, 3.29, -2.73] (58.03 m²), approximately 4.25 m apart",
+      "agentId": "pedestrian",
+      "targets": {
+        "nodeNames": [
+          "Two_Story_Brick_Interior_brick",
+          "Two_Story_Brick_Interior_brick_light",
+          "Two_Story_Brick_Interior_mortar"
+        ]
+      }
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 66.78,
+        "rawHorizontalAreaM2": 710.11,
+        "navmeshAreaM2": 174.68,
+        "mainConnectedAreaM2": 116.65,
+        "navmeshPolygons": 39,
+        "stackedVoxelColumns": 4042,
+        "maxLayersPerColumn": 3,
+        "navInputTriangles": 50900,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 1,
+        "surfaceSampleStepMeters": 0.15,
+        "surfaceSampleCells": 8217
+      }
+    }
+  ],
+  "totalFindings": 6,
+  "findingsTruncated": false
+}
