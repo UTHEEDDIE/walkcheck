@@ -1,0 +1,180 @@
+{
+  "version": "0.1.0",
+  "verdict": "WARN",
+  "source": "AntiqueCamera.glb",
+  "sourceSha256": "ae89695479ad997f09ebea8060a5ad01312ad8fe7ffb92f73b4e895109feecd2",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "reference-pbr",
+  "profileName": "Reference PBR control",
+  "profileSha256": "04abf044492f004517cbc955f8fd5a2a90129b1d458ea06360fcc9316a9ac8a5",
+  "assetType": "prop",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 50,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0
+  },
+  "profileBudgets": {
+    "maxTriangles": 1000000,
+    "maxDrawCalls": 128,
+    "maxVramMB": 256,
+    "maxTextureSize": 4096,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 20066,
+    "drawCalls": 2,
+    "uniqueMaterials": 2,
+    "uniqueTextures": 6,
+    "maxTextureSize": 2048,
+    "textureVramMB": 31.92,
+    "textureVramRawMB": 127.68,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "camera_camera_Normal",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 1,
+        "name": "camera_camera_BaseColor",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 2,
+        "name": "camera_tripod_BaseColor",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 3,
+        "name": "camera_tripod_Normal",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 4,
+        "name": "camera_camera_Roughness",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "camera",
+        "materialNames": [
+          "camera"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "tripod",
+        "materialNames": [
+          "tripod"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "camera",
+        "primitives": 1
+      },
+      {
+        "materialName": "tripod",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "camera",
+        "triangles": 13946,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "tripod",
+        "triangles": 6120,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 0.76,
+    "estimatedVramMB": 32.68,
+    "boundsMeters": {
+      "min": [
+        -1.63,
+        0,
+        -1.89
+      ],
+      "max": [
+        0.97,
+        7.21,
+        1.5
+      ],
+      "size": [
+        2.6,
+        7.21,
+        3.39
+      ]
+    },
+    "activeNodes": 2
+  },
+  "findings": [
+    {
+      "ruleId": "GLTF_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "layer": "L0",
+      "severity": "WARN",
+      "measured": 2,
+      "limit": "valid glTF 2.0 structure",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations. (repeated 2 times).",
+      "hint": "Review up to five affected glTF JSON paths: /meshes/0/primitives/0/material, /meshes/1/primitives/0/material."
+    },
+    {
+      "ruleId": "L2_DEGENERATE_TRIANGLES",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": 8,
+      "limit": 0,
+      "message": "Found 8 zero-area or non-finite triangle(s) across 2 mesh node(s).",
+      "hint": "Remove degenerate faces and duplicate vertices before export; they waste triangles and can break normals/tangents.",
+      "targets": {
+        "nodeNames": [
+          "camera",
+          "tripod"
+        ]
+      },
+      "remediation": {
+        "action": "remove_degenerate_triangles",
+        "targetNodes": [
+          "camera",
+          "tripod"
+        ]
+      }
+    }
+  ],
+  "agentResults": [],
+  "totalFindings": 2,
+  "findingsTruncated": false
+}

@@ -1,0 +1,218 @@
+{
+  "version": "0.1.0",
+  "verdict": "PASS",
+  "source": "CommercialRefrigerator.glb",
+  "sourceSha256": "ef8da8b144e650c277ac953e6d9e50ac1689ff1ee88c2c5bd9551ae8bccb6065",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "reference-pbr",
+  "profileName": "Reference PBR control",
+  "profileSha256": "04abf044492f004517cbc955f8fd5a2a90129b1d458ea06360fcc9316a9ac8a5",
+  "assetType": "prop",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2"
+  ],
+  "profileBounds": {
+    "maxX": 50,
+    "maxY": 50,
+    "maxZ": 50,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0
+  },
+  "profileBudgets": {
+    "maxTriangles": 1000000,
+    "maxDrawCalls": 128,
+    "maxVramMB": 256,
+    "maxTextureSize": 4096,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 208679,
+    "drawCalls": 8,
+    "uniqueMaterials": 6,
+    "uniqueTextures": 10,
+    "maxTextureSize": 2048,
+    "textureVramMB": 25.96,
+    "textureVramRawMB": 103.82,
+    "textureBreakdown": [
+      {
+        "index": 1,
+        "name": "Texture 2",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 6,
+        "name": "Texture 7",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 7,
+        "name": "Texture 8",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 9,
+        "name": "Texture 10",
+        "width": 2048,
+        "height": 2048,
+        "rgba8MB": 21.28,
+        "compressedApproxMB": 5.32
+      },
+      {
+        "index": 4,
+        "name": "Texture 5",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "ChampagneBottles",
+        "materialNames": [
+          "ChampagneFoil",
+          "ChampagneGlass",
+          "ChampagneLabel"
+        ],
+        "primitives": 3
+      },
+      {
+        "nodeName": "FridgeCase",
+        "materialNames": [
+          "FridgeCase"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "FridgeDoor",
+        "materialNames": [
+          "FridgeCase"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "FridgeDoorInner",
+        "materialNames": [
+          "FridgeInterior"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "FridgeGlass",
+        "materialNames": [
+          "FridgeGlass"
+        ],
+        "primitives": 1
+      },
+      {
+        "nodeName": "FridgeInterior",
+        "materialNames": [
+          "FridgeInterior"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "FridgeCase",
+        "primitives": 2
+      },
+      {
+        "materialName": "FridgeInterior",
+        "primitives": 2
+      },
+      {
+        "materialName": "ChampagneFoil",
+        "primitives": 1
+      },
+      {
+        "materialName": "ChampagneGlass",
+        "primitives": 1
+      },
+      {
+        "materialName": "ChampagneLabel",
+        "primitives": 1
+      },
+      {
+        "materialName": "FridgeGlass",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "ChampagneBottles",
+        "triangles": 205504,
+        "primitives": 3,
+        "instances": 1
+      },
+      {
+        "nodeName": "FridgeInterior",
+        "triangles": 2261,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "FridgeCase",
+        "triangles": 496,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "FridgeDoor",
+        "triangles": 388,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "FridgeDoorInner",
+        "triangles": 28,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "FridgeGlass",
+        "triangles": 2,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 7.66,
+    "estimatedVramMB": 33.61,
+    "boundsMeters": {
+      "min": [
+        -0.46,
+        0,
+        -0.46
+      ],
+      "max": [
+        0.39,
+        2.18,
+        0.48
+      ],
+      "size": [
+        0.85,
+        2.18,
+        0.94
+      ]
+    },
+    "activeNodes": 6
+  },
+  "findings": [],
+  "agentResults": [],
+  "totalFindings": 0,
+  "findingsTruncated": false
+}
