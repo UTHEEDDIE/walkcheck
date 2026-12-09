@@ -1,0 +1,923 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "ccity_building_set_1.glb",
+  "sourceSha256": "9289894c493e1cd5c6a3c799d6ca17b66bd7db8a1bbc32f712efd23ed83ea039",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "playable-level",
+  "profileName": "Playable level",
+  "profileSha256": "23c0743e682035f3318bb3a74b68c019049eb9350d5c41eb0b83fbc069953457",
+  "assetType": "outdoor",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "profileBounds": {
+    "maxX": 120,
+    "maxY": 80,
+    "maxZ": 120,
+    "maxPivotOffsetMeters": 1,
+    "maxGroundOffsetMeters": 0.5,
+    "minLargestDimensionMeters": 10
+  },
+  "profileBudgets": {
+    "maxTriangles": 350000,
+    "maxDrawCalls": 150,
+    "maxVramMB": 128,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 31050,
+    "drawCalls": 1357,
+    "uniqueMaterials": 22,
+    "uniqueTextures": 12,
+    "maxTextureSize": 1024,
+    "textureVramMB": 10.22,
+    "textureVramRawMB": 40.9,
+    "textureBreakdown": [
+      {
+        "index": 0,
+        "name": "Texture 1",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 1,
+        "name": "Texture 2",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 6,
+        "name": "Texture 7",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 7,
+        "name": "Texture 8",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      },
+      {
+        "index": 8,
+        "name": "Texture 9",
+        "width": 1024,
+        "height": 1024,
+        "rgba8MB": 5.32,
+        "compressedApproxMB": 1.33
+      }
+    ],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "polySurface262_CityProps_0",
+        "materialNames": [
+          "CityProps"
+        ],
+        "primitives": 150
+      },
+      {
+        "nodeName": "polySurface739_CityProps_0",
+        "materialNames": [
+          "CityProps"
+        ],
+        "primitives": 107
+      },
+      {
+        "nodeName": "polySurface264_CityProps_0",
+        "materialNames": [
+          "CityProps"
+        ],
+        "primitives": 50
+      },
+      {
+        "nodeName": "polySurface752_CityProps_0",
+        "materialNames": [
+          "CityProps"
+        ],
+        "primitives": 50
+      },
+      {
+        "nodeName": "polySurface750_CityProps_0",
+        "materialNames": [
+          "CityProps"
+        ],
+        "primitives": 33
+      },
+      {
+        "nodeName": "polySurface259_CityProps_0",
+        "materialNames": [
+          "CityProps"
+        ],
+        "primitives": 25
+      },
+      {
+        "nodeName": "polySurface260_CityProps_0",
+        "materialNames": [
+          "CityProps"
+        ],
+        "primitives": 25
+      },
+      {
+        "nodeName": "polySurface261_CityProps_0",
+        "materialNames": [
+          "CityProps"
+        ],
+        "primitives": 25
+      },
+      {
+        "nodeName": "polySurface791_CityProps_0",
+        "materialNames": [
+          "CityProps"
+        ],
+        "primitives": 25
+      },
+      {
+        "nodeName": "polySurface791_CityProps1GLOW_0",
+        "materialNames": [
+          "CityProps1GLOW"
+        ],
+        "primitives": 25
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "CityProps",
+        "primitives": 490
+      },
+      {
+        "materialName": "FillerBuildings1",
+        "primitives": 313
+      },
+      {
+        "materialName": "FishFactory",
+        "primitives": 94
+      },
+      {
+        "materialName": "LMProjects",
+        "primitives": 81
+      },
+      {
+        "materialName": "Paramount",
+        "primitives": 80
+      },
+      {
+        "materialName": "Pawnshop",
+        "primitives": 42
+      },
+      {
+        "materialName": "FillerBuildings1GLOW",
+        "primitives": 39
+      },
+      {
+        "materialName": "Laundrymat",
+        "primitives": 32
+      },
+      {
+        "materialName": "CityProps1GLOW",
+        "primitives": 25
+      },
+      {
+        "materialName": "WhiteGlow1",
+        "primitives": 25
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "BD_ConcreteBlock1_RoadsGround_0",
+        "triangles": 4472,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "polySurface750_CityProps_0",
+        "triangles": 3808,
+        "primitives": 33,
+        "instances": 1
+      },
+      {
+        "nodeName": "polySurface262_CityProps_0",
+        "triangles": 1800,
+        "primitives": 150,
+        "instances": 1
+      },
+      {
+        "nodeName": "pasted__ALPHA_OPAQUE_REAR_elise_0",
+        "triangles": 1265,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "Filler_Apartments2_FillerBuildings1_0",
+        "triangles": 912,
+        "primitives": 3,
+        "instances": 1
+      },
+      {
+        "nodeName": "polySurface739_CityProps_0",
+        "triangles": 856,
+        "primitives": 107,
+        "instances": 1
+      },
+      {
+        "nodeName": "LM_Clinic2_Clinic_0",
+        "triangles": 668,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "polySurface139_FillerBuildings1_0",
+        "triangles": 518,
+        "primitives": 12,
+        "instances": 1
+      },
+      {
+        "nodeName": "pasted__ALPHA_OPAQUE_8_elise_0",
+        "triangles": 474,
+        "primitives": 1,
+        "instances": 1
+      },
+      {
+        "nodeName": "pasted__ALPHA_OPAQUE_RUBBER_WFL_Tire_0",
+        "triangles": 460,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 1.74,
+    "estimatedVramMB": 11.97,
+    "boundsMeters": {
+      "min": [
+        -38600,
+        0,
+        -22450
+      ],
+      "max": [
+        17200,
+        3185.66,
+        950
+      ],
+      "size": [
+        55800,
+        3185.66,
+        23400
+      ]
+    },
+    "activeNodes": 3058,
+    "floorHoleCount": 0,
+    "walkableAreaPercent": 0,
+    "rawHorizontalAreaM2": 1447041661.94,
+    "navmeshAreaM2": 0,
+    "mainConnectedAreaM2": 0,
+    "navmeshPolygons": 0,
+    "stackedVoxelColumns": 0,
+    "maxLayersPerColumn": 0,
+    "navInputTriangles": 31050,
+    "excludedGeometryNodes": 0,
+    "culledSmallGeometryInstances": 0,
+    "surfaceSampleStepMeters": 0,
+    "surfaceSampleCells": 0
+  },
+  "findings": [
+    {
+      "ruleId": "L1_DRAW_CALL_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 1357,
+      "limit": 150,
+      "message": "Draw calls exceed the profile budget.",
+      "hint": "Merge primitives on the listed nodes and materials. Top nodes: polySurface262_CityProps_0 (150 primitives), polySurface739_CityProps_0 (107 primitives), polySurface264_CityProps_0 (50 primitives), polySurface752_CityProps_0 (50 primitives), polySurface750_CityProps_0 (33 primitives). Top materials by primitive count: CityProps (490), FillerBuildings1 (313), FishFactory (94), LMProjects (81), Paramount (80). Merge enough groups to save at least 1207 draw calls.",
+      "targets": {
+        "nodeNames": [
+          "polySurface262_CityProps_0",
+          "polySurface739_CityProps_0",
+          "polySurface264_CityProps_0",
+          "polySurface752_CityProps_0",
+          "polySurface750_CityProps_0"
+        ],
+        "materialNames": [
+          "CityProps",
+          "FillerBuildings1",
+          "FishFactory",
+          "LMProjects",
+          "Paramount",
+          "Pawnshop",
+          "FillerBuildings1GLOW",
+          "Laundrymat",
+          "CityProps1GLOW",
+          "WhiteGlow1"
+        ]
+      },
+      "remediation": {
+        "action": "merge_primitives",
+        "targetNodes": [
+          "polySurface262_CityProps_0",
+          "polySurface739_CityProps_0",
+          "polySurface264_CityProps_0",
+          "polySurface752_CityProps_0",
+          "polySurface750_CityProps_0"
+        ],
+        "targetMaterials": [
+          "CityProps",
+          "FillerBuildings1",
+          "FishFactory",
+          "LMProjects",
+          "Paramount",
+          "Pawnshop",
+          "FillerBuildings1GLOW",
+          "Laundrymat",
+          "CityProps1GLOW",
+          "WhiteGlow1"
+        ],
+        "current": 1357,
+        "limit": 150,
+        "mergeAtLeast": 1207
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_X",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 55800,
+      "limit": 120,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the scene on axis X or choose a profile with larger bounds. Largest nodes on this axis: BD_ConcreteBlock1_RoadsGround_0 (55800 m, bbox [-38600, 0, -22450]–[17200, 20, 950]), LMProjects2_pasted__group65_pasted__pCube39_LMProjects1GLOW_0 (5235.28 m, bbox [-34919.57, 795.21, -9460.46]–[-29684.29, 2637.97, -8187.28]), LMProjects2_pasted__group65_pasted__pCube39_LMProjects1GLOW_0 (5235.28 m, bbox [-20519.57, 795.21, -13060.46]–[-15284.29, 2637.97, -11787.28]), LMProjects2_pasted__group65_pasted__pCube40_LMProjects_0 (5235.28 m, bbox [-34919.57, 795.21, -9460.46]–[-29684.29, 2637.97, -8187.28]), LMProjects2_pasted__group65_pasted__pCube40_LMProjects_0 (5235.28 m, bbox [-20519.57, 795.21, -13060.46]–[-15284.29, 2637.97, -11787.28]).",
+      "targets": {
+        "nodeNames": [
+          "BD_ConcreteBlock1_RoadsGround_0",
+          "LMProjects2_pasted__group65_pasted__pCube39_LMProjects1GLOW_0",
+          "LMProjects2_pasted__group65_pasted__pCube39_LMProjects1GLOW_0",
+          "LMProjects2_pasted__group65_pasted__pCube40_LMProjects_0",
+          "LMProjects2_pasted__group65_pasted__pCube40_LMProjects_0"
+        ],
+        "nodeBounds": [
+          {
+            "name": "BD_ConcreteBlock1_RoadsGround_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/BD_ConcreteBlock1/BD_ConcreteBloc…",
+            "min": [
+              -38600,
+              0,
+              -22450
+            ],
+            "max": [
+              17200,
+              20,
+              950
+            ],
+            "position": [
+              -10700,
+              10,
+              -10750
+            ],
+            "size": [
+              55800,
+              20,
+              23400
+            ]
+          },
+          {
+            "name": "LMProjects2_pasted__group65_pasted__pCube39_LMProjects1GLOW_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/Projects/LMProjects2_pasted__grou…",
+            "min": [
+              -34919.57,
+              795.21,
+              -9460.46
+            ],
+            "max": [
+              -29684.29,
+              2637.97,
+              -8187.28
+            ],
+            "position": [
+              -32301.93,
+              1716.59,
+              -8823.87
+            ],
+            "size": [
+              5235.28,
+              1842.76,
+              1273.18
+            ]
+          },
+          {
+            "name": "LMProjects2_pasted__group65_pasted__pCube39_LMProjects1GLOW_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/Projects1/LMProjects2_pasted__gro…",
+            "min": [
+              -20519.57,
+              795.21,
+              -13060.46
+            ],
+            "max": [
+              -15284.29,
+              2637.97,
+              -11787.28
+            ],
+            "position": [
+              -17901.93,
+              1716.59,
+              -12423.87
+            ],
+            "size": [
+              5235.28,
+              1842.76,
+              1273.18
+            ]
+          },
+          {
+            "name": "LMProjects2_pasted__group65_pasted__pCube40_LMProjects_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/Projects/LMProjects2_pasted__grou…",
+            "min": [
+              -34919.57,
+              795.21,
+              -9460.46
+            ],
+            "max": [
+              -29684.29,
+              2637.97,
+              -8187.28
+            ],
+            "position": [
+              -32301.93,
+              1716.59,
+              -8823.87
+            ],
+            "size": [
+              5235.28,
+              1842.76,
+              1273.18
+            ]
+          },
+          {
+            "name": "LMProjects2_pasted__group65_pasted__pCube40_LMProjects_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/Projects1/LMProjects2_pasted__gro…",
+            "min": [
+              -20519.57,
+              795.21,
+              -13060.46
+            ],
+            "max": [
+              -15284.29,
+              2637.97,
+              -11787.28
+            ],
+            "position": [
+              -17901.93,
+              1716.59,
+              -12423.87
+            ],
+            "size": [
+              5235.28,
+              1842.76,
+              1273.18
+            ]
+          }
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "x",
+        "current": 55800,
+        "limit": 120
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_Y",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 3185.6636,
+      "limit": 80,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the scene on axis Y or choose a profile with larger bounds. Largest nodes on this axis: pasted__pCube19_LMProjects_0 (2800 m, bbox [-32550, 20, -9600]–[-32050, 2820, -8300]), pasted__pCube19_LMProjects_0 (2800 m, bbox [-18150, 20, -13200]–[-17650, 2820, -11900]), pasted__pCube19_LMProjects_0 (2800 m, bbox [-13150, 20, -18200]–[-11850, 2820, -17700]), pasted__pCube18_LMProjects_0 (2500 m, bbox [-32050, 20, -9500]–[-31400, 2520, -8400]), pasted__pCube18_LMProjects_0 (2500 m, bbox [-17650, 20, -13100]–[-17000, 2520, -12000]).",
+      "targets": {
+        "nodeNames": [
+          "pasted__pCube19_LMProjects_0",
+          "pasted__pCube19_LMProjects_0",
+          "pasted__pCube19_LMProjects_0",
+          "pasted__pCube18_LMProjects_0",
+          "pasted__pCube18_LMProjects_0"
+        ],
+        "nodeBounds": [
+          {
+            "name": "pasted__pCube19_LMProjects_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/Projects/pasted__group65/pasted__…",
+            "min": [
+              -32550,
+              20,
+              -9600
+            ],
+            "max": [
+              -32050,
+              2820,
+              -8300
+            ],
+            "position": [
+              -32300,
+              1420,
+              -8950
+            ],
+            "size": [
+              500,
+              2800,
+              1300
+            ]
+          },
+          {
+            "name": "pasted__pCube19_LMProjects_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/Projects1/pasted__group65/pasted_…",
+            "min": [
+              -18150,
+              20,
+              -13200
+            ],
+            "max": [
+              -17650,
+              2820,
+              -11900
+            ],
+            "position": [
+              -17900,
+              1420,
+              -12550
+            ],
+            "size": [
+              500,
+              2800,
+              1300
+            ]
+          },
+          {
+            "name": "pasted__pCube19_LMProjects_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/Projects2/pasted__group65/pasted_…",
+            "min": [
+              -13150,
+              20,
+              -18200
+            ],
+            "max": [
+              -11850,
+              2820,
+              -17700
+            ],
+            "position": [
+              -12500,
+              1420,
+              -17950
+            ],
+            "size": [
+              1300,
+              2800,
+              500
+            ]
+          },
+          {
+            "name": "pasted__pCube18_LMProjects_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/Projects/pasted__group65/pasted__…",
+            "min": [
+              -32050,
+              20,
+              -9500
+            ],
+            "max": [
+              -31400,
+              2520,
+              -8400
+            ],
+            "position": [
+              -31725,
+              1270,
+              -8950
+            ],
+            "size": [
+              650,
+              2500,
+              1100
+            ]
+          },
+          {
+            "name": "pasted__pCube18_LMProjects_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/Projects1/pasted__group65/pasted_…",
+            "min": [
+              -17650,
+              20,
+              -13100
+            ],
+            "max": [
+              -17000,
+              2520,
+              -12000
+            ],
+            "position": [
+              -17325,
+              1270,
+              -12550
+            ],
+            "size": [
+              650,
+              2500,
+              1100
+            ]
+          }
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "y",
+        "current": 3185.6636,
+        "limit": 80
+      }
+    },
+    {
+      "ruleId": "L2_BOUNDS_Z",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 23400.0005,
+      "limit": 120,
+      "message": "The asset dimensions exceed the profile bounds.",
+      "hint": "Reduce the scene on axis Z or choose a profile with larger bounds. Largest nodes on this axis: BD_ConcreteBlock1_RoadsGround_0 (23400 m, bbox [-38600, 0, -22450]–[17200, 20, 950]), LMProjects2_pasted__group65_pasted__pCube39_LMProjects1GLOW_0 (5235.28 m, bbox [-13262.72, 795.21, -20569.57]–[-11989.54, 2637.97, -15334.29]), LMProjects2_pasted__group65_pasted__pCube40_LMProjects_0 (5235.28 m, bbox [-13262.72, 795.21, -20569.57]–[-11989.54, 2637.97, -15334.29]), LM_Basketball10_Basketball_0 (3600 m, bbox [-9800, 20, -11650]–[-8000, 537.69, -8050]), LM_Basketball9_Basketball_0 (3600 m, bbox [-36800, 20, -11650]–[-35000, 537.69, -8050]).",
+      "targets": {
+        "nodeNames": [
+          "BD_ConcreteBlock1_RoadsGround_0",
+          "LMProjects2_pasted__group65_pasted__pCube39_LMProjects1GLOW_0",
+          "LMProjects2_pasted__group65_pasted__pCube40_LMProjects_0",
+          "LM_Basketball10_Basketball_0",
+          "LM_Basketball9_Basketball_0"
+        ],
+        "nodeBounds": [
+          {
+            "name": "BD_ConcreteBlock1_RoadsGround_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/BD_ConcreteBlock1/BD_ConcreteBloc…",
+            "min": [
+              -38600,
+              0,
+              -22450
+            ],
+            "max": [
+              17200,
+              20,
+              950
+            ],
+            "position": [
+              -10700,
+              10,
+              -10750
+            ],
+            "size": [
+              55800,
+              20,
+              23400
+            ]
+          },
+          {
+            "name": "LMProjects2_pasted__group65_pasted__pCube39_LMProjects1GLOW_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/Projects2/LMProjects2_pasted__gro…",
+            "min": [
+              -13262.72,
+              795.21,
+              -20569.57
+            ],
+            "max": [
+              -11989.54,
+              2637.97,
+              -15334.29
+            ],
+            "position": [
+              -12626.13,
+              1716.59,
+              -17951.93
+            ],
+            "size": [
+              1273.18,
+              1842.76,
+              5235.28
+            ]
+          },
+          {
+            "name": "LMProjects2_pasted__group65_pasted__pCube40_LMProjects_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/Projects2/LMProjects2_pasted__gro…",
+            "min": [
+              -13262.72,
+              795.21,
+              -20569.57
+            ],
+            "max": [
+              -11989.54,
+              2637.97,
+              -15334.29
+            ],
+            "position": [
+              -12626.13,
+              1716.59,
+              -17951.93
+            ],
+            "size": [
+              1273.18,
+              1842.76,
+              5235.28
+            ]
+          },
+          {
+            "name": "LM_Basketball10_Basketball_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/LM_Basketball10/LM_Basketball10_B…",
+            "min": [
+              -9800,
+              20,
+              -11650
+            ],
+            "max": [
+              -8000,
+              537.69,
+              -8050
+            ],
+            "position": [
+              -8900,
+              278.84,
+              -9850
+            ],
+            "size": [
+              1800,
+              517.69,
+              3600
+            ]
+          },
+          {
+            "name": "LM_Basketball9_Basketball_0",
+            "path": "Sketchfab_model/9c4529a64bd147c6b03660f10745daad.fbx/RootNode/LM_Basketball9/LM_Basketball9_Bas…",
+            "min": [
+              -36800,
+              20,
+              -11650
+            ],
+            "max": [
+              -35000,
+              537.69,
+              -8050
+            ],
+            "position": [
+              -35900,
+              278.84,
+              -9850
+            ],
+            "size": [
+              1800,
+              517.69,
+              3600
+            ]
+          }
+        ]
+      },
+      "remediation": {
+        "action": "fix_bounds",
+        "axis": "z",
+        "current": 23400.0005,
+        "limit": 120
+      }
+    },
+    {
+      "ruleId": "L2_NEGATIVE_SCALE",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": 6,
+      "limit": "positive-determinant world matrix",
+      "message": "Found 6 mesh node(s) with a negative world-matrix determinant. Mirrored transforms invert normals and backface winding.",
+      "hint": "Apply the scale in Blender (Object > Apply > Scale), or remove the negative axis scale, then re-export.",
+      "targets": {
+        "nodeNames": [
+          "pCube17_FillerBuildings1_0",
+          "pCube17_FillerBuildings1_0",
+          "pCube17_FillerBuildings1_0",
+          "pCube17_FillerBuildings1_0",
+          "pCube17_FillerBuildings1_0",
+          "pCube17_FillerBuildings1_0"
+        ]
+      },
+      "remediation": {
+        "action": "apply_scale",
+        "targetNodes": [
+          "pCube17_FillerBuildings1_0",
+          "pCube17_FillerBuildings1_0",
+          "pCube17_FillerBuildings1_0",
+          "pCube17_FillerBuildings1_0",
+          "pCube17_FillerBuildings1_0",
+          "pCube17_FillerBuildings1_0"
+        ]
+      }
+    },
+    {
+      "ruleId": "L3_GRID_LIMIT",
+      "layer": "L3",
+      "severity": "ERROR",
+      "measured": 14508186000,
+      "limit": 400000,
+      "message": "Floor sampling skipped: the raycast grid exceeds the safe size. L3 is therefore unverified, not passed.",
+      "hint": "Use a larger voxel step or split the scene into sections; do not treat a skipped L3 check as a pass.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L4_GRID_LIMIT",
+      "layer": "L4",
+      "severity": "ERROR",
+      "measured": 14508186000,
+      "limit": 800000,
+      "message": "Layered heightfield build skipped: XZ grid exceeds the safe limit. L4 is unverified, not passed.",
+      "hint": "Increase cellSize or split the scene into sections; do not treat a skipped L4 check as a pass.",
+      "agentId": "pedestrian"
+    },
+    {
+      "ruleId": "L1_DOUBLE_SIDED_HEAVY",
+      "layer": "L1",
+      "severity": "WARN",
+      "measured": 1940223232.5193,
+      "limit": 2,
+      "message": "Double-sided surfaces total 1940223232.5193 m² of world-space area; doubled fragment work can hide inverted normals.",
+      "hint": "Disable doubleSided after fixing winding; keep it only for intentional thin cards or foliage.",
+      "targets": {
+        "nodeNames": [
+          "BD_ConcreteBlock1_RoadsGround_0",
+          "Filler_Apartments2_FillerBuildings1_0",
+          "pasted__pCube20_LMProjects_0",
+          "pasted__pCube27_LMProjects_0",
+          "LM_Clinic2_Clinic_0",
+          "pasted__pCube19_LMProjects_0",
+          "Filler_SalsT8_group8_pCube11_FillerBuildings1_0",
+          "polySurface139_FillerBuildings1_0",
+          "pCube6_Paramount_0",
+          "pasted__BD_ConcreteBlock1_RoadsGround_0"
+        ],
+        "materialNames": [
+          "RoadsGround",
+          "FillerBuildings1",
+          "LMProjects",
+          "Clinic",
+          "Paramount",
+          "FishFactory",
+          "Pawnshop",
+          "Basketball",
+          "CityProps",
+          "Laundrymat"
+        ]
+      },
+      "remediation": {
+        "action": "disable_double_sided",
+        "targetMaterials": [
+          "RoadsGround",
+          "FillerBuildings1",
+          "LMProjects",
+          "Clinic",
+          "Paramount",
+          "FishFactory",
+          "Pawnshop",
+          "Basketball",
+          "CityProps",
+          "Laundrymat"
+        ]
+      }
+    },
+    {
+      "ruleId": "L2_SCALE_ANOMALY",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": 55800,
+      "limit": "expected dimensions around 10-12000 m",
+      "message": "The asset scale is outside the expected range.",
+      "hint": "Check the source units and export scale."
+    }
+  ],
+  "agentResults": [
+    {
+      "id": "pedestrian",
+      "name": "Pedestrian",
+      "type": "pedestrian",
+      "metrics": {
+        "floorHoleCount": 0,
+        "walkableAreaPercent": 0,
+        "rawHorizontalAreaM2": 1447041661.94,
+        "navmeshAreaM2": 0,
+        "mainConnectedAreaM2": 0,
+        "navmeshPolygons": 0,
+        "stackedVoxelColumns": 0,
+        "maxLayersPerColumn": 0,
+        "navInputTriangles": 31050,
+        "excludedGeometryNodes": 0,
+        "culledSmallGeometryInstances": 0,
+        "surfaceSampleStepMeters": 0,
+        "surfaceSampleCells": 0
+      }
+    }
+  ],
+  "totalFindings": 9,
+  "findingsTruncated": false
+}

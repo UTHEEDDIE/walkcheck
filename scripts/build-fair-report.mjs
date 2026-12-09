@@ -141,7 +141,11 @@ add('- Each file is checked in a fresh `node dist/cli.js check` process. A proce
 add('- The independent `gltf-validator` runs in a separate process and is stored next to the Walkcheck report.');
 add('- Profiles are assigned by intended asset class, not by the dimensions of an export. A building with a normalized 1 m scale stays classified as a building, and its scale remains a finding.');
 add('- All general profiles use `requiredNodePrefixes: []`. `SPAWN_`/`ZONE_` are required only by the two `scope: example-game` Smogport profiles.');
-add(`- \`sample (1).glb\` is a byte-identical duplicate of \`sample.glb\`; it is excluded from statistics, leaving ${fairRows.length} unique Group A/B files.`);
+if (duplicateInfo) {
+  add(`- \`${duplicateInfo.key}\` is a duplicate of \`${duplicateInfo.duplicateOf ?? 'another file'}\`; it is excluded from statistics, leaving ${fairRows.length} unique Group A/B files.`);
+} else {
+  add(`- The byte-identical \`sample (1).glb\` duplicate was deleted from the input set; ${fairRows.length} unique Group A/B files remain.`);
+}
 add('- Source scenes are read only. The runner never modifies an input.');
 add('- The source models are not redistributed. The assigned profiles and the per-file raw reports are published so the analysis can be reproduced with the same inputs.');
 add('');

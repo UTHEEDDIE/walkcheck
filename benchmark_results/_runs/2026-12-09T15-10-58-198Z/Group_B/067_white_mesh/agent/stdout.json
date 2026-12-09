@@ -1,0 +1,154 @@
+{
+  "version": "0.1.0",
+  "verdict": "REJECT",
+  "source": "white_mesh.glb",
+  "sourceSha256": "58a4920db48bb6e21fa6e9da10c8b8ec62847adacbe8bcf264b5bfc263232eb5",
+  "inputLimitMiB": 256,
+  "sourceResources": [],
+  "profile": "game-prop",
+  "profileName": "Game prop",
+  "profileSha256": "15a73eda63d55aa9659b67f39683ed0167eb0a5bb91315588375d9d530e47776",
+  "assetType": "prop",
+  "checksPerformed": [
+    "L0",
+    "L1",
+    "L2"
+  ],
+  "profileBounds": {
+    "maxX": 20,
+    "maxY": 20,
+    "maxZ": 20,
+    "maxPivotOffsetMeters": 0.05,
+    "maxGroundOffsetMeters": 0.05,
+    "minLargestDimensionMeters": 0
+  },
+  "profileBudgets": {
+    "maxTriangles": 50000,
+    "maxTrianglesWarn": 30000,
+    "maxDrawCalls": 16,
+    "maxVramMB": 32,
+    "maxTextureSize": 2048,
+    "vramMode": "compressed-engine",
+    "textureCompressionRatio": 4
+  },
+  "metrics": {
+    "triangles": 789246,
+    "drawCalls": 1,
+    "uniqueMaterials": 0,
+    "uniqueTextures": 0,
+    "maxTextureSize": 0,
+    "textureVramMB": 0,
+    "textureVramRawMB": 0,
+    "textureBreakdown": [],
+    "drawCallBreakdown": [
+      {
+        "nodeName": "tmpnqae5how.ply",
+        "materialNames": [
+          "(default material)"
+        ],
+        "primitives": 1
+      }
+    ],
+    "drawCallMaterialBreakdown": [
+      {
+        "materialName": "(default material)",
+        "primitives": 1
+      }
+    ],
+    "triangleBreakdown": [
+      {
+        "nodeName": "tmpnqae5how.ply",
+        "triangles": 789246,
+        "primitives": 1,
+        "instances": 1
+      }
+    ],
+    "geometryVramMB": 13.54,
+    "estimatedVramMB": 13.54,
+    "boundsMeters": {
+      "min": [
+        -0.99,
+        -0.34,
+        -1
+      ],
+      "max": [
+        0.95,
+        0.32,
+        0.96
+      ],
+      "size": [
+        1.94,
+        0.66,
+        1.96
+      ]
+    },
+    "activeNodes": 2
+  },
+  "findings": [
+    {
+      "ruleId": "L1_TRIANGLE_BUDGET",
+      "layer": "L1",
+      "severity": "ERROR",
+      "measured": 789246,
+      "limit": 50000,
+      "message": "Triangle count exceeds the profile budget.",
+      "hint": "Decimate the heaviest mesh nodes listed in targets. Top nodes: tmpnqae5how.ply (789,246 tris).",
+      "targets": {
+        "nodeNames": [
+          "tmpnqae5how.ply"
+        ]
+      },
+      "remediation": {
+        "action": "decimate",
+        "targetNodes": [
+          "tmpnqae5how.ply"
+        ],
+        "current": 789246,
+        "limit": 50000,
+        "targetRatio": 0.06
+      }
+    },
+    {
+      "ruleId": "L2_GROUND_ALIGNMENT",
+      "layer": "L2",
+      "severity": "ERROR",
+      "measured": -0.3446,
+      "limit": 0.05,
+      "message": "The scene bottom is 0.3446 m below Y = 0.",
+      "hint": "Suggested root offset: translate root by +0.3446 m on Y. If this is an intentional basement, keep the entrance at Y = 0 and document the below-ground volume.",
+      "targets": {
+        "nodeNames": [
+          "world"
+        ]
+      },
+      "remediation": {
+        "action": "translate_root",
+        "axis": "y",
+        "deltaMeters": 0.3446
+      }
+    },
+    {
+      "ruleId": "L2_DEGENERATE_TRIANGLES",
+      "layer": "L2",
+      "severity": "WARN",
+      "measured": 2,
+      "limit": 0,
+      "message": "Found 2 zero-area or non-finite triangle(s) across 1 mesh node(s).",
+      "hint": "Remove degenerate faces and duplicate vertices before export; they waste triangles and can break normals/tangents.",
+      "targets": {
+        "nodeNames": [
+          "tmpnqae5how.ply"
+        ]
+      },
+      "remediation": {
+        "action": "remove_degenerate_triangles",
+        "targetNodes": [
+          "tmpnqae5how.ply"
+        ]
+      }
+    }
+  ],
+  "agentResults": [],
+  "totalFindings": 3,
+  "findingsTruncated": false
+}

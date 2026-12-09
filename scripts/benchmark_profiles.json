@@ -6,13 +6,6 @@
     "playable-interior": "Interiors, compact buildings and mansion/house scenes. L0-L4.",
     "playable-level": "Cities, streets, large yards, multi-building packs and interiors over 45 m. L0-L4."
   },
-  "excludeFromStats": [
-    {
-      "key": "Group_B/sample (1).glb",
-      "duplicateOf": "Group_B/sample.glb",
-      "reason": "Byte-identical duplicate (1776200 bytes); counting it twice inflates the sample."
-    }
-  ],
   "files": {
     "Group_A/2024_porsche_992_gt3_r.glb": { "profile": "game-prop", "class": "vehicle", "why": "Single Porsche car asset." },
     "Group_A/apocalyptic_city.glb": { "profile": "playable-level", "class": "city", "why": "City-scale scene; damaged export scale still belongs to the level class." },
@@ -77,7 +70,6 @@
     "Group_B/neon_alley_full_3d_v3.glb": { "profile": "playable-level", "class": "street", "why": "Neon alley/street." },
     "Group_B/old_soviet_apartment_building.glb": { "profile": "playable-interior", "class": "building", "why": "Single apartment building." },
     "Group_B/old_urban_motel_building.glb": { "profile": "playable-interior", "class": "building", "why": "Single motel building." },
-    "Group_B/sample (1).glb": { "profile": "game-prop", "class": "duplicate", "excludeFromStats": true, "duplicateOf": "Group_B/sample.glb", "why": "Duplicate of sample.glb." },
     "Group_B/sample.glb": { "profile": "game-prop", "class": "prop", "why": "Single 1 m scan." },
     "Group_B/tipoca_city_interior.glb": { "profile": "playable-interior", "class": "interior", "why": "City interior." },
     "Group_B/two_story_brick_interior.glb": { "profile": "playable-interior", "class": "interior", "why": "Two-storey brick interior." },
